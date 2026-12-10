@@ -12,6 +12,7 @@ import (
 	"fmt"
 	"log"
 	"path/filepath"
+	"sync"
 	"testing"
 
 	"github.com/semanticstep/sst-core/sst"
@@ -25,6 +26,93 @@ import (
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 )
+
+func Test_RemoteRepository_CloseLifecycle(t *testing.T) {
+	dir := filepath.Join(t.TempDir(), t.Name())
+	transportCreds, err := testutil.TestTransportCreds()
+	require.NoError(t, err)
+
+	url := testutil.SuperServerServe(t, dir)
+	ctx := sstauth.ContextWithAuthProvider(context.TODO(), testutil.TestProviderInstance)
+	super, err := sst.OpenRemoteSuperRepository(ctx, url, transportCreds)
+	require.NoError(t, err)
+
+	repoA, err := super.Create(ctx, "repo-a")
+	require.NoError(t, err)
+	repoB, err := super.Create(ctx, "repo-b")
+	require.NoError(t, err)
+	repoC, err := super.Create(ctx, "repo-c")
+	require.NoError(t, err)
+
+	require.NoError(t, repoA.Close())
+	require.ErrorIs(t, func() error {
+		_, infoErr := repoA.Info(ctx, "")
+		return infoErr
+	}(), sst.ErrRepoClosed)
+
+	_, err = repoB.Info(ctx, "")
+	require.NoError(t, err)
+	names, err := super.List(ctx)
+	require.NoError(t, err)
+	require.Contains(t, names, "repo-a")
+	require.Contains(t, names, "repo-b")
+	require.Contains(t, names, "repo-c")
+
+	const closers = 16
+	errs := make(chan error, closers)
+	var wg sync.WaitGroup
+	for range closers {
+		wg.Add(1)
+		go func() {
+			defer wg.Done()
+			errs <- repoB.Close()
+		}()
+	}
+	wg.Wait()
+	close(errs)
+	for closeErr := range errs {
+		require.NoError(t, closeErr)
+	}
+
+	errs = make(chan error, closers)
+	for range closers {
+		wg.Add(1)
+		go func() {
+			defer wg.Done()
+			errs <- super.Close()
+		}()
+	}
+	wg.Wait()
+	close(errs)
+	for closeErr := range errs {
+		require.NoError(t, closeErr)
+	}
+
+	_, err = repoC.Info(ctx, "")
+	require.Error(t, err)
+	require.NoError(t, repoC.Close())
+	require.NoError(t, super.Close())
+}
+
+func Test_OpenRemoteRepositoryWithFragment_OwnsTransport(t *testing.T) {
+	dir := filepath.Join(t.TempDir(), t.Name())
+	transportCreds, err := testutil.TestTransportCreds()
+	require.NoError(t, err)
+
+	url := testutil.SuperServerServe(t, dir)
+	ctx := sstauth.ContextWithAuthProvider(context.TODO(), testutil.TestProviderInstance)
+	repo, err := sst.OpenRemoteRepository(ctx, url+"#default", transportCreds)
+	require.NoError(t, err)
+
+	super := repo.SuperRepository()
+	require.NotNil(t, super)
+	require.NoError(t, repo.Close())
+	require.NoError(t, repo.Close())
+
+	_, err = super.List(ctx)
+	require.Error(t, err)
+	require.NoError(t, super.Close())
+}
 
 func Test_SuperRemoteRepository_URL(t *testing.T) {
 	dir := filepath.Join(t.TempDir(), t.Name())
@@ -42,6 +130,22 @@ func Test_SuperRemoteRepository_URL(t *testing.T) {
 	assert.True(t, len(repoURL) > 0, "URL should not be empty")
 	assert.Contains(t, repoURL, url, "URL should contain the server address")
 	t.Logf("Remote SuperRepository URL: %s", repoURL)
+}
+
+func Test_SuperRemoteRepository_GetNonExisting(t *testing.T) {
+	dir := filepath.Join(t.TempDir(), t.Name())
+	transportCreds, err := testutil.TestTransportCreds()
+	require.NoError(t, err)
+
+	url := testutil.SuperServerServe(t, dir)
+	constructCtx := sstauth.ContextWithAuthProvider(context.TODO(), testutil.TestProviderInstance)
+	super, err := sst.OpenRemoteSuperRepository(constructCtx, url, transportCreds)
+	require.NoError(t, err)
+	defer super.Close()
+
+	_, err = super.Get(constructCtx, "noSuchRepo")
+	require.Error(t, err)
+	assert.ErrorIs(t, err, sst.ErrRepositoryDoesNotExist)
 }
 
 func Test_SuperRemoteRepository_CRUD(t *testing.T) {

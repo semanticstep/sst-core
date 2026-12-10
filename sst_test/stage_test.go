@@ -148,7 +148,7 @@ func Test_Stage_Merge(t *testing.T) {
 					if p.Is(rdf.Type) {
 						assert.True(t, o.(sst.IBNode).Is(lci.Organization))
 					} else if p.Is(lci.IntegerAsLiteral) {
-						assert.Equal(t, o.(sst.Integer), sst.Integer(14))
+						assert.Equal(t, o.(sst.Integer), sst.IntegerOf(14))
 					}
 					return nil
 				})
@@ -214,7 +214,6 @@ func Test_Stage_Merge(t *testing.T) {
 		assert.True(t, john.TypeOf().Is(lci.Person))
 		assert.True(t, john2.TypeOf().Is(lci.Person))
 	})
-
 }
 
 func Test_Stage_Reload_Typeof(t *testing.T) {

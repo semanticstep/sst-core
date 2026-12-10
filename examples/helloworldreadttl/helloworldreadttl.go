@@ -34,18 +34,15 @@ import (
 func main() {
 	// open the "helloworldwrite.ttl" file
 	file, err := os.Open("../helloworldwrite/helloworldwrite.ttl")
-
+	if err != nil {
+		log.Panicf("open file failed: %v", err)
+	}
 	// make sure the file is closed before the main function ends
 	defer func() {
-		e := file.Close()
-		if err == nil {
-			err = e
+		if closeErr := file.Close(); closeErr != nil {
+			log.Printf("close file failed: %v", closeErr)
 		}
 	}()
-
-	if err != nil {
-		panic("open file failed!")
-	}
 
 	// convert the content of the turtle file "helloworldwrite.ttl", which is RDF, to a default NamedGraph.
 	st, err := sst.RdfRead(bufio.NewReader(file), sst.RdfFormatTurtle, sst.StrictHandler, sst.DefaultTriplexMode)

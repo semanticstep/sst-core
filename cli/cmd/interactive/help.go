@@ -63,7 +63,7 @@ func displayHelp(w io.Writer) {
 
 func topLevelHelpBreakAfter(name string) bool {
 	switch name {
-	case "help", "openremotesuperrepository", "status", "importsvg":
+	case "version", "openremotesuperrepository", "status", "importsvg":
 		return true
 	default:
 		return false

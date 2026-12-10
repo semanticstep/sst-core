@@ -9,7 +9,6 @@ import (
 	"github.com/semanticstep/sst-core/sst"
 	_ "github.com/semanticstep/sst-core/vocabularies/dict"
 	"github.com/semanticstep/sst-core/vocabularies/rep"
-	"github.com/google/uuid"
 )
 
 func getCurveAndIdListForSvg(graph sst.NamedGraph) map[string][]map[string]string {
@@ -49,7 +48,6 @@ func getCurveAndIdListForSvg(graph sst.NamedGraph) map[string][]map[string]strin
 						} else if o.(sst.IBNode).TypeOf().Is(rep.StyledItem) {
 							resultMap := getStyledItemMap(o, styleMap)
 							if kind, found := resultMap["kind"]; found {
-
 								resultList[kind] = append(resultList[kind], resultMap)
 							} else {
 								fmt.Println("Error: No 'kind' found in resultMap, skipping...")
@@ -68,18 +66,18 @@ func getCurveAndIdListForSvg(graph sst.NamedGraph) map[string][]map[string]strin
 	return resultList
 }
 
-func generateStyleMap(graph sst.NamedGraph) map[uuid.UUID]map[string]string {
-	styleMap := make(map[uuid.UUID]map[string]string)
+func generateStyleMap(graph sst.NamedGraph) map[string]map[string]string {
+	styleMap := make(map[string]map[string]string)
 
 	graph.ForIRINodes(func(d sst.IBNode) error {
 		if d.TypeOf() != nil {
 			if d.TypeOf().Is(rep.StyledItem) {
-				var key uuid.UUID
+				var key string
 				attributeMap := make(map[string]string)
 
 				d.ForAll(func(_ int, s, p sst.IBNode, o sst.Term) error {
 					if p.Is(rep.ItemToStyle) {
-						key = o.(sst.IBNode).ID()
+						key = styleNodeKey(o.(sst.IBNode))
 					}
 
 					if p.Is(rep.Style) {
@@ -99,7 +97,7 @@ func generateStyleMap(graph sst.NamedGraph) map[uuid.UUID]map[string]string {
 					return nil
 				})
 
-				if key != uuid.Nil && len(attributeMap) > 0 {
+				if key != "" && len(attributeMap) > 0 {
 					styleMap[key] = attributeMap
 				}
 			}
@@ -110,3 +108,10 @@ func generateStyleMap(graph sst.NamedGraph) map[uuid.UUID]map[string]string {
 	return styleMap
 }
 
+// styleNodeKey identifies both IRI nodes and Blank nodes for style lookup.
+func styleNodeKey(node sst.IBNode) string {
+	if node.IsIRINode() {
+		return "iri:" + node.IRI().String()
+	}
+	return "blank:" + node.ID().String()
+}

@@ -216,7 +216,7 @@ func Test_StageRdfWriteTriG_WithLiteralCollections(t *testing.T) {
 		ng := stage.CreateNamedGraph(sst.IRI(ngID.URN()))
 
 		white := ng.CreateIRINode("white", rep.ColourRGB)
-		lc1 := sst.NewLiteralCollection(sst.Integer(255), sst.Integer(255), sst.Integer(255))
+		lc1 := sst.NewLiteralCollection(sst.IntegerOf(255), sst.IntegerOf(255), sst.IntegerOf(255))
 		white.AddStatement(rep.Rgb, lc1)
 
 		// Write stage to TriG
@@ -469,7 +469,7 @@ func Test_NamedGraphRdfWriteTurtleVsStageRdfWriteTriG(t *testing.T) {
 func Test_StageRdfWriteTriG_MultipleGraphsBlankNodeLabels(t *testing.T) {
 	t.Run("independent_blank_nodes_in_different_graphs", func(t *testing.T) {
 		testName := filepath.Join(t.TempDir(), t.Name())
-		err := os.MkdirAll(filepath.Dir(testName), 0755)
+		err := os.MkdirAll(filepath.Dir(testName), 0o755)
 		require.NoError(t, err)
 		stage := sst.OpenStage(sst.DefaultTriplexMode)
 
@@ -503,7 +503,7 @@ func Test_StageRdfWriteTriG_MultipleGraphsBlankNodeLabels(t *testing.T) {
 
 	t.Run("blank_nodes_referenced_multiple_times", func(t *testing.T) {
 		testName := filepath.Join(t.TempDir(), t.Name())
-		err := os.MkdirAll(filepath.Dir(testName), 0755)
+		err := os.MkdirAll(filepath.Dir(testName), 0o755)
 		require.NoError(t, err)
 		stage := sst.OpenStage(sst.DefaultTriplexMode)
 
@@ -544,7 +544,7 @@ func Test_StageRdfWriteTriG_MultipleGraphsBlankNodeLabels(t *testing.T) {
 
 	t.Run("blank_node_label_collision_demo", func(t *testing.T) {
 		testName := filepath.Join(t.TempDir(), t.Name())
-		err := os.MkdirAll(filepath.Dir(testName), 0755)
+		err := os.MkdirAll(filepath.Dir(testName), 0o755)
 		require.NoError(t, err)
 		// This test explicitly demonstrates the current collision issue.
 		// We create two graphs, each with a blank node that will receive

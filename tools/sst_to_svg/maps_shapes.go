@@ -9,14 +9,13 @@ import (
 	"github.com/semanticstep/sst-core/sst"
 	"github.com/semanticstep/sst-core/vocabularies/rep"
 	"github.com/semanticstep/sst-core/vocabularies/sso"
-	"github.com/google/uuid"
 )
 
-func getCircleMap(o sst.Term, styleMap map[uuid.UUID]map[string]string) map[string]string {
+func getCircleMap(o sst.Term, styleMap map[string]map[string]string) map[string]string {
 	resultMap := make(map[string]string)
 	resultMap["kind"] = "Circle"
 
-	if styles, found := styleMap[o.(sst.IBNode).ID()]; found {
+	if styles, found := styleMap[styleNodeKey(o.(sst.IBNode))]; found {
 		for key, value := range styles {
 			resultMap[key] = value
 		}
@@ -57,11 +56,11 @@ func getCircleMap(o sst.Term, styleMap map[uuid.UUID]map[string]string) map[stri
 	return resultMap
 }
 
-func getRectangleMap(o sst.Term, styleMap map[uuid.UUID]map[string]string) map[string]string {
+func getRectangleMap(o sst.Term, styleMap map[string]map[string]string) map[string]string {
 	resultMap := make(map[string]string)
 	resultMap["kind"] = "Rectangle"
 
-	if styles, found := styleMap[o.(sst.IBNode).ID()]; found {
+	if styles, found := styleMap[styleNodeKey(o.(sst.IBNode))]; found {
 		for key, value := range styles {
 			resultMap[key] = value
 		}
@@ -114,11 +113,11 @@ func getRectangleMap(o sst.Term, styleMap map[uuid.UUID]map[string]string) map[s
 	return resultMap
 }
 
-func getEllipseMap(o sst.Term, styleMap map[uuid.UUID]map[string]string) map[string]string {
+func getEllipseMap(o sst.Term, styleMap map[string]map[string]string) map[string]string {
 	resultMap := make(map[string]string)
 	resultMap["kind"] = "Ellipse"
 
-	if styles, found := styleMap[o.(sst.IBNode).ID()]; found {
+	if styles, found := styleMap[styleNodeKey(o.(sst.IBNode))]; found {
 		for key, value := range styles {
 			resultMap[key] = value
 		}
@@ -161,13 +160,13 @@ func getEllipseMap(o sst.Term, styleMap map[uuid.UUID]map[string]string) map[str
 	return resultMap
 }
 
-func getPolylineMap(o sst.Term, styleMap map[uuid.UUID]map[string]string) map[string]string {
+func getPolylineMap(o sst.Term, styleMap map[string]map[string]string) map[string]string {
 	resultMap := make(map[string]string)
 	resultMap["kind"] = "Polyline"
 	pointString := ""
 	pathDString := ""
 
-	if styles, found := styleMap[o.(sst.IBNode).ID()]; found {
+	if styles, found := styleMap[styleNodeKey(o.(sst.IBNode))]; found {
 		for key, value := range styles {
 			resultMap[key] = value
 		}
@@ -210,12 +209,12 @@ func getPolylineMap(o sst.Term, styleMap map[uuid.UUID]map[string]string) map[st
 	return resultMap
 }
 
-func getPolygonMap(o sst.Term, styleMap map[uuid.UUID]map[string]string) map[string]string {
+func getPolygonMap(o sst.Term, styleMap map[string]map[string]string) map[string]string {
 	resultMap := make(map[string]string)
 	resultMap["kind"] = "Polygon"
 	pointString := ""
 
-	if styles, found := styleMap[o.(sst.IBNode).ID()]; found {
+	if styles, found := styleMap[styleNodeKey(o.(sst.IBNode))]; found {
 		for key, value := range styles {
 			resultMap[key] = value
 		}
@@ -246,11 +245,11 @@ func getPolygonMap(o sst.Term, styleMap map[uuid.UUID]map[string]string) map[str
 	return resultMap
 }
 
-func getTrimmedCurveMap(o sst.Term, styleMap map[uuid.UUID]map[string]string) map[string]string {
+func getTrimmedCurveMap(o sst.Term, styleMap map[string]map[string]string) map[string]string {
 	resultMap := make(map[string]string)
 	resultMap["kind"] = "TrimmedCurve"
 
-	if styles, found := styleMap[o.(sst.IBNode).ID()]; found {
+	if styles, found := styleMap[styleNodeKey(o.(sst.IBNode))]; found {
 		for key, value := range styles {
 			resultMap[key] = value
 		}
@@ -366,24 +365,24 @@ func getTrimmedCurveMap(o sst.Term, styleMap map[uuid.UUID]map[string]string) ma
 	return resultMap
 }
 
-func getBezierCurveMap(o sst.Term, styleMap map[uuid.UUID]map[string]string) map[string]string {
+func getBezierCurveMap(o sst.Term, styleMap map[string]map[string]string) map[string]string {
 	resultMap := make(map[string]string)
 	resultMap["kind"] = "BezierCurve"
 
-	if styles, found := styleMap[o.(sst.IBNode).ID()]; found {
+	if styles, found := styleMap[styleNodeKey(o.(sst.IBNode))]; found {
 		for key, value := range styles {
 			resultMap[key] = value
 		}
 	}
 
 	var controlPoints [][]float64
-	var degree int
+	var degree sst.Integer
 
 	// Traverse nodes to extract control points and degree
 	o.(sst.IBNode).ForAll(func(_ int, s, p sst.IBNode, o sst.Term) error {
 		// Check for the degree property
 		if p.Is(rep.Degree) {
-			degree = int(o.(sst.Integer))
+			degree = o.(sst.Integer)
 		}
 
 		// Check for the control points list
@@ -414,13 +413,13 @@ func getBezierCurveMap(o sst.Term, styleMap map[uuid.UUID]map[string]string) map
 	// Generate the Bézier curve path based on the degree
 	var d_path string
 	switch degree {
-	case 2:
+	case sst.IntegerOf(2):
 		// Quadratic Bézier curve (Q)
 		if len(controlPoints) != 3 {
 			return nil
 		}
 		d_path = workOutQuadraticBezierCurveForPath(controlPoints[0], controlPoints[2], controlPoints[1])
-	case 3:
+	case sst.IntegerOf(3):
 		// Cubic Bézier curve (C)
 		if len(controlPoints) != 4 {
 			return nil
@@ -434,11 +433,11 @@ func getBezierCurveMap(o sst.Term, styleMap map[uuid.UUID]map[string]string) map
 	return resultMap
 }
 
-func getTextMap(o sst.Term, styleMap map[uuid.UUID]map[string]string) map[string]string {
+func getTextMap(o sst.Term, styleMap map[string]map[string]string) map[string]string {
 	resultMap := make(map[string]string)
 	resultMap["kind"] = "TextLiteral"
 
-	if styles, found := styleMap[o.(sst.IBNode).ID()]; found {
+	if styles, found := styleMap[styleNodeKey(o.(sst.IBNode))]; found {
 		for key, value := range styles {
 			resultMap[key] = value
 		}
@@ -504,4 +503,3 @@ func getTextMap(o sst.Term, styleMap map[uuid.UUID]map[string]string) map[string
 	})
 	return resultMap
 }
-

@@ -442,12 +442,15 @@ const (
 	DatasetService_DocumentSet_FullMethodName                 = "/sst.repository.DatasetService/DocumentSet"
 	DatasetService_Document_FullMethodName                    = "/sst.repository.DatasetService/Document"
 	DatasetService_Documents_FullMethodName                   = "/sst.repository.DatasetService/Documents"
+	DatasetService_DocumentClassificationsSet_FullMethodName  = "/sst.repository.DatasetService/DocumentClassificationsSet"
 	DatasetService_DocumentDelete_FullMethodName              = "/sst.repository.DatasetService/DocumentDelete"
 	DatasetService_DownloadNamedGraphRevision_FullMethodName  = "/sst.repository.DatasetService/DownloadNamedGraphRevision"
 	DatasetService_FindCommonParentRevision_FullMethodName    = "/sst.repository.DatasetService/FindCommonParentRevision"
 	DatasetService_GetCommitForDatasetRevision_FullMethodName = "/sst.repository.DatasetService/GetCommitForDatasetRevision"
 	DatasetService_SyncFrom_FullMethodName                    = "/sst.repository.DatasetService/SyncFrom"
+	DatasetService_SyncFromChunked_FullMethodName             = "/sst.repository.DatasetService/SyncFromChunked"
 	DatasetService_SyncTo_FullMethodName                      = "/sst.repository.DatasetService/SyncTo"
+	DatasetService_CheckIntegrity_FullMethodName              = "/sst.repository.DatasetService/CheckIntegrity"
 )
 
 // DatasetServiceClient is the client API for DatasetService service.
@@ -469,13 +472,20 @@ type DatasetServiceClient interface {
 	DocumentSet(ctx context.Context, opts ...grpc.CallOption) (grpc.ClientStreamingClient[DocumentSetRequest, DocumentSetResponse], error)
 	Document(ctx context.Context, in *DocumentRequest, opts ...grpc.CallOption) (grpc.ServerStreamingClient[DocumentResponse], error)
 	Documents(ctx context.Context, in *DocumentsListRequest, opts ...grpc.CallOption) (*DocumentsListResponse, error)
+	DocumentClassificationsSet(ctx context.Context, in *DocumentClassificationsSetRequest, opts ...grpc.CallOption) (*DocumentClassificationsSetResponse, error)
 	DocumentDelete(ctx context.Context, in *DocumentDeleteRequest, opts ...grpc.CallOption) (*DocumentDeleteResponse, error)
 	DownloadNamedGraphRevision(ctx context.Context, in *DownloadNamedGraphRevisionRequest, opts ...grpc.CallOption) (grpc.ServerStreamingClient[DownloadNamedGraphRevisionResponse], error)
 	FindCommonParentRevision(ctx context.Context, in *FindCommonParentRevisionRequest, opts ...grpc.CallOption) (*FindCommonParentRevisionResponse, error)
 	GetCommitForDatasetRevision(ctx context.Context, in *GetCommitForDatasetRevisionRequest, opts ...grpc.CallOption) (*GetCommitForDatasetRevisionResponse, error)
 	SyncFrom(ctx context.Context, opts ...grpc.CallOption) (grpc.ClientStreamingClient[SyncFromRequest, SyncFromResponse], error)
+	// SyncFromChunked is SyncFrom whose bucket values may be split across messages (see
+	// SyncFromBucketData.continued). The server sends response headers at once, so a client can
+	// tell it from a server without this RPC, which answers UNIMPLEMENTED.
+	SyncFromChunked(ctx context.Context, opts ...grpc.CallOption) (grpc.ClientStreamingClient[SyncFromRequest, SyncFromResponse], error)
 	// SyncTo streams bucket data from server to client (for remote to local sync)
 	SyncTo(ctx context.Context, in *SyncToRequest, opts ...grpc.CallOption) (grpc.ServerStreamingClient[SyncToResponse], error)
+	// CheckIntegrity runs a read-only integrity check in the Repository server.
+	CheckIntegrity(ctx context.Context, in *CheckIntegrityRequest, opts ...grpc.CallOption) (grpc.ServerStreamingClient[CheckIntegrityEvent], error)
 }
 
 type datasetServiceClient struct {
@@ -657,6 +667,16 @@ func (c *datasetServiceClient) Documents(ctx context.Context, in *DocumentsListR
 	return out, nil
 }
 
+func (c *datasetServiceClient) DocumentClassificationsSet(ctx context.Context, in *DocumentClassificationsSetRequest, opts ...grpc.CallOption) (*DocumentClassificationsSetResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(DocumentClassificationsSetResponse)
+	err := c.cc.Invoke(ctx, DatasetService_DocumentClassificationsSet_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 func (c *datasetServiceClient) DocumentDelete(ctx context.Context, in *DocumentDeleteRequest, opts ...grpc.CallOption) (*DocumentDeleteResponse, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(DocumentDeleteResponse)
@@ -719,9 +739,22 @@ func (c *datasetServiceClient) SyncFrom(ctx context.Context, opts ...grpc.CallOp
 // This type alias is provided for backwards compatibility with existing code that references the prior non-generic stream type by name.
 type DatasetService_SyncFromClient = grpc.ClientStreamingClient[SyncFromRequest, SyncFromResponse]
 
+func (c *datasetServiceClient) SyncFromChunked(ctx context.Context, opts ...grpc.CallOption) (grpc.ClientStreamingClient[SyncFromRequest, SyncFromResponse], error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	stream, err := c.cc.NewStream(ctx, &DatasetService_ServiceDesc.Streams[7], DatasetService_SyncFromChunked_FullMethodName, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	x := &grpc.GenericClientStream[SyncFromRequest, SyncFromResponse]{ClientStream: stream}
+	return x, nil
+}
+
+// This type alias is provided for backwards compatibility with existing code that references the prior non-generic stream type by name.
+type DatasetService_SyncFromChunkedClient = grpc.ClientStreamingClient[SyncFromRequest, SyncFromResponse]
+
 func (c *datasetServiceClient) SyncTo(ctx context.Context, in *SyncToRequest, opts ...grpc.CallOption) (grpc.ServerStreamingClient[SyncToResponse], error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	stream, err := c.cc.NewStream(ctx, &DatasetService_ServiceDesc.Streams[7], DatasetService_SyncTo_FullMethodName, cOpts...)
+	stream, err := c.cc.NewStream(ctx, &DatasetService_ServiceDesc.Streams[8], DatasetService_SyncTo_FullMethodName, cOpts...)
 	if err != nil {
 		return nil, err
 	}
@@ -737,6 +770,25 @@ func (c *datasetServiceClient) SyncTo(ctx context.Context, in *SyncToRequest, op
 
 // This type alias is provided for backwards compatibility with existing code that references the prior non-generic stream type by name.
 type DatasetService_SyncToClient = grpc.ServerStreamingClient[SyncToResponse]
+
+func (c *datasetServiceClient) CheckIntegrity(ctx context.Context, in *CheckIntegrityRequest, opts ...grpc.CallOption) (grpc.ServerStreamingClient[CheckIntegrityEvent], error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	stream, err := c.cc.NewStream(ctx, &DatasetService_ServiceDesc.Streams[9], DatasetService_CheckIntegrity_FullMethodName, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	x := &grpc.GenericClientStream[CheckIntegrityRequest, CheckIntegrityEvent]{ClientStream: stream}
+	if err := x.ClientStream.SendMsg(in); err != nil {
+		return nil, err
+	}
+	if err := x.ClientStream.CloseSend(); err != nil {
+		return nil, err
+	}
+	return x, nil
+}
+
+// This type alias is provided for backwards compatibility with existing code that references the prior non-generic stream type by name.
+type DatasetService_CheckIntegrityClient = grpc.ServerStreamingClient[CheckIntegrityEvent]
 
 // DatasetServiceServer is the server API for DatasetService service.
 // All implementations must embed UnimplementedDatasetServiceServer
@@ -757,13 +809,20 @@ type DatasetServiceServer interface {
 	DocumentSet(grpc.ClientStreamingServer[DocumentSetRequest, DocumentSetResponse]) error
 	Document(*DocumentRequest, grpc.ServerStreamingServer[DocumentResponse]) error
 	Documents(context.Context, *DocumentsListRequest) (*DocumentsListResponse, error)
+	DocumentClassificationsSet(context.Context, *DocumentClassificationsSetRequest) (*DocumentClassificationsSetResponse, error)
 	DocumentDelete(context.Context, *DocumentDeleteRequest) (*DocumentDeleteResponse, error)
 	DownloadNamedGraphRevision(*DownloadNamedGraphRevisionRequest, grpc.ServerStreamingServer[DownloadNamedGraphRevisionResponse]) error
 	FindCommonParentRevision(context.Context, *FindCommonParentRevisionRequest) (*FindCommonParentRevisionResponse, error)
 	GetCommitForDatasetRevision(context.Context, *GetCommitForDatasetRevisionRequest) (*GetCommitForDatasetRevisionResponse, error)
 	SyncFrom(grpc.ClientStreamingServer[SyncFromRequest, SyncFromResponse]) error
+	// SyncFromChunked is SyncFrom whose bucket values may be split across messages (see
+	// SyncFromBucketData.continued). The server sends response headers at once, so a client can
+	// tell it from a server without this RPC, which answers UNIMPLEMENTED.
+	SyncFromChunked(grpc.ClientStreamingServer[SyncFromRequest, SyncFromResponse]) error
 	// SyncTo streams bucket data from server to client (for remote to local sync)
 	SyncTo(*SyncToRequest, grpc.ServerStreamingServer[SyncToResponse]) error
+	// CheckIntegrity runs a read-only integrity check in the Repository server.
+	CheckIntegrity(*CheckIntegrityRequest, grpc.ServerStreamingServer[CheckIntegrityEvent]) error
 	mustEmbedUnimplementedDatasetServiceServer()
 }
 
@@ -819,6 +878,9 @@ func (UnimplementedDatasetServiceServer) Document(*DocumentRequest, grpc.ServerS
 func (UnimplementedDatasetServiceServer) Documents(context.Context, *DocumentsListRequest) (*DocumentsListResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method Documents not implemented")
 }
+func (UnimplementedDatasetServiceServer) DocumentClassificationsSet(context.Context, *DocumentClassificationsSetRequest) (*DocumentClassificationsSetResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method DocumentClassificationsSet not implemented")
+}
 func (UnimplementedDatasetServiceServer) DocumentDelete(context.Context, *DocumentDeleteRequest) (*DocumentDeleteResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method DocumentDelete not implemented")
 }
@@ -834,8 +896,14 @@ func (UnimplementedDatasetServiceServer) GetCommitForDatasetRevision(context.Con
 func (UnimplementedDatasetServiceServer) SyncFrom(grpc.ClientStreamingServer[SyncFromRequest, SyncFromResponse]) error {
 	return status.Error(codes.Unimplemented, "method SyncFrom not implemented")
 }
+func (UnimplementedDatasetServiceServer) SyncFromChunked(grpc.ClientStreamingServer[SyncFromRequest, SyncFromResponse]) error {
+	return status.Error(codes.Unimplemented, "method SyncFromChunked not implemented")
+}
 func (UnimplementedDatasetServiceServer) SyncTo(*SyncToRequest, grpc.ServerStreamingServer[SyncToResponse]) error {
 	return status.Error(codes.Unimplemented, "method SyncTo not implemented")
+}
+func (UnimplementedDatasetServiceServer) CheckIntegrity(*CheckIntegrityRequest, grpc.ServerStreamingServer[CheckIntegrityEvent]) error {
+	return status.Error(codes.Unimplemented, "method CheckIntegrity not implemented")
 }
 func (UnimplementedDatasetServiceServer) mustEmbedUnimplementedDatasetServiceServer() {}
 func (UnimplementedDatasetServiceServer) testEmbeddedByValue()                        {}
@@ -1077,6 +1145,24 @@ func _DatasetService_Documents_Handler(srv interface{}, ctx context.Context, dec
 	return interceptor(ctx, in, info, handler)
 }
 
+func _DatasetService_DocumentClassificationsSet_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(DocumentClassificationsSetRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(DatasetServiceServer).DocumentClassificationsSet(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: DatasetService_DocumentClassificationsSet_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(DatasetServiceServer).DocumentClassificationsSet(ctx, req.(*DocumentClassificationsSetRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 func _DatasetService_DocumentDelete_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
 	in := new(DocumentDeleteRequest)
 	if err := dec(in); err != nil {
@@ -1149,6 +1235,13 @@ func _DatasetService_SyncFrom_Handler(srv interface{}, stream grpc.ServerStream)
 // This type alias is provided for backwards compatibility with existing code that references the prior non-generic stream type by name.
 type DatasetService_SyncFromServer = grpc.ClientStreamingServer[SyncFromRequest, SyncFromResponse]
 
+func _DatasetService_SyncFromChunked_Handler(srv interface{}, stream grpc.ServerStream) error {
+	return srv.(DatasetServiceServer).SyncFromChunked(&grpc.GenericServerStream[SyncFromRequest, SyncFromResponse]{ServerStream: stream})
+}
+
+// This type alias is provided for backwards compatibility with existing code that references the prior non-generic stream type by name.
+type DatasetService_SyncFromChunkedServer = grpc.ClientStreamingServer[SyncFromRequest, SyncFromResponse]
+
 func _DatasetService_SyncTo_Handler(srv interface{}, stream grpc.ServerStream) error {
 	m := new(SyncToRequest)
 	if err := stream.RecvMsg(m); err != nil {
@@ -1159,6 +1252,17 @@ func _DatasetService_SyncTo_Handler(srv interface{}, stream grpc.ServerStream) e
 
 // This type alias is provided for backwards compatibility with existing code that references the prior non-generic stream type by name.
 type DatasetService_SyncToServer = grpc.ServerStreamingServer[SyncToResponse]
+
+func _DatasetService_CheckIntegrity_Handler(srv interface{}, stream grpc.ServerStream) error {
+	m := new(CheckIntegrityRequest)
+	if err := stream.RecvMsg(m); err != nil {
+		return err
+	}
+	return srv.(DatasetServiceServer).CheckIntegrity(m, &grpc.GenericServerStream[CheckIntegrityRequest, CheckIntegrityEvent]{ServerStream: stream})
+}
+
+// This type alias is provided for backwards compatibility with existing code that references the prior non-generic stream type by name.
+type DatasetService_CheckIntegrityServer = grpc.ServerStreamingServer[CheckIntegrityEvent]
 
 // DatasetService_ServiceDesc is the grpc.ServiceDesc for DatasetService service.
 // It's only intended for direct use with grpc.RegisterService,
@@ -1206,6 +1310,10 @@ var DatasetService_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "Documents",
 			Handler:    _DatasetService_Documents_Handler,
+		},
+		{
+			MethodName: "DocumentClassificationsSet",
+			Handler:    _DatasetService_DocumentClassificationsSet_Handler,
 		},
 		{
 			MethodName: "DocumentDelete",
@@ -1259,8 +1367,18 @@ var DatasetService_ServiceDesc = grpc.ServiceDesc{
 			ClientStreams: true,
 		},
 		{
+			StreamName:    "SyncFromChunked",
+			Handler:       _DatasetService_SyncFromChunked_Handler,
+			ClientStreams: true,
+		},
+		{
 			StreamName:    "SyncTo",
 			Handler:       _DatasetService_SyncTo_Handler,
+			ServerStreams: true,
+		},
+		{
+			StreamName:    "CheckIntegrity",
+			Handler:       _DatasetService_CheckIntegrity_Handler,
 			ServerStreams: true,
 		},
 	},
@@ -1405,8 +1523,10 @@ const (
 	CommitService_ListCommits_FullMethodName           = "/sst.repository.CommitService/ListCommits"
 	CommitService_GetCommit_FullMethodName             = "/sst.repository.CommitService/GetCommit"
 	CommitService_CreateCommit_FullMethodName          = "/sst.repository.CommitService/CreateCommit"
+	CommitService_CreateCommitStream_FullMethodName    = "/sst.repository.CommitService/CreateCommitStream"
 	CommitService_CompareCommits_FullMethodName        = "/sst.repository.CommitService/CompareCommits"
 	CommitService_GetCommitDetailsBatch_FullMethodName = "/sst.repository.CommitService/GetCommitDetailsBatch"
+	CommitService_GetDatasetHistoryPage_FullMethodName = "/sst.repository.CommitService/GetDatasetHistoryPage"
 )
 
 // CommitServiceClient is the client API for CommitService service.
@@ -1416,8 +1536,14 @@ type CommitServiceClient interface {
 	ListCommits(ctx context.Context, opts ...grpc.CallOption) (grpc.ClientStreamingClient[ListCommitsRequest, ListCommitsResponse], error)
 	GetCommit(ctx context.Context, opts ...grpc.CallOption) (grpc.ClientStreamingClient[GetCommitRequest, Commit], error)
 	CreateCommit(ctx context.Context, in *CreateCommitRequest, opts ...grpc.CallOption) (*CreateCommitResponse, error)
+	// CreateCommitStream creates a Commit like CreateCommit, without gRPC's limit on one message. The first
+	// message carries the request; the NamedGraph contents not named in its stored_named_graphs follow in
+	// chunks. A stored_named_graphs hash the Repository does not hold fails the call with NOT_FOUND and one
+	// google.rpc.ResourceInfo of type "NamedGraphRevision", named by the Base58 hash, per missing revision.
+	CreateCommitStream(ctx context.Context, opts ...grpc.CallOption) (grpc.ClientStreamingClient[CreateCommitPart, CreateCommitResponse], error)
 	CompareCommits(ctx context.Context, in *CompareCommitsRequest, opts ...grpc.CallOption) (*CompareCommitsResponse, error)
 	GetCommitDetailsBatch(ctx context.Context, in *GetCommitDetailsBatchRequest, opts ...grpc.CallOption) (*GetCommitDetailsBatchResponse, error)
+	GetDatasetHistoryPage(ctx context.Context, in *GetDatasetHistoryPageRequest, opts ...grpc.CallOption) (*GetDatasetHistoryPageResponse, error)
 }
 
 type commitServiceClient struct {
@@ -1464,6 +1590,19 @@ func (c *commitServiceClient) CreateCommit(ctx context.Context, in *CreateCommit
 	return out, nil
 }
 
+func (c *commitServiceClient) CreateCommitStream(ctx context.Context, opts ...grpc.CallOption) (grpc.ClientStreamingClient[CreateCommitPart, CreateCommitResponse], error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	stream, err := c.cc.NewStream(ctx, &CommitService_ServiceDesc.Streams[2], CommitService_CreateCommitStream_FullMethodName, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	x := &grpc.GenericClientStream[CreateCommitPart, CreateCommitResponse]{ClientStream: stream}
+	return x, nil
+}
+
+// This type alias is provided for backwards compatibility with existing code that references the prior non-generic stream type by name.
+type CommitService_CreateCommitStreamClient = grpc.ClientStreamingClient[CreateCommitPart, CreateCommitResponse]
+
 func (c *commitServiceClient) CompareCommits(ctx context.Context, in *CompareCommitsRequest, opts ...grpc.CallOption) (*CompareCommitsResponse, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(CompareCommitsResponse)
@@ -1484,6 +1623,16 @@ func (c *commitServiceClient) GetCommitDetailsBatch(ctx context.Context, in *Get
 	return out, nil
 }
 
+func (c *commitServiceClient) GetDatasetHistoryPage(ctx context.Context, in *GetDatasetHistoryPageRequest, opts ...grpc.CallOption) (*GetDatasetHistoryPageResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(GetDatasetHistoryPageResponse)
+	err := c.cc.Invoke(ctx, CommitService_GetDatasetHistoryPage_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 // CommitServiceServer is the server API for CommitService service.
 // All implementations must embed UnimplementedCommitServiceServer
 // for forward compatibility.
@@ -1491,8 +1640,14 @@ type CommitServiceServer interface {
 	ListCommits(grpc.ClientStreamingServer[ListCommitsRequest, ListCommitsResponse]) error
 	GetCommit(grpc.ClientStreamingServer[GetCommitRequest, Commit]) error
 	CreateCommit(context.Context, *CreateCommitRequest) (*CreateCommitResponse, error)
+	// CreateCommitStream creates a Commit like CreateCommit, without gRPC's limit on one message. The first
+	// message carries the request; the NamedGraph contents not named in its stored_named_graphs follow in
+	// chunks. A stored_named_graphs hash the Repository does not hold fails the call with NOT_FOUND and one
+	// google.rpc.ResourceInfo of type "NamedGraphRevision", named by the Base58 hash, per missing revision.
+	CreateCommitStream(grpc.ClientStreamingServer[CreateCommitPart, CreateCommitResponse]) error
 	CompareCommits(context.Context, *CompareCommitsRequest) (*CompareCommitsResponse, error)
 	GetCommitDetailsBatch(context.Context, *GetCommitDetailsBatchRequest) (*GetCommitDetailsBatchResponse, error)
+	GetDatasetHistoryPage(context.Context, *GetDatasetHistoryPageRequest) (*GetDatasetHistoryPageResponse, error)
 	mustEmbedUnimplementedCommitServiceServer()
 }
 
@@ -1512,11 +1667,17 @@ func (UnimplementedCommitServiceServer) GetCommit(grpc.ClientStreamingServer[Get
 func (UnimplementedCommitServiceServer) CreateCommit(context.Context, *CreateCommitRequest) (*CreateCommitResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method CreateCommit not implemented")
 }
+func (UnimplementedCommitServiceServer) CreateCommitStream(grpc.ClientStreamingServer[CreateCommitPart, CreateCommitResponse]) error {
+	return status.Error(codes.Unimplemented, "method CreateCommitStream not implemented")
+}
 func (UnimplementedCommitServiceServer) CompareCommits(context.Context, *CompareCommitsRequest) (*CompareCommitsResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method CompareCommits not implemented")
 }
 func (UnimplementedCommitServiceServer) GetCommitDetailsBatch(context.Context, *GetCommitDetailsBatchRequest) (*GetCommitDetailsBatchResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method GetCommitDetailsBatch not implemented")
+}
+func (UnimplementedCommitServiceServer) GetDatasetHistoryPage(context.Context, *GetDatasetHistoryPageRequest) (*GetDatasetHistoryPageResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method GetDatasetHistoryPage not implemented")
 }
 func (UnimplementedCommitServiceServer) mustEmbedUnimplementedCommitServiceServer() {}
 func (UnimplementedCommitServiceServer) testEmbeddedByValue()                       {}
@@ -1571,6 +1732,13 @@ func _CommitService_CreateCommit_Handler(srv interface{}, ctx context.Context, d
 	return interceptor(ctx, in, info, handler)
 }
 
+func _CommitService_CreateCommitStream_Handler(srv interface{}, stream grpc.ServerStream) error {
+	return srv.(CommitServiceServer).CreateCommitStream(&grpc.GenericServerStream[CreateCommitPart, CreateCommitResponse]{ServerStream: stream})
+}
+
+// This type alias is provided for backwards compatibility with existing code that references the prior non-generic stream type by name.
+type CommitService_CreateCommitStreamServer = grpc.ClientStreamingServer[CreateCommitPart, CreateCommitResponse]
+
 func _CommitService_CompareCommits_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
 	in := new(CompareCommitsRequest)
 	if err := dec(in); err != nil {
@@ -1607,6 +1775,24 @@ func _CommitService_GetCommitDetailsBatch_Handler(srv interface{}, ctx context.C
 	return interceptor(ctx, in, info, handler)
 }
 
+func _CommitService_GetDatasetHistoryPage_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(GetDatasetHistoryPageRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(CommitServiceServer).GetDatasetHistoryPage(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: CommitService_GetDatasetHistoryPage_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(CommitServiceServer).GetDatasetHistoryPage(ctx, req.(*GetDatasetHistoryPageRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 // CommitService_ServiceDesc is the grpc.ServiceDesc for CommitService service.
 // It's only intended for direct use with grpc.RegisterService,
 // and not to be introspected or modified (even as a copy)
@@ -1626,6 +1812,10 @@ var CommitService_ServiceDesc = grpc.ServiceDesc{
 			MethodName: "GetCommitDetailsBatch",
 			Handler:    _CommitService_GetCommitDetailsBatch_Handler,
 		},
+		{
+			MethodName: "GetDatasetHistoryPage",
+			Handler:    _CommitService_GetDatasetHistoryPage_Handler,
+		},
 	},
 	Streams: []grpc.StreamDesc{
 		{
@@ -1636,6 +1826,11 @@ var CommitService_ServiceDesc = grpc.ServiceDesc{
 		{
 			StreamName:    "GetCommit",
 			Handler:       _CommitService_GetCommit_Handler,
+			ClientStreams: true,
+		},
+		{
+			StreamName:    "CreateCommitStream",
+			Handler:       _CommitService_CreateCommitStream_Handler,
 			ClientStreams: true,
 		},
 	},

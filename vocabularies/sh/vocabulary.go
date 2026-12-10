@@ -42,7 +42,7 @@ var AbstractResult = abstractResultI{sst.ElementInfo{
 	Element: sst.Element{Vocabulary: SHACLVocabulary, Name: "AbstractResult"},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -71,7 +71,7 @@ var AndConstraintComponent = andConstraintComponentI{sst.ElementInfo{
 	Element: sst.Element{Vocabulary: SHACLVocabulary, Name: "AndConstraintComponent"},
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: true,
 }}
 
@@ -100,7 +100,7 @@ var AndConstraintComponentAnd = andConstraintComponent_AndI{sst.ElementInfo{
 	Element: sst.Element{Vocabulary: SHACLVocabulary, Name: "AndConstraintComponent-and"},
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: true,
 }}
 
@@ -129,7 +129,7 @@ var BlankNode = blankNodeI{sst.ElementInfo{
 	Element: sst.Element{Vocabulary: SHACLVocabulary, Name: "BlankNode"},
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: true,
 }}
 
@@ -158,7 +158,7 @@ var BlankNodeOrIRI = blankNodeOrIRII{sst.ElementInfo{
 	Element: sst.Element{Vocabulary: SHACLVocabulary, Name: "BlankNodeOrIRI"},
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: true,
 }}
 
@@ -187,7 +187,7 @@ var BlankNodeOrLiteral = blankNodeOrLiteralI{sst.ElementInfo{
 	Element: sst.Element{Vocabulary: SHACLVocabulary, Name: "BlankNodeOrLiteral"},
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: true,
 }}
 
@@ -216,7 +216,7 @@ var ClassConstraintComponent = classConstraintComponentI{sst.ElementInfo{
 	Element: sst.Element{Vocabulary: SHACLVocabulary, Name: "ClassConstraintComponent"},
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: true,
 }}
 
@@ -245,7 +245,7 @@ var ClassConstraintComponentClass = classConstraintComponent_ClassI{sst.ElementI
 	Element: sst.Element{Vocabulary: SHACLVocabulary, Name: "ClassConstraintComponent-class"},
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: true,
 }}
 
@@ -274,7 +274,7 @@ var ClosedConstraintComponent = closedConstraintComponentI{sst.ElementInfo{
 	Element: sst.Element{Vocabulary: SHACLVocabulary, Name: "ClosedConstraintComponent"},
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: true,
 }}
 
@@ -303,7 +303,7 @@ var ClosedConstraintComponentClosed = closedConstraintComponent_ClosedI{sst.Elem
 	Element: sst.Element{Vocabulary: SHACLVocabulary, Name: "ClosedConstraintComponent-closed"},
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: true,
 }}
 
@@ -332,7 +332,7 @@ var ClosedConstraintComponentIgnoredProperties = closedConstraintComponent_Ignor
 	Element: sst.Element{Vocabulary: SHACLVocabulary, Name: "ClosedConstraintComponent-ignoredProperties"},
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: true,
 }}
 
@@ -362,7 +362,7 @@ var ConstraintComponent = constraintComponentI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{Parameterizable},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -391,7 +391,7 @@ var DatatypeConstraintComponent = datatypeConstraintComponentI{sst.ElementInfo{
 	Element: sst.Element{Vocabulary: SHACLVocabulary, Name: "DatatypeConstraintComponent"},
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: true,
 }}
 
@@ -420,7 +420,7 @@ var DatatypeConstraintComponentDatatype = datatypeConstraintComponent_DatatypeI{
 	Element: sst.Element{Vocabulary: SHACLVocabulary, Name: "DatatypeConstraintComponent-datatype"},
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: true,
 }}
 
@@ -449,7 +449,7 @@ var DisjointConstraintComponent = disjointConstraintComponentI{sst.ElementInfo{
 	Element: sst.Element{Vocabulary: SHACLVocabulary, Name: "DisjointConstraintComponent"},
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: true,
 }}
 
@@ -478,7 +478,7 @@ var DisjointConstraintComponentDisjoint = disjointConstraintComponent_DisjointI{
 	Element: sst.Element{Vocabulary: SHACLVocabulary, Name: "DisjointConstraintComponent-disjoint"},
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: true,
 }}
 
@@ -507,7 +507,7 @@ var EqualsConstraintComponent = equalsConstraintComponentI{sst.ElementInfo{
 	Element: sst.Element{Vocabulary: SHACLVocabulary, Name: "EqualsConstraintComponent"},
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: true,
 }}
 
@@ -536,7 +536,7 @@ var EqualsConstraintComponentEquals = equalsConstraintComponent_EqualsI{sst.Elem
 	Element: sst.Element{Vocabulary: SHACLVocabulary, Name: "EqualsConstraintComponent-equals"},
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: true,
 }}
 
@@ -565,7 +565,7 @@ var ExpressionConstraintComponent = expressionConstraintComponentI{sst.ElementIn
 	Element: sst.Element{Vocabulary: SHACLVocabulary, Name: "ExpressionConstraintComponent"},
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: true,
 }}
 
@@ -594,7 +594,7 @@ var ExpressionConstraintComponentExpression = expressionConstraintComponent_Expr
 	Element: sst.Element{Vocabulary: SHACLVocabulary, Name: "ExpressionConstraintComponent-expression"},
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: true,
 }}
 
@@ -624,7 +624,7 @@ var Function = functionI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{Parameterizable},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -653,7 +653,7 @@ var HasValueConstraintComponent = hasValueConstraintComponentI{sst.ElementInfo{
 	Element: sst.Element{Vocabulary: SHACLVocabulary, Name: "HasValueConstraintComponent"},
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: true,
 }}
 
@@ -682,7 +682,7 @@ var HasValueConstraintComponentHasValue = hasValueConstraintComponent_HasValueI{
 	Element: sst.Element{Vocabulary: SHACLVocabulary, Name: "HasValueConstraintComponent-hasValue"},
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: true,
 }}
 
@@ -711,7 +711,7 @@ var IRI = iriI{sst.ElementInfo{
 	Element: sst.Element{Vocabulary: SHACLVocabulary, Name: "IRI"},
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: true,
 }}
 
@@ -740,7 +740,7 @@ var IRIOrLiteral = iriorLiteralI{sst.ElementInfo{
 	Element: sst.Element{Vocabulary: SHACLVocabulary, Name: "IRIOrLiteral"},
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: true,
 }}
 
@@ -769,7 +769,7 @@ var InConstraintComponent = inConstraintComponentI{sst.ElementInfo{
 	Element: sst.Element{Vocabulary: SHACLVocabulary, Name: "InConstraintComponent"},
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: true,
 }}
 
@@ -798,7 +798,7 @@ var InConstraintComponentIn = inConstraintComponent_InI{sst.ElementInfo{
 	Element: sst.Element{Vocabulary: SHACLVocabulary, Name: "InConstraintComponent-in"},
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: true,
 }}
 
@@ -827,7 +827,7 @@ var Info = infoI{sst.ElementInfo{
 	Element: sst.Element{Vocabulary: SHACLVocabulary, Name: "Info"},
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: true,
 }}
 
@@ -857,7 +857,7 @@ var JSConstraint = jsconstraintI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{JSExecutable},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -886,7 +886,7 @@ var JSConstraintJs = jsconstraint_JsI{sst.ElementInfo{
 	Element: sst.Element{Vocabulary: SHACLVocabulary, Name: "JSConstraint-js"},
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: true,
 }}
 
@@ -915,7 +915,7 @@ var JSConstraintComponent = jsconstraintComponentI{sst.ElementInfo{
 	Element: sst.Element{Vocabulary: SHACLVocabulary, Name: "JSConstraintComponent"},
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: true,
 }}
 
@@ -943,7 +943,7 @@ var JSExecutable = jsexecutableI{sst.ElementInfo{
 	Element: sst.Element{Vocabulary: SHACLVocabulary, Name: "JSExecutable"},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -975,7 +975,7 @@ var JSFunction = jsfunctionI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{Function, JSExecutable},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -1003,7 +1003,7 @@ var JSLibrary = jslibraryI{sst.ElementInfo{
 	Element: sst.Element{Vocabulary: SHACLVocabulary, Name: "JSLibrary"},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -1034,7 +1034,7 @@ var JSRule = jsruleI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{JSExecutable, Rule},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -1065,7 +1065,7 @@ var JSTarget = jstargetI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{JSExecutable, Target},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -1098,7 +1098,7 @@ var JSTargetType = jstargetTypeI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{JSExecutable, TargetType},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -1129,7 +1129,7 @@ var JSValidator = jsvalidatorI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{JSExecutable, Validator},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -1158,7 +1158,7 @@ var LanguageInConstraintComponent = languageInConstraintComponentI{sst.ElementIn
 	Element: sst.Element{Vocabulary: SHACLVocabulary, Name: "LanguageInConstraintComponent"},
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: true,
 }}
 
@@ -1187,7 +1187,7 @@ var LanguageInConstraintComponentLanguageIn = languageInConstraintComponent_Lang
 	Element: sst.Element{Vocabulary: SHACLVocabulary, Name: "LanguageInConstraintComponent-languageIn"},
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: true,
 }}
 
@@ -1216,7 +1216,7 @@ var LessThanConstraintComponent = lessThanConstraintComponentI{sst.ElementInfo{
 	Element: sst.Element{Vocabulary: SHACLVocabulary, Name: "LessThanConstraintComponent"},
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: true,
 }}
 
@@ -1245,7 +1245,7 @@ var LessThanConstraintComponentLessThan = lessThanConstraintComponent_LessThanI{
 	Element: sst.Element{Vocabulary: SHACLVocabulary, Name: "LessThanConstraintComponent-lessThan"},
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: true,
 }}
 
@@ -1274,7 +1274,7 @@ var LessThanOrEqualsConstraintComponent = lessThanOrEqualsConstraintComponentI{s
 	Element: sst.Element{Vocabulary: SHACLVocabulary, Name: "LessThanOrEqualsConstraintComponent"},
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: true,
 }}
 
@@ -1303,7 +1303,7 @@ var LessThanOrEqualsConstraintComponentLessThanOrEquals = lessThanOrEqualsConstr
 	Element: sst.Element{Vocabulary: SHACLVocabulary, Name: "LessThanOrEqualsConstraintComponent-lessThanOrEquals"},
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: true,
 }}
 
@@ -1332,7 +1332,7 @@ var Literal = literalI{sst.ElementInfo{
 	Element: sst.Element{Vocabulary: SHACLVocabulary, Name: "Literal"},
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: true,
 }}
 
@@ -1361,7 +1361,7 @@ var MaxCountConstraintComponent = maxCountConstraintComponentI{sst.ElementInfo{
 	Element: sst.Element{Vocabulary: SHACLVocabulary, Name: "MaxCountConstraintComponent"},
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: true,
 }}
 
@@ -1390,7 +1390,7 @@ var MaxCountConstraintComponentMaxCount = maxCountConstraintComponent_MaxCountI{
 	Element: sst.Element{Vocabulary: SHACLVocabulary, Name: "MaxCountConstraintComponent-maxCount"},
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: true,
 }}
 
@@ -1419,7 +1419,7 @@ var MaxExclusiveConstraintComponent = maxExclusiveConstraintComponentI{sst.Eleme
 	Element: sst.Element{Vocabulary: SHACLVocabulary, Name: "MaxExclusiveConstraintComponent"},
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: true,
 }}
 
@@ -1448,7 +1448,7 @@ var MaxExclusiveConstraintComponentMaxExclusive = maxExclusiveConstraintComponen
 	Element: sst.Element{Vocabulary: SHACLVocabulary, Name: "MaxExclusiveConstraintComponent-maxExclusive"},
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: true,
 }}
 
@@ -1477,7 +1477,7 @@ var MaxInclusiveConstraintComponent = maxInclusiveConstraintComponentI{sst.Eleme
 	Element: sst.Element{Vocabulary: SHACLVocabulary, Name: "MaxInclusiveConstraintComponent"},
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: true,
 }}
 
@@ -1506,7 +1506,7 @@ var MaxInclusiveConstraintComponentMaxInclusive = maxInclusiveConstraintComponen
 	Element: sst.Element{Vocabulary: SHACLVocabulary, Name: "MaxInclusiveConstraintComponent-maxInclusive"},
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: true,
 }}
 
@@ -1535,7 +1535,7 @@ var MaxLengthConstraintComponent = maxLengthConstraintComponentI{sst.ElementInfo
 	Element: sst.Element{Vocabulary: SHACLVocabulary, Name: "MaxLengthConstraintComponent"},
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: true,
 }}
 
@@ -1564,7 +1564,7 @@ var MaxLengthConstraintComponentMaxLength = maxLengthConstraintComponent_MaxLeng
 	Element: sst.Element{Vocabulary: SHACLVocabulary, Name: "MaxLengthConstraintComponent-maxLength"},
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: true,
 }}
 
@@ -1593,7 +1593,7 @@ var MinCountConstraintComponent = minCountConstraintComponentI{sst.ElementInfo{
 	Element: sst.Element{Vocabulary: SHACLVocabulary, Name: "MinCountConstraintComponent"},
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: true,
 }}
 
@@ -1622,7 +1622,7 @@ var MinCountConstraintComponentMinCount = minCountConstraintComponent_MinCountI{
 	Element: sst.Element{Vocabulary: SHACLVocabulary, Name: "MinCountConstraintComponent-minCount"},
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: true,
 }}
 
@@ -1651,7 +1651,7 @@ var MinExclusiveConstraintComponent = minExclusiveConstraintComponentI{sst.Eleme
 	Element: sst.Element{Vocabulary: SHACLVocabulary, Name: "MinExclusiveConstraintComponent"},
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: true,
 }}
 
@@ -1680,7 +1680,7 @@ var MinExclusiveConstraintComponentMinExclusive = minExclusiveConstraintComponen
 	Element: sst.Element{Vocabulary: SHACLVocabulary, Name: "MinExclusiveConstraintComponent-minExclusive"},
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: true,
 }}
 
@@ -1709,7 +1709,7 @@ var MinInclusiveConstraintComponent = minInclusiveConstraintComponentI{sst.Eleme
 	Element: sst.Element{Vocabulary: SHACLVocabulary, Name: "MinInclusiveConstraintComponent"},
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: true,
 }}
 
@@ -1738,7 +1738,7 @@ var MinInclusiveConstraintComponentMinInclusive = minInclusiveConstraintComponen
 	Element: sst.Element{Vocabulary: SHACLVocabulary, Name: "MinInclusiveConstraintComponent-minInclusive"},
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: true,
 }}
 
@@ -1767,7 +1767,7 @@ var MinLengthConstraintComponent = minLengthConstraintComponentI{sst.ElementInfo
 	Element: sst.Element{Vocabulary: SHACLVocabulary, Name: "MinLengthConstraintComponent"},
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: true,
 }}
 
@@ -1796,7 +1796,7 @@ var MinLengthConstraintComponentMinLength = minLengthConstraintComponent_MinLeng
 	Element: sst.Element{Vocabulary: SHACLVocabulary, Name: "MinLengthConstraintComponent-minLength"},
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: true,
 }}
 
@@ -1825,7 +1825,7 @@ var NodeConstraintComponent = nodeConstraintComponentI{sst.ElementInfo{
 	Element: sst.Element{Vocabulary: SHACLVocabulary, Name: "NodeConstraintComponent"},
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: true,
 }}
 
@@ -1854,7 +1854,7 @@ var NodeConstraintComponentNode = nodeConstraintComponent_NodeI{sst.ElementInfo{
 	Element: sst.Element{Vocabulary: SHACLVocabulary, Name: "NodeConstraintComponent-node"},
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: true,
 }}
 
@@ -1882,7 +1882,7 @@ var NodeKind = nodeKindI{sst.ElementInfo{
 	Element: sst.Element{Vocabulary: SHACLVocabulary, Name: "NodeKind"},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -1911,7 +1911,7 @@ var NodeKindConstraintComponent = nodeKindConstraintComponentI{sst.ElementInfo{
 	Element: sst.Element{Vocabulary: SHACLVocabulary, Name: "NodeKindConstraintComponent"},
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: true,
 }}
 
@@ -1940,7 +1940,7 @@ var NodeKindConstraintComponentNodeKind = nodeKindConstraintComponent_NodeKindI{
 	Element: sst.Element{Vocabulary: SHACLVocabulary, Name: "NodeKindConstraintComponent-nodeKind"},
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: true,
 }}
 
@@ -1970,7 +1970,7 @@ var NodeShape = nodeShapeI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{Shape},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -1999,7 +1999,7 @@ var NotConstraintComponent = notConstraintComponentI{sst.ElementInfo{
 	Element: sst.Element{Vocabulary: SHACLVocabulary, Name: "NotConstraintComponent"},
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: true,
 }}
 
@@ -2028,7 +2028,7 @@ var NotConstraintComponentNot = notConstraintComponent_NotI{sst.ElementInfo{
 	Element: sst.Element{Vocabulary: SHACLVocabulary, Name: "NotConstraintComponent-not"},
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: true,
 }}
 
@@ -2057,7 +2057,7 @@ var OrConstraintComponent = orConstraintComponentI{sst.ElementInfo{
 	Element: sst.Element{Vocabulary: SHACLVocabulary, Name: "OrConstraintComponent"},
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: true,
 }}
 
@@ -2086,7 +2086,7 @@ var OrConstraintComponentOr = orConstraintComponent_OrI{sst.ElementInfo{
 	Element: sst.Element{Vocabulary: SHACLVocabulary, Name: "OrConstraintComponent-or"},
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: true,
 }}
 
@@ -2117,7 +2117,7 @@ var Parameter = parameterI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{PropertyShape},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -2145,7 +2145,7 @@ var Parameterizable = parameterizableI{sst.ElementInfo{
 	Element: sst.Element{Vocabulary: SHACLVocabulary, Name: "Parameterizable"},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -2174,7 +2174,7 @@ var PatternConstraintComponent = patternConstraintComponentI{sst.ElementInfo{
 	Element: sst.Element{Vocabulary: SHACLVocabulary, Name: "PatternConstraintComponent"},
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: true,
 }}
 
@@ -2203,7 +2203,7 @@ var PatternConstraintComponentFlags = patternConstraintComponent_FlagsI{sst.Elem
 	Element: sst.Element{Vocabulary: SHACLVocabulary, Name: "PatternConstraintComponent-flags"},
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: true,
 }}
 
@@ -2232,7 +2232,7 @@ var PatternConstraintComponentPattern = patternConstraintComponent_PatternI{sst.
 	Element: sst.Element{Vocabulary: SHACLVocabulary, Name: "PatternConstraintComponent-pattern"},
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: true,
 }}
 
@@ -2260,7 +2260,7 @@ var PrefixDeclaration = prefixDeclarationI{sst.ElementInfo{
 	Element: sst.Element{Vocabulary: SHACLVocabulary, Name: "PrefixDeclaration"},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -2289,7 +2289,7 @@ var PropertyConstraintComponent = propertyConstraintComponentI{sst.ElementInfo{
 	Element: sst.Element{Vocabulary: SHACLVocabulary, Name: "PropertyConstraintComponent"},
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: true,
 }}
 
@@ -2318,7 +2318,7 @@ var PropertyConstraintComponentProperty = propertyConstraintComponent_PropertyI{
 	Element: sst.Element{Vocabulary: SHACLVocabulary, Name: "PropertyConstraintComponent-property"},
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: true,
 }}
 
@@ -2346,7 +2346,7 @@ var PropertyGroup = propertyGroupI{sst.ElementInfo{
 	Element: sst.Element{Vocabulary: SHACLVocabulary, Name: "PropertyGroup"},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -2376,7 +2376,7 @@ var PropertyShape = propertyShapeI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{Shape},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -2405,7 +2405,7 @@ var QualifiedMaxCountConstraintComponent = qualifiedMaxCountConstraintComponentI
 	Element: sst.Element{Vocabulary: SHACLVocabulary, Name: "QualifiedMaxCountConstraintComponent"},
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: true,
 }}
 
@@ -2434,7 +2434,7 @@ var QualifiedMaxCountConstraintComponentQualifiedMaxCount = qualifiedMaxCountCon
 	Element: sst.Element{Vocabulary: SHACLVocabulary, Name: "QualifiedMaxCountConstraintComponent-qualifiedMaxCount"},
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: true,
 }}
 
@@ -2463,7 +2463,7 @@ var QualifiedMaxCountConstraintComponentQualifiedValueShape = qualifiedMaxCountC
 	Element: sst.Element{Vocabulary: SHACLVocabulary, Name: "QualifiedMaxCountConstraintComponent-qualifiedValueShape"},
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: true,
 }}
 
@@ -2492,7 +2492,7 @@ var QualifiedMaxCountConstraintComponentQualifiedValueShapesDisjoint = qualified
 	Element: sst.Element{Vocabulary: SHACLVocabulary, Name: "QualifiedMaxCountConstraintComponent-qualifiedValueShapesDisjoint"},
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: true,
 }}
 
@@ -2521,7 +2521,7 @@ var QualifiedMinCountConstraintComponent = qualifiedMinCountConstraintComponentI
 	Element: sst.Element{Vocabulary: SHACLVocabulary, Name: "QualifiedMinCountConstraintComponent"},
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: true,
 }}
 
@@ -2550,7 +2550,7 @@ var QualifiedMinCountConstraintComponentQualifiedMinCount = qualifiedMinCountCon
 	Element: sst.Element{Vocabulary: SHACLVocabulary, Name: "QualifiedMinCountConstraintComponent-qualifiedMinCount"},
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: true,
 }}
 
@@ -2579,7 +2579,7 @@ var QualifiedMinCountConstraintComponentQualifiedValueShape = qualifiedMinCountC
 	Element: sst.Element{Vocabulary: SHACLVocabulary, Name: "QualifiedMinCountConstraintComponent-qualifiedValueShape"},
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: true,
 }}
 
@@ -2608,7 +2608,7 @@ var QualifiedMinCountConstraintComponentQualifiedValueShapesDisjoint = qualified
 	Element: sst.Element{Vocabulary: SHACLVocabulary, Name: "QualifiedMinCountConstraintComponent-qualifiedValueShapesDisjoint"},
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: true,
 }}
 
@@ -2636,7 +2636,7 @@ var ResultAnnotation = resultAnnotationI{sst.ElementInfo{
 	Element: sst.Element{Vocabulary: SHACLVocabulary, Name: "ResultAnnotation"},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -2664,7 +2664,7 @@ var Rule = ruleI{sst.ElementInfo{
 	Element: sst.Element{Vocabulary: SHACLVocabulary, Name: "Rule"},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -2694,7 +2694,7 @@ var SPARQLAskExecutable = sparqlaskExecutableI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{SPARQLExecutable},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -2726,7 +2726,7 @@ var SPARQLAskValidator = sparqlaskValidatorI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{SPARQLAskExecutable, Validator},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -2757,7 +2757,7 @@ var SPARQLConstraint = sparqlconstraintI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{SPARQLSelectExecutable},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -2786,7 +2786,7 @@ var SPARQLConstraintComponent = sparqlconstraintComponentI{sst.ElementInfo{
 	Element: sst.Element{Vocabulary: SHACLVocabulary, Name: "SPARQLConstraintComponent"},
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: true,
 }}
 
@@ -2815,7 +2815,7 @@ var SPARQLConstraintComponentSparql = sparqlconstraintComponent_SparqlI{sst.Elem
 	Element: sst.Element{Vocabulary: SHACLVocabulary, Name: "SPARQLConstraintComponent-sparql"},
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: true,
 }}
 
@@ -2845,7 +2845,7 @@ var SPARQLConstructExecutable = sparqlconstructExecutableI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{SPARQLExecutable},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -2873,7 +2873,7 @@ var SPARQLExecutable = sparqlexecutableI{sst.ElementInfo{
 	Element: sst.Element{Vocabulary: SHACLVocabulary, Name: "SPARQLExecutable"},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -2907,7 +2907,7 @@ var SPARQLFunction = sparqlfunctionI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{Function, SPARQLAskExecutable, SPARQLSelectExecutable},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -2939,7 +2939,7 @@ var SPARQLRule = sparqlruleI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{Rule, SPARQLConstructExecutable},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -2969,7 +2969,7 @@ var SPARQLSelectExecutable = sparqlselectExecutableI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{SPARQLExecutable},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -3001,7 +3001,7 @@ var SPARQLSelectValidator = sparqlselectValidatorI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{SPARQLSelectExecutable, Validator},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -3034,7 +3034,7 @@ var SPARQLTarget = sparqltargetI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{SPARQLAskExecutable, SPARQLSelectExecutable, Target},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -3069,7 +3069,7 @@ var SPARQLTargetType = sparqltargetTypeI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{SPARQLAskExecutable, SPARQLSelectExecutable, TargetType},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -3099,7 +3099,7 @@ var SPARQLUpdateExecutable = sparqlupdateExecutableI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{SPARQLExecutable},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -3127,7 +3127,7 @@ var Severity = severityI{sst.ElementInfo{
 	Element: sst.Element{Vocabulary: SHACLVocabulary, Name: "Severity"},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -3155,7 +3155,7 @@ var Shape = shapeI{sst.ElementInfo{
 	Element: sst.Element{Vocabulary: SHACLVocabulary, Name: "Shape"},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -3183,7 +3183,7 @@ var Target = targetI{sst.ElementInfo{
 	Element: sst.Element{Vocabulary: SHACLVocabulary, Name: "Target"},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -3214,7 +3214,7 @@ var TargetType = targetTypeI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{Parameterizable},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -3244,7 +3244,7 @@ var TripleRule = tripleRuleI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{Rule},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -3273,7 +3273,7 @@ var UniqueLangConstraintComponent = uniqueLangConstraintComponentI{sst.ElementIn
 	Element: sst.Element{Vocabulary: SHACLVocabulary, Name: "UniqueLangConstraintComponent"},
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: true,
 }}
 
@@ -3302,7 +3302,7 @@ var UniqueLangConstraintComponentUniqueLang = uniqueLangConstraintComponent_Uniq
 	Element: sst.Element{Vocabulary: SHACLVocabulary, Name: "UniqueLangConstraintComponent-uniqueLang"},
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: true,
 }}
 
@@ -3330,7 +3330,7 @@ var ValidationReport = validationReportI{sst.ElementInfo{
 	Element: sst.Element{Vocabulary: SHACLVocabulary, Name: "ValidationReport"},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -3360,7 +3360,7 @@ var ValidationResult = validationResultI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{AbstractResult},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -3388,7 +3388,7 @@ var Validator = validatorI{sst.ElementInfo{
 	Element: sst.Element{Vocabulary: SHACLVocabulary, Name: "Validator"},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -3417,7 +3417,7 @@ var Violation = violationI{sst.ElementInfo{
 	Element: sst.Element{Vocabulary: SHACLVocabulary, Name: "Violation"},
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: true,
 }}
 
@@ -3446,7 +3446,7 @@ var Warning = warningI{sst.ElementInfo{
 	Element: sst.Element{Vocabulary: SHACLVocabulary, Name: "Warning"},
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: true,
 }}
 
@@ -3475,7 +3475,7 @@ var XoneConstraintComponent = xoneConstraintComponentI{sst.ElementInfo{
 	Element: sst.Element{Vocabulary: SHACLVocabulary, Name: "XoneConstraintComponent"},
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: true,
 }}
 
@@ -3504,7 +3504,7 @@ var XoneConstraintComponentXone = xoneConstraintComponent_XoneI{sst.ElementInfo{
 	Element: sst.Element{Vocabulary: SHACLVocabulary, Name: "XoneConstraintComponent-xone"},
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: true,
 }}
 
@@ -3532,7 +3532,7 @@ var AlternativePath = alternativePathI{sst.ElementInfo{
 	Element: sst.Element{Vocabulary: SHACLVocabulary, Name: "alternativePath"},
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -3560,7 +3560,7 @@ var And = andI{sst.ElementInfo{
 	Element: sst.Element{Vocabulary: SHACLVocabulary, Name: "and"},
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -3589,7 +3589,7 @@ var AnnotationProperty = annotationPropertyI{sst.ElementInfo{
 	ADomain:           ResultAnnotation,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -3618,7 +3618,7 @@ var AnnotationValue = annotationValueI{sst.ElementInfo{
 	ADomain:           ResultAnnotation,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -3647,7 +3647,7 @@ var AnnotationVarName = annotationVarNameI{sst.ElementInfo{
 	ADomain:           ResultAnnotation,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -3676,7 +3676,7 @@ var Ask = askI{sst.ElementInfo{
 	ADomain:           SPARQLAskExecutable,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -3704,7 +3704,7 @@ var Class = classI{sst.ElementInfo{
 	Element: sst.Element{Vocabulary: SHACLVocabulary, Name: "class"},
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -3732,7 +3732,7 @@ var Closed = closedI{sst.ElementInfo{
 	Element: sst.Element{Vocabulary: SHACLVocabulary, Name: "closed"},
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -3762,7 +3762,7 @@ var Condition = conditionI{sst.ElementInfo{
 	ARange:            Shape,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -3791,7 +3791,7 @@ var Conforms = conformsI{sst.ElementInfo{
 	ADomain:           ValidationReport,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -3820,7 +3820,7 @@ var Construct = constructI{sst.ElementInfo{
 	ADomain:           SPARQLConstructExecutable,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -3848,7 +3848,7 @@ var Datatype = datatypeI{sst.ElementInfo{
 	Element: sst.Element{Vocabulary: SHACLVocabulary, Name: "datatype"},
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -3876,7 +3876,7 @@ var Deactivated = deactivatedI{sst.ElementInfo{
 	Element: sst.Element{Vocabulary: SHACLVocabulary, Name: "deactivated"},
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -3905,7 +3905,7 @@ var Declare = declareI{sst.ElementInfo{
 	ARange:            PrefixDeclaration,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -3934,7 +3934,7 @@ var DefaultValue = defaultValueI{sst.ElementInfo{
 	ADomain:           PropertyShape,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -3963,7 +3963,7 @@ var Description = descriptionI{sst.ElementInfo{
 	ADomain:           PropertyShape,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -3993,7 +3993,7 @@ var Detail = detailI{sst.ElementInfo{
 	ARange:            AbstractResult,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -4021,7 +4021,7 @@ var Disjoint = disjointI{sst.ElementInfo{
 	Element: sst.Element{Vocabulary: SHACLVocabulary, Name: "disjoint"},
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -4049,7 +4049,7 @@ var Entailment = entailmentI{sst.ElementInfo{
 	Element: sst.Element{Vocabulary: SHACLVocabulary, Name: "entailment"},
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -4077,7 +4077,7 @@ var Equals = equalsI{sst.ElementInfo{
 	Element: sst.Element{Vocabulary: SHACLVocabulary, Name: "equals"},
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -4105,7 +4105,7 @@ var Expression = expressionI{sst.ElementInfo{
 	Element: sst.Element{Vocabulary: SHACLVocabulary, Name: "expression"},
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -4134,7 +4134,7 @@ var FilterShape = filterShapeI{sst.ElementInfo{
 	ARange:            Shape,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -4162,7 +4162,7 @@ var Flags = flagsI{sst.ElementInfo{
 	Element: sst.Element{Vocabulary: SHACLVocabulary, Name: "flags"},
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -4191,7 +4191,7 @@ var FocusNode = focusNodeI{sst.ElementInfo{
 	ADomain:           AbstractResult,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -4221,7 +4221,7 @@ var Group = groupI{sst.ElementInfo{
 	ARange:            PropertyGroup,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -4249,7 +4249,7 @@ var HasValue = hasValueI{sst.ElementInfo{
 	Element: sst.Element{Vocabulary: SHACLVocabulary, Name: "hasValue"},
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -4277,7 +4277,7 @@ var IgnoredProperties = ignoredPropertiesI{sst.ElementInfo{
 	Element: sst.Element{Vocabulary: SHACLVocabulary, Name: "ignoredProperties"},
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -4305,7 +4305,7 @@ var In = inI{sst.ElementInfo{
 	Element: sst.Element{Vocabulary: SHACLVocabulary, Name: "in"},
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -4333,7 +4333,7 @@ var Intersection = intersectionI{sst.ElementInfo{
 	Element: sst.Element{Vocabulary: SHACLVocabulary, Name: "intersection"},
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -4361,7 +4361,7 @@ var InversePath = inversePathI{sst.ElementInfo{
 	Element: sst.Element{Vocabulary: SHACLVocabulary, Name: "inversePath"},
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -4390,7 +4390,7 @@ var Js = jsI{sst.ElementInfo{
 	ARange:            JSConstraint,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -4419,7 +4419,7 @@ var JsFunctionName = jsFunctionNameI{sst.ElementInfo{
 	ADomain:           JSExecutable,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -4448,7 +4448,7 @@ var JsLibrary = jsLibraryI{sst.ElementInfo{
 	ARange:            JSLibrary,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -4477,7 +4477,7 @@ var JsLibraryURL = jsLibraryURLI{sst.ElementInfo{
 	ADomain:           JSLibrary,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -4506,7 +4506,7 @@ var LabelTemplate = labelTemplateI{sst.ElementInfo{
 	ADomain:           Parameterizable,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -4534,7 +4534,7 @@ var LanguageIn = languageInI{sst.ElementInfo{
 	Element: sst.Element{Vocabulary: SHACLVocabulary, Name: "languageIn"},
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -4562,7 +4562,7 @@ var LessThan = lessThanI{sst.ElementInfo{
 	Element: sst.Element{Vocabulary: SHACLVocabulary, Name: "lessThan"},
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -4590,7 +4590,7 @@ var LessThanOrEquals = lessThanOrEqualsI{sst.ElementInfo{
 	Element: sst.Element{Vocabulary: SHACLVocabulary, Name: "lessThanOrEquals"},
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -4618,7 +4618,7 @@ var MaxCount = maxCountI{sst.ElementInfo{
 	Element: sst.Element{Vocabulary: SHACLVocabulary, Name: "maxCount"},
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -4646,7 +4646,7 @@ var MaxExclusive = maxExclusiveI{sst.ElementInfo{
 	Element: sst.Element{Vocabulary: SHACLVocabulary, Name: "maxExclusive"},
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -4674,7 +4674,7 @@ var MaxInclusive = maxInclusiveI{sst.ElementInfo{
 	Element: sst.Element{Vocabulary: SHACLVocabulary, Name: "maxInclusive"},
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -4702,7 +4702,7 @@ var MaxLength = maxLengthI{sst.ElementInfo{
 	Element: sst.Element{Vocabulary: SHACLVocabulary, Name: "maxLength"},
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -4730,7 +4730,7 @@ var Message = messageI{sst.ElementInfo{
 	Element: sst.Element{Vocabulary: SHACLVocabulary, Name: "message"},
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -4758,7 +4758,7 @@ var MinCount = minCountI{sst.ElementInfo{
 	Element: sst.Element{Vocabulary: SHACLVocabulary, Name: "minCount"},
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -4786,7 +4786,7 @@ var MinExclusive = minExclusiveI{sst.ElementInfo{
 	Element: sst.Element{Vocabulary: SHACLVocabulary, Name: "minExclusive"},
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -4814,7 +4814,7 @@ var MinInclusive = minInclusiveI{sst.ElementInfo{
 	Element: sst.Element{Vocabulary: SHACLVocabulary, Name: "minInclusive"},
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -4842,7 +4842,7 @@ var MinLength = minLengthI{sst.ElementInfo{
 	Element: sst.Element{Vocabulary: SHACLVocabulary, Name: "minLength"},
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -4871,7 +4871,7 @@ var Name = nameI{sst.ElementInfo{
 	ADomain:           PropertyShape,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -4900,7 +4900,7 @@ var Namespace = namespaceI{sst.ElementInfo{
 	ADomain:           PrefixDeclaration,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -4929,7 +4929,7 @@ var Node = nodeI{sst.ElementInfo{
 	ARange:            NodeShape,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -4958,7 +4958,7 @@ var NodeKind_property = nodeKind_PropertyI{sst.ElementInfo{
 	ARange:            NodeKind,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -4988,7 +4988,7 @@ var NodeValidator = nodeValidatorI{sst.ElementInfo{
 	ARange:            Validator,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -5016,7 +5016,7 @@ var Nodes = nodesI{sst.ElementInfo{
 	Element: sst.Element{Vocabulary: SHACLVocabulary, Name: "nodes"},
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -5045,7 +5045,7 @@ var Not = notI{sst.ElementInfo{
 	ARange:            Shape,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -5074,7 +5074,7 @@ var Object = objectI{sst.ElementInfo{
 	ADomain:           TripleRule,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -5102,7 +5102,7 @@ var OneOrMorePath = oneOrMorePathI{sst.ElementInfo{
 	Element: sst.Element{Vocabulary: SHACLVocabulary, Name: "oneOrMorePath"},
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -5131,7 +5131,7 @@ var Optional = optionalI{sst.ElementInfo{
 	ADomain:           Parameter,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -5159,7 +5159,7 @@ var Or = orI{sst.ElementInfo{
 	Element: sst.Element{Vocabulary: SHACLVocabulary, Name: "or"},
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -5187,7 +5187,7 @@ var Order = orderI{sst.ElementInfo{
 	Element: sst.Element{Vocabulary: SHACLVocabulary, Name: "order"},
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -5217,7 +5217,7 @@ var Parameter_property = parameter_PropertyI{sst.ElementInfo{
 	ARange:            Parameter,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -5246,7 +5246,7 @@ var Path = pathI{sst.ElementInfo{
 	ADomain:           PropertyShape,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -5274,7 +5274,7 @@ var Pattern = patternI{sst.ElementInfo{
 	Element: sst.Element{Vocabulary: SHACLVocabulary, Name: "pattern"},
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -5303,7 +5303,7 @@ var Predicate = predicateI{sst.ElementInfo{
 	ADomain:           TripleRule,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -5332,7 +5332,7 @@ var Prefix = prefixI{sst.ElementInfo{
 	ADomain:           PrefixDeclaration,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -5361,7 +5361,7 @@ var Prefixes = prefixesI{sst.ElementInfo{
 	ADomain:           SPARQLExecutable,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -5391,7 +5391,7 @@ var Property = propertyI{sst.ElementInfo{
 	ARange:            PropertyShape,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -5421,7 +5421,7 @@ var PropertyValidator = propertyValidatorI{sst.ElementInfo{
 	ARange:            Validator,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -5449,7 +5449,7 @@ var QualifiedMaxCount = qualifiedMaxCountI{sst.ElementInfo{
 	Element: sst.Element{Vocabulary: SHACLVocabulary, Name: "qualifiedMaxCount"},
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -5477,7 +5477,7 @@ var QualifiedMinCount = qualifiedMinCountI{sst.ElementInfo{
 	Element: sst.Element{Vocabulary: SHACLVocabulary, Name: "qualifiedMinCount"},
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -5506,7 +5506,7 @@ var QualifiedValueShape = qualifiedValueShapeI{sst.ElementInfo{
 	ARange:            Shape,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -5534,7 +5534,7 @@ var QualifiedValueShapesDisjoint = qualifiedValueShapesDisjointI{sst.ElementInfo
 	Element: sst.Element{Vocabulary: SHACLVocabulary, Name: "qualifiedValueShapesDisjoint"},
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -5564,7 +5564,7 @@ var Result = resultI{sst.ElementInfo{
 	ARange:            ValidationResult,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -5594,7 +5594,7 @@ var ResultAnnotation_property = resultAnnotation_PropertyI{sst.ElementInfo{
 	ARange:            ResultAnnotation,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -5623,7 +5623,7 @@ var ResultMessage = resultMessageI{sst.ElementInfo{
 	ADomain:           AbstractResult,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -5652,7 +5652,7 @@ var ResultPath = resultPathI{sst.ElementInfo{
 	ADomain:           AbstractResult,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -5682,7 +5682,7 @@ var ResultSeverity_property = resultSeverity_PropertyI{sst.ElementInfo{
 	ARange:            Severity,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -5711,7 +5711,7 @@ var ReturnType = returnTypeI{sst.ElementInfo{
 	ADomain:           Function,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -5741,7 +5741,7 @@ var Rule_property = rule_PropertyI{sst.ElementInfo{
 	ARange:            Rule,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -5770,7 +5770,7 @@ var Select = selectI{sst.ElementInfo{
 	ADomain:           SPARQLSelectExecutable,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -5800,7 +5800,7 @@ var Severity_property = severity_PropertyI{sst.ElementInfo{
 	ARange:            Severity,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -5828,7 +5828,7 @@ var ShapesGraph = shapesGraphI{sst.ElementInfo{
 	Element: sst.Element{Vocabulary: SHACLVocabulary, Name: "shapesGraph"},
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -5857,7 +5857,7 @@ var ShapesGraphWellFormed = shapesGraphWellFormedI{sst.ElementInfo{
 	ADomain:           ValidationReport,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -5886,7 +5886,7 @@ var SourceConstraint = sourceConstraintI{sst.ElementInfo{
 	ADomain:           AbstractResult,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -5916,7 +5916,7 @@ var SourceConstraintComponent = sourceConstraintComponentI{sst.ElementInfo{
 	ARange:            ConstraintComponent,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -5946,7 +5946,7 @@ var SourceShape = sourceShapeI{sst.ElementInfo{
 	ARange:            Shape,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -5976,7 +5976,7 @@ var Sparql = sparqlI{sst.ElementInfo{
 	ARange:            SPARQLConstraint,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -6005,7 +6005,7 @@ var Subject = subjectI{sst.ElementInfo{
 	ADomain:           TripleRule,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -6033,7 +6033,7 @@ var SuggestedShapesGraph = suggestedShapesGraphI{sst.ElementInfo{
 	Element: sst.Element{Vocabulary: SHACLVocabulary, Name: "suggestedShapesGraph"},
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -6063,7 +6063,7 @@ var Target_property = target_PropertyI{sst.ElementInfo{
 	ARange:            Target,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -6092,7 +6092,7 @@ var TargetClass = targetClassI{sst.ElementInfo{
 	ADomain:           Shape,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -6121,7 +6121,7 @@ var TargetNode = targetNodeI{sst.ElementInfo{
 	ADomain:           Shape,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -6150,7 +6150,7 @@ var TargetObjectsOf = targetObjectsOfI{sst.ElementInfo{
 	ADomain:           Shape,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -6179,7 +6179,7 @@ var TargetSubjectsOf = targetSubjectsOfI{sst.ElementInfo{
 	ADomain:           Shape,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -6208,7 +6208,7 @@ var This = thisI{sst.ElementInfo{
 	Element: sst.Element{Vocabulary: SHACLVocabulary, Name: "this"},
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: true,
 }}
 
@@ -6236,7 +6236,7 @@ var Union = unionI{sst.ElementInfo{
 	Element: sst.Element{Vocabulary: SHACLVocabulary, Name: "union"},
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -6264,7 +6264,7 @@ var UniqueLang = uniqueLangI{sst.ElementInfo{
 	Element: sst.Element{Vocabulary: SHACLVocabulary, Name: "uniqueLang"},
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -6293,7 +6293,7 @@ var Update = updateI{sst.ElementInfo{
 	ADomain:           SPARQLUpdateExecutable,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -6323,7 +6323,7 @@ var Validator_property = validator_PropertyI{sst.ElementInfo{
 	ARange:            Validator,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -6352,7 +6352,7 @@ var Value = valueI{sst.ElementInfo{
 	ADomain:           AbstractResult,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -6380,7 +6380,7 @@ var Xone = xoneI{sst.ElementInfo{
 	Element: sst.Element{Vocabulary: SHACLVocabulary, Name: "xone"},
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -6408,7 +6408,7 @@ var ZeroOrMorePath = zeroOrMorePathI{sst.ElementInfo{
 	Element: sst.Element{Vocabulary: SHACLVocabulary, Name: "zeroOrMorePath"},
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -6436,6 +6436,6 @@ var ZeroOrOnePath = zeroOrOnePathI{sst.ElementInfo{
 	Element: sst.Element{Vocabulary: SHACLVocabulary, Name: "zeroOrOnePath"},
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}

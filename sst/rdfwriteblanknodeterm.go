@@ -51,6 +51,10 @@ func (c inlineBlankNodeTerm) turtleSerialize() string {
 				return err
 			}
 			for _, triple := range triples {
+				serializedObj := indentSerializedTerm(
+					serializeTerm(triple.Obj, c.writercontext.writer),
+					"  ",
+				)
 				if triple.Pred != prevP {
 					if serialized.Len() > 1 {
 						serialized.WriteString(" ;\n  ")
@@ -59,18 +63,17 @@ func (c inlineBlankNodeTerm) turtleSerialize() string {
 					}
 					lastNL = serialized.Len() - 1
 					prevP = triple.Pred
-					serialized.WriteString(serializeTerm(triple.Pred, c.writercontext.writer))
+					serialized.WriteString(serializePredicate(triple.Pred, c.writercontext.writer))
 					serialized.WriteString(" ")
-					serialized.WriteString(serializeTerm(triple.Obj, c.writercontext.writer))
+					serialized.WriteString(serializedObj)
 				} else {
-					serializedObj := serializeTerm(triple.Obj, c.writercontext.writer)
 					if serialized.Len()+len(serializedObj)-lastNL <= lineLen {
 						serialized.WriteString(", ")
 					} else {
 						serialized.WriteString(",\n    ")
 						lastNL = serialized.Len() - 2
 					}
-					serialized.WriteString(serializeTerm(triple.Obj, c.writercontext.writer))
+					serialized.WriteString(serializedObj)
 				}
 			}
 		}
@@ -85,6 +88,13 @@ func (c inlineBlankNodeTerm) turtleSerialize() string {
 		serialized.WriteString("\n]")
 	}
 	return serialized.String()
+}
+
+// indentSerializedTerm adds one Blank Node nesting level to every continuation
+// line of a serialized Term. The first line is already positioned by its
+// predicate or object-list prefix.
+func indentSerializedTerm(serialized, indentation string) string {
+	return strings.ReplaceAll(serialized, "\n", "\n"+indentation)
 }
 
 func (c inlineBlankNodeTerm) rdfTermType() rdfTermType {

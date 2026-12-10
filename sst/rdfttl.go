@@ -3,6 +3,7 @@
 package sst
 
 import (
+	"errors"
 	"fmt"
 	"io"
 	"runtime"
@@ -10,8 +11,11 @@ import (
 	"time"
 )
 
+// ttlReader emits parsed Triples through a syntax state machine. Its emission
+// queue is separate from the unified builder's complete per-NamedGraph buffer.
+// Anonymous nodes always carry generated=true, independently of the caller.
 type ttlReader struct {
-	l *lexer
+	l *lexer // Input token source.
 
 	state      parseFn           // state of parser
 	base       IRI               // base (default RdfIRI)
@@ -89,7 +93,7 @@ done:
 // or an error.
 func (d *ttlReader) readAll() ([]rdfTriple, error) {
 	var ts []rdfTriple
-	for t, err := d.read(); err != io.EOF; t, err = d.read() {
+	for t, err := d.read(); !errors.Is(err, io.EOF); t, err = d.read() {
 		if err != nil {
 			return nil, err
 		}
@@ -169,6 +173,14 @@ func parseEnd(d *ttlReader) parseFn {
 		d.pushContext()
 		return nil
 	case tokenComma:
+		if d.current.Ctx == ctxColl {
+			d.errorf(
+				"%d:%d: unexpected comma in RDF collection; separate collection members with whitespace",
+				tok.line,
+				tok.col,
+			)
+			return nil
+		}
 		d.current.Obj = nil
 		d.pushContext()
 		return nil
@@ -215,7 +227,7 @@ func parseEnd(d *ttlReader) parseFn {
 
 			d.blankNodeN++
 			d.current.Pred = IRI("http://www.w3.org/1999/02/22-rdf-syntax-ns#rest")
-			d.current.Obj = rdfTypeBlank{id: fmt.Sprintf("_:b%d", d.blankNodeN)}
+			d.current.Obj = rdfTypeBlank{id: fmt.Sprintf("_:b%d", d.blankNodeN), generated: true}
 			d.emit()
 
 			d.current.Subj = d.current.Obj.(rdfTypeSubject)
@@ -250,7 +262,7 @@ func parseSubject(d *ttlReader) parseFn {
 		d.current.Subj = rdfTypeBlank{id: tok.text}
 	case tokenAnonBNode:
 		d.blankNodeN++
-		d.current.Subj = rdfTypeBlank{id: fmt.Sprintf("_:b%d", d.blankNodeN)}
+		d.current.Subj = rdfTypeBlank{id: fmt.Sprintf("_:b%d", d.blankNodeN), generated: true}
 	case tokenPrefixLabel:
 		ns, ok := d.ns[tok.text]
 		if !ok {
@@ -261,7 +273,7 @@ func parseSubject(d *ttlReader) parseFn {
 	case tokenPropertyListStart:
 		// Blank node is subject of a new triple
 		d.blankNodeN++
-		d.current.Subj = rdfTypeBlank{id: fmt.Sprintf("_:b%d", d.blankNodeN)}
+		d.current.Subj = rdfTypeBlank{id: fmt.Sprintf("_:b%d", d.blankNodeN), generated: true}
 		d.pushContext() // Subj = blankNodeN, top context
 		d.current.Ctx = ctxList
 	case tokenCollectionStart:
@@ -271,7 +283,7 @@ func parseSubject(d *ttlReader) parseFn {
 			break
 		}
 		d.blankNodeN++
-		d.current.Subj = rdfTypeBlank{id: fmt.Sprintf("_:b%d", d.blankNodeN)}
+		d.current.Subj = rdfTypeBlank{id: fmt.Sprintf("_:b%d", d.blankNodeN), generated: true}
 		d.pushContext()
 		d.current.Pred = IRI("http://www.w3.org/1999/02/22-rdf-syntax-ns#first")
 		d.current.Ctx = ctxColl
@@ -324,7 +336,7 @@ func parseObject(d *ttlReader) parseFn {
 		d.current.Obj = rdfTypeBlank{id: tok.text}
 	case tokenAnonBNode:
 		d.blankNodeN++
-		d.current.Obj = rdfTypeBlank{id: fmt.Sprintf("_:b%d", d.blankNodeN)}
+		d.current.Obj = rdfTypeBlank{id: fmt.Sprintf("_:b%d", d.blankNodeN), generated: true}
 	case tokenLiteral, tokenLiteral3:
 		val := tok.text
 		l := rdfTypeLiteral{
@@ -387,7 +399,7 @@ func parseObject(d *ttlReader) parseFn {
 		d.pushContext()
 
 		d.blankNodeN++
-		d.current.Obj = rdfTypeBlank{id: fmt.Sprintf("_:b%d", d.blankNodeN)}
+		d.current.Obj = rdfTypeBlank{id: fmt.Sprintf("_:b%d", d.blankNodeN), generated: true}
 		d.emit()
 
 		// Set blank node as subject of the next triple. Push to stack and return.
@@ -409,7 +421,7 @@ func parseObject(d *ttlReader) parseFn {
 		d.pushContext()
 
 		d.blankNodeN++
-		d.current.Obj = rdfTypeBlank{id: fmt.Sprintf("_:b%d", d.blankNodeN)}
+		d.current.Obj = rdfTypeBlank{id: fmt.Sprintf("_:b%d", d.blankNodeN), generated: true}
 		d.emit()
 		d.current.Subj = d.current.Obj.(rdfTypeSubject)
 		d.current.Pred = IRI("http://www.w3.org/1999/02/22-rdf-syntax-ns#first")

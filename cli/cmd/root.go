@@ -6,6 +6,7 @@ import (
 	"fmt"
 	"io"
 
+	"github.com/semanticstep/sst-core/cli/cmd/batch"
 	"github.com/semanticstep/sst-core/cli/cmd/interactive"
 	"github.com/spf13/cobra"
 )
@@ -17,16 +18,15 @@ var RootCmd = &cobra.Command{
 	Long:  "SST CLI provides commands to interact with SST repositories and datasets.",
 	Run: func(cmd *cobra.Command, args []string) {
 		// Default behavior: start interactive mode
-		fmt.Println("Entering SST CLI tool in interactive mode. Type 'q' to quit, 'help' to see available commands.")
+		fmt.Println("SST-CLI tool started in interactive mode. Type 'q' to quit, 'help' to see available commands.")
 		interactive.StartInteractiveMode()
 	},
 }
 
 // Execute starts the CLI execution
-func Execute() {
-	if err := RootCmd.Execute(); err != nil {
-		fmt.Println(err)
-	}
+func Execute() error {
+	RootCmd.SilenceErrors = true
+	return RootCmd.Execute()
 }
 
 func init() {
@@ -41,7 +41,8 @@ func init() {
 	})
 
 	RootCmd.AddCommand(interactive.InteractiveCmd)
-	RootCmd.AddCommand(versionCmd)
+	RootCmd.AddCommand(batch.NewImportCommand())
+	RootCmd.AddCommand(batch.NewValidateCommand())
 }
 
 func printInteractiveFooter(w io.Writer) {

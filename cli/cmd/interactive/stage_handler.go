@@ -11,10 +11,52 @@ import (
 
 	"github.com/semanticstep/sst-core/cli/cmd/utils"
 	"github.com/semanticstep/sst-core/sst"
+	"github.com/semanticstep/sst-core/tools/filterextraction"
 	"github.com/semanticstep/sst-core/tools/validate"
 	fs "github.com/relab/wrfs"
 	"go.uber.org/zap"
 )
+
+func handleFilterExtract(stageAlias string, args []string) {
+	stage, ok := interactiveConfig.Stages[stageAlias]
+	if !ok || stage == nil {
+		fmt.Printf("Error: Stage alias '%s' not found.\n", stageAlias)
+		return
+	}
+
+	if len(args) != 0 {
+		fmt.Println("Usage: <stage>.filterextract")
+		fmt.Println("Example: s1.filterextract")
+		return
+	}
+
+	fmt.Printf("Running filter extraction for all NamedGraphs in Stage '%s'\n", stageAlias)
+	if err := filterExtractStage(stage); err != nil {
+		utils.PrintCLIProblem("run filter extraction", err)
+		return
+	}
+	fmt.Println("Done.")
+}
+
+func filterExtractStage(stage sst.Stage) error {
+	// Work on a snapshot so NamedGraphs created during extraction are not
+	// processed again by the same command.
+	graphs := stage.NamedGraphs()
+	for _, graph := range graphs {
+		predicateUsages, err := filterextraction.CollectNodeAsPredicateUsages(graph)
+		if err != nil {
+			return fmt.Errorf("collect predicate usages for NamedGraph %s: %w", graph.IRI(), err)
+		}
+		groups, err := filterextraction.SearchRootNodes(graph)
+		if err != nil {
+			return fmt.Errorf("search extraction roots for NamedGraph %s: %w", graph.IRI(), err)
+		}
+		if err := filterextraction.ExtractImportedGraphs(graph, groups, predicateUsages); err != nil {
+			return fmt.Errorf("extract NamedGraph %s: %w", graph.IRI(), err)
+		}
+	}
+	return nil
+}
 
 func handleListNamedGraphs(stageAlias string) {
 	stage, exists := interactiveConfig.Stages[stageAlias]
@@ -181,6 +223,53 @@ func handleAlignHistory(toAlias string, args []string) {
 	toStage.AlignHistory(fromStage)
 
 	fmt.Printf("Aligned history from stage '%s' onto '%s'.\n", fromAlias, toAlias)
+}
+
+// <stage-alias>.linktorepository <repo-alias> [branch]
+// Links the stage (and all local NamedGraphs) to a repository for a subsequent commit.
+func handleStageLinkToRepository(stageAlias string, args []string) {
+	if len(args) < 1 || len(args) > 2 {
+		fmt.Println("Usage: <stage-alias>.linktorepository <repo-alias> [branch]")
+		return
+	}
+
+	stage, ok := interactiveConfig.Stages[stageAlias]
+	if !ok {
+		fmt.Printf("Stage alias '%s' not found.\n", stageAlias)
+		return
+	}
+	if stage == nil || !stage.IsValid() {
+		fmt.Printf("Stage '%s' is not valid.\n", stageAlias)
+		return
+	}
+
+	repoAlias := args[0]
+	repo, ok := interactiveConfig.Repositories[repoAlias]
+	if !ok {
+		fmt.Printf("Repository alias '%s' not found.\n", repoAlias)
+		return
+	}
+	if repo == nil {
+		fmt.Printf("Repository '%s' is nil.\n", repoAlias)
+		return
+	}
+
+	branch := sst.DefaultBranch
+	if len(args) == 2 {
+		branch = strings.TrimSpace(args[1])
+		if branch == "" {
+			fmt.Println("Error: branch name cannot be empty.")
+			return
+		}
+	}
+
+	ctx := utils.GetAuthContext(repo, interactiveConfig.AuthContexts)
+	if err := stage.LinkToRepository(ctx, repo, branch); err != nil {
+		utils.PrintCLIProblem("linktorepository", err)
+		return
+	}
+
+	fmt.Printf("Linked stage '%s' to repository '%s' on branch '%s'.\n", stageAlias, repoAlias, branch)
 }
 
 // <stage-alias>.rdfwrite <output-file>
@@ -372,7 +461,6 @@ func cleanupStageFromConfig(stageAlias string, st sst.Stage) {
 }
 
 func handleStageCommit(stageAlias string, args []string) {
-
 	if sst.GlobalLogger != nil {
 		cfg := zap.NewProductionConfig()
 		cfg.Level = zap.NewAtomicLevelAt(zap.ErrorLevel)
@@ -433,22 +521,32 @@ func handleStageValidate(stageAlias string, args []string) {
 		return
 	}
 
+	usage := fmt.Sprintf("Usage: %s.validate [rdf_type|domain_range|functional_property]... [-o <file>]", stageAlias)
+
 	outputPath, err := utils.ExtractOutputFlag(args)
 	if err != nil {
 		fmt.Println(err)
-		fmt.Printf("Usage: %s.validate [-o <file>]\n", stageAlias)
+		fmt.Println(usage)
 		return
 	}
 
-	if len(utils.ArgsWithoutOutputFlag(args)) > 0 {
-		fmt.Printf("Usage: %s.validate [-o <file>]\n", stageAlias)
-		return
+	var kinds []validate.ValidationKind
+	for _, arg := range utils.ArgsWithoutOutputFlag(args) {
+		switch k := validate.ValidationKind(arg); k {
+		case validate.KindRdfType, validate.KindDomainRange, validate.KindFunctionalProperty:
+			kinds = append(kinds, k)
+		default:
+			fmt.Printf("unknown validation kind %q (allowed: %s, %s, %s)\n",
+				arg, validate.KindRdfType, validate.KindDomainRange, validate.KindFunctionalProperty)
+			fmt.Println(usage)
+			return
+		}
 	}
 
 	// Suppress validation process output (ERROR, starting, finished messages)
 	utils.MuteStdout()
 
-	report, err := validate.Validate(stage, validate.KindRdfType, validate.KindDomainRange)
+	report, err := validate.Validate(stage, kinds...)
 	utils.RestoreStdout()
 
 	if err != nil {
@@ -477,7 +575,7 @@ func handleStageValidate(stageAlias string, args []string) {
 		return
 	}
 
-	if err := os.WriteFile(outputPath, []byte(text), 0644); err != nil {
+	if err := os.WriteFile(outputPath, []byte(text), 0o644); err != nil {
 		utils.PrintCLIProblem("write validation report", err)
 		return
 	}

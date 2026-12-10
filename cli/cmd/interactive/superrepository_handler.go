@@ -80,17 +80,22 @@ func handleOpenLocalSuperRepository(args []string) {
 	fmt.Printf("SuperRepository '%s' (local) opened successfully.\n", alias)
 }
 
-// handleOpenRemoteSuperRepository handles opening a remote SuperRepository
+// handleOpenRemoteSuperRepository handles opening a remote SuperRepository.
 func handleOpenRemoteSuperRepository(args []string) {
 	var superRepoURL, alias string
 
 	// Parse arguments
 	if len(args) == 0 {
 		fmt.Println("Usage: openremotesuperrepository <url> [-a <alias>]")
+		fmt.Println("URL must be host:port (no #repoName)")
 		return
 	}
 
 	superRepoURL = args[0]
+	if strings.Contains(superRepoURL, "#") {
+		fmt.Println("Use openremotesuperrepository <host:port> or openremoterepository <host:port#repoName>")
+		return
+	}
 
 	aliasResult, err := utils.GetAlias(args[1:], "superrepository")
 	if err != nil {
@@ -150,11 +155,38 @@ func handleOpenRemoteSuperRepository(args []string) {
 	interactiveConfig.SuperRepositoryAliases = append(interactiveConfig.SuperRepositoryAliases, alias)
 	interactiveConfig.SuperAuthContexts[alias] = constructCtx
 
-	// Confirm success
 	fmt.Printf("SuperRepository '%s' (remote) opened successfully.\n", alias)
 }
 
-// handleCloseSuperRepository handles closing a SuperRepository based on its alias
+// superRepoEntryLocation builds the CLI Location string for a Repository Entry inside a SuperRepository.
+func superRepoEntryLocation(superRepoAlias, repoName string) string {
+	return fmt.Sprintf("%s#%s", interactiveConfig.SuperRepositoryLocations[superRepoAlias], repoName)
+}
+
+// registerRepositoryFromSuper stores an already-opened repository that belongs to a SuperRepository.
+func registerRepositoryFromSuper(superRepoAlias, repoAlias, repoName string, repository sst.Repository) {
+	interactiveConfig.Repositories[repoAlias] = repository
+	interactiveConfig.RepositoryAliases = append(interactiveConfig.RepositoryAliases, repoAlias)
+
+	interactiveConfig.RepositoryLocations[repoAlias] = superRepoEntryLocation(superRepoAlias, repoName)
+	interactiveConfig.RepositoryTypes[repoAlias] = interactiveConfig.SuperRepositoryTypes[superRepoAlias]
+
+	authCtx := utils.GetAuthContext(repository, interactiveConfig.AuthContexts)
+	if authCtx == context.TODO() && interactiveConfig.SuperRepositoryTypes[superRepoAlias] == "remote" {
+		// Prefer reusing the remote SuperRepository's auth context.
+		if superCtx, ok := interactiveConfig.SuperAuthContexts[superRepoAlias]; ok && superCtx != nil {
+			authCtx = superCtx
+		} else {
+			realProvider := utils.GetRealProvider()
+			authCtx = sstauth.ContextWithAuthProvider(context.TODO(), realProvider)
+			interactiveConfig.SuperAuthContexts[superRepoAlias] = authCtx
+		}
+		interactiveConfig.AuthContexts[repository] = authCtx
+	}
+}
+
+// handleCloseSuperRepository handles closing a SuperRepository and all of its
+// child repositories that are currently open in the CLI session.
 func handleCloseSuperRepository(alias string) {
 	// Check if the SuperRepository exists
 	superRepository, exists := interactiveConfig.SuperRepositories[alias]
@@ -163,25 +195,41 @@ func handleCloseSuperRepository(alias string) {
 		return
 	}
 
-	// For now, just remove from the map
+	// Collect child repositories opened from this Super before mutating maps.
+	type childRepo struct {
+		alias string
+		repo  sst.Repository
+	}
+	var children []childRepo
+	for repoAlias, repo := range interactiveConfig.Repositories {
+		if repo != nil && repo.SuperRepository() == superRepository {
+			children = append(children, childRepo{alias: repoAlias, repo: repo})
+		}
+	}
+
+	// Unregister children from the CLI session. Do not call repository.Close()
+	// on each child: remote children share the Super's gRPC ClientConn.
+	for _, child := range children {
+		delete(interactiveConfig.Repositories, child.alias)
+		delete(interactiveConfig.RepositoryLocations, child.alias)
+		delete(interactiveConfig.RepositoryTypes, child.alias)
+		delete(interactiveConfig.AuthContexts, child.repo)
+		interactiveConfig.RepositoryAliases = utils.RemoveAlias(interactiveConfig.RepositoryAliases, child.alias)
+		fmt.Printf("Repository '%s' closed (belonged to SuperRepository '%s').\n", child.alias, alias)
+	}
+
+	// Close Super once: local Super closes opened child DBs; remote Super closes the shared connection.
+	if err := superRepository.Close(); err != nil {
+		utils.PrintCLIProblem("close SuperRepository", err)
+	}
+
 	delete(interactiveConfig.SuperRepositories, alias)
 	delete(interactiveConfig.SuperRepositoryLocations, alias)
 	delete(interactiveConfig.SuperRepositoryTypes, alias)
 	delete(interactiveConfig.SuperAuthContexts, alias)
-
-	// Remove alias from SuperRepositoryAliases
-	newSuperRepoAliases := []string{}
-	for _, existingAlias := range interactiveConfig.SuperRepositoryAliases {
-		if existingAlias != alias {
-			newSuperRepoAliases = append(newSuperRepoAliases, existingAlias)
-		}
-	}
-	interactiveConfig.SuperRepositoryAliases = newSuperRepoAliases
+	interactiveConfig.SuperRepositoryAliases = utils.RemoveAlias(interactiveConfig.SuperRepositoryAliases, alias)
 
 	fmt.Printf("SuperRepository '%s' closed.\n", alias)
-
-	// should ideally be tracked, but for now just note it
-	_ = superRepository
 }
 
 // handleSuperRepositoryGet handles getting a repository from a SuperRepository
@@ -232,28 +280,7 @@ func handleSuperRepositoryGet(superRepoAlias string, args []string) {
 	// Success! Set flag so defer will confirm
 	success = true
 
-	// Store the repository
-	interactiveConfig.Repositories[repoAlias] = repository
-	interactiveConfig.RepositoryAliases = append(interactiveConfig.RepositoryAliases, repoAlias)
-
-	// Store location and type
-	location := fmt.Sprintf("%s/%s", interactiveConfig.SuperRepositoryLocations[superRepoAlias], repoName)
-	interactiveConfig.RepositoryLocations[repoAlias] = location
-	interactiveConfig.RepositoryTypes[repoAlias] = interactiveConfig.SuperRepositoryTypes[superRepoAlias]
-
-	// Get or create auth context for the repository using GetAuthContext
-	authCtx := utils.GetAuthContext(repository, interactiveConfig.AuthContexts)
-	if authCtx == context.TODO() && interactiveConfig.SuperRepositoryTypes[superRepoAlias] == "remote" {
-		// Prefer reusing the remote SuperRepository's auth context.
-		if superCtx, ok := interactiveConfig.SuperAuthContexts[superRepoAlias]; ok && superCtx != nil {
-			authCtx = superCtx
-		} else {
-			realProvider := utils.GetRealProvider()
-			authCtx = sstauth.ContextWithAuthProvider(context.TODO(), realProvider)
-			interactiveConfig.SuperAuthContexts[superRepoAlias] = authCtx
-		}
-		interactiveConfig.AuthContexts[repository] = authCtx
-	}
+	registerRepositoryFromSuper(superRepoAlias, repoAlias, repoName, repository)
 
 	fmt.Printf("Repository '%s' (from SuperRepository '%s') opened successfully.\n", repoAlias, superRepoAlias)
 }
@@ -328,8 +355,7 @@ func handleSuperRepositoryCreate(superRepoAlias string, args []string) {
 	interactiveConfig.RepositoryAliases = append(interactiveConfig.RepositoryAliases, repoAlias)
 
 	// Store location and type
-	location := fmt.Sprintf("%s/%s", interactiveConfig.SuperRepositoryLocations[superRepoAlias], repoName)
-	interactiveConfig.RepositoryLocations[repoAlias] = location
+	interactiveConfig.RepositoryLocations[repoAlias] = superRepoEntryLocation(superRepoAlias, repoName)
 	interactiveConfig.RepositoryTypes[repoAlias] = interactiveConfig.SuperRepositoryTypes[superRepoAlias]
 
 	// If it's a remote repository, set up auth context
@@ -376,7 +402,7 @@ func handleSuperRepositoryDelete(superRepoAlias string, args []string) {
 	// Find the repository alias if it's open in CLI
 	var repoAliasToRemove string
 	var repoToRemove sst.Repository
-	expectedLocation := fmt.Sprintf("%s/%s", interactiveConfig.SuperRepositoryLocations[superRepoAlias], repoName)
+	expectedLocation := superRepoEntryLocation(superRepoAlias, repoName)
 	for alias, repo := range interactiveConfig.Repositories {
 		if repo.SuperRepository() == superRepository {
 			if interactiveConfig.RepositoryLocations[alias] == expectedLocation {
@@ -461,50 +487,4 @@ func handleSuperRepositoryList(superRepoAlias string, args []string) {
 
 	fmt.Printf("- Repositories in SuperRepository '%s':\n", superRepoAlias)
 	utils.PaginateOutput(lines, 20)
-}
-
-// handleSuperRepositoryInfo handles showing information about a SuperRepository
-func handleSuperRepositoryInfo(superRepoAlias string) {
-	superRepository, exists := interactiveConfig.SuperRepositories[superRepoAlias]
-	if !exists {
-		fmt.Printf("Error: SuperRepository alias '%s' not found.\n", superRepoAlias)
-		return
-	}
-
-	repoType := interactiveConfig.SuperRepositoryTypes[superRepoAlias]
-	location := interactiveConfig.SuperRepositoryLocations[superRepoAlias]
-
-	fmt.Printf("- SuperRepository: %s\n", superRepoAlias)
-	fmt.Printf("- Type: %s\n", repoType)
-	fmt.Printf("- Location: %s\n", location)
-
-	// List repositories
-	ctx := context.TODO()
-	if repoType == "remote" {
-		if superCtx, ok := interactiveConfig.SuperAuthContexts[superRepoAlias]; ok && superCtx != nil {
-			ctx = superCtx
-		} else {
-			realProvider := utils.GetRealProvider()
-			constructCtx := sstauth.ContextWithAuthProvider(ctx, realProvider)
-			ctx = constructCtx
-			interactiveConfig.SuperAuthContexts[superRepoAlias] = ctx
-		}
-	}
-
-	repoNames, err := superRepository.List(ctx)
-	if err != nil {
-		fmt.Println("- " + utils.ExplainCLIError("list repositories", err))
-	} else {
-		fmt.Printf("- Repositories: %d\n", len(repoNames))
-		if len(repoNames) > 0 {
-			fmt.Print("  - ")
-			for i, name := range repoNames {
-				if i > 0 {
-					fmt.Print(", ")
-				}
-				fmt.Print(name)
-			}
-			fmt.Println()
-		}
-	}
 }

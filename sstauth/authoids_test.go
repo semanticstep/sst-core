@@ -10,6 +10,8 @@ import (
 	"github.com/semanticstep/sst-core/bleveproto"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
+	"google.golang.org/grpc/codes"
+	"google.golang.org/grpc/status"
 )
 
 func TestRepoNameFromRequest(t *testing.T) {
@@ -178,6 +180,55 @@ func TestCheckRepoAccessMissingPrincipal(t *testing.T) {
 	)
 	require.Error(t, err)
 	assert.Contains(t, err.Error(), "missing principal")
+}
+
+func TestRepositoryAccessModeInheritance(t *testing.T) {
+	const super = "grpc://example.com"
+	const repo = super + "#sales"
+	tests := []struct {
+		name     string
+		roleID   string
+		roles    []string
+		audience []string
+		target   string
+		inherit  bool
+		mode     AccessMode
+		denied   bool
+	}{
+		{"disabled", super, []string{"super_admin"}, []string{super}, repo, false, AccessMode_None, true},
+		{"enabled", super, []string{"Admin", "super_admin"}, []string{super}, repo, true, AccessMode_Admin, false},
+		{"missing super audience", super, []string{"SuperAdmin"}, []string{repo}, repo, true, AccessMode_None, false},
+		{"foreign super role", "grpc://other", []string{"SuperAdmin"}, []string{super}, repo, true, AccessMode_None, true},
+		{"foreign target", super, []string{"SuperAdmin"}, []string{super}, "grpc://other#sales", true, AccessMode_None, true},
+		{"super Admin is not inherited", super, []string{"Admin"}, []string{super}, repo, true, AccessMode_None, true},
+		{"child SuperAdmin stays local", repo, []string{"SuperAdmin"}, []string{repo}, super + "#hr", true, AccessMode_None, true},
+		{"explicit child role", repo, []string{"ReadOnly"}, []string{repo}, repo, true, AccessMode_ReadOnly, false},
+		{"explicit higher child mode", repo, []string{"SuperAdmin"}, []string{repo}, repo, true, AccessMode_SuperAdmin, false},
+		{"super management mode retained", super, []string{"SuperAdmin"}, []string{super}, super, true, AccessMode_SuperAdmin, false},
+	}
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			claims := KCClaims{ResourceAccess: resourceAccessFor(tt.roleID, tt.roles...)}
+			mode, err := RepositoryAccessMode(claims, tt.audience, super, tt.target, tt.inherit)
+			if tt.denied {
+				require.Equal(t, codes.PermissionDenied, status.Code(err))
+			} else {
+				require.NoError(t, err)
+				require.Equal(t, tt.mode, mode)
+			}
+		})
+	}
+}
+
+func TestCheckRepoAccessInheritanceCapsAtAdmin(t *testing.T) {
+	const super = "grpc://example.com"
+	ctx := WithPrincipal(context.Background(), &Principal{
+		Claims: KCClaims{ResourceAccess: resourceAccessFor(super, "super_admin")}, Audience: []string{super},
+	})
+	methodRoles := map[string]AccessMode{"admin": AccessMode_Admin, "super": AccessMode_SuperAdmin}
+	require.NoError(t, CheckRepoAccess(ctx, super+"#sales", "admin", methodRoles, super, false, true))
+	require.Equal(t, codes.PermissionDenied, status.Code(CheckRepoAccess(ctx, super+"#sales", "super", methodRoles, super, false, true)))
+	require.Equal(t, codes.PermissionDenied, status.Code(CheckRepoAccess(ctx, super+"#sales", "admin", methodRoles, super, false)))
 }
 
 func resourceAccessFor(clientID string, roles ...string) map[string]struct {

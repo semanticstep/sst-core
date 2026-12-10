@@ -12,9 +12,7 @@
 package p21
 
 import (
-	"github.com/semanticstep/sst-core/core"
-	"github.com/semanticstep/sst-core/vocabularies/ssmeta"
-	"github.com/semanticstep/sst-core/vocabularies/rdfs"
+	"github.com/semanticstep/sst-core/sst"
 )
 
 type (
@@ -358,18 +356,16 @@ ENTITY_INSTANCE:
 	ENTITY_INSTANCE_START ENTITY_INSTANCE_BODY
 	{
 		// $$ = $1 //TODO 28d
-		yylexer(yylex).sd.instanceMode = parserNoInstanceMode  // end of processing an ENTITY_INSTANCE
-		yylexer(yylex).sd.instanceActual = nil
-		yylexer(yylex).sd.instanceValue = nil
+		yylexer(yylex).rp.instanceMode = parserNoInstanceMode  // end of processing an ENTITY_INSTANCE
 	}
 
 ENTITY_INSTANCE_START:
 	ENTITY_INSTANCE_NAME '='
 	{
 		// $$ = []HEADER_SECTION{$1, "="} //TODO 27a
-		sd := yylexer(yylex).sd
-		sd.instanceMode = parserSimpleEntityInstance  // assume SIMPLE_ENTITY_INSTANCE
-		sd.instanceActual = sd.instanceValue
+		rp := yylexer(yylex).rp
+		rp.instanceMode = parserSimpleEntityInstance  // assume SIMPLE_ENTITY_INSTANCE
+		rp.current, rp.currentNumber = rp.instanceValue, rp.instanceNumber
 	}
 
 ENTITY_INSTANCE_BODY:
@@ -388,12 +384,19 @@ COMPLEX_ENTITY_INSTANCE:
 		// $$ = []COMPLEX_ENTITY_INSTANCE{$1, ";"} //TODO 23
 		// __yyfmt__.Printf(" complex entity instance = %s\n", $$)
 	}
+|	SUBSUPER_RECORD SIMPLE_RECORD_LIST1 ')' ';'
+	{
+		// Tolerate one stray ')' inside a subsuper record by letting the record
+		// close on it and resuming here; spotting the stray paren where it
+		// stands would need two tokens of lookahead. The members that follow
+		// still land on the instance, whose mode stays complex until it reduces.
+	}
 
 SUBSUPER_RECORD_START:
 	'('
 	{
 		// $$ = "(" //TODO 85b
-		yylexer(yylex).sd.instanceMode = parserComplexEntityInstance  // COMPLEX_ENTITY_INSTANCE has started
+		yylexer(yylex).rp.instanceMode = parserComplexEntityInstance  // COMPLEX_ENTITY_INSTANCE has started
 	}
 
 SUBSUPER_RECORD:
@@ -413,43 +416,33 @@ SIMPLE_RECORD:
 	SIMPLE_RECORD_START SIMPLE_RECORD1 ')'
 	{
 		// $$ = []SIMPLE_RECORD{$1, $2, ")"} //TODO 79
-		sd := yylexer(yylex).sd
-		if len(sd.attributeValues) > 0 {
-			switch sd.instanceMode {
-			case parserSimpleEntityInstance:
-				col := sst.MustObjCol(sd.graph.CreateCollection(sd.attributeValues...))
-				sd.instanceActual.AddStatement(ssmeta.AttributeValues, col);
-			case parserComplexEntityInstance:
-				col := sst.MustObjCol(sd.graph.CreateCollection(sd.attributeValues...))
-				sd.entityValueActual.AddStatement(ssmeta.AttributeValues, col);
-			case parserNoInstanceMode:
-			}
+		rp := yylexer(yylex).rp
+		if rp.instanceMode > parserNoInstanceMode {
+			rp.endRecord()
 		}
 	}
 
 SIMPLE_RECORD_START:
 	{
-		yylexer(yylex).sd.keywordType = parserEntity // ssmeta.Entity
+		yylexer(yylex).rp.keywordType = parserEntity
 	}
 	KEYWORD '('
 	{
 		// $$ = []SIMPLE_RECORD_START{$2, "("} //TODO 79a
-		sd := yylexer(yylex).sd
-		// __yyfmt__.Printf(" => instanceActual = %v\n", sd.instanceActual)
-		// __yyfmt__.Printf(" => entityActual = %v\n", sd.entityActual)
-		switch sd.instanceMode {
+		rp := yylexer(yylex).rp
+		switch rp.instanceMode {
 		case parserSimpleEntityInstance:
-			sst.MustNoError(sd.instanceActual.AddStatement(ssmeta.EntityInstanceType, sd.entityActual))
-			sd.entityActual = nil // clear for next instance/value
-			sd.attributeValues = nil
+			if !rp.defineSimple(rp.current, rp.entityActual) {
+				yylexer(yylex).err("#%d is defined twice as %s", rp.currentNumber, rp.entityActual.name)
+			}
+			rp.entityActual = nil // clear for next instance/value
+			rp.startRecord()
 		case parserComplexEntityInstance:
-			sd.entityValueActual = sst.MustIBNode(sd.graph.CreateIRINode("", ssmeta.SingleEntityValue))
-			sst.MustNoError(sd.instanceActual.AddStatement(ssmeta.ComplexInstanceValue, sd.entityValueActual))
-			sst.MustNoError(sd.entityValueActual.AddStatement(ssmeta.SingleEntityValueType, sd.entityActual))
-			sd.attributeValues = nil
+			rp.member = rp.defineMember(rp.current, rp.entityActual)
+			rp.startRecord()
 		case parserNoInstanceMode:
 		}
-		sd.keywordType = parserKeywordNoType
+		rp.keywordType = parserKeywordNoType
 	}
 
 SIMPLE_RECORD1:
@@ -481,40 +474,13 @@ SIMPLE_RECORD_LIST1:
 KEYWORD:
 	USER_DEFINED_KEYWORD
 	{
-		// $$ = $1 //TODO 50
+		// The lexer keeps the "!", so the name cannot collide with a same-named STANDARD_KEYWORD.
+		yylexer(yylex).rp.keywordRead()
 	}
 |	STANDARD_KEYWORD
 	{
 		// $$ = $1 //TODO 51
-		// __yyfmt__.Printf(" keyword = %s", $$)
-		sd := yylexer(yylex).sd
-		if sd.instanceMode > parserNoInstanceMode {
-			switch sd.keywordType {
-			case parserEntity:
-				// __yyfmt__.Printf(" //entity\n")
-				entity := sd.entityMap[sd.stringValue];
-				if entity == nil {
-					entity = sst.MustIBNode(sd.graph.CreateIRINode("", ssmeta.Entity))
-					sd.entityMap[sd.stringValue] = entity
-					sst.MustNoError(entity.AddStatement(rdfs.Label, sst.String(sd.stringValue)))
-				}
-				sd.entityActual = entity
-			case parserDefinedType:
-				// __yyfmt__.Printf(" //definedType\n")
-				definedType := sd.definedTypeMap[sd.stringValue];
-				if definedType == nil {
-					definedType = sst.MustIBNode(sd.graph.CreateIRINode("", ssmeta.DefinedType))
-					sd.definedTypeMap[sd.stringValue] = definedType
-					sst.MustNoError(definedType.AddStatement(rdfs.Label, sst.String(sd.stringValue)))
-				}
-				sd.definedTypeActual = definedType
-				sd.attributeValues = append(sd.attributeValues, definedType)
-			case parserKeywordNoType:
-				// __yyfmt__.Printf(" //no-type\n")
-			}
-		} else {
-			// __yyfmt__.Printf(" //not instance mode\n")
-		}
+		yylexer(yylex).rp.keywordRead()
 	}
 
 LHS_OCCURRENCE_NAME:
@@ -537,17 +503,9 @@ LIST:
 	LIST_START LIST1 ')'
 	{
 		// $$ = []LIST{$1, $2, ")"} //TODO 55
-		sd := yylexer(yylex).sd
-		if sd.instanceMode > parserNoInstanceMode {
-			attributeValues := sd.popAttributeValues()
-			var val sst.Object
-			if len(attributeValues) > 0 {
-				val = sst.MustObjCol(sd.graph.CreateCollection(attributeValues...))
-			} else {
-				val = sst.MustIBNode(sd.graph.Stage().ReferencedGraphIRINode(ssmeta.EmptyAgggregateValue))
-			}
-			// __yyfmt__.Printf(" LIST_END =%v\n", val)
-			sd.attributeValues = append(sd.attributeValues, val)
+		rp := yylexer(yylex).rp
+		if rp.instanceMode > parserNoInstanceMode {
+			rp.add(rp.popList())
 		}
 	}
 
@@ -555,10 +513,9 @@ LIST_START:
 	'('
 	{
 		// $$ = []LIST_START{"("} //TODO 55
-		sd := yylexer(yylex).sd
-		if sd.instanceMode > parserNoInstanceMode {
-			sd.pushAttributeValues()
-			// __yyfmt__.Printf(" LIST_START ")
+		rp := yylexer(yylex).rp
+		if rp.instanceMode > parserNoInstanceMode {
+			rp.pushList()
 		}
 	}
 
@@ -571,6 +528,10 @@ LIST1:
 	{
 		// $$ = []LIST1{$1, $2} //TODO 57
 	}
+|	PARAMETER LIST11 ','
+	{
+		// tolerate a trailing comma before the closing ')'
+	}
 
 LIST11:
 	/* EMPTY */
@@ -581,16 +542,18 @@ LIST11:
 	{
 		// $$ = append($1.([]LIST11), ",", $3) //TODO 59
 	}
+|	LIST11 UNTYPED_PARAMETER
+	{
+		// tolerate a missing comma between two untyped parameters
+	}
 
 OMITTED_PARAMETER:
 	'*'
 	{
 		// $$ = "*" //TODO 60
-		sd := yylexer(yylex).sd
-		if sd.instanceMode > parserNoInstanceMode {
-			stage := sd.graph.Stage()
-			ib, _ := stage.IBNodeByVocabulary(ssmeta.DerivedValue)
-			sd.attributeValues = append(sd.attributeValues, ib)
+		rp := yylexer(yylex).rp
+		if rp.instanceMode > parserNoInstanceMode {
+			rp.add(rp.derived)
 		}
 	}
 
@@ -613,6 +576,10 @@ PARAMETER_LIST:
 	{
 		// $$ = []PARAMETER_LIST{$1, $2} //TODO 64
 	}
+|	PARAMETER PARAMETER_LIST1 ','
+	{
+		// tolerate a trailing comma before the closing ')'
+	}
 
 PARAMETER_LIST1:
 	/* EMPTY */
@@ -622,6 +589,10 @@ PARAMETER_LIST1:
 |	PARAMETER_LIST1 ',' PARAMETER
 	{
 		// $$ = append($1.([]PARAMETER_LIST1), ",", $3) //TODO 66
+	}
+|	PARAMETER_LIST1 UNTYPED_PARAMETER
+	{
+		// tolerate a missing comma between two untyped parameters
 	}
 
 REFERENCE0:
@@ -662,9 +633,9 @@ RHS_OCCURRENCE_NAME1:
 	ENTITY_INSTANCE_NAME
 	{
 		// $$ = $1 //TODO 73
-		sd := yylexer(yylex).sd
-		if sd.instanceMode > parserNoInstanceMode  {
-			sd.attributeValues = append(sd.attributeValues, sd.instanceValue)
+		rp := yylexer(yylex).rp
+		if rp.instanceMode > parserNoInstanceMode  {
+			rp.addReference(rp.instanceValue)
 		}
 	}
 |	VALUE_INSTANCE_NAME
@@ -694,74 +665,60 @@ Start:
 
 TYPED_PARAMETER:
 	{
-		sd := yylexer(yylex).sd
-		if sd.instanceMode > parserNoInstanceMode {
-			sd.keywordType = parserDefinedType
-			sd.definedTypeNesting++
-			sd.pushAttributeValues()
+		rp := yylexer(yylex).rp
+		if rp.instanceMode > parserNoInstanceMode {
+			rp.keywordType = parserDefinedType
+			rp.definedTypeNesting++
+			rp.pushList()
 		}
 	}
 	KEYWORD '(' PARAMETER ')'
 	{
 		// $$ = []TYPED_PARAMETER{$2, "(", $4, ")"} //TODO 87
-		sd := yylexer(yylex).sd
-		if sd.instanceMode > parserNoInstanceMode {
-			sd.keywordType = parserKeywordNoType
-			sd.definedTypeNesting--
-			attributeValues := sd.popAttributeValues()
-			if sd.definedTypeNesting == 0 { // end of possible chain of defined types
-				var val sst.Object
-				if len(attributeValues) > 0 {
-					val = sst.MustObjCol(sd.graph.CreateCollection(attributeValues...))
-				} else {
-					val = sst.MustIBNode(sd.graph.Stage().ReferencedGraphIRINode(ssmeta.EmptyAgggregateValue))
-				}
-				sd.attributeValues = append(sd.attributeValues, val)
-				// __yyfmt__.Printf(" LIST_END =%v\n", val)
+		rp := yylexer(yylex).rp
+		if rp.instanceMode > parserNoInstanceMode {
+			rp.keywordType = parserKeywordNoType
+			rp.definedTypeNesting--
+			if rp.definedTypeNesting == 0 { // end of possible chain of defined types
+				rp.add(rp.popList())
 			} else {
-				for i := 0; i < len(attributeValues); i++ {
-					sd.attributeValues = append(sd.attributeValues, attributeValues[i])
-				}
-				// __yyfmt__.Printf(" LIST_END SOMEHOW INTERMEDIATE\n")
+				rp.mergeList()
 			}
 		}
-		sd.entityActual = nil
-		sd.definedTypeActual = nil
+		rp.entityActual = nil
 	}
 
 UNTYPED_PARAMETER:
 	'$'
 	{
 		// $$ = "$" //TODO 88
-		sd := yylexer(yylex).sd
-		if sd.instanceMode > parserNoInstanceMode {
-			stage := sd.graph.Stage()
-			ib := sst.MustIBNode(stage.ReferencedGraphIRINode(ssmeta.IndeterminateValue))
-			sd.attributeValues = append(sd.attributeValues, ib)
+		rp := yylexer(yylex).rp
+		if rp.instanceMode > parserNoInstanceMode {
+			rp.add(rp.indeterminate)
 		}
 	}
 |	INTEGER
 	{
 		// $$ = $1 //TODO 89
-		sd := yylexer(yylex).sd
-		if sd.instanceMode > parserNoInstanceMode {
-			sd.attributeValues = append(sd.attributeValues, sst.Integer(sd.integerValue))
+		rp := yylexer(yylex).rp
+		if rp.instanceMode > parserNoInstanceMode {
+			rp.add(integerValueOf(rp.integerValue))
 		}
 	}
 |	REAL
 	{
 		// $$ = $1 //TODO 90
-		sd := yylexer(yylex).sd
-		if sd.instanceMode > parserNoInstanceMode {
-			sd.attributeValues = append(sd.attributeValues, sst.Double(sd.realValue))
+		rp := yylexer(yylex).rp
+		if rp.instanceMode > parserNoInstanceMode {
+			rp.add(sst.Double(rp.realValue))
 		}
 	}
 |	STRING
 	{
 		// $$ = $1 //TODO 91
-		sd := yylexer(yylex).sd
-		if sd.instanceMode > parserNoInstanceMode {
-			sd.attributeValues = append(sd.attributeValues, sst.String(sd.stringValue))
+		rp := yylexer(yylex).rp
+		if rp.instanceMode > parserNoInstanceMode {
+			rp.add(sst.String(rp.stringValue))
 		}
 	}
 |	RHS_OCCURRENCE_NAME
@@ -771,23 +728,17 @@ UNTYPED_PARAMETER:
 |	ENUMERATION
 	{
 		// $$ = $1 //TODO 93
-		sd := yylexer(yylex).sd
-		if sd.instanceMode > parserNoInstanceMode {
-			enumerationValue := sd.enumerationValueMap[sd.stringValue];
-			if enumerationValue == nil {
-				enumerationValue = sst.MustIBNode(sd.graph.CreateIRINode("", ssmeta.EnumerationValue))
-				sd.enumerationValueMap[sd.stringValue] = enumerationValue
-				sst.MustNoError(enumerationValue.AddStatement(rdfs.Label, sst.String(sd.stringValue)))
-			}
-			sd.attributeValues = append(sd.attributeValues, enumerationValue)
+		rp := yylexer(yylex).rp
+		if rp.instanceMode > parserNoInstanceMode {
+			rp.add(rp.enumValue)
 		}
 	}
 |	BINARY
 	{
 		// $$ = $1 //TODO 94
-		sd := yylexer(yylex).sd
-		if sd.instanceMode > parserNoInstanceMode {
-			sd.attributeValues = append(sd.attributeValues, sst.String("BINARY"))
+		rp := yylexer(yylex).rp
+		if rp.instanceMode > parserNoInstanceMode {
+			rp.add(sst.String("BINARY"))
 		}
 	}
 |	LIST

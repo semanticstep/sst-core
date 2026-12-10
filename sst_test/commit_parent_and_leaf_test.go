@@ -22,6 +22,43 @@ import (
 	"github.com/stretchr/testify/assert"
 )
 
+func Test_LocalFullRepository_UnnamedCommitRefMovesForward(t *testing.T) {
+	dir := filepath.Join(t.TempDir(), t.Name())
+	ngIRI := sst.IRI(uuid.NewSHA1(uuid.NameSpaceURL, []byte(t.Name())).URN())
+
+	repo, err := sst.CreateLocalRepository(dir, "default@semanticstep.net", "default", true)
+	assert.NoError(t, err)
+	defer repo.Close()
+
+	stage := repo.OpenStage(sst.DefaultTriplexMode)
+	ng := stage.CreateNamedGraph(ngIRI)
+	ng.CreateIRINode("first").AddStatement(rdf.Type, rep.Angle)
+
+	first, _, err := stage.Commit(context.TODO(), "First unnamed Commit", "")
+	assert.NoError(t, err)
+
+	dataset, err := repo.Dataset(context.TODO(), ngIRI)
+	assert.NoError(t, err)
+	leaves, err := dataset.UnnamedCommitRefs(context.TODO())
+	assert.NoError(t, err, "the original IRI entry of a version 5 Dataset must be ignored")
+	assert.Equal(t, []sst.Hash{first}, leaves)
+
+	ng.CreateIRINode("second").AddStatement(rdf.Bag, rep.Angle)
+	second, _, err := stage.Commit(context.TODO(), "Second unnamed Commit", "")
+	assert.NoError(t, err)
+
+	leaves, err = dataset.UnnamedCommitRefs(context.TODO())
+	assert.NoError(t, err)
+	assert.Equal(t, []sst.Hash{second}, leaves, "the unnamed ref must move from the parent to the new tip")
+	legacyLeaves, err := dataset.LeafCommits(context.TODO())
+	assert.NoError(t, err)
+	assert.Equal(t, leaves, legacyLeaves, "the deprecated method must remain a compatible alias")
+
+	details, err := dataset.CommitDetailsByHash(context.TODO(), second)
+	assert.NoError(t, err)
+	assert.Equal(t, []sst.Hash{first}, details.ParentCommits[ngIRI])
+}
+
 func Test_LocalFullRepository_CommitWithParent_BranchUpdate(t *testing.T) {
 	dir := filepath.Join(t.TempDir(), t.Name())
 	ngIRI := sst.IRI(uuid.MustParse("c1efcf54-3e8e-4cc7-a7d1-82a9f613a363").URN())
@@ -97,7 +134,7 @@ func Test_LocalFullRepository_CommitWithParent_BranchUpdate(t *testing.T) {
 	})
 }
 
-func Test_LocalFullRepository_CommitFromCheckoutCommit_NoParent(t *testing.T) {
+func Test_LocalFullRepository_CommitFromCheckoutCommit_Parent(t *testing.T) {
 	dir := filepath.Join(t.TempDir(), t.Name())
 	ngIRI := sst.IRI(uuid.MustParse("c1efcf54-3e8e-4cc7-a7d1-82a9f613a364").URN())
 
@@ -152,11 +189,10 @@ func Test_LocalFullRepository_CommitFromCheckoutCommit_NoParent(t *testing.T) {
 		cd, err := ds.CommitDetailsByHash(context.TODO(), commitHash2)
 		assert.NoError(t, err)
 
-		// The parent status depends on implementation:
-		// - If checkedOutCommits is used, parent should be set
-		// - Otherwise, parent might be empty
-		// The important thing is the commit was created successfully
-		_ = cd
+		// The first commit on a new branch records the checked-out commit as
+		// its parent, so the branch history stays connected (#1511).
+		assert.Equal(t, 1, len(cd.ParentCommits[ngIRI]))
+		assert.Equal(t, commitHash1, cd.ParentCommits[ngIRI][0])
 
 		// Verify new branch points to the new commit
 		branches, err := ds.Branches(context.TODO())
@@ -444,10 +480,11 @@ func Test_LocalFullRepository_ReopenRepo_CreateSameNG_Commit(t *testing.T) {
 		mainNode2 := ng2.CreateIRINode("mainNode")
 		mainNode2.AddStatement(rdf.Bag, rep.Angle)
 
-		// Second commit
+		// A newly created Stage has no checkout context for the existing Branch
+		// and must not silently replace its head with an unrelated Commit.
 		commitHash2, _, err = st2.Commit(context.TODO(), "Second commit", sst.DefaultBranch)
-		assert.NoError(t, err)
-		assert.NotEqual(t, sst.HashNil(), commitHash2)
+		assert.ErrorIs(t, err, sst.ErrBranchHasMoved)
+		assert.Equal(t, sst.HashNil(), commitHash2)
 
 		// Verify the commit chain
 		ds, err := repo2.Dataset(context.TODO(), ngIRI)
@@ -458,28 +495,14 @@ func Test_LocalFullRepository_ReopenRepo_CreateSameNG_Commit(t *testing.T) {
 		assert.NoError(t, err)
 		assert.Equal(t, 0, len(cd1.ParentCommits[ngIRI]))
 
-		// Check what happens with second commit
-		cd2, err := ds.CommitDetailsByHash(context.TODO(), commitHash2)
-		assert.NoError(t, err)
-
-		// EXPECTED BEHAVIOR:
-		// When creating a new NamedGraph with the same ID and committing to a branch:
-		// The new commit has NO parent because checkedOutCommits is empty
-		// (new NG instance doesn't inherit parent from branch)
-		t.Logf("Second commit parent count: %d", len(cd2.ParentCommits[ngIRI]))
-		assert.Equal(t, 0, len(cd2.ParentCommits[ngIRI]), "New NamedGraph instance has no parent")
-
-		// Branch should point to second commit
+		// The Branch and unnamed refs remain unchanged after the rejected Commit.
 		branches, err := ds.Branches(context.TODO())
 		assert.NoError(t, err)
-		assert.Equal(t, commitHash2, branches[sst.DefaultBranch])
+		assert.Equal(t, commitHash1, branches[sst.DefaultBranch])
 
-		// Because the new commit has no parent, the old commit becomes a leaf
-		leafCommits, err := ds.LeafCommits(context.TODO())
+		unnamedRefs, err := ds.UnnamedCommitRefs(context.TODO())
 		assert.Nil(t, err)
-		t.Logf("Leaf commits count: %d", len(leafCommits))
-		assert.Equal(t, 1, len(leafCommits), "Old commit becomes leaf when new commit has no parent")
-		assert.Equal(t, commitHash1, leafCommits[0])
+		assert.Empty(t, unnamedRefs)
 	})
 }
 
@@ -533,8 +556,8 @@ func Test_RemoteRepository_ReopenRepo_CreateSameNG_Commit(t *testing.T) {
 		mainNode.AddStatement(rdf.Bag, rep.Angle)
 
 		commitHash2, _, err = st.Commit(constructCtx, "Second commit", sst.DefaultBranch)
-		assert.NoError(t, err)
-		assert.NotEqual(t, sst.HashNil(), commitHash2)
+		assert.ErrorIs(t, err, sst.ErrBranchHasMoved)
+		assert.Equal(t, sst.HashNil(), commitHash2)
 
 		ds, err := repo.Dataset(constructCtx, ngIRI)
 		assert.NoError(t, err)
@@ -543,21 +566,13 @@ func Test_RemoteRepository_ReopenRepo_CreateSameNG_Commit(t *testing.T) {
 		assert.NoError(t, err)
 		assert.Equal(t, 0, len(cd1.ParentCommits[ngIRI]))
 
-		cd2, err := ds.CommitDetailsByHash(constructCtx, commitHash2)
-		assert.NoError(t, err)
-
-		t.Logf("Second commit parent count: %d", len(cd2.ParentCommits[ngIRI]))
-		assert.Equal(t, 0, len(cd2.ParentCommits[ngIRI]), "New NamedGraph instance has no parent")
-
 		branches, err := ds.Branches(constructCtx)
 		assert.NoError(t, err)
-		assert.Equal(t, commitHash2, branches[sst.DefaultBranch])
+		assert.Equal(t, commitHash1, branches[sst.DefaultBranch])
 
-		leafCommits, leafErr := ds.LeafCommits(constructCtx)
-		assert.Nil(t, leafErr)
-		t.Logf("Leaf commits count: %d", len(leafCommits))
-		assert.Equal(t, 1, len(leafCommits), "Old commit becomes leaf")
-		assert.Equal(t, commitHash1, leafCommits[0])
+		unnamedRefs, refsErr := ds.UnnamedCommitRefs(constructCtx)
+		assert.Nil(t, refsErr)
+		assert.Empty(t, unnamedRefs)
 	})
 }
 
@@ -697,8 +712,8 @@ func Test_RemoteRepository_ReopenRepo_CommitSameNGToSameBranch(t *testing.T) {
 		mainNode.AddStatement(rdf.Bag, rep.Angle)
 
 		commitHash2, _, err = st.Commit(constructCtx, "Second commit", sst.DefaultBranch)
-		assert.NoError(t, err)
-		assert.NotEqual(t, sst.HashNil(), commitHash2)
+		assert.ErrorIs(t, err, sst.ErrBranchHasMoved)
+		assert.Equal(t, sst.HashNil(), commitHash2)
 
 		ds, err := repo.Dataset(constructCtx, ngIRI)
 		assert.NoError(t, err)
@@ -707,21 +722,13 @@ func Test_RemoteRepository_ReopenRepo_CommitSameNGToSameBranch(t *testing.T) {
 		assert.NoError(t, err)
 		assert.Equal(t, 0, len(cd1.ParentCommits[ngIRI]))
 
-		cd2, err := ds.CommitDetailsByHash(constructCtx, commitHash2)
-		assert.NoError(t, err)
-
-		t.Logf("Second commit parent count: %d", len(cd2.ParentCommits[ngIRI]))
-		assert.Equal(t, 0, len(cd2.ParentCommits[ngIRI]), "New NamedGraph instance has no parent")
-
 		branches, err := ds.Branches(constructCtx)
 		assert.NoError(t, err)
-		assert.Equal(t, commitHash2, branches[sst.DefaultBranch])
+		assert.Equal(t, commitHash1, branches[sst.DefaultBranch])
 
-		leafCommits, leafErr := ds.LeafCommits(constructCtx)
-		assert.Nil(t, leafErr)
-		t.Logf("Leaf commits count: %d", len(leafCommits))
-		assert.Equal(t, 1, len(leafCommits), "Old commit becomes leaf when new commit has no parent")
-		assert.Equal(t, commitHash1, leafCommits[0])
+		unnamedRefs, refsErr := ds.UnnamedCommitRefs(constructCtx)
+		assert.Nil(t, refsErr)
+		assert.Empty(t, unnamedRefs)
 	})
 }
 
@@ -782,7 +789,10 @@ func Test_RemoteRepository_CheckoutCommit_CommitToDifferentBranch(t *testing.T) 
 
 		cd, err := ds.CommitDetailsByHash(constructCtx, commitHash2)
 		assert.NoError(t, err)
-		assert.Equal(t, 0, len(cd.ParentCommits[ngIRI]), "New commit has no parent when committing to new branch after checkout")
+		// The first commit on a new branch records the checked-out commit as
+		// its parent, so the branch history stays connected (#1511).
+		assert.Equal(t, 1, len(cd.ParentCommits[ngIRI]))
+		assert.Equal(t, commitHash1, cd.ParentCommits[ngIRI][0])
 
 		branches, err := ds.Branches(constructCtx)
 		assert.NoError(t, err)

@@ -367,7 +367,7 @@ func Test_AlignHistory_TriGMultipleNGs(t *testing.T) {
 }
 
 // Test_AlignHistory_TriGDeleteNamedGraph tests exporting multiple named graphs
-// as TriG, deleting one named graph in Stage2, committing, and verifying the deletion.
+// as TriG, removing its import before deletion in Stage2, committing, and verifying the deletion.
 func Test_AlignHistory_TriGDeleteNamedGraph(t *testing.T) {
 	testName := t.Name() + "Repo"
 	dir := filepath.Join("./testdata/" + testName)
@@ -436,7 +436,18 @@ func Test_AlignHistory_TriGDeleteNamedGraph(t *testing.T) {
 		// Inherit history from Stage1 so Stage2 can be committed
 		stage2.AlignHistory(stage1)
 
-		// Delete the imported named graph in Stage2
+		// TriG import must bind to the local target and keep Delete's import protection.
+		ngBase2 := stage2.NamedGraph(ngBaseIRI)
+		require.NotNil(t, ngBase2)
+		imports := ngBase2.DirectImports()
+		require.Len(t, imports, 1)
+		require.Same(t, ngImport2, imports[0])
+		require.ErrorIs(t, ngImport2.Delete(), sst.ErrNamedGraphIsImported)
+		require.NotNil(t, ngImport2.GetIRINodeByFragment("importNode"), "Rejected deletion must preserve graph content")
+
+		// Remove the dependency before deleting its target, as required by Delete.
+		require.NoError(t, ngBase2.RemoveImport(ngImport2))
+		require.Empty(t, ngBase2.DirectImports())
 		err = ngImport2.Delete()
 		require.NoError(t, err)
 
@@ -462,6 +473,7 @@ func Test_AlignHistory_TriGDeleteNamedGraph(t *testing.T) {
 
 		baseNode3 := ngBase3.GetIRINodeByFragment("baseNode")
 		assert.NotNil(t, baseNode3, "Original baseNode should exist after commit")
+		assert.Empty(t, ngBase3.DirectImports(), "Base dataset must no longer import the deleted graph")
 
 		// Verify the imported dataset has been deleted
 		dsImport, err := repo.Dataset(context.TODO(), ngImportIRI)

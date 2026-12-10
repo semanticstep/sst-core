@@ -1,0 +1,29 @@
+@prefix : <https://example.org/issue1663#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rep: <http://ontology.semanticstep.net/rep#> .
+
+<https://example.org/issue1663> a owl:Ontology .
+
+# These first two lists are read before the xsd: prefix is declared.
+:fullIRI a rep:Direction ;
+  rep:directionRatios (
+    "0.0"^^<http://www.w3.org/2001/XMLSchema#double>
+    "0.0"^^<http://www.w3.org/2001/XMLSchema#double>
+    "1.0"^^<http://www.w3.org/2001/XMLSchema#double>
+  ) .
+
+@prefix xs: <http://www.w3.org/2001/XMLSchema#> .
+
+:customPrefix a rep:Direction ;
+  rep:directionRatios ( "0.0"^^xs:double "0.0"^^xs:double "1.0"^^xs:double ) .
+
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+:xsdPrefix a rep:Direction ;
+  rep:directionRatios ( "0.0"^^xsd:double "0.0"^^xsd:double "1.0"^^xsd:double ) .
+
+:bareDecimal a rep:Direction ;
+  rep:directionRatios ( 0.0 0.0 1.0 ) .
+
+:bareDouble a rep:Direction ;
+  rep:directionRatios ( 0.0E0 0.0E0 1.0E0 ) .

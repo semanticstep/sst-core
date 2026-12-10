@@ -49,7 +49,7 @@ var AbstractObject = abstractObjectI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{Thing},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: true, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -81,7 +81,7 @@ var Activity = activityI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{Individual},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{Individual.Element: {}},
 }}
@@ -115,7 +115,7 @@ var ActualIndividual = actualIndividualI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{SpecificIndividual},
 
 	AClass: true, AnOptionClass: true, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -147,7 +147,7 @@ var AnimateIndividual = animateIndividualI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{Individual},
 
 	AClass: true, AnOptionClass: true, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -179,7 +179,7 @@ var ArrangedIndividual = arrangedIndividualI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{Individual},
 
 	AClass: true, AnOptionClass: true, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -214,7 +214,7 @@ var BiologicalMatter = biologicalMatterI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{SolidBody},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{Individual.Element: {}, Matter.Element: {}, PhysicalObject.Element: {}, SolidBody.Element: {}},
 }}
@@ -248,7 +248,7 @@ var Boolean = booleanI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{Number},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -283,7 +283,7 @@ var ChemicalCompound = chemicalCompoundI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{ChemicalSubstance},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{ChemicalSubstance.Element: {}, Individual.Element: {}, Matter.Element: {}, PhysicalObject.Element: {}},
 }}
@@ -319,7 +319,7 @@ var ChemicalElement = chemicalElementI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{ChemicalSubstance},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{ChemicalSubstance.Element: {}, Individual.Element: {}, Matter.Element: {}, PhysicalObject.Element: {}},
 }}
@@ -354,7 +354,7 @@ var ChemicalMixture = chemicalMixtureI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{Matter},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{Individual.Element: {}, Matter.Element: {}, PhysicalObject.Element: {}},
 }}
@@ -391,7 +391,7 @@ var ChemicalSolution = chemicalSolutionI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{HomogeneousChemicalMixture},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{ChemicalMixture.Element: {}, HomogeneousChemicalMixture.Element: {}, Individual.Element: {}, Matter.Element: {}, PhysicalObject.Element: {}},
 }}
@@ -426,7 +426,7 @@ var ChemicalSubstance = chemicalSubstanceI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{Matter},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{Individual.Element: {}, Matter.Element: {}, PhysicalObject.Element: {}},
 }}
@@ -459,7 +459,7 @@ var Class = classI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{AbstractObject},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -492,7 +492,7 @@ var ClassOfAbstractObject = classOfAbstractObjectI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{Class},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: true, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -526,7 +526,7 @@ var ClassOfActivity = classOfActivityI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{ClassOfIndividual},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -560,7 +560,7 @@ var ClassOfClass = classOfClassI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{ClassOfAbstractObject},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -595,7 +595,7 @@ var ClassOfClassOfIndividual = classOfClassOfIndividualI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{ClassOfClass},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{},
 }}
@@ -632,7 +632,7 @@ var ClassOfClassOfPhysicalObject = classOfClassOfPhysicalObjectI{sst.ElementInfo
 	ASubtypeOf:        []sst.ElementInformer{ClassOfClassOfIndividual},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -666,7 +666,7 @@ var ClassOfEnumeratedIndividuals = classOfEnumeratedIndividualsI{sst.ElementInfo
 	ASubtypeOf:        []sst.ElementInformer{ClassOfIndividual},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{ClassOfIndividual.Element: {}},
 }}
@@ -701,7 +701,7 @@ var ClassOfEvent = classOfEventI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{ClassOfIndividual},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -734,7 +734,7 @@ var ClassOfIndividual = classOfIndividualI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{Class},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{},
 }}
@@ -769,7 +769,7 @@ var ClassOfPeriodInTime = classOfPeriodInTimeI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{ClassOfIndividual},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -803,7 +803,7 @@ var ClassOfPhysicalObject = classOfPhysicalObjectI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{ClassOfIndividual},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -838,7 +838,7 @@ var ClassOfPhysicalQuantity = classOfPhysicalQuantityI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{ClassOfQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -872,7 +872,7 @@ var ClassOfPointInSpace = classOfPointInSpaceI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{ClassOfIndividual},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -907,7 +907,7 @@ var ClassOfPointInTime = classOfPointInTimeI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{ClassOfEvent},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -941,7 +941,7 @@ var ClassOfQuantity = classOfQuantityI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{ClassOfIndividual},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -975,7 +975,7 @@ var ClassOfRegionInSpace = classOfRegionInSpaceI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{ClassOfIndividual},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -1011,7 +1011,7 @@ var ClassOfStatus = classOfStatusI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{ClassOfClassOfIndividual},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -1046,7 +1046,7 @@ var CompositeMaterial = compositeMaterialI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{SolidBody},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{Individual.Element: {}, Matter.Element: {}, PhysicalObject.Element: {}, SolidBody.Element: {}},
 }}
@@ -1080,7 +1080,7 @@ var ComputerFile = computerFileI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{InformationObject},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{Individual.Element: {}, InformationObject.Element: {}},
 }}
@@ -1115,7 +1115,7 @@ var ComputerFileContent = computerFileContentI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{ComputerFile},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{ComputerFile.Element: {}, Individual.Element: {}, InformationObject.Element: {}},
 }}
@@ -1151,7 +1151,7 @@ var ComputerFileFormat = computerFileFormatI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{ComputerFile, PhysicalRepresentationType},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{ComputerFile.Element: {}, Individual.Element: {}, InformationObject.Element: {}},
 }}
@@ -1188,7 +1188,7 @@ var CoordinationComplex = coordinationComplexI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{ChemicalCompound},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{ChemicalCompound.Element: {}, ChemicalSubstance.Element: {}, Individual.Element: {}, Matter.Element: {}, PhysicalObject.Element: {}},
 }}
@@ -1222,7 +1222,7 @@ var CrystallineStructure = crystallineStructureI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{ArrangedIndividual},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{Individual.Element: {}},
 }}
@@ -1257,7 +1257,7 @@ var DefinitionSpace = definitionSpaceI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{RepresentationSpace},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -1291,7 +1291,7 @@ var DescriptionSpace = descriptionSpaceI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{RepresentationSpace},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -1325,7 +1325,7 @@ var DocumentType = documentTypeI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{InformationContent},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{Individual.Element: {}, InformationObject.Element: {}},
 }}
@@ -1358,7 +1358,7 @@ var Event = eventI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{Individual},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{Individual.Element: {}},
 }}
@@ -1393,7 +1393,7 @@ var Feature = featureI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{ArrangedIndividual, PhysicalObject},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{Individual.Element: {}, PhysicalObject.Element: {}},
 }}
@@ -1429,7 +1429,7 @@ var FlexRigidKinematicBody = flexRigidKinematicBodyI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{SolidBody},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{Individual.Element: {}, Matter.Element: {}, PhysicalObject.Element: {}, SolidBody.Element: {}},
 }}
@@ -1465,7 +1465,7 @@ var FlexibleBody = flexibleBodyI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{SolidBody},
 
 	AClass: true, AnOptionClass: true, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -1498,7 +1498,7 @@ var FunctionalPhysicalObject = functionalPhysicalObjectI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{PhysicalObject},
 
 	AClass: true, AnOptionClass: true, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -1536,7 +1536,7 @@ var GasInSolidSolution = gasInSolidSolutionI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{SolidSolution},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{ChemicalMixture.Element: {}, ChemicalSolution.Element: {}, HomogeneousChemicalMixture.Element: {}, Individual.Element: {}, Matter.Element: {}, PhysicalObject.Element: {}, SolidSolution.Element: {}},
 }}
@@ -1572,7 +1572,7 @@ var GasPhase = gasPhaseI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{MatterPhase},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{Individual.Element: {}, Matter.Element: {}, MatterPhase.Element: {}, PhysicalObject.Element: {}},
 }}
@@ -1608,7 +1608,7 @@ var HeterogeneousChemicalMixture = heterogeneousChemicalMixtureI{sst.ElementInfo
 	ASubtypeOf:        []sst.ElementInformer{ChemicalMixture},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{ChemicalMixture.Element: {}, Individual.Element: {}, Matter.Element: {}, PhysicalObject.Element: {}},
 }}
@@ -1644,7 +1644,7 @@ var HomogeneousChemicalMixture = homogeneousChemicalMixtureI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{ChemicalMixture},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{ChemicalMixture.Element: {}, Individual.Element: {}, Matter.Element: {}, PhysicalObject.Element: {}},
 }}
@@ -1679,7 +1679,7 @@ var IdentificationSpace = identificationSpaceI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{RepresentationSpace},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -1711,7 +1711,7 @@ var InanimateIndividual = inanimateIndividualI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{Individual},
 
 	AClass: true, AnOptionClass: true, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -1742,7 +1742,7 @@ var Individual = individualI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{Thing},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{},
 }}
@@ -1772,7 +1772,7 @@ var IndividualUsedInConnection = individualUsedInConnectionI{sst.ElementInfo{
 	ARange:            Individual,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, 
+	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -1805,7 +1805,7 @@ var InformationContent = informationContentI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{InformationObject},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -1837,7 +1837,7 @@ var InformationObject = informationObjectI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{Individual},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{Individual.Element: {}},
 }}
@@ -1871,7 +1871,7 @@ var Integer = integerI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{Number},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -1907,7 +1907,7 @@ var IntermetallicCompound = intermetallicCompoundI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{ChemicalCompound},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{ChemicalCompound.Element: {}, ChemicalSubstance.Element: {}, Individual.Element: {}, Matter.Element: {}, PhysicalObject.Element: {}},
 }}
@@ -1944,7 +1944,7 @@ var IonicCompound = ionicCompoundI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{ChemicalCompound},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{ChemicalCompound.Element: {}, ChemicalSubstance.Element: {}, Individual.Element: {}, Matter.Element: {}, PhysicalObject.Element: {}},
 }}
@@ -1979,7 +1979,7 @@ var Isomorphism = isomorphismI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{MathematicalFunction},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -2014,7 +2014,7 @@ var KinematicBody = kinematicBodyI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{SolidBody},
 
 	AClass: true, AnOptionClass: true, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -2048,7 +2048,7 @@ var Language = languageI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{InformationContent},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{Individual.Element: {}, InformationObject.Element: {}},
 }}
@@ -2085,7 +2085,7 @@ var LinearScale = linearScaleI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{Scale},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -2123,7 +2123,7 @@ var LiquidInSolidSolution = liquidInSolidSolutionI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{SolidSolution},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{ChemicalMixture.Element: {}, ChemicalSolution.Element: {}, HomogeneousChemicalMixture.Element: {}, Individual.Element: {}, Matter.Element: {}, PhysicalObject.Element: {}, SolidSolution.Element: {}},
 }}
@@ -2159,7 +2159,7 @@ var LiquidPhase = liquidPhaseI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{MatterPhase},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{Individual.Element: {}, Matter.Element: {}, MatterPhase.Element: {}, PhysicalObject.Element: {}},
 }}
@@ -2197,7 +2197,7 @@ var LiquidSolution = liquidSolutionI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{ChemicalSolution},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{ChemicalMixture.Element: {}, ChemicalSolution.Element: {}, HomogeneousChemicalMixture.Element: {}, Individual.Element: {}, Matter.Element: {}, PhysicalObject.Element: {}},
 }}
@@ -2232,7 +2232,7 @@ var List = listI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{MathematicalFunction},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -2268,7 +2268,7 @@ var ListOfPhysicalQuantity = listOfPhysicalQuantityI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{ListOfQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -2303,7 +2303,7 @@ var ListOfQuantity = listOfQuantityI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{List},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -2339,7 +2339,7 @@ var LogarithmicScale = logarithmicScaleI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{Scale},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -2372,7 +2372,7 @@ var Logical = logicalI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{Number},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -2404,7 +2404,7 @@ var Mapping = mappingI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{AbstractObject},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -2437,7 +2437,7 @@ var MaterializedPhysicalObject = materializedPhysicalObjectI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{PhysicalObject},
 
 	AClass: true, AnOptionClass: true, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -2470,7 +2470,7 @@ var MathematicalFunction = mathematicalFunctionI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{Mapping},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -2503,7 +2503,7 @@ var Matter = matterI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{PhysicalObject},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{Individual.Element: {}, PhysicalObject.Element: {}},
 }}
@@ -2538,7 +2538,7 @@ var MatterPhase = matterPhaseI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{Matter},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{Individual.Element: {}, Matter.Element: {}, PhysicalObject.Element: {}},
 }}
@@ -2574,7 +2574,7 @@ var MaxQuantity = maxQuantityI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{Quantity},
 
 	AClass: true, AnOptionClass: true, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -2609,7 +2609,7 @@ var MinMaxQuantity = minMaxQuantityI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{Quantity},
 
 	AClass: true, AnOptionClass: true, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -2644,7 +2644,7 @@ var MinNomMaxQuantity = minNomMaxQuantityI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{Quantity},
 
 	AClass: true, AnOptionClass: true, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -2679,7 +2679,7 @@ var MinQuantity = minQuantityI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{Quantity},
 
 	AClass: true, AnOptionClass: true, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -2715,7 +2715,7 @@ var MolecularCompound = molecularCompoundI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{ChemicalCompound},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{ChemicalCompound.Element: {}, ChemicalSubstance.Element: {}, Individual.Element: {}, Matter.Element: {}, PhysicalObject.Element: {}},
 }}
@@ -2751,7 +2751,7 @@ var NominalQuantity = nominalQuantityI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{Quantity},
 
 	AClass: true, AnOptionClass: true, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -2784,7 +2784,7 @@ var NonActualIndividual = non_ActualIndividualI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{SpecificIndividual},
 
 	AClass: true, AnOptionClass: true, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -2816,7 +2816,7 @@ var NonArrangedIndividual = non_ArrangedIndividualI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{Individual},
 
 	AClass: true, AnOptionClass: true, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -2848,7 +2848,7 @@ var NonWholeLifeIndividual = non_WholeLifeIndividualI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{Individual},
 
 	AClass: true, AnOptionClass: true, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -2880,7 +2880,7 @@ var Number = numberI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{AbstractObject},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -2913,7 +2913,7 @@ var NumberRange = numberRangeI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{NumberSpace},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -2945,7 +2945,7 @@ var NumberSpace = numberSpaceI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{AbstractObject},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -2977,7 +2977,7 @@ var OrderedPair = orderedPairI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{AbstractObject},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -3011,7 +3011,7 @@ var OrderedPairOfPhysicalQuantity = orderedPairOfPhysicalQuantityI{sst.ElementIn
 	ASubtypeOf:        []sst.ElementInformer{OrderedPairOfQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -3044,7 +3044,7 @@ var OrderedPairOfQuantity = orderedPairOfQuantityI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{OrderedPair},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -3079,7 +3079,7 @@ var OrderedPairOfTimeDuration = orderedPairOfTimeDurationI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{OrderedPairOfPhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -3115,7 +3115,7 @@ var OrganicCompound = organicCompoundI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{ChemicalCompound},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{ChemicalCompound.Element: {}, ChemicalSubstance.Element: {}, Individual.Element: {}, Matter.Element: {}, PhysicalObject.Element: {}},
 }}
@@ -3150,7 +3150,7 @@ var Organism = organismI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{ArrangedIndividual, PhysicalObject},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{Individual.Element: {}, PhysicalObject.Element: {}},
 }}
@@ -3185,7 +3185,7 @@ var Organization = organizationI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{ArrangedIndividual, PhysicalObject},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{Individual.Element: {}, PhysicalObject.Element: {}},
 }}
@@ -3220,7 +3220,7 @@ var ParticulateMaterial = particulateMaterialI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{Matter},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{Individual.Element: {}, Matter.Element: {}, PhysicalObject.Element: {}},
 }}
@@ -3256,7 +3256,7 @@ var PeriodInTime = periodInTimeI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{PointOrPeriodInTime},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{Individual.Element: {}, PhysicalObject.Element: {}, PointOrPeriodInTime.Element: {}, PointOrRegionInSpaceAndTime.Element: {}},
 }}
@@ -3292,7 +3292,7 @@ var Person = personI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{Organism},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{Individual.Element: {}, Organism.Element: {}, PhysicalObject.Element: {}},
 }}
@@ -3325,7 +3325,7 @@ var PhysicalObject = physicalObjectI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{Individual},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{Individual.Element: {}},
 }}
@@ -3359,7 +3359,7 @@ var PhysicalProperty = physicalPropertyI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{Mapping},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -3385,7 +3385,7 @@ func (physicalQuantityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci
 func (physicalQuantityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Quantity()               {}
 func (physicalQuantityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                  {}
 func (physicalQuantityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect() {}
-func (physicalQuantityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()             {}
+func (physicalQuantityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()         {}
 func (physicalQuantityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects() {}
 func (physicalQuantityI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()         {}
 func (physicalQuantityI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                     {}
@@ -3397,7 +3397,7 @@ var PhysicalQuantity = physicalQuantityI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{Quantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{ClassOfIndividual.Element: {}},
 }}
@@ -3437,7 +3437,7 @@ var PhysicalQuantityKind = physicalQuantityKindI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{PhysicalQuantitySpace, QuantityKind},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -3474,7 +3474,7 @@ var PhysicalQuantitySpace = physicalQuantitySpaceI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{ClassOfPhysicalQuantity, QuantitySpace},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -3507,7 +3507,7 @@ var PhysicalRepresentationType = physicalRepresentationTypeI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{InformationObject},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -3542,7 +3542,7 @@ var PlasmaPhase = plasmaPhaseI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{MatterPhase},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{Individual.Element: {}, Matter.Element: {}, MatterPhase.Element: {}, PhysicalObject.Element: {}},
 }}
@@ -3578,7 +3578,7 @@ var PointInSpace = pointInSpaceI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{PointOrRegionInSpace},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{Individual.Element: {}, PhysicalObject.Element: {}, PointOrRegionInSpaceAndTime.Element: {}},
 }}
@@ -3615,7 +3615,7 @@ var PointInTime = pointInTimeI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{Event, PointOrPeriodInTime},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{Event.Element: {}, Individual.Element: {}, PhysicalObject.Element: {}, PointOrPeriodInTime.Element: {}, PointOrRegionInSpaceAndTime.Element: {}},
 }}
@@ -3650,7 +3650,7 @@ var PointOrPeriodInTime = pointOrPeriodInTimeI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{PointOrRegionInSpaceAndTime},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{Individual.Element: {}, PhysicalObject.Element: {}, PointOrRegionInSpaceAndTime.Element: {}},
 }}
@@ -3685,7 +3685,7 @@ var PointOrRegionInSpace = pointOrRegionInSpaceI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{PointOrRegionInSpaceAndTime},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: true, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -3718,7 +3718,7 @@ var PointOrRegionInSpaceAndTime = pointOrRegionInSpaceAndTimeI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{PhysicalObject},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{Individual.Element: {}, PhysicalObject.Element: {}},
 }}
@@ -3749,7 +3749,7 @@ var PropertyDefinition = propertyDefinitionI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{rdf.Property},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{},
 }}
@@ -3784,7 +3784,7 @@ var Quantity = quantityI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{ClassOfIndividual},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -3820,7 +3820,7 @@ var QuantityKind = quantityKindI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{QuantitySpace},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -3855,7 +3855,7 @@ var QuantitySpace = quantitySpaceI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{ClassOfQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -3890,7 +3890,7 @@ var RangePhysicalQuantity = rangePhysicalQuantityI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{RangeQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -3924,7 +3924,7 @@ var RangeQuantity = rangeQuantityI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{ClassOfIndividual},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -3960,7 +3960,7 @@ var RangeTimeDuration = rangeTimeDurationI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{RangePhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -3993,7 +3993,7 @@ var Real = realI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{Number},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -4028,7 +4028,7 @@ var RegionInSpace = regionInSpaceI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{PointOrRegionInSpace},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{Individual.Element: {}, PhysicalObject.Element: {}, PointOrRegionInSpaceAndTime.Element: {}},
 }}
@@ -4063,7 +4063,7 @@ var RepresentationFormat = representationFormatI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{InformationContent},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -4096,7 +4096,7 @@ var RepresentationSpace = representationSpaceI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{Mapping},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -4131,7 +4131,7 @@ var RigidBody = rigidBodyI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{SolidBody},
 
 	AClass: true, AnOptionClass: true, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -4166,7 +4166,7 @@ var Scale = scaleI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{Isomorphism},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -4200,7 +4200,7 @@ var SolidBody = solidBodyI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{Matter},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{Individual.Element: {}, Matter.Element: {}, PhysicalObject.Element: {}},
 }}
@@ -4239,7 +4239,7 @@ var SolidInSolidSolution = solidInSolidSolutionI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{SolidSolution},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{ChemicalMixture.Element: {}, ChemicalSolution.Element: {}, HomogeneousChemicalMixture.Element: {}, Individual.Element: {}, Matter.Element: {}, PhysicalObject.Element: {}, SolidSolution.Element: {}},
 }}
@@ -4275,7 +4275,7 @@ var SolidPhase = solidPhaseI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{MatterPhase},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{Individual.Element: {}, Matter.Element: {}, MatterPhase.Element: {}, PhysicalObject.Element: {}},
 }}
@@ -4313,7 +4313,7 @@ var SolidSolution = solidSolutionI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{ChemicalSolution},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{ChemicalMixture.Element: {}, ChemicalSolution.Element: {}, HomogeneousChemicalMixture.Element: {}, Individual.Element: {}, Matter.Element: {}, PhysicalObject.Element: {}},
 }}
@@ -4346,7 +4346,7 @@ var SpecificIndividual = specificIndividualI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{Individual},
 
 	AClass: true, AnOptionClass: true, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -4380,7 +4380,7 @@ var Status = statusI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{ClassOfIndividual},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -4413,7 +4413,7 @@ var Stream = streamI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{PhysicalObject},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{Individual.Element: {}, PhysicalObject.Element: {}},
 }}
@@ -4448,7 +4448,7 @@ var SubAtomicParticle = subAtomicParticleI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{Matter},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{Individual.Element: {}, Matter.Element: {}, PhysicalObject.Element: {}},
 }}
@@ -4483,7 +4483,7 @@ var TextString = textStringI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{InformationContent},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -4518,7 +4518,7 @@ var TheoreticalExactQuantity = theoreticalExactQuantityI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{Quantity},
 
 	AClass: true, AnOptionClass: true, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -4548,7 +4548,7 @@ var Thing = thingI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{owl.Thing},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: true, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -4575,7 +4575,7 @@ func (timeDurationI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Q
 func (timeDurationI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                  {}
 func (timeDurationI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23TimeDuration()           {}
 func (timeDurationI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect() {}
-func (timeDurationI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()             {}
+func (timeDurationI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()         {}
 func (timeDurationI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects() {}
 func (timeDurationI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()         {}
 func (timeDurationI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                     {}
@@ -4587,7 +4587,7 @@ var TimeDuration = timeDurationI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -4619,7 +4619,7 @@ var TypicalIndividual = typicalIndividualI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{Individual},
 
 	AClass: true, AnOptionClass: true, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -4651,7 +4651,7 @@ var WholeLifeIndividual = wholeLifeIndividualI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{Individual},
 
 	AClass: true, AnOptionClass: true, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -4682,7 +4682,7 @@ var After = afterI{sst.ElementInfo{
 	AnInverseOf:       Before,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, 
+	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -4717,7 +4717,7 @@ var ArrangedPartOf = arrangedPartOfI{sst.ElementInfo{
 	AnInverseOf:       HasArrangedPart,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, 
+	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -4753,7 +4753,7 @@ var AssembledPartOf = assembledPartOfI{sst.ElementInfo{
 	AnInverseOf:       HasAssembledPart,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, 
+	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -4785,7 +4785,7 @@ var Before = beforeI{sst.ElementInfo{
 	ARange:            Individual,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, 
+	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -4822,7 +4822,7 @@ var Begins = beginsI{sst.ElementInfo{
 	AnInverseOf:       HasBeginning,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, 
+	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -4856,7 +4856,7 @@ var BooleanAsLiteral = booleanAsLiteralI{sst.ElementInfo{
 	ASubPropertyOf:    NumberAsLiteral,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -4887,7 +4887,7 @@ var Causes = causesI{sst.ElementInfo{
 	AnInverseOf:       HasCause,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, 
+	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -4920,7 +4920,7 @@ var CausesBeginningOf = causesBeginningOfI{sst.ElementInfo{
 	AnInverseOf:       HasCauseOfBeginning,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, 
+	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -4953,7 +4953,7 @@ var CausesEndOf = causesEndOfI{sst.ElementInfo{
 	AnInverseOf:       HasCauseOfEnd,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, 
+	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -4986,7 +4986,7 @@ var ClassAfterOccurrence = classAfterOccurrenceI{sst.ElementInfo{
 	AnInverseOf:       ClassBeforeOccurrence,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, 
+	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -5019,7 +5019,7 @@ var ClassAfterValue = classAfterValueI{sst.ElementInfo{
 	AnInverseOf:       ValueBeforeOccurrence,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, 
+	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -5051,7 +5051,7 @@ var ClassBeforeOccurrence = classBeforeOccurrenceI{sst.ElementInfo{
 	ARange:            ClassOfIndividual,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, 
+	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -5084,7 +5084,7 @@ var ClassBeforeValue = classBeforeValueI{sst.ElementInfo{
 	AnInverseOf:       ValueAfterOccurrence,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, 
+	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -5120,7 +5120,7 @@ var ClassBeginsOccurrence = classBeginsOccurrenceI{sst.ElementInfo{
 	AnInverseOf:       ClassHasBeginningOccurrence,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, 
+	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -5156,7 +5156,7 @@ var ClassBeginsValue = classBeginsValueI{sst.ElementInfo{
 	AnInverseOf:       ValueHasBeginningOccurrence,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, 
+	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -5189,7 +5189,7 @@ var ClassCausesBeginningOfOccurrence = classCausesBeginningOfOccurrenceI{sst.Ele
 	AnInverseOf:       ClassHasCauseOfBeginningOccurrence,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, 
+	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -5222,7 +5222,7 @@ var ClassCausesBeginningOfValue = classCausesBeginningOfValueI{sst.ElementInfo{
 	AnInverseOf:       ValueHasCauseOfBeginningOccurrence,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, 
+	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -5255,7 +5255,7 @@ var ClassCausesEndOfOccurrence = classCausesEndOfOccurrenceI{sst.ElementInfo{
 	AnInverseOf:       ClassHasCauseOfEndOccurrence,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, 
+	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -5288,7 +5288,7 @@ var ClassCausesEndOfValue = classCausesEndOfValueI{sst.ElementInfo{
 	AnInverseOf:       ValueHasCauseOfEndOccurrence,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, 
+	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -5321,7 +5321,7 @@ var ClassCausesOccurrence = classCausesOccurrenceI{sst.ElementInfo{
 	AnInverseOf:       ClassHasCauseOccurrence,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, 
+	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -5354,7 +5354,7 @@ var ClassCausesValue = classCausesValueI{sst.ElementInfo{
 	AnInverseOf:       ValueHasCauseOccurrence,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, 
+	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -5390,7 +5390,7 @@ var ClassEndsOccurrence = classEndsOccurrenceI{sst.ElementInfo{
 	AnInverseOf:       ClassHasEndOccurrence,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, 
+	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -5426,7 +5426,7 @@ var ClassEndsValue = classEndsValueI{sst.ElementInfo{
 	AnInverseOf:       ValueHasEndOccurrence,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, 
+	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -5461,7 +5461,7 @@ var ClassHasBeginningOccurrence = classHasBeginningOccurrenceI{sst.ElementInfo{
 	ASubPropertyOf:    ClassHasTemporalPartOccurrence,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, 
+	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -5497,7 +5497,7 @@ var ClassHasBeginningValue = classHasBeginningValueI{sst.ElementInfo{
 	AnInverseOf:       ValueBeginsOccurrence,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, 
+	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -5529,7 +5529,7 @@ var ClassHasCauseOccurrence = classHasCauseOccurrenceI{sst.ElementInfo{
 	ARange:            ClassOfActivity,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, 
+	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -5561,7 +5561,7 @@ var ClassHasCauseOfBeginningOccurrence = classHasCauseOfBeginningOccurrenceI{sst
 	ARange:            ClassOfActivity,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, 
+	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -5594,7 +5594,7 @@ var ClassHasCauseOfBeginningValue = classHasCauseOfBeginningValueI{sst.ElementIn
 	AnInverseOf:       ValueCausesBeginningOfOccurrence,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, 
+	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -5626,7 +5626,7 @@ var ClassHasCauseOfEndOccurrence = classHasCauseOfEndOccurrenceI{sst.ElementInfo
 	ARange:            ClassOfActivity,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, 
+	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -5659,7 +5659,7 @@ var ClassHasCauseOfEndValue = classHasCauseOfEndValueI{sst.ElementInfo{
 	AnInverseOf:       ValueCausesEndOfOccurrence,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, 
+	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -5692,7 +5692,7 @@ var ClassHasCauseValue = classHasCauseValueI{sst.ElementInfo{
 	AnInverseOf:       ValueCausesOccurrence,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, 
+	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -5727,7 +5727,7 @@ var ClassHasEndOccurrence = classHasEndOccurrenceI{sst.ElementInfo{
 	ASubPropertyOf:    ClassHasTemporalPartOccurrence,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, 
+	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -5763,7 +5763,7 @@ var ClassHasEndValue = classHasEndValueI{sst.ElementInfo{
 	AnInverseOf:       ValueEndsOccurrence,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, 
+	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -5796,7 +5796,7 @@ var ClassHasPartOccurrence = classHasPartOccurrenceI{sst.ElementInfo{
 	AnInverseOf:       ClassPartOfOccurrence,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, 
+	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -5829,7 +5829,7 @@ var ClassHasPartValue = classHasPartValueI{sst.ElementInfo{
 	AnInverseOf:       ValuePartOfOccurrence,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, 
+	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -5864,7 +5864,7 @@ var ClassHasTemporalPartOccurrence = classHasTemporalPartOccurrenceI{sst.Element
 	AnInverseOf:       ClassTemporalPartOfOccurrence,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, 
+	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -5899,7 +5899,7 @@ var ClassHasTemporalPartValue = classHasTemporalPartValueI{sst.ElementInfo{
 	AnInverseOf:       ValueTemporalPartOfOccurrence,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, 
+	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -5931,7 +5931,7 @@ var ClassLocatedRelativeToOccurrence = classLocatedRelativeToOccurrenceI{sst.Ele
 	ARange:            ClassOfIndividual,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, 
+	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -5962,7 +5962,7 @@ var ClassLocatedRelativeToValue = classLocatedRelativeToValueI{sst.ElementInfo{
 	AnInverseOf:       ValueLocatedRelativeToOccurrence,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, 
+	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -5994,7 +5994,7 @@ var ClassPartOfOccurrence = classPartOfOccurrenceI{sst.ElementInfo{
 	ARange:            ClassOfIndividual,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, 
+	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -6027,7 +6027,7 @@ var ClassPartOfValue = classPartOfValueI{sst.ElementInfo{
 	AnInverseOf:       ValueHasPartOccurrence,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, 
+	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -6060,7 +6060,7 @@ var ClassReferencedByOccurrence = classReferencedByOccurrenceI{sst.ElementInfo{
 	AnInverseOf:       ClassReferencesOccurrence,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, 
+	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -6093,7 +6093,7 @@ var ClassReferencedByValue = classReferencedByValueI{sst.ElementInfo{
 	AnInverseOf:       ValueReferencesOccurrence,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, 
+	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -6125,7 +6125,7 @@ var ClassReferencesOccurrence = classReferencesOccurrenceI{sst.ElementInfo{
 	ARange:            Class,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, 
+	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -6158,7 +6158,7 @@ var ClassReferencesValue = classReferencesValueI{sst.ElementInfo{
 	AnInverseOf:       ValueReferencedByOccurrence,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, 
+	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -6192,7 +6192,7 @@ var ClassTemporalPartOfOccurrence = classTemporalPartOfOccurrenceI{sst.ElementIn
 	ASubPropertyOf:    ClassPartOfOccurrence,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, 
+	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -6227,7 +6227,7 @@ var ClassTemporalPartOfValue = classTemporalPartOfValueI{sst.ElementInfo{
 	AnInverseOf:       ValueHasTemporalPartOccurrence,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, 
+	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -6259,7 +6259,7 @@ var ConnectedTo = connectedToI{sst.ElementInfo{
 	ARange:            Individual,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, 
+	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -6290,7 +6290,7 @@ var ContainedBy = containedByI{sst.ElementInfo{
 	AnInverseOf:       Contains,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, 
+	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -6322,7 +6322,7 @@ var Contains = containsI{sst.ElementInfo{
 	ARange:            Individual,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, 
+	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -6355,7 +6355,7 @@ var DefinitionBy = definitionByI{sst.ElementInfo{
 	ASubPropertyOf:    RepresentationBy,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -6389,7 +6389,7 @@ var DefinitionByInformationContent = definitionByInformationContentI{sst.Element
 	ASubPropertyOf:    RepresentationByInformationContent,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, 
+	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -6423,7 +6423,7 @@ var DefinitionByInformationObject = definitionByInformationObjectI{sst.ElementIn
 	ASubPropertyOf:    RepresentationByInformationObject,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, 
+	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -6454,7 +6454,7 @@ var DescriptionBy = descriptionByI{sst.ElementInfo{
 	ASubPropertyOf:    RepresentationBy,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -6488,7 +6488,7 @@ var DescriptionByInformationContent = descriptionByInformationContentI{sst.Eleme
 	ASubPropertyOf:    RepresentationByInformationContent,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, 
+	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -6522,7 +6522,7 @@ var DescriptionByInformationObject = descriptionByInformationObjectI{sst.Element
 	ASubPropertyOf:    RepresentationByInformationObject,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, 
+	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -6553,7 +6553,7 @@ var DescriptionOfExampleBy = descriptionOfExampleByI{sst.ElementInfo{
 	ASubPropertyOf:    RepresentationBy,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -6587,7 +6587,7 @@ var DescriptionOfExampleByInformationContent = descriptionOfExampleByInformation
 	ASubPropertyOf:    RepresentationByInformationContent,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, 
+	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -6621,7 +6621,7 @@ var DescriptionOfExampleByInformationObject = descriptionOfExampleByInformationO
 	ASubPropertyOf:    RepresentationByInformationObject,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, 
+	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -6651,7 +6651,7 @@ var DescriptiveQuantityValue = descriptiveQuantityValueI{sst.ElementInfo{
 	ARange:            xsd.String,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -6683,7 +6683,7 @@ var DirectlyConnectedTo = directlyConnectedToI{sst.ElementInfo{
 	ASubPropertyOf:    ConnectedTo,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, 
+	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -6713,7 +6713,7 @@ var DomainMax = domainMaxI{sst.ElementInfo{
 	ARange:            xsd.UnsignedInt,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -6743,7 +6743,7 @@ var DomainMin = domainMinI{sst.ElementInfo{
 	ARange:            xsd.UnsignedInt,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -6778,7 +6778,7 @@ var Ends = endsI{sst.ElementInfo{
 	AnInverseOf:       HasEnd,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, 
+	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -6814,7 +6814,7 @@ var FeatureOf = featureOfI{sst.ElementInfo{
 	AnInverseOf:       HasFeature,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, 
+	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -6848,7 +6848,7 @@ var HasArrangedPart = hasArrangedPartI{sst.ElementInfo{
 	ASubPropertyOf:    HasPart,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, 
+	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -6883,7 +6883,7 @@ var HasAssembledPart = hasAssembledPartI{sst.ElementInfo{
 	ASubPropertyOf:    HasArrangedPart,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, 
+	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -6919,7 +6919,7 @@ var HasBeginning = hasBeginningI{sst.ElementInfo{
 	ASubPropertyOf:    HasTemporalBound,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, 
+	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -6951,7 +6951,7 @@ var HasCause = hasCauseI{sst.ElementInfo{
 	ARange:            Activity,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -6983,7 +6983,7 @@ var HasCauseOfBeginning = hasCauseOfBeginningI{sst.ElementInfo{
 	ARange:            Activity,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, 
+	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -7015,7 +7015,7 @@ var HasCauseOfEnd = hasCauseOfEndI{sst.ElementInfo{
 	ARange:            Activity,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, 
+	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -7051,7 +7051,7 @@ var HasEnd = hasEndI{sst.ElementInfo{
 	ASubPropertyOf:    HasTemporalBound,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, 
+	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -7086,7 +7086,7 @@ var HasFeature = hasFeatureI{sst.ElementInfo{
 	ASubPropertyOf:    HasArrangedPart,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, 
+	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -7118,7 +7118,7 @@ var HasFirstInPair = hasFirstInPairI{sst.ElementInfo{
 	ARange:            owl.Thing,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, 
+	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -7149,7 +7149,7 @@ var HasPart = hasPartI{sst.ElementInfo{
 	AnInverseOf:       PartOf,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, 
+	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -7184,7 +7184,7 @@ var HasParticipant = hasParticipantI{sst.ElementInfo{
 	AnInverseOf:       ParticipantIn,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, 
+	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -7216,7 +7216,7 @@ var HasSecondInPair = hasSecondInPairI{sst.ElementInfo{
 	ARange:            owl.Thing,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, 
+	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -7250,7 +7250,7 @@ var HasTemporalBound = hasTemporalBoundI{sst.ElementInfo{
 	AnInverseOf:       TemporalBoundOf,
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: true, ARootClass: false,
-	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, 
+	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -7285,7 +7285,7 @@ var HasTemporalPart = hasTemporalPartI{sst.ElementInfo{
 	AnInverseOf:       TemporalPartOf,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, 
+	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -7316,7 +7316,7 @@ var IdentificationBy = identificationByI{sst.ElementInfo{
 	ADomain:           Thing,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -7350,7 +7350,7 @@ var IdentificationByInformationContent = identificationByInformationContentI{sst
 	ASubPropertyOf:    RepresentationByInformationContent,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, 
+	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -7384,7 +7384,7 @@ var IdentificationByInformationObject = identificationByInformationObjectI{sst.E
 	ASubPropertyOf:    RepresentationByInformationObject,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -7417,7 +7417,7 @@ var IdentificationByLiteral = identificationByLiteralI{sst.ElementInfo{
 	ASubPropertyOf:    RepresentationByLiteral,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -7449,7 +7449,7 @@ var IndirectlyConnectedTo = indirectlyConnectedToI{sst.ElementInfo{
 	ASubPropertyOf:    ConnectedTo,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, 
+	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -7481,7 +7481,7 @@ var IntegerAsLiteral = integerAsLiteralI{sst.ElementInfo{
 	ASubPropertyOf:    NumberAsLiteral,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -7515,7 +7515,7 @@ var IsDefinedBy = isDefinedByI{sst.ElementInfo{
 	AnInverseOf:       IsDefinitionFor,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, 
+	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, AnIrreflexiveProperty: true,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -7547,7 +7547,7 @@ var IsDefinitionFor = isDefinitionForI{sst.ElementInfo{
 	ARange:            Individual,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -7579,7 +7579,7 @@ var Iso8601IdentificationOfPeriodInTime = iso8601IdentificationOfPeriodInTimeI{s
 	ARange:            xsd.String,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -7609,7 +7609,7 @@ var Iso8601IdentificationOfPointInTime = iso8601IdentificationOfPointInTimeI{sst
 	ARange:            xsd.DateTime,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -7639,7 +7639,7 @@ var LocatedRelativeTo = locatedRelativeToI{sst.ElementInfo{
 	ARange:            Individual,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, 
+	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -7671,7 +7671,7 @@ var LogicalAsLiteral = logicalAsLiteralI{sst.ElementInfo{
 	ASubPropertyOf:    NumberAsLiteral,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -7701,7 +7701,7 @@ var MaxOffsetFromNominalValue = maxOffsetFromNominalValueI{sst.ElementInfo{
 	ARange:            xsd.Double,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -7731,7 +7731,7 @@ var MaxRelativeOffsetFromNominalValue = maxRelativeOffsetFromNominalValueI{sst.E
 	ARange:            xsd.Double,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -7761,7 +7761,7 @@ var MinMaxOffsetFromNominalValue = minMaxOffsetFromNominalValueI{sst.ElementInfo
 	ARange:            xsd.Double,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -7791,7 +7791,7 @@ var MinMaxRelativeOffsetFromNominalValue = minMaxRelativeOffsetFromNominalValueI
 	ARange:            xsd.Double,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -7821,7 +7821,7 @@ var MinOffsetFromNominalValue = minOffsetFromNominalValueI{sst.ElementInfo{
 	ARange:            xsd.Double,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -7851,7 +7851,7 @@ var MinRelativeOffsetFromNominalValue = minRelativeOffsetFromNominalValueI{sst.E
 	ARange:            xsd.Double,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -7882,7 +7882,7 @@ var NoteBy = noteByI{sst.ElementInfo{
 	ASubPropertyOf:    RepresentationBy,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -7916,7 +7916,7 @@ var NoteByInformationContent = noteByInformationContentI{sst.ElementInfo{
 	ASubPropertyOf:    RepresentationByInformationContent,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -7950,7 +7950,7 @@ var NoteByInformationObject = noteByInformationObjectI{sst.ElementInfo{
 	ASubPropertyOf:    RepresentationByInformationObject,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -7979,7 +7979,7 @@ var NumberAsLiteral = numberAsLiteralI{sst.ElementInfo{
 	ADomain:           Number,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -8009,7 +8009,7 @@ var NumberRangeHasLowerBound = numberRangeHasLowerBoundI{sst.ElementInfo{
 	ARange:            Number,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, 
+	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -8039,7 +8039,7 @@ var NumberRangeHasUpperBound = numberRangeHasUpperBoundI{sst.ElementInfo{
 	ARange:            Number,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, 
+	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -8069,7 +8069,7 @@ var NumericQuantityValue = numericQuantityValueI{sst.ElementInfo{
 	ARange:            xsd.Double,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -8099,7 +8099,7 @@ var PartOf = partOfI{sst.ElementInfo{
 	ARange:            Individual,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, 
+	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -8133,7 +8133,7 @@ var ParticipantIn = participantInI{sst.ElementInfo{
 	ASubPropertyOf:    PartOf,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, 
+	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -8165,7 +8165,7 @@ var PowerClassOf = powerClassOfI{sst.ElementInfo{
 	ARange:            owl.Class,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, 
+	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -8195,7 +8195,7 @@ var RangeMax = rangeMaxI{sst.ElementInfo{
 	ARange:            xsd.UnsignedInt,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -8225,7 +8225,7 @@ var RangeMin = rangeMinI{sst.ElementInfo{
 	ARange:            xsd.UnsignedInt,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -8257,7 +8257,7 @@ var RealAsLiteral = realAsLiteralI{sst.ElementInfo{
 	ASubPropertyOf:    NumberAsLiteral,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -8288,7 +8288,7 @@ var ReferencedBy = referencedByI{sst.ElementInfo{
 	AnInverseOf:       References,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, 
+	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -8320,7 +8320,7 @@ var References = referencesI{sst.ElementInfo{
 	ARange:            Thing,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, 
+	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -8351,7 +8351,7 @@ var RepresentationBy = representationByI{sst.ElementInfo{
 	ADomain:           Thing,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -8383,7 +8383,7 @@ var RepresentationByInformationContent = representationByInformationContentI{sst
 	ASubPropertyOf:    RepresentationBy,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -8415,7 +8415,7 @@ var RepresentationByInformationObject = representationByInformationObjectI{sst.E
 	ASubPropertyOf:    RepresentationBy,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -8445,7 +8445,7 @@ var RepresentationByLiteral = representationByLiteralI{sst.ElementInfo{
 	ARange:            xsd.String,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: true,
 }}
 
@@ -8475,7 +8475,7 @@ var RepresentationSpaceAssignedBy = representationSpaceAssignedByI{sst.ElementIn
 	ARange:            Individual,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, 
+	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -8505,7 +8505,7 @@ var RepresentationSpaceUsedBy = representationSpaceUsedByI{sst.ElementInfo{
 	ARange:            Individual,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, 
+	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -8535,7 +8535,7 @@ var SignificantDecimalDigits = significantDecimalDigitsI{sst.ElementInfo{
 	ARange:            xsd.PositiveInteger,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -8565,7 +8565,7 @@ var SubNumberSpaceOf = subNumberSpaceOfI{sst.ElementInfo{
 	ARange:            NumberSpace,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, 
+	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -8595,7 +8595,7 @@ var SubPhysicalQuantitySpaceOf = subPhysicalQuantitySpaceOfI{sst.ElementInfo{
 	ARange:            PhysicalQuantitySpace,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, 
+	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -8628,7 +8628,7 @@ var TemporalBoundOf = temporalBoundOfI{sst.ElementInfo{
 	ASubPropertyOf:    TemporalPartOf,
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: true, ARootClass: false,
-	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, 
+	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -8662,7 +8662,7 @@ var TemporalPartOf = temporalPartOfI{sst.ElementInfo{
 	ASubPropertyOf:    PartOf,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, 
+	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -8694,7 +8694,7 @@ var TextStringAsLiteral = textStringAsLiteralI{sst.ElementInfo{
 	ARange:            xsd.String,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -8724,7 +8724,7 @@ var TranslationOf = translationOfI{sst.ElementInfo{
 	ARange:            InformationContent,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, 
+	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -8754,7 +8754,7 @@ var ValueAfterOccurrence = valueAfterOccurrenceI{sst.ElementInfo{
 	ARange:            ClassOfIndividual,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, 
+	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -8786,7 +8786,7 @@ var ValueBeforeOccurrence = valueBeforeOccurrenceI{sst.ElementInfo{
 	ARange:            ClassOfIndividual,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, 
+	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -8821,7 +8821,7 @@ var ValueBeginsOccurrence = valueBeginsOccurrenceI{sst.ElementInfo{
 	ASubPropertyOf:    ValueTemporalPartOfOccurrence,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, 
+	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -8853,7 +8853,7 @@ var ValueCausesBeginningOfOccurrence = valueCausesBeginningOfOccurrenceI{sst.Ele
 	ARange:            ClassOfIndividual,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, 
+	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -8885,7 +8885,7 @@ var ValueCausesEndOfOccurrence = valueCausesEndOfOccurrenceI{sst.ElementInfo{
 	ARange:            ClassOfIndividual,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, 
+	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -8917,7 +8917,7 @@ var ValueCausesOccurrence = valueCausesOccurrenceI{sst.ElementInfo{
 	ARange:            ClassOfEvent,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, 
+	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -8952,7 +8952,7 @@ var ValueEndsOccurrence = valueEndsOccurrenceI{sst.ElementInfo{
 	ASubPropertyOf:    ValueTemporalPartOfOccurrence,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, 
+	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -8987,7 +8987,7 @@ var ValueHasBeginningOccurrence = valueHasBeginningOccurrenceI{sst.ElementInfo{
 	ASubPropertyOf:    ValueHasTemporalPartOccurrence,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, 
+	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -9019,7 +9019,7 @@ var ValueHasCauseOccurrence = valueHasCauseOccurrenceI{sst.ElementInfo{
 	ARange:            ClassOfActivity,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, 
+	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -9051,7 +9051,7 @@ var ValueHasCauseOfBeginningOccurrence = valueHasCauseOfBeginningOccurrenceI{sst
 	ARange:            ClassOfActivity,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, 
+	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -9083,7 +9083,7 @@ var ValueHasCauseOfEndOccurrence = valueHasCauseOfEndOccurrenceI{sst.ElementInfo
 	ARange:            ClassOfActivity,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, 
+	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -9118,7 +9118,7 @@ var ValueHasEndOccurrence = valueHasEndOccurrenceI{sst.ElementInfo{
 	ASubPropertyOf:    ValueHasTemporalPartOccurrence,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, 
+	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -9150,7 +9150,7 @@ var ValueHasPartOccurrence = valueHasPartOccurrenceI{sst.ElementInfo{
 	ARange:            ClassOfIndividual,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, 
+	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -9184,7 +9184,7 @@ var ValueHasTemporalPartOccurrence = valueHasTemporalPartOccurrenceI{sst.Element
 	ASubPropertyOf:    ValueHasPartOccurrence,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, 
+	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -9216,7 +9216,7 @@ var ValueLocatedRelativeToOccurrence = valueLocatedRelativeToOccurrenceI{sst.Ele
 	ARange:            ClassOfIndividual,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, 
+	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -9248,7 +9248,7 @@ var ValuePartOfOccurrence = valuePartOfOccurrenceI{sst.ElementInfo{
 	ARange:            ClassOfIndividual,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, 
+	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -9280,7 +9280,7 @@ var ValueReferencedByOccurrence = valueReferencedByOccurrenceI{sst.ElementInfo{
 	ARange:            ClassOfActivity,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, 
+	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -9312,7 +9312,7 @@ var ValueReferencesOccurrence = valueReferencesOccurrenceI{sst.ElementInfo{
 	ARange:            Class,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, 
+	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -9346,7 +9346,7 @@ var ValueTemporalPartOfOccurrence = valueTemporalPartOfOccurrenceI{sst.ElementIn
 	ASubPropertyOf:    ValuePartOfOccurrence,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, 
+	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 

@@ -14,7 +14,6 @@ import (
 func Test_lineNumberReader_Read(t *testing.T) {
 	type fields struct {
 		br sliceReader
-		l  int
 	}
 	type args struct {
 		p []byte
@@ -34,7 +33,6 @@ func Test_lineNumberReader_Read(t *testing.T) {
 			name: "read_with_nl",
 			fields: fields{
 				br: bufio.NewReader(bytes.NewBufferString("one\n\ntwo.\n")),
-				l:  0,
 			},
 			args: args{
 				p: make([]byte, 64),
@@ -49,7 +47,6 @@ func Test_lineNumberReader_Read(t *testing.T) {
 			name: "read_without_nl",
 			fields: fields{
 				br: bufio.NewReader(bytes.NewBufferString("one\n\ntwo.")),
-				l:  0,
 			},
 			args: args{
 				p: make([]byte, 64),
@@ -64,7 +61,6 @@ func Test_lineNumberReader_Read(t *testing.T) {
 			name: "read_without_nl_small_buf",
 			fields: fields{
 				br: bufio.NewReader(bytes.NewBufferString("one\n\ntwo")),
-				l:  0,
 			},
 			args: args{
 				p: make([]byte, 2),
@@ -79,7 +75,6 @@ func Test_lineNumberReader_Read(t *testing.T) {
 			name: "read_with_nl_overflow_buf",
 			fields: fields{
 				br: bufio.NewReaderSize(bytes.NewBufferString("0123456789abcdefg\n\ntwo.\n"), 16),
-				l:  0,
 			},
 			args: args{
 				p: make([]byte, 64),
@@ -93,10 +88,7 @@ func Test_lineNumberReader_Read(t *testing.T) {
 	}
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
-			r := &lineNumberReader{
-				reader: tt.fields.br,
-				l:      tt.fields.l,
-			}
+			r := &lineNumberReader{reader: tt.fields.br}
 			for i, wantN := range tt.wantN {
 				gotN, err := r.Read(tt.args.p)
 				tt.assertion[i](t, err, "want loop index %d", i)

@@ -154,9 +154,9 @@ func TestRead(t *testing.T) {
 				})
 				assert.NoError(t, err)
 				assert.Equal(t, map[interface{}]struct{}{
-					sst.Double(1.2):          {},
-					sst.Integer(-4456789123): {},
-					sst.String("str1"):       {},
+					sst.Double(1.2):            {},
+					sst.IntegerOf(-4456789123): {},
+					sst.String("str1"):         {},
 				}, values)
 				assert.Equal(t, "urn:uuid:d270203d-2598-4a71-80b1-50576a1fda84", graph.IRI().String())
 			},
@@ -193,7 +193,7 @@ func TestRead(t *testing.T) {
 				})
 				assert.NoError(t, err)
 				assert.Equal(t, map[interface{}]struct{}{
-					sst.Integer(10):   {},
+					sst.IntegerOf(10): {},
 					sst.String("cl1"): {},
 					sst.String("cl2"): {},
 				}, values)
@@ -269,10 +269,11 @@ func TestRead(t *testing.T) {
 		{
 			name: "readGraphWithTermCollectionMembers",
 			args: args{
+				// The five dictionary Nodes use indexes 0..4; 5 marks the Literal slot.
 				r: bb("SST-1.0\x00\x2durn:uuid:0c20d026-3fda-4e35-ab7d-88ba6cc0c5fc\x00\x02" +
 					"\x1fhttp://semanticstep.net/schema#*http://www.w3.org/1999/02/22-rdf-syntax-ns\x02\x01\x02s1\x01\x02s2\x02\x04\x01\x02p1\x01\x01" +
 					"\x05first\x03\x01\x03\x02\x00\x00\x00" +
-					"\x03\x04\x01\x04\x04\x04\x01\x01\x04\x00\x04val2"),
+					"\x03\x04\x01\x04\x05\x04\x01\x01\x04\x00\x04val2"),
 			},
 			errAssertion: assert.NoError,
 			graphAssertion: func(t *testing.T, graph sst.NamedGraph) {
@@ -290,7 +291,7 @@ func TestRead(t *testing.T) {
 				}))
 				if assert.NotEqual(t, nil, col) && assert.Equal(t, 3, col.MemberCount()) {
 					assert.Equal(t, s2, col.Member(0))
-					assert.Equal(t, sst.TermKindLiteral, col.Member(1).TermKind())
+					assert.Equal(t, sst.String("val2"), col.Member(1))
 					assert.Equal(t, s2, col.Member(2))
 				}
 				assert.Equal(t, "urn:uuid:0c20d026-3fda-4e35-ab7d-88ba6cc0c5fc", graph.IRI().String())
@@ -366,15 +367,14 @@ func TestRead(t *testing.T) {
 	}
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
-			if tt.name == "incorrectIRILen" {
-				assert.Panics(t, func() { sst.SstRead(tt.args.r, sst.DefaultTriplexMode) })
-			} else {
-				got, err := sst.SstRead(tt.args.r, sst.DefaultTriplexMode)
-				if tt.errAssertion(t, err) {
-					if tt.graphAssertion != nil {
-						tt.graphAssertion(t, got)
-					}
+			got, err := sst.SstRead(tt.args.r, sst.DefaultTriplexMode)
+			if tt.errAssertion(t, err) {
+				if tt.graphAssertion != nil {
+					tt.graphAssertion(t, got)
 				}
+			}
+			if err != nil {
+				assert.Nil(t, got)
 			}
 		})
 	}
@@ -386,8 +386,8 @@ func bb(str string) *bufio.Reader {
 
 // Test_SstRead_TermCollectionWithLiteralCollectionMember verifies that a term
 // collection whose member is a LiteralCollection can survive an SST write/read
-// round-trip. This exercises fillRdfFirstPlaceholder, which is invoked when
-// SstRead encounters an rdf:first triple whose object is a LiteralCollection.
+// round-trip. This exercises explicit Literal slots when SstRead encounters
+// a Collection member whose value is a LiteralCollection.
 func Test_SstRead_TermCollectionWithLiteralCollectionMember(t *testing.T) {
 	turtle := `
 @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
@@ -420,7 +420,7 @@ func Test_SstRead_TermCollectionWithLiteralCollectionMember(t *testing.T) {
 	require.Equal(t, 1, lc.MemberCount())
 	require.Equal(t, sst.Boolean(true), lc.Member(0))
 
-	// Round-trip through SST binary format. This exercises fillRdfFirstPlaceholder.
+	// Round-trip through SST binary format using explicit Literal slots.
 	var buf bytes.Buffer
 	require.NoError(t, ng.SstWrite(&buf))
 

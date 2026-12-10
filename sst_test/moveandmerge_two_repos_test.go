@@ -94,16 +94,21 @@ func Test_MoveAndMerge_BetweenTwoRepositories_SameNamedGraphIRI(t *testing.T) {
 		assert.NotNil(t, ngFrom)
 		assert.NotNil(t, ngFrom.GetIRINodeByFragment("nodeFromRepo1"))
 
-		// Open repo2 and create a fresh stage
+		// Open repo2 and check out the existing branch, so the merge target Stage
+		// is based on the Branch head and the merged result can be committed to it.
 		repo2, err := sst.OpenLocalRepository(dir2, "default@semanticstep.net", "default")
 		assert.NoError(t, err)
 		defer repo2.Close()
 
-		// Create a stage that will be the merge target
-		stageTo := repo2.OpenStage(sst.DefaultTriplexMode)
+		ds2, err := repo2.Dataset(context.TODO(), ngIRI)
+		assert.NoError(t, err)
 
-		// Create a NamedGraph in the target stage with the same IRI
-		ngTo := stageTo.CreateNamedGraph(ngIRI)
+		stageTo, err := ds2.CheckoutBranch(context.TODO(), sst.DefaultBranch, sst.DefaultTriplexMode)
+		assert.NoError(t, err)
+
+		// Add a node to the existing NamedGraph in the target stage
+		ngTo := stageTo.NamedGraph(ngIRI)
+		assert.NotNil(t, ngTo)
 		ngToNode := ngTo.CreateIRINode("existingNodeInTarget")
 		ngToNode.AddStatement(rdf.Type, rep.SchematicPort)
 
@@ -240,8 +245,16 @@ func Test_MoveAndMerge_BetweenTwoRepositories_MultipleMerges(t *testing.T) {
 		assert.NoError(t, err)
 		assert.True(t, stageFrom1.IsValid())
 
-		stageTo := repo2.OpenStage(sst.DefaultTriplexMode)
-		ngTo := stageTo.CreateNamedGraph(ngIRI)
+		// Check out the existing branch in repo2, so the merge target Stage is
+		// based on the Branch head and the merged result can be committed to it.
+		ds2, err := repo2.Dataset(context.TODO(), ngIRI)
+		assert.NoError(t, err)
+
+		stageTo, err := ds2.CheckoutBranch(context.TODO(), sst.DefaultBranch, sst.DefaultTriplexMode)
+		assert.NoError(t, err)
+
+		ngTo := stageTo.NamedGraph(ngIRI)
+		assert.NotNil(t, ngTo)
 		ngTo.CreateIRINode("initialNode")
 
 		report1, err := stageTo.MoveAndMerge(context.TODO(), stageFrom1)
@@ -471,15 +484,21 @@ func Test_MoveAndMerge_BetweenTwoRepositories_MultipleGraphs(t *testing.T) {
 		_, err = stageFrom1.MoveAndMerge(context.TODO(), stageFrom2)
 		assert.NoError(t, err)
 
-		// Create target stage in repo2
-		stageTo := repo2.OpenStage(sst.DefaultTriplexMode)
+		// Create the target stage in repo2 by checking out the existing branch of
+		// ngIRI1, so the merge target Stage is based on the Branch head and the
+		// merged result can be committed to it.
+		dsTo1, err := repo2.Dataset(context.TODO(), ngIRI1)
+		assert.NoError(t, err)
+
+		stageTo, err := dsTo1.CheckoutBranch(context.TODO(), sst.DefaultBranch, sst.DefaultTriplexMode)
+		assert.NoError(t, err)
 
 		// Create ngIRI2 in target stage so it exists
 		ng2To := stageTo.CreateNamedGraph(ngIRI2)
 		ng2To.CreateIRINode("existingNodeInNg2")
 
-		// Verify initial state
-		assert.Equal(t, 1, len(stageTo.NamedGraphs()), "Target should have 1 graph before cross-repo merge")
+		// Verify initial state: the checked-out ngIRI1 plus the new ngIRI2
+		assert.Equal(t, 2, len(stageTo.NamedGraphs()), "Target should have 2 graphs before cross-repo merge")
 
 		// Perform cross-repo merge (now stageFrom1 has both ngIRI1 and ngIRI2)
 		report, err := stageTo.MoveAndMerge(context.TODO(), stageFrom1)
@@ -550,20 +569,17 @@ func Test_MoveAndMerge_BetweenTwoRepositories_EqualRevisions(t *testing.T) {
 
 		_, _, err = stage1.Commit(context.TODO(), "Shared commit", sst.DefaultBranch)
 		assert.NoError(t, err)
-		repo1.Close()
 
-		// Repo 2 - create identical content
+		// Repo 2 replicates repo1 rather than rebuilding equivalent content: a
+		// commit hash covers its time to the second, so a rebuild rarely matches.
 		repo2, err := sst.CreateLocalRepository(dir2, "default@semanticstep.net", "default", true)
 		assert.NoError(t, err)
 
-		stage2 := repo2.OpenStage(sst.DefaultTriplexMode)
-		ng2 := stage2.CreateNamedGraph(ngIRI)
-		node2 := ng2.CreateIRINode("sharedNode")
-		node2.AddStatement(rdf.Type, rep.SchematicPort)
-
-		_, _, err = stage2.Commit(context.TODO(), "Shared commit", sst.DefaultBranch)
+		err = repo2.SyncFrom(context.TODO(), repo1)
 		assert.NoError(t, err)
+
 		repo2.Close()
+		repo1.Close()
 	})
 
 	// Test: Merge repos with equal revisions
@@ -612,15 +628,24 @@ func Test_MoveAndMerge_BetweenTwoRepositories_EqualRevisions(t *testing.T) {
 		assert.NotNil(t, ng)
 		assert.True(t, ng.IsModified())
 
-		// 3. Both nodes should be present after merge
+		// 3. Both node objects are present in memory after merging.
 		assert.NotNil(t, ng.GetIRINodeByFragment("sharedNode"))
 		assert.NotNil(t, ng.GetIRINodeByFragment("targetNode"))
 
 		fmt.Println("Equal Revisions Merge Report:")
 		fmt.Println(report)
 
-		// Commit should succeed
+		// The target already stores the imported revision. Constructing the
+		// isolated targetNode adds no RDF content and must not create a Commit.
 		_, _, err = stageTo.Commit(context.TODO(), "Merged equal revisions", sst.DefaultBranch)
+		assert.ErrorIs(t, err, sst.ErrNothingToCommit)
+		dataset, err := repo2.Dataset(context.TODO(), ngIRI)
 		assert.NoError(t, err)
+		checkout, err := dataset.CheckoutBranch(context.TODO(), sst.DefaultBranch, sst.DefaultTriplexMode)
+		assert.NoError(t, err)
+		defer checkout.Close()
+		stored := checkout.NamedGraph(ngIRI)
+		assert.Nil(t, stored.GetIRINodeByFragment("targetNode"))
+		assert.True(t, stored.GetIRINodeByFragment("sharedNode").CheckTriple(rdf.Type, rep.SchematicPort))
 	})
 }

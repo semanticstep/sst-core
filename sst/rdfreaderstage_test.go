@@ -49,7 +49,7 @@ func Test_FromReaderToStage(t *testing.T) {
 		{
 			name: "double_collection",
 			args: toArgs(fromTurtleContent(t,
-				`<http://example.org/point3d> <http://example.org/stuff/1.0/coords> ( 1.0 2.0 3.0 ) .`+"\n")),
+				`<http://example.org/point3d> <http://example.org/stuff/1.0/coords> ( 1.0e0 2.0e0 3.0e0 ) .`+"\n")),
 			stageAssertion: func(t *testing.T, stage Stage) {
 				bg := stage.getFirstLoadedGraph()
 				assert.NotNil(t, bg)
@@ -126,7 +126,8 @@ func Test_FromReaderToStage(t *testing.T) {
 		},
 		{
 			name: "node_collection",
-			args: toArgs(fromTurtleContent(t,
+			args: toArgs(fromTurtleContent(
+				t,
 				`<http://content.example.org/basket> <http://example.org/stuff/1.0/hasFruit> _:b0 .
 _:b0 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> <http://example.org/banana> .
 _:b0 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> _:b1 .
@@ -134,7 +135,8 @@ _:b1 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> <http://example.org/appl
 _:b1 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> _:b2 .
 _:b2 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> <http://example.org/pear> .
 _:b2 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> <http://www.w3.org/1999/02/22-rdf-syntax-ns#nil> .
-`)),
+`,
+			)),
 			stageAssertion: func(t *testing.T, stage Stage) {
 				bg := stage.getFirstLoadedGraph()
 				assert.NotNil(t, bg)
@@ -158,7 +160,8 @@ _:b2 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> <http://www.w3.org/1999/0
 		},
 		{
 			name: "collection_with_extra_triple",
-			args: toArgs(fromTurtleContent(t,
+			args: toArgs(fromTurtleContent(
+				t,
 				`@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 		<http://content.example.org/node1>
 			<http://example.org/stuff/1.0/path>
@@ -167,7 +170,8 @@ _:b2 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> <http://www.w3.org/1999/0
 				  <http://example.org/stuff/1.0/extra>
 						[ <http://example.org/stuff/1.0/info> "info2" , "info1" ]
 				] .
-		`)),
+		`,
+			)),
 			stageAssertion: func(t *testing.T, stage Stage) {
 				bg := stage.getFirstLoadedGraph()
 				assert.NotNil(t, bg)
@@ -197,7 +201,8 @@ _:b2 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> <http://www.w3.org/1999/0
 		},
 		{
 			name: "collection_with_literal_middle_extra_triple",
-			args: toArgs(fromTurtleContent(t,
+			args: toArgs(fromTurtleContent(
+				t,
 				`@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 		<http://content.example.org/node1>
 			<http://example.org/stuff/1.0/path>
@@ -208,7 +213,8 @@ _:b2 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> <http://www.w3.org/1999/0
 					  <http://example.org/stuff/1.0/extra> "info2"
 					]
 				] .
-		`)),
+		`,
+			)),
 			stageAssertion: func(t *testing.T, stage Stage) {
 				bg := stage.getFirstLoadedGraph()
 				assert.NotNil(t, bg)
@@ -227,13 +233,13 @@ _:b2 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> <http://www.w3.org/1999/0
 					return nil
 				}))
 				assert.True(t, collectionTested)
-
 			},
 			errorAssertion: assert.NoError,
 		},
 		{
 			name: "collection_with_middle_extra_triple",
-			args: toArgs(fromTurtleContent(t,
+			args: toArgs(fromTurtleContent(
+				t,
 				`@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 		<http://content.example.org/node1>
 			<http://example.org/stuff/1.0/path>
@@ -244,7 +250,8 @@ _:b2 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> <http://www.w3.org/1999/0
 					  <http://example.org/stuff/1.0/extra> "info2"
 					]
 				] .
-		`)),
+		`,
+			)),
 			stageAssertion: func(t *testing.T, stage Stage) {
 				bg := stage.getFirstLoadedGraph()
 				assert.NotNil(t, bg)
@@ -296,7 +303,6 @@ _:b2 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> <http://www.w3.org/1999/0
 					return nil
 				}))
 				assert.True(t, collectionTested)
-
 			},
 			errorAssertion: assert.NoError,
 		},
@@ -312,7 +318,7 @@ _:b2 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> <http://www.w3.org/1999/0
 			// 	tt.contentAssertion(t, content)
 			// 	tt.mixedReferencedAssertion(t, mixedReferenced)
 			// }
-			st, err := fromReaderToStage(tt.args.rdr, tt.args.parseError)
+			st, err := fromReaderToStage(tt.args.rdr, DefaultTriplexMode, tt.args.parseError)
 			if tt.errorAssertion(t, err) {
 				tt.stageAssertion(t, st)
 			}

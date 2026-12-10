@@ -54,7 +54,7 @@ var ActivityBreakdown = activityBreakdownI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{Breakdown},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.Individual.Element: {}, Breakdown.Element: {}},
 }}
@@ -89,7 +89,7 @@ var ActivityOccurrence = activityOccurrenceI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{lci.Activity, BreakdownOccurrence},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.Activity.Element: {}, lci.Individual.Element: {}, BreakdownOccurrence.Element: {}},
 }}
@@ -122,7 +122,7 @@ var ActuatedDirection = actuatedDirectionI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{ssmeta.OptionClass},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -160,7 +160,7 @@ var ActuatedDirection_bidirectional = actuatedDirection_BidirectionalI{sst.Eleme
 	ASubtypeOf:        []sst.ElementInformer{ShapeElement},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -198,7 +198,7 @@ var ActuatedDirection_negative_only = actuatedDirection_Negative_OnlyI{sst.Eleme
 	ASubtypeOf:        []sst.ElementInformer{ShapeElement},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -236,7 +236,7 @@ var ActuatedDirection_not_actuated = actuatedDirection_Not_ActuatedI{sst.Element
 	ASubtypeOf:        []sst.ElementInformer{ShapeElement},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -274,7 +274,7 @@ var ActuatedDirection_positive_only = actuatedDirection_Positive_OnlyI{sst.Eleme
 	ASubtypeOf:        []sst.ElementInformer{ShapeElement},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -314,7 +314,7 @@ var AllAroundShapeElement = allAroundShapeElementI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{ContinuousShapeElement},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.Individual.Element: {}, Aspect.Element: {}, CompositeShapeElement.Element: {}, ContinuousShapeElement.Element: {}, ShapeElement.Element: {}},
 }}
@@ -347,7 +347,7 @@ var AllocatedPassageMinimumAnnularRing = allocatedPassageMinimumAnnularRingI{sst
 	ASubtypeOf:        []sst.ElementInformer{lci.Individual},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.Individual.Element: {}},
 }}
@@ -376,7 +376,7 @@ var AngleRelator = angleRelatorI{sst.ElementInfo{
 	Element: sst.Element{Vocabulary: SSOVocabulary, Name: "AngleRelator"},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -405,7 +405,7 @@ var AngleRelator_equal = angleRelator_EqualI{sst.ElementInfo{
 	Element: sst.Element{Vocabulary: SSOVocabulary, Name: "AngleRelator_equal"},
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: true,
 }}
 
@@ -434,7 +434,7 @@ var AngleRelator_large = angleRelator_LargeI{sst.ElementInfo{
 	Element: sst.Element{Vocabulary: SSOVocabulary, Name: "AngleRelator_large"},
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: true,
 }}
 
@@ -463,7 +463,7 @@ var AngleRelator_small = angleRelator_SmallI{sst.ElementInfo{
 	Element: sst.Element{Vocabulary: SSOVocabulary, Name: "AngleRelator_small"},
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: true,
 }}
 
@@ -501,7 +501,7 @@ var AngularityTolerance = angularityToleranceI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{GeometricToleranceWithDatumSystem},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.Individual.Element: {}, Aspect.Element: {}, GeometricTolerance.Element: {}},
 }}
@@ -541,7 +541,7 @@ var ApexShapeElement = apexShapeElementI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{DerivedShapeElement},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.Individual.Element: {}, Aspect.Element: {}, DerivedShapeElement.Element: {}, ShapeElement.Element: {}},
 }}
@@ -574,7 +574,7 @@ var ApplicationDomain = applicationDomainI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{ssmeta.OptionClass},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -607,7 +607,7 @@ var ApplicationDomain_complete_design = applicationDomain_Complete_DesignI{sst.E
 	ASubtypeOf:        []sst.ElementInformer{ApplicationDomain},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -640,7 +640,7 @@ var ApplicationDomain_composites = applicationDomain_CompositesI{sst.ElementInfo
 	ASubtypeOf:        []sst.ElementInformer{ApplicationDomain},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -673,7 +673,7 @@ var ApplicationDomain_electrical = applicationDomain_ElectricalI{sst.ElementInfo
 	ASubtypeOf:        []sst.ElementInformer{ApplicationDomain},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -706,7 +706,7 @@ var ApplicationDomain_geometrical_dimensioning_and_tolerancing_representation = 
 	ASubtypeOf:        []sst.ElementInformer{ApplicationDomain},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -739,7 +739,7 @@ var ApplicationDomain_kinematic_mechanism = applicationDomain_Kinematic_Mechanis
 	ASubtypeOf:        []sst.ElementInformer{ApplicationDomain},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -772,7 +772,7 @@ var ApplicationDomain_machining_feature = applicationDomain_Machining_FeatureI{s
 	ASubtypeOf:        []sst.ElementInformer{ApplicationDomain},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -805,7 +805,7 @@ var ApplicationDomain_material_specification = applicationDomain_Material_Specif
 	ASubtypeOf:        []sst.ElementInformer{ApplicationDomain},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -838,7 +838,7 @@ var ApplicationDomain_model_based_3D_annotation_representation = applicationDoma
 	ASubtypeOf:        []sst.ElementInformer{ApplicationDomain},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -871,7 +871,7 @@ var ApplicationDomain_partial_design = applicationDomain_Partial_DesignI{sst.Ele
 	ASubtypeOf:        []sst.ElementInformer{ApplicationDomain},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -904,7 +904,7 @@ var ApplicationDomain_partial_design_interface = applicationDomain_Partial_Desig
 	ASubtypeOf:        []sst.ElementInformer{ApplicationDomain},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -937,7 +937,7 @@ var ApplicationDomain_process_state = applicationDomain_Process_StateI{sst.Eleme
 	ASubtypeOf:        []sst.ElementInformer{ApplicationDomain},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -970,7 +970,7 @@ var ApplicationDomain_surface_finish = applicationDomain_Surface_FinishI{sst.Ele
 	ASubtypeOf:        []sst.ElementInformer{ApplicationDomain},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -1003,7 +1003,7 @@ var ApplicationDomain_thermal = applicationDomain_ThermalI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{ApplicationDomain},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -1036,7 +1036,7 @@ var ApplicationDomain_wire_and_part_list_with_connectivity = applicationDomain_W
 	ASubtypeOf:        []sst.ElementInformer{ApplicationDomain},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -1069,7 +1069,7 @@ var ApplicationDomain_wiring_harness_assembly_3D_design = applicationDomain_Wiri
 	ASubtypeOf:        []sst.ElementInformer{ApplicationDomain},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -1102,7 +1102,7 @@ var ApplicationDomain_wiring_harness_assembly_design_stick_line = applicationDom
 	ASubtypeOf:        []sst.ElementInformer{ApplicationDomain},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -1135,7 +1135,7 @@ var ApplicationDomain_wiring_harness_formboard_drawing = applicationDomain_Wirin
 	ASubtypeOf:        []sst.ElementInformer{ApplicationDomain},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -1168,7 +1168,7 @@ var ApplicationDomain_wiring_harness_segment_topology = applicationDomain_Wiring
 	ASubtypeOf:        []sst.ElementInformer{ApplicationDomain},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -1196,7 +1196,7 @@ var AreaUnitType = areaUnitTypeI{sst.ElementInfo{
 	Element: sst.Element{Vocabulary: SSOVocabulary, Name: "AreaUnitType"},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -1225,7 +1225,7 @@ var AreaUnitType_circular = areaUnitType_CircularI{sst.ElementInfo{
 	Element: sst.Element{Vocabulary: SSOVocabulary, Name: "AreaUnitType_circular"},
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: true,
 }}
 
@@ -1254,7 +1254,7 @@ var AreaUnitType_cylindrical = areaUnitType_CylindricalI{sst.ElementInfo{
 	Element: sst.Element{Vocabulary: SSOVocabulary, Name: "AreaUnitType_cylindrical"},
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: true,
 }}
 
@@ -1283,7 +1283,7 @@ var AreaUnitType_rectangular = areaUnitType_RectangularI{sst.ElementInfo{
 	Element: sst.Element{Vocabulary: SSOVocabulary, Name: "AreaUnitType_rectangular"},
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: true,
 }}
 
@@ -1312,7 +1312,7 @@ var AreaUnitType_spherical = areaUnitType_SphericalI{sst.ElementInfo{
 	Element: sst.Element{Vocabulary: SSOVocabulary, Name: "AreaUnitType_spherical"},
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: true,
 }}
 
@@ -1341,7 +1341,7 @@ var AreaUnitType_square = areaUnitType_SquareI{sst.ElementInfo{
 	Element: sst.Element{Vocabulary: SSOVocabulary, Name: "AreaUnitType_square"},
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: true,
 }}
 
@@ -1374,7 +1374,7 @@ var Aspect = aspectI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{lci.ArrangedIndividual},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.Individual.Element: {}},
 }}
@@ -1407,7 +1407,7 @@ var AssemblyConstraintTypeEnum = assemblyConstraintTypeEnumI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{ssmeta.OptionClass},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -1445,7 +1445,7 @@ var AssemblyConstraintTypeEnum_coaxial_assembly_constraint = assemblyConstraintT
 	ASubtypeOf:        []sst.ElementInformer{ShapeElement},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -1483,7 +1483,7 @@ var AssemblyConstraintTypeEnum_complex = assemblyConstraintTypeEnum_ComplexI{sst
 	ASubtypeOf:        []sst.ElementInformer{ShapeElement},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -1521,7 +1521,7 @@ var AssemblyConstraintTypeEnum_dimensioned_angle_assembly_constraint = assemblyC
 	ASubtypeOf:        []sst.ElementInformer{ShapeElement},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -1559,7 +1559,7 @@ var AssemblyConstraintTypeEnum_dimensioned_parallel_assembly_constraint = assemb
 	ASubtypeOf:        []sst.ElementInformer{ShapeElement},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -1597,7 +1597,7 @@ var AssemblyConstraintTypeEnum_dimensioned_surface_distance_assembly_constraint 
 	ASubtypeOf:        []sst.ElementInformer{ShapeElement},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -1635,7 +1635,7 @@ var AssemblyConstraintTypeEnum_fixed_constituent_assembly_constraint = assemblyC
 	ASubtypeOf:        []sst.ElementInformer{ShapeElement},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -1673,7 +1673,7 @@ var AssemblyConstraintTypeEnum_incidence_assembly_constraint = assemblyConstrain
 	ASubtypeOf:        []sst.ElementInformer{ShapeElement},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -1711,7 +1711,7 @@ var AssemblyConstraintTypeEnum_parallel_assembly_constraint = assemblyConstraint
 	ASubtypeOf:        []sst.ElementInformer{ShapeElement},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -1749,7 +1749,7 @@ var AssemblyConstraintTypeEnum_perpendicular_assembly_constraint = assemblyConst
 	ASubtypeOf:        []sst.ElementInformer{ShapeElement},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -1787,7 +1787,7 @@ var AssemblyConstraintTypeEnum_tangent_assembly_constraint = assemblyConstraintT
 	ASubtypeOf:        []sst.ElementInformer{ShapeElement},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -1824,7 +1824,7 @@ var AssemblyDesign = assemblyDesignI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{lci.ArrangedIndividual, PartDesign},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.Individual.Element: {}, PartDefinition.Element: {}, PartDesign.Element: {}},
 }}
@@ -1858,7 +1858,7 @@ var AssemblyGroup = assemblyGroupI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{lci.ArrangedIndividual},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.Individual.Element: {}},
 }}
@@ -1894,7 +1894,7 @@ var AssemblyGroupOccurrence = assemblyGroupOccurrenceI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{ProductOccurrence},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.Individual.Element: {}, BreakdownOccurrence.Element: {}, ProductOccurrence.Element: {}},
 }}
@@ -1923,7 +1923,7 @@ var AssemblyGroupOccurrenceMember = assemblyGroupOccurrenceMemberI{sst.ElementIn
 	Element: sst.Element{Vocabulary: SSOVocabulary, Name: "AssemblyGroupOccurrenceMember"},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -1955,7 +1955,7 @@ var AssemblyJointType = assemblyJointTypeI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{ssmeta.OptionClass},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -1993,7 +1993,7 @@ var AssemblyJointType_bolted_connection = assemblyJointType_Bolted_ConnectionI{s
 	ASubtypeOf:        []sst.ElementInformer{ShapeElement},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -2031,7 +2031,7 @@ var AssemblyJointType_circular_compressed_crimped_connection = assemblyJointType
 	ASubtypeOf:        []sst.ElementInformer{ShapeElement},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -2069,7 +2069,7 @@ var AssemblyJointType_crimped_connection = assemblyJointType_Crimped_ConnectionI
 	ASubtypeOf:        []sst.ElementInformer{ShapeElement},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -2107,7 +2107,7 @@ var AssemblyJointType_deep_indented_crimped_connection = assemblyJointType_Deep_
 	ASubtypeOf:        []sst.ElementInformer{ShapeElement},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -2145,7 +2145,7 @@ var AssemblyJointType_glued_connection = assemblyJointType_Glued_ConnectionI{sst
 	ASubtypeOf:        []sst.ElementInformer{ShapeElement},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -2183,7 +2183,7 @@ var AssemblyJointType_hexagonal_compressed_crimped_connection = assemblyJointTyp
 	ASubtypeOf:        []sst.ElementInformer{ShapeElement},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -2221,7 +2221,7 @@ var AssemblyJointType_incomplete = assemblyJointType_IncompleteI{sst.ElementInfo
 	ASubtypeOf:        []sst.ElementInformer{ShapeElement},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -2259,7 +2259,7 @@ var AssemblyJointType_insulation_displacement_connection = assemblyJointType_Ins
 	ASubtypeOf:        []sst.ElementInformer{ShapeElement},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -2297,7 +2297,7 @@ var AssemblyJointType_insulation_piercing_connection = assemblyJointType_Insulat
 	ASubtypeOf:        []sst.ElementInformer{ShapeElement},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -2335,7 +2335,7 @@ var AssemblyJointType_promissory_connection = assemblyJointType_Promissory_Conne
 	ASubtypeOf:        []sst.ElementInformer{ShapeElement},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -2373,7 +2373,7 @@ var AssemblyJointType_promissory_connection_for_higher_assembly = assemblyJointT
 	ASubtypeOf:        []sst.ElementInformer{ShapeElement},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -2411,7 +2411,7 @@ var AssemblyJointType_promissory_connection_for_installation_constraints = assem
 	ASubtypeOf:        []sst.ElementInformer{ShapeElement},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -2449,7 +2449,7 @@ var AssemblyJointType_promissory_connection_for_missing_contributors = assemblyJ
 	ASubtypeOf:        []sst.ElementInformer{ShapeElement},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -2487,7 +2487,7 @@ var AssemblyJointType_push_connection = assemblyJointType_Push_ConnectionI{sst.E
 	ASubtypeOf:        []sst.ElementInformer{ShapeElement},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -2525,7 +2525,7 @@ var AssemblyJointType_screwed_connection = assemblyJointType_Screwed_ConnectionI
 	ASubtypeOf:        []sst.ElementInformer{ShapeElement},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -2563,7 +2563,7 @@ var AssemblyJointType_snap_connection = assemblyJointType_Snap_ConnectionI{sst.E
 	ASubtypeOf:        []sst.ElementInformer{ShapeElement},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -2601,7 +2601,7 @@ var AssemblyJointType_soldered_connection = assemblyJointType_Soldered_Connectio
 	ASubtypeOf:        []sst.ElementInformer{ShapeElement},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -2639,7 +2639,7 @@ var AssemblyJointType_welded_connection = assemblyJointType_Welded_ConnectionI{s
 	ASubtypeOf:        []sst.ElementInformer{ShapeElement},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -2677,7 +2677,7 @@ var AssemblyJointType_wrapped_connection = assemblyJointType_Wrapped_ConnectionI
 	ASubtypeOf:        []sst.ElementInformer{ShapeElement},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -2716,7 +2716,7 @@ var AssemblyShapeConstraint = assemblyShapeConstraintI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{PartShapeElement},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.Individual.Element: {}, Aspect.Element: {}, PartShapeElement.Element: {}, ShapeElement.Element: {}},
 }}
@@ -2756,7 +2756,7 @@ var AssemblyShapeJoint = assemblyShapeJointI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{PartShapeElement},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.Individual.Element: {}, Aspect.Element: {}, PartShapeElement.Element: {}, ShapeElement.Element: {}},
 }}
@@ -2797,7 +2797,7 @@ var BetweenShapeElement = betweenShapeElementI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{ContinuosShapeElement},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.Individual.Element: {}, Aspect.Element: {}, CompositeShapeElement.Element: {}, ContinuosShapeElement.Element: {}, ShapeElement.Element: {}},
 }}
@@ -2829,7 +2829,7 @@ var BeveledSheetRepresentation = beveledSheetRepresentationI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{ConstituentShapeRepresentation},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{ConstituentShapeRepresentation.Element: {}},
 }}
@@ -2863,7 +2863,7 @@ var Boss = bossI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{ShapeFeatureDefinition},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.Individual.Element: {}, ShapeFeatureDefinition.Element: {}},
 }}
@@ -2896,7 +2896,7 @@ var Breakdown = breakdownI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{lci.Individual},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.Individual.Element: {}},
 }}
@@ -2929,7 +2929,7 @@ var BreakdownObject = breakdownObjectI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{lci.Individual},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.Individual.Element: {}},
 }}
@@ -2962,7 +2962,7 @@ var BreakdownOccurrence = breakdownOccurrenceI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{lci.Individual},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.Individual.Element: {}},
 }}
@@ -2995,7 +2995,7 @@ var BreakdownSystem = breakdownSystemI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{lci.Individual},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.Individual.Element: {}},
 }}
@@ -3032,7 +3032,7 @@ var CableOccurrence = cableOccurrenceI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{QuantifiedOccurrence},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.Individual.Element: {}, BreakdownOccurrence.Element: {}, ProductOccurrence.Element: {}, QuantifiedOccurrence.Element: {}},
 }}
@@ -3075,7 +3075,7 @@ var CableOccurrenceTerminal = cableOccurrenceTerminalI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{OccurrenceTerminal},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.Individual.Element: {}, Aspect.Element: {}, OccurrenceContactFeature.Element: {}, OccurrenceShapeElement.Element: {}, OccurrenceShapeFeature.Element: {}, OccurrenceTerminal.Element: {}, ShapeElement.Element: {}},
 }}
@@ -3118,7 +3118,7 @@ var CableOccurrenceTerminalLocationGroup = cableOccurrenceTerminalLocationGroupI
 	ASubtypeOf:        []sst.ElementInformer{OccurrenceTerminal},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.Individual.Element: {}, Aspect.Element: {}, OccurrenceContactFeature.Element: {}, OccurrenceShapeElement.Element: {}, OccurrenceShapeFeature.Element: {}, OccurrenceTerminal.Element: {}, ShapeElement.Element: {}},
 }}
@@ -3137,21 +3137,21 @@ type KindCartesian11 interface {
 
 type cartesian11I struct{ sst.ElementInfo }
 
-func (cartesian11I) AsIs_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fsso_23Cartesian11()                       {}
-func (cartesian11I) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Individual()                      {}
-func (cartesian11I) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                           {}
-func (cartesian11I) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CartesianTransformationOperator() {}
-func (cartesian11I) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23FoundedItemSelect()               {}
-func (cartesian11I) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23GeometricRepresentationItem()     {}
-func (cartesian11I) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23LayeredItem()                     {}
-func (cartesian11I) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23RepresentationItem()              {}
-func (cartesian11I) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23StyleContextSelect()              {}
-func (cartesian11I) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23StyleItemSelect()                 {}
-func (cartesian11I) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects()          {}
-func (cartesian11I) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fsso_23Cartesian11()                     {}
-func (cartesian11I) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fsso_23GeometricModelItem()              {}
-func (cartesian11I) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()                  {}
-func (cartesian11I) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                              {}
+func (cartesian11I) AsIs_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fsso_23Cartesian11()                   {}
+func (cartesian11I) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Individual()                  {}
+func (cartesian11I) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                       {}
+func (cartesian11I) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23FoundedItemSelect()           {}
+func (cartesian11I) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23GeometricRepresentationItem() {}
+func (cartesian11I) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23LayeredItem()                 {}
+func (cartesian11I) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ParameterValue()              {}
+func (cartesian11I) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23RepresentationItem()          {}
+func (cartesian11I) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23StyleContextSelect()          {}
+func (cartesian11I) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23StyleItemSelect()             {}
+func (cartesian11I) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects()      {}
+func (cartesian11I) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fsso_23Cartesian11()                 {}
+func (cartesian11I) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fsso_23GeometricModelItem()          {}
+func (cartesian11I) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()              {}
+func (cartesian11I) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                          {}
 
 var cartesian11KindInterface reflect.Type
 
@@ -3160,7 +3160,7 @@ var Cartesian11 = cartesian11I{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{rep.GeometricRepresentationItem},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.Individual.Element: {}, rep.GeometricRepresentationItem.Element: {}, rep.RepresentationItem.Element: {}},
 }}
@@ -3197,7 +3197,7 @@ var CataloguePart = cataloguePartI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{ProduciblePart},
 
 	AClass: true, AnOptionClass: true, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -3236,7 +3236,7 @@ var CentreOfSymmetry = centreOfSymmetryI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{DerivedShapeElement},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.Individual.Element: {}, Aspect.Element: {}, DerivedShapeElement.Element: {}, ShapeElement.Element: {}},
 }}
@@ -3275,7 +3275,7 @@ var CircularRunoutTolerance = circularRunoutToleranceI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{GeometricToleranceWithDatumSystem},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.Individual.Element: {}, Aspect.Element: {}, GeometricTolerance.Element: {}},
 }}
@@ -3304,7 +3304,7 @@ var ClassSystem = classSystemI{sst.ElementInfo{
 	Element: sst.Element{Vocabulary: SSOVocabulary, Name: "ClassSystem"},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{},
 }}
@@ -3333,7 +3333,7 @@ var ClassificationSystem = classificationSystemI{sst.ElementInfo{
 	Element: sst.Element{Vocabulary: SSOVocabulary, Name: "ClassificationSystem"},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{},
 }}
@@ -3372,7 +3372,7 @@ var CoaxialityTolerance = coaxialityToleranceI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{GeometricToleranceWithDatumSystem},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.Individual.Element: {}, Aspect.Element: {}, GeometricTolerance.Element: {}},
 }}
@@ -3406,7 +3406,7 @@ var CollectionDefinition = collectionDefinitionI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{PartDefinition},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.Individual.Element: {}, PartDefinition.Element: {}},
 }}
@@ -3448,7 +3448,7 @@ var CommonDatum = commonDatumI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{CompositeShapeElement, Datum},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.Individual.Element: {}, Aspect.Element: {}, CompositeShapeElement.Element: {}, Datum.Element: {}, ShapeElement.Element: {}},
 }}
@@ -3488,7 +3488,7 @@ var ComposedGeometricModel = composedGeometricModelI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{rep.GeometricModel},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.Individual.Element: {}, rep.GeometricModel.Element: {}, rep.Representation.Element: {}, rep.ShapeRepresentation.Element: {}},
 }}
@@ -3528,7 +3528,7 @@ var CompositeGroupShapeElement = compositeGroupShapeElementI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{CompositeShapeElement},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.Individual.Element: {}, Aspect.Element: {}, CompositeShapeElement.Element: {}, ShapeElement.Element: {}},
 }}
@@ -3567,7 +3567,7 @@ var CompositeShapeElement = compositeShapeElementI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{ShapeElement},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.Individual.Element: {}, Aspect.Element: {}, ShapeElement.Element: {}},
 }}
@@ -3599,7 +3599,7 @@ var CompositeSheetRepresentation = compositeSheetRepresentationI{sst.ElementInfo
 	ASubtypeOf:        []sst.ElementInformer{ConstituentShapeRepresentation},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{ConstituentShapeRepresentation.Element: {}},
 }}
@@ -3633,7 +3633,7 @@ var CompoundFeature = compoundFeatureI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{ShapeFeatureDefinition},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.Individual.Element: {}, ShapeFeatureDefinition.Element: {}},
 }}
@@ -3672,7 +3672,7 @@ var ConcentricityTolerance = concentricityToleranceI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{GeometricToleranceWithDatumSystem},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.Individual.Element: {}, Aspect.Element: {}, GeometricTolerance.Element: {}},
 }}
@@ -3706,7 +3706,7 @@ var ConductiveFilledArea = conductiveFilledAreaI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{StratumFeature},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.Individual.Element: {}, StratumFeature.Element: {}},
 }}
@@ -3740,7 +3740,7 @@ var Conductor = conductorI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{StratumFeature},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.Individual.Element: {}, StratumFeature.Element: {}},
 }}
@@ -3777,7 +3777,7 @@ var ConfigurablePart = configurablePartI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{GenericPart},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.Individual.Element: {}, lci.PhysicalObject.Element: {}},
 }}
@@ -3812,7 +3812,7 @@ var ConnectedFilledArea = connectedFilledAreaI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{ConductiveFilledArea},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.Individual.Element: {}, ConductiveFilledArea.Element: {}, StratumFeature.Element: {}},
 }}
@@ -3843,7 +3843,7 @@ var ConstituentShapeRepresentation = constituentShapeRepresentationI{sst.Element
 	ASubtypeOf:        []sst.ElementInformer{rep.GeometricRepresentation},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{},
 }}
@@ -3877,7 +3877,7 @@ var ContactFeatureDefinition = contactFeatureDefinitionI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{ShapeFeatureDefinition},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.Individual.Element: {}, ShapeFeatureDefinition.Element: {}},
 }}
@@ -3916,7 +3916,7 @@ var ContactingFeature = contactingFeatureI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{ShapeElement},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.Individual.Element: {}, Aspect.Element: {}, ShapeElement.Element: {}},
 }}
@@ -3956,7 +3956,7 @@ var ContinuosShapeElement = continuosShapeElementI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{CompositeShapeElement},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.Individual.Element: {}, Aspect.Element: {}, CompositeShapeElement.Element: {}, ShapeElement.Element: {}},
 }}
@@ -3993,7 +3993,7 @@ var ContinuousPart = continuousPartI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{ProduciblePart},
 
 	AClass: true, AnOptionClass: true, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -4032,7 +4032,7 @@ var ContinuousShapeElement = continuousShapeElementI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{CompositeShapeElement},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.Individual.Element: {}, Aspect.Element: {}, CompositeShapeElement.Element: {}, ShapeElement.Element: {}},
 }}
@@ -4074,7 +4074,7 @@ var CrossSectionalAlternativePartShapeElement = crossSectionalAlternativePartSha
 	ASubtypeOf:        []sst.ElementInformer{CrossSectionalPartShapeElement},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.Individual.Element: {}, Aspect.Element: {}, CrossSectionalPartShapeElement.Element: {}, PartShapeElement.Element: {}, ShapeElement.Element: {}},
 }}
@@ -4103,7 +4103,7 @@ var CrossSectionalConstituentElementSelect = crossSectionalConstituentElementSel
 	Element: sst.Element{Vocabulary: SSOVocabulary, Name: "CrossSectionalConstituentElementSelect"},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -4144,7 +4144,7 @@ var CrossSectionalGroupShapeElement = crossSectionalGroupShapeElementI{sst.Eleme
 	ASubtypeOf:        []sst.ElementInformer{CrossSectionalPartShapeElement},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.Individual.Element: {}, Aspect.Element: {}, CrossSectionalPartShapeElement.Element: {}, PartShapeElement.Element: {}, ShapeElement.Element: {}},
 }}
@@ -4187,7 +4187,7 @@ var CrossSectionalGroupShapeElementWithLacing = crossSectionalGroupShapeElementW
 	ASubtypeOf:        []sst.ElementInformer{CrossSectionalGroupShapeElement},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.Individual.Element: {}, Aspect.Element: {}, CrossSectionalGroupShapeElement.Element: {}, CrossSectionalPartShapeElement.Element: {}, PartShapeElement.Element: {}, ShapeElement.Element: {}},
 }}
@@ -4230,7 +4230,7 @@ var CrossSectionalGroupShapeElementWithTubularCover = crossSectionalGroupShapeEl
 	ASubtypeOf:        []sst.ElementInformer{CrossSectionalGroupShapeElement},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.Individual.Element: {}, Aspect.Element: {}, CrossSectionalGroupShapeElement.Element: {}, CrossSectionalPartShapeElement.Element: {}, PartShapeElement.Element: {}, ShapeElement.Element: {}},
 }}
@@ -4272,7 +4272,7 @@ var CrossSectionalInnerPartShapeElement = crossSectionalInnerPartShapeElementI{s
 	ASubtypeOf:        []sst.ElementInformer{CrossSectionalPartShapeElement},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -4313,7 +4313,7 @@ var CrossSectionalOccurrenceShapeElement = crossSectionalOccurrenceShapeElementI
 	ASubtypeOf:        []sst.ElementInformer{OccurrenceShapeFeature},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.Individual.Element: {}, Aspect.Element: {}, OccurrenceShapeElement.Element: {}, OccurrenceShapeFeature.Element: {}, ShapeElement.Element: {}},
 }}
@@ -4354,7 +4354,7 @@ var CrossSectionalPartShapeElement = crossSectionalPartShapeElementI{sst.Element
 	ASubtypeOf:        []sst.ElementInformer{PartShapeElement},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.Individual.Element: {}, Aspect.Element: {}, PartShapeElement.Element: {}, ShapeElement.Element: {}},
 }}
@@ -4398,7 +4398,7 @@ var CrossSectionalPartTransportFeature = crossSectionalPartTransportFeatureI{sst
 	ASubtypeOf:        []sst.ElementInformer{CrossSectionalPartShapeElement, PartTransportFeature},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.Individual.Element: {}, Aspect.Element: {}, CrossSectionalPartShapeElement.Element: {}, PartFeature.Element: {}, PartShapeElement.Element: {}, PartTransportFeature.Element: {}, ShapeElement.Element: {}},
 }}
@@ -4417,21 +4417,21 @@ type KindCurve11 interface {
 
 type curve11I struct{ sst.ElementInfo }
 
-func (curve11I) AsIs_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fsso_23Curve11()                           {}
-func (curve11I) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Individual()                      {}
-func (curve11I) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                           {}
-func (curve11I) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CartesianTransformationOperator() {}
-func (curve11I) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23FoundedItemSelect()               {}
-func (curve11I) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23GeometricRepresentationItem()     {}
-func (curve11I) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23LayeredItem()                     {}
-func (curve11I) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23RepresentationItem()              {}
-func (curve11I) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23StyleContextSelect()              {}
-func (curve11I) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23StyleItemSelect()                 {}
-func (curve11I) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects()          {}
-func (curve11I) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fsso_23Curve11()                         {}
-func (curve11I) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fsso_23GeometricModelItem()              {}
-func (curve11I) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()                  {}
-func (curve11I) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                              {}
+func (curve11I) AsIs_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fsso_23Curve11()                       {}
+func (curve11I) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Individual()                  {}
+func (curve11I) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                       {}
+func (curve11I) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23FoundedItemSelect()           {}
+func (curve11I) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23GeometricRepresentationItem() {}
+func (curve11I) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23LayeredItem()                 {}
+func (curve11I) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ParameterValue()              {}
+func (curve11I) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23RepresentationItem()          {}
+func (curve11I) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23StyleContextSelect()          {}
+func (curve11I) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23StyleItemSelect()             {}
+func (curve11I) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects()      {}
+func (curve11I) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fsso_23Curve11()                     {}
+func (curve11I) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fsso_23GeometricModelItem()          {}
+func (curve11I) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()              {}
+func (curve11I) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                          {}
 
 var curve11KindInterface reflect.Type
 
@@ -4440,7 +4440,7 @@ var Curve11 = curve11I{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{rep.GeometricRepresentationItem},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.Individual.Element: {}, rep.GeometricRepresentationItem.Element: {}, rep.RepresentationItem.Element: {}},
 }}
@@ -4459,21 +4459,21 @@ type KindCylindrical11 interface {
 
 type cylindrical11I struct{ sst.ElementInfo }
 
-func (cylindrical11I) AsIs_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fsso_23Cylindrical11()                     {}
-func (cylindrical11I) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Individual()                      {}
-func (cylindrical11I) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                           {}
-func (cylindrical11I) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CartesianTransformationOperator() {}
-func (cylindrical11I) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23FoundedItemSelect()               {}
-func (cylindrical11I) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23GeometricRepresentationItem()     {}
-func (cylindrical11I) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23LayeredItem()                     {}
-func (cylindrical11I) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23RepresentationItem()              {}
-func (cylindrical11I) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23StyleContextSelect()              {}
-func (cylindrical11I) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23StyleItemSelect()                 {}
-func (cylindrical11I) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects()          {}
-func (cylindrical11I) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fsso_23Cylindrical11()                   {}
-func (cylindrical11I) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fsso_23GeometricModelItem()              {}
-func (cylindrical11I) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()                  {}
-func (cylindrical11I) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                              {}
+func (cylindrical11I) AsIs_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fsso_23Cylindrical11()                 {}
+func (cylindrical11I) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Individual()                  {}
+func (cylindrical11I) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                       {}
+func (cylindrical11I) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23FoundedItemSelect()           {}
+func (cylindrical11I) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23GeometricRepresentationItem() {}
+func (cylindrical11I) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23LayeredItem()                 {}
+func (cylindrical11I) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ParameterValue()              {}
+func (cylindrical11I) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23RepresentationItem()          {}
+func (cylindrical11I) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23StyleContextSelect()          {}
+func (cylindrical11I) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23StyleItemSelect()             {}
+func (cylindrical11I) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects()      {}
+func (cylindrical11I) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fsso_23Cylindrical11()               {}
+func (cylindrical11I) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fsso_23GeometricModelItem()          {}
+func (cylindrical11I) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()              {}
+func (cylindrical11I) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                          {}
 
 var cylindrical11KindInterface reflect.Type
 
@@ -4482,7 +4482,7 @@ var Cylindrical11 = cylindrical11I{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{rep.GeometricRepresentationItem},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.Individual.Element: {}, rep.GeometricRepresentationItem.Element: {}, rep.RepresentationItem.Element: {}},
 }}
@@ -4520,7 +4520,7 @@ var CylindricityTolerance = cylindricityToleranceI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{GeometricTolerance},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.Individual.Element: {}, Aspect.Element: {}, GeometricTolerance.Element: {}},
 }}
@@ -4560,7 +4560,7 @@ var Datum = datumI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{ShapeElement},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.Individual.Element: {}, Aspect.Element: {}, ShapeElement.Element: {}},
 }}
@@ -4599,7 +4599,7 @@ var DatumFeature = datumFeatureI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{ShapeElement},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.Individual.Element: {}, Aspect.Element: {}, ShapeElement.Element: {}},
 }}
@@ -4630,7 +4630,7 @@ var DatumModifierValue = datumModifierValueI{sst.ElementInfo{
 	ARange:            qau.Length,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, 
+	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -4658,7 +4658,7 @@ var DatumOrCommonDatum = datumOrCommonDatumI{sst.ElementInfo{
 	Element: sst.Element{Vocabulary: SSOVocabulary, Name: "DatumOrCommonDatum"},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -4698,7 +4698,7 @@ var DatumReferenceCompartment = datumReferenceCompartmentI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{GeneralDatumReference},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.Individual.Element: {}, Aspect.Element: {}, ShapeElement.Element: {}},
 }}
@@ -4739,7 +4739,7 @@ var DatumReferenceElement = datumReferenceElementI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{GeneralDatumReference},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.Individual.Element: {}, Aspect.Element: {}, ShapeElement.Element: {}},
 }}
@@ -4768,7 +4768,7 @@ var DatumReferenceModifier = datumReferenceModifierI{sst.ElementInfo{
 	Element: sst.Element{Vocabulary: SSOVocabulary, Name: "DatumReferenceModifier"},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -4796,7 +4796,7 @@ var DatumReferenceModifierType = datumReferenceModifierTypeI{sst.ElementInfo{
 	Element: sst.Element{Vocabulary: SSOVocabulary, Name: "DatumReferenceModifierType"},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -4825,7 +4825,7 @@ var DatumReferenceModifierType_circular_or_cylindrical = datumReferenceModifierT
 	Element: sst.Element{Vocabulary: SSOVocabulary, Name: "DatumReferenceModifierType_circular_or_cylindrical"},
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: true,
 }}
 
@@ -4854,7 +4854,7 @@ var DatumReferenceModifierType_distance = datumReferenceModifierType_DistanceI{s
 	Element: sst.Element{Vocabulary: SSOVocabulary, Name: "DatumReferenceModifierType_distance"},
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: true,
 }}
 
@@ -4883,7 +4883,7 @@ var DatumReferenceModifierType_projected = datumReferenceModifierType_ProjectedI
 	Element: sst.Element{Vocabulary: SSOVocabulary, Name: "DatumReferenceModifierType_projected"},
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: true,
 }}
 
@@ -4912,7 +4912,7 @@ var DatumReferenceModifierType_spherical = datumReferenceModifierType_SphericalI
 	Element: sst.Element{Vocabulary: SSOVocabulary, Name: "DatumReferenceModifierType_spherical"},
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: true,
 }}
 
@@ -4941,7 +4941,7 @@ var DatumReferenceModifierWithValue = datumReferenceModifierWithValueI{sst.Eleme
 	Element: sst.Element{Vocabulary: SSOVocabulary, Name: "DatumReferenceModifierWithValue"},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{},
 }}
@@ -4980,7 +4980,7 @@ var DatumSystem = datumSystemI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{ShapeElement},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.Individual.Element: {}, Aspect.Element: {}, ShapeElement.Element: {}},
 }}
@@ -5019,7 +5019,7 @@ var DatumTarget = datumTargetI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{ShapeElement},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.Individual.Element: {}, Aspect.Element: {}, ShapeElement.Element: {}},
 }}
@@ -5053,7 +5053,7 @@ var DefaultComponentTerminationPassageDefinition = defaultComponentTerminationPa
 	ASubtypeOf:        []sst.ElementInformer{PassageTechnology},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.Individual.Element: {}},
 }}
@@ -5094,7 +5094,7 @@ var DefaultModelGeometricView = defaultModelGeometricViewI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{rep.ModelGeometricView, ShapeElement},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.Individual.Element: {}, rep.CharacterizedItemWithinRepresentation.Element: {}, rep.ModelGeometricView.Element: {}, Aspect.Element: {}, ShapeElement.Element: {}},
 }}
@@ -5128,7 +5128,7 @@ var DefaultUnsupportedPassageDefinition = defaultUnsupportedPassageDefinitionI{s
 	ASubtypeOf:        []sst.ElementInformer{PassageTechnology},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.Individual.Element: {}},
 }}
@@ -5162,7 +5162,7 @@ var DefaultViaDefinition = defaultViaDefinitionI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{PassageTechnology},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.Individual.Element: {}},
 }}
@@ -5197,7 +5197,7 @@ var Default_tapered_blind_via_definition = default_Tapered_Blind_Via_DefinitionI
 	ASubtypeOf:        []sst.ElementInformer{DefaultViaDefinition},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.Individual.Element: {}, DefaultViaDefinition.Element: {}},
 }}
@@ -5236,7 +5236,7 @@ var DerivedShapeElement = derivedShapeElementI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{ShapeElement},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.Individual.Element: {}, Aspect.Element: {}, ShapeElement.Element: {}},
 }}
@@ -5271,7 +5271,7 @@ var DerivedStratum = derivedStratumI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{Stratum},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.Individual.Element: {}, Stratum.Element: {}},
 }}
@@ -5306,7 +5306,7 @@ var DesignLayerStratum = designLayerStratumI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{Stratum},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.Individual.Element: {}, Stratum.Element: {}},
 }}
@@ -5343,7 +5343,7 @@ var DesignStackModel = designStackModelI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{StratumStackModel},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.Individual.Element: {}, StratumStackModel.Element: {}},
 }}
@@ -5380,7 +5380,7 @@ var DetailedPart = detailedPartI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{ProduciblePart},
 
 	AClass: true, AnOptionClass: true, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -5408,7 +5408,7 @@ var DimensionalCharacteristic = dimensionalCharacteristicI{sst.ElementInfo{
 	Element: sst.Element{Vocabulary: SSOVocabulary, Name: "DimensionalCharacteristic"},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -5436,7 +5436,7 @@ var DimensionalLocationWithNormalConstraintType = dimensionalLocationWithNormalC
 	Element: sst.Element{Vocabulary: SSOVocabulary, Name: "DimensionalLocationWithNormalConstraintType"},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -5465,7 +5465,7 @@ var DimensionalLocationWithNormalConstraintType_uniform_thickness_cone_cone = di
 	Element: sst.Element{Vocabulary: SSOVocabulary, Name: "DimensionalLocationWithNormalConstraintType_uniform_thickness_cone_cone"},
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: true,
 }}
 
@@ -5494,7 +5494,7 @@ var DimensionalLocationWithNormalConstraintType_uniform_thickness_cylinder_cylin
 	Element: sst.Element{Vocabulary: SSOVocabulary, Name: "DimensionalLocationWithNormalConstraintType_uniform_thickness_cylinder_cylinder"},
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: true,
 }}
 
@@ -5523,7 +5523,7 @@ var DimensionalLocationWithNormalConstraintType_uniform_thickness_face_surface_f
 	Element: sst.Element{Vocabulary: SSOVocabulary, Name: "DimensionalLocationWithNormalConstraintType_uniform_thickness_face_surface_face_surface"},
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: true,
 }}
 
@@ -5552,7 +5552,7 @@ var DimensionalLocationWithNormalConstraintType_uniform_thickness_plane_plane = 
 	Element: sst.Element{Vocabulary: SSOVocabulary, Name: "DimensionalLocationWithNormalConstraintType_uniform_thickness_plane_plane"},
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: true,
 }}
 
@@ -5581,7 +5581,7 @@ var DimensionalLocationWithNormalConstraintType_uniform_thickness_revolute_revol
 	Element: sst.Element{Vocabulary: SSOVocabulary, Name: "DimensionalLocationWithNormalConstraintType_uniform_thickness_revolute_revolute"},
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: true,
 }}
 
@@ -5610,7 +5610,7 @@ var DimensionalLocationWithNormalConstraintType_uniform_thickness_sphere_sphere 
 	Element: sst.Element{Vocabulary: SSOVocabulary, Name: "DimensionalLocationWithNormalConstraintType_uniform_thickness_sphere_sphere"},
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: true,
 }}
 
@@ -5639,7 +5639,7 @@ var DimensionalLocationWithNormalConstraintType_uniform_thickness_surface_surfac
 	Element: sst.Element{Vocabulary: SSOVocabulary, Name: "DimensionalLocationWithNormalConstraintType_uniform_thickness_surface_surface"},
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: true,
 }}
 
@@ -5668,7 +5668,7 @@ var DimensionalLocationWithNormalConstraintType_uniform_thickness_torus_torus = 
 	Element: sst.Element{Vocabulary: SSOVocabulary, Name: "DimensionalLocationWithNormalConstraintType_uniform_thickness_torus_torus"},
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: true,
 }}
 
@@ -5705,7 +5705,7 @@ var DimensionalSize = dimensionalSizeI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{Aspect},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.Individual.Element: {}, Aspect.Element: {}},
 }}
@@ -5748,7 +5748,7 @@ var DimensionalSizeWithDatumFeature = dimensionalSizeWithDatumFeatureI{sst.Eleme
 	ASubtypeOf:        []sst.ElementInformer{DatumFeature, DimensionalSize},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.Individual.Element: {}, Aspect.Element: {}, DatumFeature.Element: {}, DimensionalSize.Element: {}, ShapeElement.Element: {}},
 }}
@@ -5787,7 +5787,7 @@ var DimensionalSizeWithPath = dimensionalSizeWithPathI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{DimensionalSize},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.Individual.Element: {}, Aspect.Element: {}, DimensionalSize.Element: {}},
 }}
@@ -5828,7 +5828,7 @@ var DirectedToleranceZoneShapeElement = directedToleranceZoneShapeElementI{sst.E
 	ASubtypeOf:        []sst.ElementInformer{ToleranceZoneWithDatumSystem},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.Individual.Element: {}, Aspect.Element: {}, ShapeElement.Element: {}, ToleranceZoneShapeElement.Element: {}, ToleranceZoneWithDatumSystem.Element: {}},
 }}
@@ -5857,7 +5857,7 @@ var DirectedToleranceZoneType = directedToleranceZoneTypeI{sst.ElementInfo{
 	Element: sst.Element{Vocabulary: SSOVocabulary, Name: "DirectedToleranceZoneType"},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -5886,7 +5886,7 @@ var DirectedToleranceZoneType_including = directedToleranceZoneType_IncludingI{s
 	Element: sst.Element{Vocabulary: SSOVocabulary, Name: "DirectedToleranceZoneType_including"},
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: true,
 }}
 
@@ -5915,7 +5915,7 @@ var DirectedToleranceZoneType_parallel = directedToleranceZoneType_ParallelI{sst
 	Element: sst.Element{Vocabulary: SSOVocabulary, Name: "DirectedToleranceZoneType_parallel"},
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: true,
 }}
 
@@ -5944,7 +5944,7 @@ var DirectedToleranceZoneType_perpendicular = directedToleranceZoneType_Perpendi
 	Element: sst.Element{Vocabulary: SSOVocabulary, Name: "DirectedToleranceZoneType_perpendicular"},
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: true,
 }}
 
@@ -5980,7 +5980,7 @@ var DiscretePart = discretePartI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{ProduciblePart},
 
 	AClass: true, AnOptionClass: true, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -6014,7 +6014,7 @@ var DocumentationLayerStratum = documentationLayerStratumI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{Stratum},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.Individual.Element: {}, Stratum.Element: {}},
 }}
@@ -6043,7 +6043,7 @@ var DraughtingModelItemAssociationSelect = draughtingModelItemAssociationSelectI
 	Element: sst.Element{Vocabulary: SSOVocabulary, Name: "DraughtingModelItemAssociationSelect"},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -6071,7 +6071,7 @@ var DraughtingModelItemDefinition = draughtingModelItemDefinitionI{sst.ElementIn
 	Element: sst.Element{Vocabulary: SSOVocabulary, Name: "DraughtingModelItemDefinition"},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -6110,7 +6110,7 @@ var ExtensionShapeElement = extensionShapeElementI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{DerivedShapeElement},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.Individual.Element: {}, Aspect.Element: {}, DerivedShapeElement.Element: {}, ShapeElement.Element: {}},
 }}
@@ -6151,7 +6151,7 @@ var ExternalAdvancedBrepShapeRepresentation = externalAdvancedBrepShapeRepresent
 	ASubtypeOf:        []sst.ElementInformer{ExternalGeometricModel},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.Individual.Element: {}, rep.GeometricModel.Element: {}, rep.Representation.Element: {}, rep.ShapeRepresentation.Element: {}, ExternalGeometricModel.Element: {}},
 }}
@@ -6192,7 +6192,7 @@ var ExternalCsgShapeRepresentation = externalCsgShapeRepresentationI{sst.Element
 	ASubtypeOf:        []sst.ElementInformer{ExternalGeometricModel},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.Individual.Element: {}, rep.GeometricModel.Element: {}, rep.Representation.Element: {}, rep.ShapeRepresentation.Element: {}, ExternalGeometricModel.Element: {}},
 }}
@@ -6233,7 +6233,7 @@ var ExternalCurveSweptSolidShapeRepresentation = externalCurveSweptSolidShapeRep
 	ASubtypeOf:        []sst.ElementInformer{ExternalGeometricModel},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.Individual.Element: {}, rep.GeometricModel.Element: {}, rep.Representation.Element: {}, rep.ShapeRepresentation.Element: {}, ExternalGeometricModel.Element: {}},
 }}
@@ -6274,7 +6274,7 @@ var ExternalEdgeBasedWireframeShapeRepresentation = externalEdgeBasedWireframeSh
 	ASubtypeOf:        []sst.ElementInformer{ExternalGeometricModel},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.Individual.Element: {}, rep.GeometricModel.Element: {}, rep.Representation.Element: {}, rep.ShapeRepresentation.Element: {}, ExternalGeometricModel.Element: {}},
 }}
@@ -6315,7 +6315,7 @@ var ExternalElementaryBrepShapeRepresentation = externalElementaryBrepShapeRepre
 	ASubtypeOf:        []sst.ElementInformer{ExternalGeometricModel},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.Individual.Element: {}, rep.GeometricModel.Element: {}, rep.Representation.Element: {}, rep.ShapeRepresentation.Element: {}, ExternalGeometricModel.Element: {}},
 }}
@@ -6356,7 +6356,7 @@ var ExternalFacetedBrepShapeRepresentation = externalFacetedBrepShapeRepresentat
 	ASubtypeOf:        []sst.ElementInformer{ExternalGeometricModel},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.Individual.Element: {}, rep.GeometricModel.Element: {}, rep.Representation.Element: {}, rep.ShapeRepresentation.Element: {}, ExternalGeometricModel.Element: {}},
 }}
@@ -6396,7 +6396,7 @@ var ExternalGeometricModel = externalGeometricModelI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{rep.GeometricModel},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.Individual.Element: {}, rep.GeometricModel.Element: {}, rep.Representation.Element: {}, rep.ShapeRepresentation.Element: {}},
 }}
@@ -6437,7 +6437,7 @@ var ExternalGeometricallyBoundedSurfaceShapeRepresentation = externalGeometrical
 	ASubtypeOf:        []sst.ElementInformer{ExternalGeometricModel},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.Individual.Element: {}, rep.GeometricModel.Element: {}, rep.Representation.Element: {}, rep.ShapeRepresentation.Element: {}, ExternalGeometricModel.Element: {}},
 }}
@@ -6478,7 +6478,7 @@ var ExternalGeometricallyBoundedWireframeShapeRepresentation = externalGeometric
 	ASubtypeOf:        []sst.ElementInformer{ExternalGeometricModel},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.Individual.Element: {}, rep.GeometricModel.Element: {}, rep.Representation.Element: {}, rep.ShapeRepresentation.Element: {}, ExternalGeometricModel.Element: {}},
 }}
@@ -6519,7 +6519,7 @@ var ExternalManifoldSurfaceShapeRepresentation = externalManifoldSurfaceShapeRep
 	ASubtypeOf:        []sst.ElementInformer{ExternalGeometricModel},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.Individual.Element: {}, rep.GeometricModel.Element: {}, rep.Representation.Element: {}, rep.ShapeRepresentation.Element: {}, ExternalGeometricModel.Element: {}},
 }}
@@ -6543,6 +6543,7 @@ func (externalRepresentationItemI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2
 func (externalRepresentationItemI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                      {}
 func (externalRepresentationItemI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23FoundedItemSelect()          {}
 func (externalRepresentationItemI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23LayeredItem()                {}
+func (externalRepresentationItemI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ParameterValue()             {}
 func (externalRepresentationItemI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23RepresentationItem()         {}
 func (externalRepresentationItemI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23StyleContextSelect()         {}
 func (externalRepresentationItemI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects()     {}
@@ -6557,7 +6558,7 @@ var ExternalRepresentationItem = externalRepresentationItemI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{rep.RepresentationItem},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.Individual.Element: {}, rep.RepresentationItem.Element: {}},
 }}
@@ -6598,7 +6599,7 @@ var ExternalShellBasedWireframeShapeRepresentation = externalShellBasedWireframe
 	ASubtypeOf:        []sst.ElementInformer{ExternalGeometricModel},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.Individual.Element: {}, rep.GeometricModel.Element: {}, rep.Representation.Element: {}, rep.ShapeRepresentation.Element: {}, ExternalGeometricModel.Element: {}},
 }}
@@ -6639,7 +6640,7 @@ var ExternalTessellatedShapeRepresentation = externalTessellatedShapeRepresentat
 	ASubtypeOf:        []sst.ElementInformer{ExternalGeometricModel},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.Individual.Element: {}, rep.GeometricModel.Element: {}, rep.Representation.Element: {}, rep.ShapeRepresentation.Element: {}, ExternalGeometricModel.Element: {}},
 }}
@@ -6672,7 +6673,7 @@ var FaceBasedSheetRepresentation = faceBasedSheetRepresentationI{sst.ElementInfo
 	ASubtypeOf:        []sst.ElementInformer{CompositeSheetRepresentation},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{CompositeSheetRepresentation.Element: {}, ConstituentShapeRepresentation.Element: {}},
 }}
@@ -6706,7 +6707,7 @@ var FiducialStratumFeature = fiducialStratumFeatureI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{StratumFeature},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.Individual.Element: {}, StratumFeature.Element: {}},
 }}
@@ -6744,7 +6745,7 @@ var FlatnessTolerance = flatnessToleranceI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{GeometricTolerance},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.Individual.Element: {}, Aspect.Element: {}, GeometricTolerance.Element: {}},
 }}
@@ -6778,7 +6779,7 @@ var FunctionBreakdown = functionBreakdownI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{Breakdown},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.Individual.Element: {}, Breakdown.Element: {}},
 }}
@@ -6812,7 +6813,7 @@ var FunctionOccurrence = functionOccurrenceI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{BreakdownOccurrence},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.Individual.Element: {}, BreakdownOccurrence.Element: {}},
 }}
@@ -6852,7 +6853,7 @@ var GeneralDatumReference = generalDatumReferenceI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{ShapeElement},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: true, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -6887,7 +6888,7 @@ var GenericPart = genericPartI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{lci.MaterializedPhysicalObject, lci.TypicalIndividual},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: true, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -6926,7 +6927,7 @@ var GeometricAlignment = geometricAlignmentI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{DerivedShapeElement},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.Individual.Element: {}, Aspect.Element: {}, DerivedShapeElement.Element: {}, ShapeElement.Element: {}},
 }}
@@ -6966,7 +6967,7 @@ var GeometricContactShapeElement = geometricContactShapeElementI{sst.ElementInfo
 	ASubtypeOf:        []sst.ElementInformer{DerivedShapeElement},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.Individual.Element: {}, Aspect.Element: {}, DerivedShapeElement.Element: {}, ShapeElement.Element: {}},
 }}
@@ -7006,7 +7007,7 @@ var GeometricIntersectionShapeElement = geometricIntersectionShapeElementI{sst.E
 	ASubtypeOf:        []sst.ElementInformer{DerivedShapeElement},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.Individual.Element: {}, Aspect.Element: {}, DerivedShapeElement.Element: {}, ShapeElement.Element: {}},
 }}
@@ -7039,7 +7040,7 @@ var GeometricItemSpecificUsage = geometricItemSpecificUsageI{sst.ElementInfo{
 	ASubPropertyOf:    RepresentationItemUsage,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, 
+	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -7067,7 +7068,7 @@ var GeometricItemSpecificUsageSelect = geometricItemSpecificUsageSelectI{sst.Ele
 	Element: sst.Element{Vocabulary: SSOVocabulary, Name: "GeometricItemSpecificUsageSelect"},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -7095,7 +7096,7 @@ var GeometricModelItem = geometricModelItemI{sst.ElementInfo{
 	Element: sst.Element{Vocabulary: SSOVocabulary, Name: "GeometricModelItem"},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -7127,7 +7128,7 @@ var GeometricSheetRepresentation = geometricSheetRepresentationI{sst.ElementInfo
 	ASubtypeOf:        []sst.ElementInformer{CompositeSheetRepresentation},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{CompositeSheetRepresentation.Element: {}, ConstituentShapeRepresentation.Element: {}},
 }}
@@ -7164,7 +7165,7 @@ var GeometricTolerance = geometricToleranceI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{Aspect},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.Individual.Element: {}, Aspect.Element: {}},
 }}
@@ -7193,7 +7194,7 @@ var GeometricToleranceAuxiliaryClassificationEnum = geometricToleranceAuxiliaryC
 	Element: sst.Element{Vocabulary: SSOVocabulary, Name: "GeometricToleranceAuxiliaryClassificationEnum"},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -7222,7 +7223,7 @@ var GeometricToleranceAuxiliaryClassificationEnum_all_over = geometricToleranceA
 	Element: sst.Element{Vocabulary: SSOVocabulary, Name: "GeometricToleranceAuxiliaryClassificationEnum_all_over"},
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: true,
 }}
 
@@ -7251,7 +7252,7 @@ var GeometricToleranceAuxiliaryClassificationEnum_unless_otherwise_specified = g
 	Element: sst.Element{Vocabulary: SSOVocabulary, Name: "GeometricToleranceAuxiliaryClassificationEnum_unless_otherwise_specified"},
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: true,
 }}
 
@@ -7279,7 +7280,7 @@ var GeometricToleranceModifier = geometricToleranceModifierI{sst.ElementInfo{
 	Element: sst.Element{Vocabulary: SSOVocabulary, Name: "GeometricToleranceModifier"},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -7308,7 +7309,7 @@ var GeometricToleranceModifier_any_cross_section = geometricToleranceModifier_An
 	Element: sst.Element{Vocabulary: SSOVocabulary, Name: "GeometricToleranceModifier_any_cross_section"},
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: true,
 }}
 
@@ -7337,7 +7338,7 @@ var GeometricToleranceModifier_associated_least_square_feature = geometricTolera
 	Element: sst.Element{Vocabulary: SSOVocabulary, Name: "GeometricToleranceModifier_associated_least_square_feature"},
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: true,
 }}
 
@@ -7366,7 +7367,7 @@ var GeometricToleranceModifier_associated_maximum_inscribed_feature = geometricT
 	Element: sst.Element{Vocabulary: SSOVocabulary, Name: "GeometricToleranceModifier_associated_maximum_inscribed_feature"},
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: true,
 }}
 
@@ -7395,7 +7396,7 @@ var GeometricToleranceModifier_associated_minimum_inscribed_feature = geometricT
 	Element: sst.Element{Vocabulary: SSOVocabulary, Name: "GeometricToleranceModifier_associated_minimum_inscribed_feature"},
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: true,
 }}
 
@@ -7424,7 +7425,7 @@ var GeometricToleranceModifier_associated_minmax_feature = geometricToleranceMod
 	Element: sst.Element{Vocabulary: SSOVocabulary, Name: "GeometricToleranceModifier_associated_minmax_feature"},
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: true,
 }}
 
@@ -7453,7 +7454,7 @@ var GeometricToleranceModifier_associated_tangent_feature = geometricToleranceMo
 	Element: sst.Element{Vocabulary: SSOVocabulary, Name: "GeometricToleranceModifier_associated_tangent_feature"},
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: true,
 }}
 
@@ -7482,7 +7483,7 @@ var GeometricToleranceModifier_circle_a = geometricToleranceModifier_Circle_AI{s
 	Element: sst.Element{Vocabulary: SSOVocabulary, Name: "GeometricToleranceModifier_circle_a"},
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: true,
 }}
 
@@ -7511,7 +7512,7 @@ var GeometricToleranceModifier_common_zone = geometricToleranceModifier_Common_Z
 	Element: sst.Element{Vocabulary: SSOVocabulary, Name: "GeometricToleranceModifier_common_zone"},
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: true,
 }}
 
@@ -7540,7 +7541,7 @@ var GeometricToleranceModifier_each_radial_element = geometricToleranceModifier_
 	Element: sst.Element{Vocabulary: SSOVocabulary, Name: "GeometricToleranceModifier_each_radial_element"},
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: true,
 }}
 
@@ -7569,7 +7570,7 @@ var GeometricToleranceModifier_free_state = geometricToleranceModifier_Free_Stat
 	Element: sst.Element{Vocabulary: SSOVocabulary, Name: "GeometricToleranceModifier_free_state"},
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: true,
 }}
 
@@ -7598,7 +7599,7 @@ var GeometricToleranceModifier_least_material_requirement = geometricToleranceMo
 	Element: sst.Element{Vocabulary: SSOVocabulary, Name: "GeometricToleranceModifier_least_material_requirement"},
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: true,
 }}
 
@@ -7627,7 +7628,7 @@ var GeometricToleranceModifier_line_element = geometricToleranceModifier_Line_El
 	Element: sst.Element{Vocabulary: SSOVocabulary, Name: "GeometricToleranceModifier_line_element"},
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: true,
 }}
 
@@ -7656,7 +7657,7 @@ var GeometricToleranceModifier_major_diameter = geometricToleranceModifier_Major
 	Element: sst.Element{Vocabulary: SSOVocabulary, Name: "GeometricToleranceModifier_major_diameter"},
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: true,
 }}
 
@@ -7685,7 +7686,7 @@ var GeometricToleranceModifier_maximum_material_requirement = geometricTolerance
 	Element: sst.Element{Vocabulary: SSOVocabulary, Name: "GeometricToleranceModifier_maximum_material_requirement"},
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: true,
 }}
 
@@ -7714,7 +7715,7 @@ var GeometricToleranceModifier_minor_diameter = geometricToleranceModifier_Minor
 	Element: sst.Element{Vocabulary: SSOVocabulary, Name: "GeometricToleranceModifier_minor_diameter"},
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: true,
 }}
 
@@ -7743,7 +7744,7 @@ var GeometricToleranceModifier_not_convex = geometricToleranceModifier_Not_Conve
 	Element: sst.Element{Vocabulary: SSOVocabulary, Name: "GeometricToleranceModifier_not_convex"},
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: true,
 }}
 
@@ -7772,7 +7773,7 @@ var GeometricToleranceModifier_peak_height = geometricToleranceModifier_Peak_Hei
 	Element: sst.Element{Vocabulary: SSOVocabulary, Name: "GeometricToleranceModifier_peak_height"},
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: true,
 }}
 
@@ -7801,7 +7802,7 @@ var GeometricToleranceModifier_pitch_diameter = geometricToleranceModifier_Pitch
 	Element: sst.Element{Vocabulary: SSOVocabulary, Name: "GeometricToleranceModifier_pitch_diameter"},
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: true,
 }}
 
@@ -7830,7 +7831,7 @@ var GeometricToleranceModifier_reciprocity_requirement = geometricToleranceModif
 	Element: sst.Element{Vocabulary: SSOVocabulary, Name: "GeometricToleranceModifier_reciprocity_requirement"},
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: true,
 }}
 
@@ -7859,7 +7860,7 @@ var GeometricToleranceModifier_reference_least_square_feature_with_external_mate
 	Element: sst.Element{Vocabulary: SSOVocabulary, Name: "GeometricToleranceModifier_reference_least_square_feature_with_external_material_constraint"},
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: true,
 }}
 
@@ -7888,7 +7889,7 @@ var GeometricToleranceModifier_reference_least_square_feature_with_internal_mate
 	Element: sst.Element{Vocabulary: SSOVocabulary, Name: "GeometricToleranceModifier_reference_least_square_feature_with_internal_material_constraint"},
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: true,
 }}
 
@@ -7917,7 +7918,7 @@ var GeometricToleranceModifier_reference_least_square_feature_without_constraint
 	Element: sst.Element{Vocabulary: SSOVocabulary, Name: "GeometricToleranceModifier_reference_least_square_feature_without_constraint"},
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: true,
 }}
 
@@ -7946,7 +7947,7 @@ var GeometricToleranceModifier_reference_minimax_feature_with_external_material_
 	Element: sst.Element{Vocabulary: SSOVocabulary, Name: "GeometricToleranceModifier_reference_minimax_feature_with_external_material_constraint"},
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: true,
 }}
 
@@ -7975,7 +7976,7 @@ var GeometricToleranceModifier_reference_minimax_feature_with_internal_material_
 	Element: sst.Element{Vocabulary: SSOVocabulary, Name: "GeometricToleranceModifier_reference_minimax_feature_with_internal_material_constraint"},
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: true,
 }}
 
@@ -8004,7 +8005,7 @@ var GeometricToleranceModifier_reference_minimax_feature_without_constraint = ge
 	Element: sst.Element{Vocabulary: SSOVocabulary, Name: "GeometricToleranceModifier_reference_minimax_feature_without_constraint"},
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: true,
 }}
 
@@ -8033,7 +8034,7 @@ var GeometricToleranceModifier_reference_minimum_circumscribed_feature = geometr
 	Element: sst.Element{Vocabulary: SSOVocabulary, Name: "GeometricToleranceModifier_reference_minimum_circumscribed_feature"},
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: true,
 }}
 
@@ -8062,7 +8063,7 @@ var GeometricToleranceModifier_separate_requirement = geometricToleranceModifier
 	Element: sst.Element{Vocabulary: SSOVocabulary, Name: "GeometricToleranceModifier_separate_requirement"},
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: true,
 }}
 
@@ -8091,7 +8092,7 @@ var GeometricToleranceModifier_standard_deviation = geometricToleranceModifier_S
 	Element: sst.Element{Vocabulary: SSOVocabulary, Name: "GeometricToleranceModifier_standard_deviation"},
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: true,
 }}
 
@@ -8120,7 +8121,7 @@ var GeometricToleranceModifier_statistical_tolerance = geometricToleranceModifie
 	Element: sst.Element{Vocabulary: SSOVocabulary, Name: "GeometricToleranceModifier_statistical_tolerance"},
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: true,
 }}
 
@@ -8149,7 +8150,7 @@ var GeometricToleranceModifier_tangent_plane = geometricToleranceModifier_Tangen
 	Element: sst.Element{Vocabulary: SSOVocabulary, Name: "GeometricToleranceModifier_tangent_plane"},
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: true,
 }}
 
@@ -8178,7 +8179,7 @@ var GeometricToleranceModifier_total_range_deviations = geometricToleranceModifi
 	Element: sst.Element{Vocabulary: SSOVocabulary, Name: "GeometricToleranceModifier_total_range_deviations"},
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: true,
 }}
 
@@ -8207,7 +8208,7 @@ var GeometricToleranceModifier_united_feature = geometricToleranceModifier_Unite
 	Element: sst.Element{Vocabulary: SSOVocabulary, Name: "GeometricToleranceModifier_united_feature"},
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: true,
 }}
 
@@ -8236,7 +8237,7 @@ var GeometricToleranceModifier_valley_depth = geometricToleranceModifier_Valley_
 	Element: sst.Element{Vocabulary: SSOVocabulary, Name: "GeometricToleranceModifier_valley_depth"},
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: true,
 }}
 
@@ -8264,7 +8265,7 @@ var GeometricToleranceTarget = geometricToleranceTargetI{sst.ElementInfo{
 	Element: sst.Element{Vocabulary: SSOVocabulary, Name: "GeometricToleranceTarget"},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -8301,7 +8302,7 @@ var GeometricToleranceWithDatumSystem = geometricToleranceWithDatumSystemI{sst.E
 	ASubtypeOf:        []sst.ElementInformer{GeometricTolerance},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -8338,45 +8339,45 @@ var GeometricToleranceWithDefinedUnit = geometricToleranceWithDefinedUnitI{sst.E
 	ASubtypeOf:        []sst.ElementInformer{GeometricTolerance},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
-// Definitions of sso.GeometricToleranceWithDefinedUnitAreaSize
+// Definitions of sso.GeometricToleranceWithDefinedUnitAreaUnit
 
-type IsGeometricToleranceWithDefinedUnitAreaSize interface {
+type IsGeometricToleranceWithDefinedUnitAreaUnit interface {
 	sst.ElementInformer
-	AsIs_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fsso_23GeometricToleranceWithDefinedUnitAreaSize()
+	AsIs_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fsso_23GeometricToleranceWithDefinedUnitAreaUnit()
 }
 
-type KindGeometricToleranceWithDefinedUnitAreaSize interface {
+type KindGeometricToleranceWithDefinedUnitAreaUnit interface {
 	sst.ElementInformer
-	AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fsso_23GeometricToleranceWithDefinedUnitAreaSize()
+	AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fsso_23GeometricToleranceWithDefinedUnitAreaUnit()
 }
 
-type geometricToleranceWithDefinedUnitAreaSizeI struct{ sst.ElementInfo }
+type geometricToleranceWithDefinedUnitAreaUnitI struct{ sst.ElementInfo }
 
-func (geometricToleranceWithDefinedUnitAreaSizeI) AsIs_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fsso_23GeometricToleranceWithDefinedUnitAreaSize()   {}
-func (geometricToleranceWithDefinedUnitAreaSizeI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23ArrangedIndividual()                        {}
-func (geometricToleranceWithDefinedUnitAreaSizeI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Individual()                                {}
-func (geometricToleranceWithDefinedUnitAreaSizeI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                                     {}
-func (geometricToleranceWithDefinedUnitAreaSizeI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fsso_23Aspect()                                    {}
-func (geometricToleranceWithDefinedUnitAreaSizeI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fsso_23GeometricTolerance()                        {}
-func (geometricToleranceWithDefinedUnitAreaSizeI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fsso_23GeometricToleranceWithDefinedUnit()         {}
-func (geometricToleranceWithDefinedUnitAreaSizeI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fsso_23GeometricToleranceWithDefinedUnitAreaSize() {}
-func (geometricToleranceWithDefinedUnitAreaSizeI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fsso_23ShapeToleranceSelect()                      {}
-func (geometricToleranceWithDefinedUnitAreaSizeI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fsso_23ToleranceZoneTarget()                       {}
-func (geometricToleranceWithDefinedUnitAreaSizeI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()                            {}
-func (geometricToleranceWithDefinedUnitAreaSizeI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                                        {}
+func (geometricToleranceWithDefinedUnitAreaUnitI) AsIs_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fsso_23GeometricToleranceWithDefinedUnitAreaUnit()   {}
+func (geometricToleranceWithDefinedUnitAreaUnitI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23ArrangedIndividual()                        {}
+func (geometricToleranceWithDefinedUnitAreaUnitI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Individual()                                {}
+func (geometricToleranceWithDefinedUnitAreaUnitI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                                     {}
+func (geometricToleranceWithDefinedUnitAreaUnitI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fsso_23Aspect()                                    {}
+func (geometricToleranceWithDefinedUnitAreaUnitI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fsso_23GeometricTolerance()                        {}
+func (geometricToleranceWithDefinedUnitAreaUnitI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fsso_23GeometricToleranceWithDefinedUnit()         {}
+func (geometricToleranceWithDefinedUnitAreaUnitI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fsso_23GeometricToleranceWithDefinedUnitAreaUnit() {}
+func (geometricToleranceWithDefinedUnitAreaUnitI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fsso_23ShapeToleranceSelect()                      {}
+func (geometricToleranceWithDefinedUnitAreaUnitI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fsso_23ToleranceZoneTarget()                       {}
+func (geometricToleranceWithDefinedUnitAreaUnitI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()                            {}
+func (geometricToleranceWithDefinedUnitAreaUnitI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                                        {}
 
-var geometricToleranceWithDefinedUnitAreaSizeKindInterface reflect.Type
+var geometricToleranceWithDefinedUnitAreaUnitKindInterface reflect.Type
 
-var GeometricToleranceWithDefinedUnitAreaSize = geometricToleranceWithDefinedUnitAreaSizeI{sst.ElementInfo{
-	Element: sst.Element{Vocabulary: SSOVocabulary, Name: "GeometricToleranceWithDefinedUnitAreaSize"},
+var GeometricToleranceWithDefinedUnitAreaUnit = geometricToleranceWithDefinedUnitAreaUnitI{sst.ElementInfo{
+	Element: sst.Element{Vocabulary: SSOVocabulary, Name: "GeometricToleranceWithDefinedUnitAreaUnit"},
 	ASubtypeOf:        []sst.ElementInformer{GeometricToleranceWithDefinedUnit},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -8414,7 +8415,7 @@ var GeometricToleranceWithMaximumTolerance = geometricToleranceWithMaximumTolera
 	ASubtypeOf:        []sst.ElementInformer{GeometricToleranceWithModifiers},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -8451,7 +8452,7 @@ var GeometricToleranceWithModifiers = geometricToleranceWithModifiersI{sst.Eleme
 	ASubtypeOf:        []sst.ElementInformer{GeometricTolerance},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.Individual.Element: {}, Aspect.Element: {}, GeometricTolerance.Element: {}},
 }}
@@ -8484,7 +8485,7 @@ var GpsFilter = gpsFilterI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{lci.Individual},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.Individual.Element: {}},
 }}
@@ -8517,7 +8518,7 @@ var GpsFiltrationSpecification = gpsFiltrationSpecificationI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{lci.Individual},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.Individual.Element: {}},
 }}
@@ -8557,7 +8558,7 @@ var HarnessNode = harnessNodeI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{PartShapeElement},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.Individual.Element: {}, Aspect.Element: {}, PartShapeElement.Element: {}, ShapeElement.Element: {}},
 }}
@@ -8580,13 +8581,13 @@ func (harnessNode_VertexPointI) AsIs_http_3A_2F_2Fontology_2Esemanticstep_2Enet_
 func (harnessNode_VertexPointI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23ArrangedIndividual()                                          {}
 func (harnessNode_VertexPointI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Individual()                                                  {}
 func (harnessNode_VertexPointI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                                                       {}
-func (harnessNode_VertexPointI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CartesianTransformationOperator()                             {}
 func (harnessNode_VertexPointI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23EdgeBasedTopologicalRepresentationWithLengthConstraintItems() {}
 func (harnessNode_VertexPointI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23FoundedItemSelect()                                           {}
 func (harnessNode_VertexPointI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23GeometricConstraintElement()                                  {}
 func (harnessNode_VertexPointI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23GeometricRepresentationItem()                                 {}
 func (harnessNode_VertexPointI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23GeometricSetSelect()                                          {}
 func (harnessNode_VertexPointI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23LayeredItem()                                                 {}
+func (harnessNode_VertexPointI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ParameterValue()                                              {}
 func (harnessNode_VertexPointI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23Point()                                                       {}
 func (harnessNode_VertexPointI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23PointCurveOrSurfaceConstraintElement()                        {}
 func (harnessNode_VertexPointI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23RepresentationItem()                                          {}
@@ -8616,7 +8617,7 @@ var HarnessNode_VertexPoint = harnessNode_VertexPointI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{rep.Point, rep.VertexPoint, HarnessNode},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.Individual.Element: {}, rep.GeometricRepresentationItem.Element: {}, rep.Point.Element: {}, rep.RepresentationItem.Element: {}, rep.TopologicalRepresentationItem.Element: {}, rep.Vertex.Element: {}, rep.VertexPoint.Element: {}, Aspect.Element: {}, HarnessNode.Element: {}, PartShapeElement.Element: {}, ShapeElement.Element: {}},
 }}
@@ -8639,13 +8640,13 @@ func (harnessNode_VertexPointOnCurveI) AsIs_http_3A_2F_2Fontology_2Esemanticstep
 func (harnessNode_VertexPointOnCurveI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23ArrangedIndividual()                                          {}
 func (harnessNode_VertexPointOnCurveI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Individual()                                                  {}
 func (harnessNode_VertexPointOnCurveI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                                                       {}
-func (harnessNode_VertexPointOnCurveI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CartesianTransformationOperator()                             {}
 func (harnessNode_VertexPointOnCurveI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23EdgeBasedTopologicalRepresentationWithLengthConstraintItems() {}
 func (harnessNode_VertexPointOnCurveI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23FoundedItemSelect()                                           {}
 func (harnessNode_VertexPointOnCurveI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23GeometricConstraintElement()                                  {}
 func (harnessNode_VertexPointOnCurveI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23GeometricRepresentationItem()                                 {}
 func (harnessNode_VertexPointOnCurveI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23GeometricSetSelect()                                          {}
 func (harnessNode_VertexPointOnCurveI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23LayeredItem()                                                 {}
+func (harnessNode_VertexPointOnCurveI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ParameterValue()                                              {}
 func (harnessNode_VertexPointOnCurveI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23Point()                                                       {}
 func (harnessNode_VertexPointOnCurveI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23PointCurveOrSurfaceConstraintElement()                        {}
 func (harnessNode_VertexPointOnCurveI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23PointOnCurve()                                                {}
@@ -8676,7 +8677,7 @@ var HarnessNode_VertexPointOnCurve = harnessNode_VertexPointOnCurveI{sst.Element
 	ASubtypeOf:        []sst.ElementInformer{rep.PointOnCurve, rep.VertexPoint, HarnessNode},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.Individual.Element: {}, rep.GeometricRepresentationItem.Element: {}, rep.Point.Element: {}, rep.PointOnCurve.Element: {}, rep.RepresentationItem.Element: {}, rep.TopologicalRepresentationItem.Element: {}, rep.Vertex.Element: {}, rep.VertexPoint.Element: {}, Aspect.Element: {}, HarnessNode.Element: {}, PartShapeElement.Element: {}, ShapeElement.Element: {}},
 }}
@@ -8716,7 +8717,7 @@ var HarnessSegment = harnessSegmentI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{PartShapeElement},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.Individual.Element: {}, Aspect.Element: {}, PartShapeElement.Element: {}, ShapeElement.Element: {}},
 }}
@@ -8741,7 +8742,6 @@ func (harnessSegment_EdgeBoundedCurveWithLengthI) AsKind_http_3A_2F_2Fontology_2
 func (harnessSegment_EdgeBoundedCurveWithLengthI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                                       {}
 func (harnessSegment_EdgeBoundedCurveWithLengthI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23BoundedCurve()                                {}
 func (harnessSegment_EdgeBoundedCurveWithLengthI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23BoundedCurveWithLength()                      {}
-func (harnessSegment_EdgeBoundedCurveWithLengthI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CartesianTransformationOperator()             {}
 func (harnessSegment_EdgeBoundedCurveWithLengthI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ClgcWithDimension()                           {}
 func (harnessSegment_EdgeBoundedCurveWithLengthI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ConstraintGroupMember()                       {}
 func (harnessSegment_EdgeBoundedCurveWithLengthI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23Curve()                                       {}
@@ -8760,6 +8760,7 @@ func (harnessSegment_EdgeBoundedCurveWithLengthI) AsKind_http_3A_2F_2Fontology_2
 func (harnessSegment_EdgeBoundedCurveWithLengthI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23GeometricRepresentationItem()                 {}
 func (harnessSegment_EdgeBoundedCurveWithLengthI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23GeometricSetSelect()                          {}
 func (harnessSegment_EdgeBoundedCurveWithLengthI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23LayeredItem()                                 {}
+func (harnessSegment_EdgeBoundedCurveWithLengthI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ParameterValue()                              {}
 func (harnessSegment_EdgeBoundedCurveWithLengthI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23PointCurveOrSurfaceConstraintElement()        {}
 func (harnessSegment_EdgeBoundedCurveWithLengthI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23RepresentationItem()                          {}
 func (harnessSegment_EdgeBoundedCurveWithLengthI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ReversibleTopology()                          {}
@@ -8789,7 +8790,7 @@ var HarnessSegment_EdgeBoundedCurveWithLength = harnessSegment_EdgeBoundedCurveW
 	ASubtypeOf:        []sst.ElementInformer{rep.BoundedCurveWithLength, rep.EdgeBoundedCurveWithLength, HarnessSegment},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.Individual.Element: {}, rep.BoundedCurve.Element: {}, rep.BoundedCurveWithLength.Element: {}, rep.ClgcWithDimension.Element: {}, rep.Curve.Element: {}, rep.CurveLengthGeometricConstraint.Element: {}, rep.Edge.Element: {}, rep.EdgeBoundedCurveWithLength.Element: {}, rep.EdgeCurve.Element: {}, rep.GeometricRepresentationItem.Element: {}, rep.RepresentationItem.Element: {}, rep.TopologicalRepresentationItem.Element: {}, Aspect.Element: {}, HarnessSegment.Element: {}, PartShapeElement.Element: {}, ShapeElement.Element: {}},
 }}
@@ -8815,6 +8816,7 @@ func (harnessSegment_SubEdgeI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet
 func (harnessSegment_SubEdgeI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23Edge()                             {}
 func (harnessSegment_SubEdgeI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23FoundedItemSelect()                {}
 func (harnessSegment_SubEdgeI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23LayeredItem()                      {}
+func (harnessSegment_SubEdgeI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ParameterValue()                   {}
 func (harnessSegment_SubEdgeI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23RepresentationItem()               {}
 func (harnessSegment_SubEdgeI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ReversibleTopology()               {}
 func (harnessSegment_SubEdgeI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ReversibleTopologyItem()           {}
@@ -8841,7 +8843,7 @@ var HarnessSegment_SubEdge = harnessSegment_SubEdgeI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{rep.SubEdge, HarnessSegment},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.Individual.Element: {}, rep.Edge.Element: {}, rep.RepresentationItem.Element: {}, rep.SubEdge.Element: {}, rep.TopologicalRepresentationItem.Element: {}, Aspect.Element: {}, HarnessSegment.Element: {}, PartShapeElement.Element: {}, ShapeElement.Element: {}},
 }}
@@ -8860,22 +8862,22 @@ type KindHighOrderKinematicPair interface {
 
 type highOrderKinematicPairI struct{ sst.ElementInfo }
 
-func (highOrderKinematicPairI) AsIs_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fsso_23HighOrderKinematicPair()            {}
-func (highOrderKinematicPairI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Individual()                      {}
-func (highOrderKinematicPairI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                           {}
-func (highOrderKinematicPairI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CartesianTransformationOperator() {}
-func (highOrderKinematicPairI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23FoundedItemSelect()               {}
-func (highOrderKinematicPairI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23GeometricRepresentationItem()     {}
-func (highOrderKinematicPairI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23LayeredItem()                     {}
-func (highOrderKinematicPairI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23RepresentationItem()              {}
-func (highOrderKinematicPairI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23StyleContextSelect()              {}
-func (highOrderKinematicPairI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23StyleItemSelect()                 {}
-func (highOrderKinematicPairI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects()          {}
-func (highOrderKinematicPairI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fsso_23GeometricModelItem()              {}
-func (highOrderKinematicPairI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fsso_23HighOrderKinematicPair()          {}
-func (highOrderKinematicPairI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fsso_23KinematicPair()                   {}
-func (highOrderKinematicPairI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()                  {}
-func (highOrderKinematicPairI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                              {}
+func (highOrderKinematicPairI) AsIs_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fsso_23HighOrderKinematicPair()        {}
+func (highOrderKinematicPairI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Individual()                  {}
+func (highOrderKinematicPairI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                       {}
+func (highOrderKinematicPairI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23FoundedItemSelect()           {}
+func (highOrderKinematicPairI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23GeometricRepresentationItem() {}
+func (highOrderKinematicPairI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23LayeredItem()                 {}
+func (highOrderKinematicPairI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ParameterValue()              {}
+func (highOrderKinematicPairI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23RepresentationItem()          {}
+func (highOrderKinematicPairI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23StyleContextSelect()          {}
+func (highOrderKinematicPairI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23StyleItemSelect()             {}
+func (highOrderKinematicPairI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects()      {}
+func (highOrderKinematicPairI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fsso_23GeometricModelItem()          {}
+func (highOrderKinematicPairI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fsso_23HighOrderKinematicPair()      {}
+func (highOrderKinematicPairI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fsso_23KinematicPair()               {}
+func (highOrderKinematicPairI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()              {}
+func (highOrderKinematicPairI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                          {}
 
 var highOrderKinematicPairKindInterface reflect.Type
 
@@ -8884,7 +8886,7 @@ var HighOrderKinematicPair = highOrderKinematicPairI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{KinematicPair},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.Individual.Element: {}, rep.GeometricRepresentationItem.Element: {}, rep.RepresentationItem.Element: {}, KinematicPair.Element: {}},
 }}
@@ -8917,7 +8919,7 @@ var HighOrderKinematicPairType = highOrderKinematicPairTypeI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{ssmeta.OptionClass},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -8955,7 +8957,7 @@ var HighOrderKinematicPairType_linear_flexible_and_planar_curve_pair = highOrder
 	ASubtypeOf:        []sst.ElementInformer{ShapeElement},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -8993,7 +8995,7 @@ var HighOrderKinematicPairType_planar_curve_pair = highOrderKinematicPairType_Pl
 	ASubtypeOf:        []sst.ElementInformer{ShapeElement},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -9031,7 +9033,7 @@ var HighOrderKinematicPairType_point_on_planar_curve_pair = highOrderKinematicPa
 	ASubtypeOf:        []sst.ElementInformer{ShapeElement},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -9069,7 +9071,7 @@ var HighOrderKinematicPairType_point_on_surface_pair = highOrderKinematicPairTyp
 	ASubtypeOf:        []sst.ElementInformer{ShapeElement},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -9107,7 +9109,7 @@ var HighOrderKinematicPairType_rolling_curve_pair = highOrderKinematicPairType_R
 	ASubtypeOf:        []sst.ElementInformer{ShapeElement},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -9145,7 +9147,7 @@ var HighOrderKinematicPairType_rolling_surface_pair = highOrderKinematicPairType
 	ASubtypeOf:        []sst.ElementInformer{ShapeElement},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -9183,7 +9185,7 @@ var HighOrderKinematicPairType_sliding_curve_pair = highOrderKinematicPairType_S
 	ASubtypeOf:        []sst.ElementInformer{ShapeElement},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -9221,7 +9223,7 @@ var HighOrderKinematicPairType_sliding_surface_pair = highOrderKinematicPairType
 	ASubtypeOf:        []sst.ElementInformer{ShapeElement},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -9258,7 +9260,7 @@ var InformationCarrier = informationCarrierI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{DiscretePart},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.Individual.Element: {}, ProduciblePart.Element: {}, TypicalPhysicalProduct.Element: {}},
 }}
@@ -9292,7 +9294,7 @@ var InformationProduct = informationProductI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{lci.ArrangedIndividual},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.Individual.Element: {}},
 }}
@@ -9331,7 +9333,7 @@ var InstancedFeature = instancedFeatureI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{ShapeElement},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -9364,7 +9366,7 @@ var InterStratumExtent = interStratumExtentI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{lci.ArrangedIndividual, lci.Individual},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.Individual.Element: {}},
 }}
@@ -9403,7 +9405,7 @@ var InterconnectModuleDesign = interconnectModuleDesignI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{AssemblyDesign},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.Individual.Element: {}, AssemblyDesign.Element: {}, PartDefinition.Element: {}, PartDesign.Element: {}},
 }}
@@ -9436,7 +9438,7 @@ var InterfaceOrJoinTerminal = interfaceOrJoinTerminalI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{ssmeta.OptionClass},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -9474,7 +9476,7 @@ var InterfaceOrJoinTerminal_interface_terminal = interfaceOrJoinTerminal_Interfa
 	ASubtypeOf:        []sst.ElementInformer{ShapeElement},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -9512,8 +9514,48 @@ var InterfaceOrJoinTerminal_join_terminal = interfaceOrJoinTerminal_Join_Termina
 	ASubtypeOf:        []sst.ElementInformer{ShapeElement},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
+}}
+
+// Definitions of sso.InternalNode
+
+type IsInternalNode interface {
+	sst.ElementInformer
+	AsIs_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fsso_23InternalNode()
+}
+
+type KindInternalNode interface {
+	sst.ElementInformer
+	AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fsso_23InternalNode()
+}
+
+type internalNodeI struct{ sst.ElementInfo }
+
+func (internalNodeI) AsIs_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fsso_23InternalNode()                       {}
+func (internalNodeI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23ArrangedIndividual()               {}
+func (internalNodeI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Individual()                       {}
+func (internalNodeI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                            {}
+func (internalNodeI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fsso_23Aspect()                           {}
+func (internalNodeI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fsso_23DraughtingModelItemDefinition()    {}
+func (internalNodeI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fsso_23GeometricItemSpecificUsageSelect() {}
+func (internalNodeI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fsso_23GeometricToleranceTarget()         {}
+func (internalNodeI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fsso_23InternalNode()                     {}
+func (internalNodeI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fsso_23Node()                             {}
+func (internalNodeI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fsso_23ShapeElement()                     {}
+func (internalNodeI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()                   {}
+func (internalNodeI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                               {}
+
+var internalNodeKindInterface reflect.Type
+
+var InternalNode = internalNodeI{sst.ElementInfo{
+	Element: sst.Element{Vocabulary: SSOVocabulary, Name: "InternalNode"},
+	ASubtypeOf:        []sst.ElementInformer{Node},
+
+	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
+	ADatatype: false, AnIndividual: false,
+	AMainClassSupersedure: map[sst.Element]struct{}{lci.Individual.Element: {}, Aspect.Element: {}, ShapeElement.Element: {}},
 }}
 
 // Definitions of sso.InterpolatedConfigurationModel
@@ -9542,7 +9584,7 @@ var InterpolatedConfigurationModel = interpolatedConfigurationModelI{sst.Element
 	ASubtypeOf:        []sst.ElementInformer{rep.GeometricRepresentation},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{},
 }}
@@ -9564,10 +9606,10 @@ type interpolatedConfigurationSequenceI struct{ sst.ElementInfo }
 func (interpolatedConfigurationSequenceI) AsIs_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fsso_23InterpolatedConfigurationSequence()   {}
 func (interpolatedConfigurationSequenceI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Individual()                        {}
 func (interpolatedConfigurationSequenceI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                             {}
-func (interpolatedConfigurationSequenceI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CartesianTransformationOperator()   {}
 func (interpolatedConfigurationSequenceI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23FoundedItemSelect()                 {}
 func (interpolatedConfigurationSequenceI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23GeometricRepresentationItem()       {}
 func (interpolatedConfigurationSequenceI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23LayeredItem()                       {}
+func (interpolatedConfigurationSequenceI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ParameterValue()                    {}
 func (interpolatedConfigurationSequenceI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23RepresentationItem()                {}
 func (interpolatedConfigurationSequenceI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23StyleContextSelect()                {}
 func (interpolatedConfigurationSequenceI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23StyleItemSelect()                   {}
@@ -9584,7 +9626,7 @@ var InterpolatedConfigurationSequence = interpolatedConfigurationSequenceI{sst.E
 	ASubtypeOf:        []sst.ElementInformer{rep.GeometricRepresentationItem},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.Individual.Element: {}, rep.GeometricRepresentationItem.Element: {}, rep.RepresentationItem.Element: {}},
 }}
@@ -9617,7 +9659,7 @@ var InterpolationType = interpolationTypeI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{ssmeta.OptionClass},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -9655,7 +9697,7 @@ var InterpolationType_discontinuous_interpolation_type = interpolationType_Disco
 	ASubtypeOf:        []sst.ElementInformer{ShapeElement},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -9693,7 +9735,7 @@ var InterpolationType_linear_interpolation_type = interpolationType_Linear_Inter
 	ASubtypeOf:        []sst.ElementInformer{ShapeElement},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -9731,7 +9773,7 @@ var InterpolationType_synchronous_interpolation_type = interpolationType_Synchro
 	ASubtypeOf:        []sst.ElementInformer{ShapeElement},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -9769,7 +9811,7 @@ var InterpolationType_undefined_interpolation_type = interpolationType_Undefined
 	ASubtypeOf:        []sst.ElementInformer{ShapeElement},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -9799,7 +9841,7 @@ var KinematicLink = kinematicLinkI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{rep.GeometricRepresentation},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{},
 }}
@@ -9818,21 +9860,21 @@ type KindKinematicPair interface {
 
 type kinematicPairI struct{ sst.ElementInfo }
 
-func (kinematicPairI) AsIs_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fsso_23KinematicPair()                     {}
-func (kinematicPairI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Individual()                      {}
-func (kinematicPairI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                           {}
-func (kinematicPairI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CartesianTransformationOperator() {}
-func (kinematicPairI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23FoundedItemSelect()               {}
-func (kinematicPairI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23GeometricRepresentationItem()     {}
-func (kinematicPairI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23LayeredItem()                     {}
-func (kinematicPairI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23RepresentationItem()              {}
-func (kinematicPairI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23StyleContextSelect()              {}
-func (kinematicPairI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23StyleItemSelect()                 {}
-func (kinematicPairI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects()          {}
-func (kinematicPairI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fsso_23GeometricModelItem()              {}
-func (kinematicPairI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fsso_23KinematicPair()                   {}
-func (kinematicPairI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()                  {}
-func (kinematicPairI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                              {}
+func (kinematicPairI) AsIs_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fsso_23KinematicPair()                 {}
+func (kinematicPairI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Individual()                  {}
+func (kinematicPairI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                       {}
+func (kinematicPairI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23FoundedItemSelect()           {}
+func (kinematicPairI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23GeometricRepresentationItem() {}
+func (kinematicPairI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23LayeredItem()                 {}
+func (kinematicPairI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ParameterValue()              {}
+func (kinematicPairI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23RepresentationItem()          {}
+func (kinematicPairI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23StyleContextSelect()          {}
+func (kinematicPairI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23StyleItemSelect()             {}
+func (kinematicPairI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects()      {}
+func (kinematicPairI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fsso_23GeometricModelItem()          {}
+func (kinematicPairI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fsso_23KinematicPair()               {}
+func (kinematicPairI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()              {}
+func (kinematicPairI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                          {}
 
 var kinematicPairKindInterface reflect.Type
 
@@ -9841,7 +9883,7 @@ var KinematicPair = kinematicPairI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{rep.GeometricRepresentationItem},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.Individual.Element: {}, rep.GeometricRepresentationItem.Element: {}, rep.RepresentationItem.Element: {}},
 }}
@@ -9860,21 +9902,21 @@ type KindKinematicPairValue interface {
 
 type kinematicPairValueI struct{ sst.ElementInfo }
 
-func (kinematicPairValueI) AsIs_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fsso_23KinematicPairValue()                {}
-func (kinematicPairValueI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Individual()                      {}
-func (kinematicPairValueI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                           {}
-func (kinematicPairValueI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CartesianTransformationOperator() {}
-func (kinematicPairValueI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23FoundedItemSelect()               {}
-func (kinematicPairValueI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23GeometricRepresentationItem()     {}
-func (kinematicPairValueI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23LayeredItem()                     {}
-func (kinematicPairValueI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23RepresentationItem()              {}
-func (kinematicPairValueI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23StyleContextSelect()              {}
-func (kinematicPairValueI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23StyleItemSelect()                 {}
-func (kinematicPairValueI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects()          {}
-func (kinematicPairValueI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fsso_23GeometricModelItem()              {}
-func (kinematicPairValueI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fsso_23KinematicPairValue()              {}
-func (kinematicPairValueI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()                  {}
-func (kinematicPairValueI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                              {}
+func (kinematicPairValueI) AsIs_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fsso_23KinematicPairValue()            {}
+func (kinematicPairValueI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Individual()                  {}
+func (kinematicPairValueI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                       {}
+func (kinematicPairValueI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23FoundedItemSelect()           {}
+func (kinematicPairValueI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23GeometricRepresentationItem() {}
+func (kinematicPairValueI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23LayeredItem()                 {}
+func (kinematicPairValueI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ParameterValue()              {}
+func (kinematicPairValueI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23RepresentationItem()          {}
+func (kinematicPairValueI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23StyleContextSelect()          {}
+func (kinematicPairValueI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23StyleItemSelect()             {}
+func (kinematicPairValueI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects()      {}
+func (kinematicPairValueI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fsso_23GeometricModelItem()          {}
+func (kinematicPairValueI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fsso_23KinematicPairValue()          {}
+func (kinematicPairValueI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()              {}
+func (kinematicPairValueI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                          {}
 
 var kinematicPairValueKindInterface reflect.Type
 
@@ -9883,7 +9925,7 @@ var KinematicPairValue = kinematicPairValueI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{rep.GeometricRepresentationItem},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.Individual.Element: {}, rep.GeometricRepresentationItem.Element: {}, rep.RepresentationItem.Element: {}},
 }}
@@ -9902,21 +9944,21 @@ type KindKinematicPathDefinedByNodes interface {
 
 type kinematicPathDefinedByNodesI struct{ sst.ElementInfo }
 
-func (kinematicPathDefinedByNodesI) AsIs_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fsso_23KinematicPathDefinedByNodes()       {}
-func (kinematicPathDefinedByNodesI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Individual()                      {}
-func (kinematicPathDefinedByNodesI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                           {}
-func (kinematicPathDefinedByNodesI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CartesianTransformationOperator() {}
-func (kinematicPathDefinedByNodesI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23FoundedItemSelect()               {}
-func (kinematicPathDefinedByNodesI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23GeometricRepresentationItem()     {}
-func (kinematicPathDefinedByNodesI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23LayeredItem()                     {}
-func (kinematicPathDefinedByNodesI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23RepresentationItem()              {}
-func (kinematicPathDefinedByNodesI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23StyleContextSelect()              {}
-func (kinematicPathDefinedByNodesI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23StyleItemSelect()                 {}
-func (kinematicPathDefinedByNodesI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects()          {}
-func (kinematicPathDefinedByNodesI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fsso_23GeometricModelItem()              {}
-func (kinematicPathDefinedByNodesI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fsso_23KinematicPathDefinedByNodes()     {}
-func (kinematicPathDefinedByNodesI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()                  {}
-func (kinematicPathDefinedByNodesI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                              {}
+func (kinematicPathDefinedByNodesI) AsIs_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fsso_23KinematicPathDefinedByNodes()   {}
+func (kinematicPathDefinedByNodesI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Individual()                  {}
+func (kinematicPathDefinedByNodesI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                       {}
+func (kinematicPathDefinedByNodesI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23FoundedItemSelect()           {}
+func (kinematicPathDefinedByNodesI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23GeometricRepresentationItem() {}
+func (kinematicPathDefinedByNodesI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23LayeredItem()                 {}
+func (kinematicPathDefinedByNodesI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ParameterValue()              {}
+func (kinematicPathDefinedByNodesI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23RepresentationItem()          {}
+func (kinematicPathDefinedByNodesI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23StyleContextSelect()          {}
+func (kinematicPathDefinedByNodesI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23StyleItemSelect()             {}
+func (kinematicPathDefinedByNodesI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects()      {}
+func (kinematicPathDefinedByNodesI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fsso_23GeometricModelItem()          {}
+func (kinematicPathDefinedByNodesI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fsso_23KinematicPathDefinedByNodes() {}
+func (kinematicPathDefinedByNodesI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()              {}
+func (kinematicPathDefinedByNodesI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                          {}
 
 var kinematicPathDefinedByNodesKindInterface reflect.Type
 
@@ -9925,7 +9967,7 @@ var KinematicPathDefinedByNodes = kinematicPathDefinedByNodesI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{rep.GeometricRepresentationItem},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.Individual.Element: {}, rep.GeometricRepresentationItem.Element: {}, rep.RepresentationItem.Element: {}},
 }}
@@ -9962,7 +10004,7 @@ var LaminateComponent = laminateComponentI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{SingleOccurrence},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.Individual.Element: {}, BreakdownOccurrence.Element: {}, ProductOccurrence.Element: {}, SingleOccurrence.Element: {}},
 }}
@@ -10002,7 +10044,7 @@ var LayeredInterconnectModuleDesign = layeredInterconnectModuleDesignI{sst.Eleme
 	ASubtypeOf:        []sst.ElementInformer{InterconnectModuleDesign},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.Individual.Element: {}, AssemblyDesign.Element: {}, InterconnectModuleDesign.Element: {}, PartDefinition.Element: {}, PartDesign.Element: {}},
 }}
@@ -10043,7 +10085,7 @@ var LayeredInterconnectPanelDesign = layeredInterconnectPanelDesignI{sst.Element
 	ASubtypeOf:        []sst.ElementInformer{LayeredInterconnectModuleDesign},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.Individual.Element: {}, AssemblyDesign.Element: {}, InterconnectModuleDesign.Element: {}, LayeredInterconnectModuleDesign.Element: {}, PartDefinition.Element: {}, PartDesign.Element: {}},
 }}
@@ -10072,7 +10114,7 @@ var LengthOrAngle = lengthOrAngleI{sst.ElementInfo{
 	Element: sst.Element{Vocabulary: SSOVocabulary, Name: "LengthOrAngle"},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -10108,7 +10150,7 @@ var LibraryStackModel = libraryStackModelI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{StratumStackModel},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.Individual.Element: {}, StratumStackModel.Element: {}},
 }}
@@ -10141,7 +10183,7 @@ var LifeCycleStage = lifeCycleStageI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{ssmeta.OptionClass},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -10174,7 +10216,7 @@ var LifeCycleStage_design = lifeCycleStage_DesignI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{LifeCycleStage},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -10207,7 +10249,7 @@ var LifeCycleStage_manufacturing = lifeCycleStage_ManufacturingI{sst.ElementInfo
 	ASubtypeOf:        []sst.ElementInformer{LifeCycleStage},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -10240,7 +10282,7 @@ var LifeCycleStage_not_specific = lifeCycleStage_Not_SpecificI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{LifeCycleStage},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -10273,7 +10315,7 @@ var LifeCycleStage_recycling = lifeCycleStage_RecyclingI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{LifeCycleStage},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -10306,7 +10348,7 @@ var LifeCycleStage_support = lifeCycleStage_SupportI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{LifeCycleStage},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -10339,7 +10381,7 @@ var LimitsAndFits = limitsAndFitsI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{lci.Individual},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.Individual.Element: {}},
 }}
@@ -10377,7 +10419,7 @@ var LineProfileTolerance = lineProfileToleranceI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{GeometricTolerance},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.Individual.Element: {}, Aspect.Element: {}, GeometricTolerance.Element: {}},
 }}
@@ -10408,7 +10450,7 @@ var LinkMotionAlongPath = linkMotionAlongPathI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{rep.GeometricRepresentation},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{},
 }}
@@ -10440,7 +10482,7 @@ var ListOfDatumReferenceCompartment = listOfDatumReferenceCompartmentI{sst.Eleme
 	ASubtypeOf:        []sst.ElementInformer{rdf.List},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -10472,7 +10514,7 @@ var ListOfDatumReferenceElements = listOfDatumReferenceElementsI{sst.ElementInfo
 	ASubtypeOf:        []sst.ElementInformer{rdf.List},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -10508,7 +10550,7 @@ var LocalLinearStack = localLinearStackI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{StratumSubStack},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.Individual.Element: {}, StratumSubStack.Element: {}},
 }}
@@ -10542,7 +10584,7 @@ var LocationBreakdown = locationBreakdownI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{Breakdown},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.Individual.Element: {}, Breakdown.Element: {}},
 }}
@@ -10576,7 +10618,7 @@ var LocationOccurrence = locationOccurrenceI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{BreakdownOccurrence},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.Individual.Element: {}, BreakdownOccurrence.Element: {}},
 }}
@@ -10595,22 +10637,22 @@ type KindLowOrderKinematicPair interface {
 
 type lowOrderKinematicPairI struct{ sst.ElementInfo }
 
-func (lowOrderKinematicPairI) AsIs_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fsso_23LowOrderKinematicPair()             {}
-func (lowOrderKinematicPairI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Individual()                      {}
-func (lowOrderKinematicPairI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                           {}
-func (lowOrderKinematicPairI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CartesianTransformationOperator() {}
-func (lowOrderKinematicPairI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23FoundedItemSelect()               {}
-func (lowOrderKinematicPairI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23GeometricRepresentationItem()     {}
-func (lowOrderKinematicPairI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23LayeredItem()                     {}
-func (lowOrderKinematicPairI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23RepresentationItem()              {}
-func (lowOrderKinematicPairI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23StyleContextSelect()              {}
-func (lowOrderKinematicPairI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23StyleItemSelect()                 {}
-func (lowOrderKinematicPairI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects()          {}
-func (lowOrderKinematicPairI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fsso_23GeometricModelItem()              {}
-func (lowOrderKinematicPairI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fsso_23KinematicPair()                   {}
-func (lowOrderKinematicPairI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fsso_23LowOrderKinematicPair()           {}
-func (lowOrderKinematicPairI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()                  {}
-func (lowOrderKinematicPairI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                              {}
+func (lowOrderKinematicPairI) AsIs_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fsso_23LowOrderKinematicPair()         {}
+func (lowOrderKinematicPairI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Individual()                  {}
+func (lowOrderKinematicPairI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                       {}
+func (lowOrderKinematicPairI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23FoundedItemSelect()           {}
+func (lowOrderKinematicPairI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23GeometricRepresentationItem() {}
+func (lowOrderKinematicPairI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23LayeredItem()                 {}
+func (lowOrderKinematicPairI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ParameterValue()              {}
+func (lowOrderKinematicPairI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23RepresentationItem()          {}
+func (lowOrderKinematicPairI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23StyleContextSelect()          {}
+func (lowOrderKinematicPairI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23StyleItemSelect()             {}
+func (lowOrderKinematicPairI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects()      {}
+func (lowOrderKinematicPairI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fsso_23GeometricModelItem()          {}
+func (lowOrderKinematicPairI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fsso_23KinematicPair()               {}
+func (lowOrderKinematicPairI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fsso_23LowOrderKinematicPair()       {}
+func (lowOrderKinematicPairI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()              {}
+func (lowOrderKinematicPairI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                          {}
 
 var lowOrderKinematicPairKindInterface reflect.Type
 
@@ -10619,7 +10661,7 @@ var LowOrderKinematicPair = lowOrderKinematicPairI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{KinematicPair},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.Individual.Element: {}, rep.GeometricRepresentationItem.Element: {}, rep.RepresentationItem.Element: {}, KinematicPair.Element: {}},
 }}
@@ -10652,7 +10694,7 @@ var LowOrderKinematicPairType = lowOrderKinematicPairTypeI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{ssmeta.OptionClass},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -10690,7 +10732,7 @@ var LowOrderKinematicPairType_cylindrical_pair = lowOrderKinematicPairType_Cylin
 	ASubtypeOf:        []sst.ElementInformer{ShapeElement},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -10728,7 +10770,7 @@ var LowOrderKinematicPairType_fully_constrained_pair = lowOrderKinematicPairType
 	ASubtypeOf:        []sst.ElementInformer{ShapeElement},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -10766,7 +10808,7 @@ var LowOrderKinematicPairType_planar_pair = lowOrderKinematicPairType_Planar_Pai
 	ASubtypeOf:        []sst.ElementInformer{ShapeElement},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -10804,7 +10846,7 @@ var LowOrderKinematicPairType_prismatic_pair = lowOrderKinematicPairType_Prismat
 	ASubtypeOf:        []sst.ElementInformer{ShapeElement},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -10842,7 +10884,7 @@ var LowOrderKinematicPairType_revolute_pair = lowOrderKinematicPairType_Revolute
 	ASubtypeOf:        []sst.ElementInformer{ShapeElement},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -10880,7 +10922,7 @@ var LowOrderKinematicPairType_spherical_pair = lowOrderKinematicPairType_Spheric
 	ASubtypeOf:        []sst.ElementInformer{ShapeElement},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -10918,7 +10960,7 @@ var LowOrderKinematicPairType_spherical_pair_with_pin = lowOrderKinematicPairTyp
 	ASubtypeOf:        []sst.ElementInformer{ShapeElement},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -10956,7 +10998,7 @@ var LowOrderKinematicPairType_unconstrained_pair = lowOrderKinematicPairType_Unc
 	ASubtypeOf:        []sst.ElementInformer{ShapeElement},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -10994,7 +11036,7 @@ var LowOrderKinematicPairType_universal_pair = lowOrderKinematicPairType_Univers
 	ASubtypeOf:        []sst.ElementInformer{ShapeElement},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -11015,10 +11057,10 @@ type lowOrderKinematicPairWithMotionCouplingI struct{ sst.ElementInfo }
 func (lowOrderKinematicPairWithMotionCouplingI) AsIs_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fsso_23LowOrderKinematicPairWithMotionCoupling()   {}
 func (lowOrderKinematicPairWithMotionCouplingI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Individual()                              {}
 func (lowOrderKinematicPairWithMotionCouplingI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                                   {}
-func (lowOrderKinematicPairWithMotionCouplingI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CartesianTransformationOperator()         {}
 func (lowOrderKinematicPairWithMotionCouplingI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23FoundedItemSelect()                       {}
 func (lowOrderKinematicPairWithMotionCouplingI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23GeometricRepresentationItem()             {}
 func (lowOrderKinematicPairWithMotionCouplingI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23LayeredItem()                             {}
+func (lowOrderKinematicPairWithMotionCouplingI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ParameterValue()                          {}
 func (lowOrderKinematicPairWithMotionCouplingI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23RepresentationItem()                      {}
 func (lowOrderKinematicPairWithMotionCouplingI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23StyleContextSelect()                      {}
 func (lowOrderKinematicPairWithMotionCouplingI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23StyleItemSelect()                         {}
@@ -11036,7 +11078,7 @@ var LowOrderKinematicPairWithMotionCoupling = lowOrderKinematicPairWithMotionCou
 	ASubtypeOf:        []sst.ElementInformer{KinematicPair},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.Individual.Element: {}, rep.GeometricRepresentationItem.Element: {}, rep.RepresentationItem.Element: {}, KinematicPair.Element: {}},
 }}
@@ -11069,7 +11111,7 @@ var LowOrderKinematicPairWithMotionCouplingType = lowOrderKinematicPairWithMotio
 	ASubtypeOf:        []sst.ElementInformer{ssmeta.OptionClass},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -11107,7 +11149,7 @@ var LowOrderKinematicPairWithMotionCouplingType_gear_pair = lowOrderKinematicPai
 	ASubtypeOf:        []sst.ElementInformer{ShapeElement},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -11145,7 +11187,7 @@ var LowOrderKinematicPairWithMotionCouplingType_linear_flexible_and_pinion_pair 
 	ASubtypeOf:        []sst.ElementInformer{ShapeElement},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -11183,7 +11225,7 @@ var LowOrderKinematicPairWithMotionCouplingType_rack_and_pinion_pair = lowOrderK
 	ASubtypeOf:        []sst.ElementInformer{ShapeElement},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -11221,7 +11263,7 @@ var LowOrderKinematicPairWithMotionCouplingType_screw_pair = lowOrderKinematicPa
 	ASubtypeOf:        []sst.ElementInformer{ShapeElement},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -11254,7 +11296,7 @@ var MatingConnection = matingConnectionI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{lci.ArrangedIndividual},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.Individual.Element: {}},
 }}
@@ -11293,7 +11335,7 @@ var MatingDefinition = matingDefinitionI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{AssemblyDesign},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.Individual.Element: {}, AssemblyDesign.Element: {}, PartDefinition.Element: {}, PartDesign.Element: {}},
 }}
@@ -11328,7 +11370,7 @@ var MatingGroup = matingGroupI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{AssemblyGroup},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.Individual.Element: {}, AssemblyGroup.Element: {}},
 }}
@@ -11361,7 +11403,7 @@ var MatingType = matingTypeI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{ssmeta.OptionClass},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -11395,7 +11437,7 @@ var MatingType_Bolting = matingType_BoltingI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{MatingConnection},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -11429,7 +11471,7 @@ var MatingType_Brazing = matingType_BrazingI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{MatingConnection},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -11463,7 +11505,7 @@ var MatingType_Clasping = matingType_ClaspingI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{MatingConnection},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -11497,7 +11539,7 @@ var MatingType_Clinching = matingType_ClinchingI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{MatingConnection},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -11531,7 +11573,7 @@ var MatingType_Clipping = matingType_ClippingI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{MatingConnection},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -11565,7 +11607,7 @@ var MatingType_Doweling = matingType_DowelingI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{MatingConnection},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -11599,7 +11641,7 @@ var MatingType_Flanging = matingType_FlangingI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{MatingConnection},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -11633,7 +11675,7 @@ var MatingType_FoamInjection = matingType_FoamInjectionI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{MatingConnection},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -11667,7 +11709,7 @@ var MatingType_FrictionWelding = matingType_FrictionWeldingI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{MatingConnection},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -11701,7 +11743,7 @@ var MatingType_Gluing = matingType_GluingI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{MatingConnection},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -11735,7 +11777,7 @@ var MatingType_LaserWelding = matingType_LaserWeldingI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{MatingConnection},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -11769,7 +11811,7 @@ var MatingType_PressFit = matingType_PressFitI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{MatingConnection},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -11803,7 +11845,7 @@ var MatingType_Riveting = matingType_RivetingI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{MatingConnection},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -11837,7 +11879,7 @@ var MatingType_Sewing = matingType_SewingI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{MatingConnection},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -11871,7 +11913,7 @@ var MatingType_Soldering = matingType_SolderingI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{MatingConnection},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -11905,7 +11947,7 @@ var MatingType_SpotWelding = matingType_SpotWeldingI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{MatingConnection},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -11939,7 +11981,7 @@ var MatingType_Stapling = matingType_StaplingI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{MatingConnection},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -11973,7 +12015,7 @@ var MatingType_Welding = matingType_WeldingI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{MatingConnection},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -12003,7 +12045,7 @@ var Mechanism = mechanismI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{rep.GeometricRepresentation},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{},
 }}
@@ -12034,9 +12076,47 @@ var MechanismState = mechanismStateI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{rep.GeometricRepresentation},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{},
+}}
+
+// Definitions of sso.Node
+
+type IsNode interface {
+	sst.ElementInformer
+	AsIs_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fsso_23Node()
+}
+
+type KindNode interface {
+	sst.ElementInformer
+	AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fsso_23Node()
+}
+
+type nodeI struct{ sst.ElementInfo }
+
+func (nodeI) AsIs_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fsso_23Node()                               {}
+func (nodeI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23ArrangedIndividual()               {}
+func (nodeI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Individual()                       {}
+func (nodeI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                            {}
+func (nodeI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fsso_23Aspect()                           {}
+func (nodeI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fsso_23DraughtingModelItemDefinition()    {}
+func (nodeI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fsso_23GeometricItemSpecificUsageSelect() {}
+func (nodeI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fsso_23GeometricToleranceTarget()         {}
+func (nodeI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fsso_23Node()                             {}
+func (nodeI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fsso_23ShapeElement()                     {}
+func (nodeI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()                   {}
+func (nodeI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                               {}
+
+var nodeKindInterface reflect.Type
+
+var Node = nodeI{sst.ElementInfo{
+	Element: sst.Element{Vocabulary: SSOVocabulary, Name: "Node"},
+	ASubtypeOf:        []sst.ElementInformer{ShapeElement},
+
+	AClass: true, AnOptionClass: false, AnAbstractClass: true, ARootClass: false,
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
+	ADatatype: false, AnIndividual: false,
 }}
 
 // Definitions of sso.NodeType
@@ -12067,7 +12147,7 @@ var NodeType = nodeTypeI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{ssmeta.OptionClass},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -12105,7 +12185,7 @@ var NodeType_branch_node = nodeType_Branch_NodeI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{ShapeElement},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -12143,7 +12223,7 @@ var NodeType_external_node = nodeType_External_NodeI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{ShapeElement},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -12181,7 +12261,7 @@ var NodeType_extremity_node = nodeType_Extremity_NodeI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{ShapeElement},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -12219,7 +12299,7 @@ var NodeType_intermediate_node = nodeType_Intermediate_NodeI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{ShapeElement},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -12255,7 +12335,7 @@ var NonConfigurablePart = nonConfigurablePartI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{GenericPart},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.Individual.Element: {}, lci.PhysicalObject.Element: {}},
 }}
@@ -12291,7 +12371,7 @@ var NonUniformToleranceZoneDefinition = nonUniformToleranceZoneDefinitionI{sst.E
 	ASubtypeOf:        []sst.ElementInformer{ToleranceZoneDefinition},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.Individual.Element: {}, Aspect.Element: {}, ToleranceZoneDefinition.Element: {}},
 }}
@@ -12332,7 +12412,7 @@ var OccurrenceContactFeature = occurrenceContactFeatureI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{OccurrenceShapeFeature},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.Individual.Element: {}, Aspect.Element: {}, OccurrenceShapeElement.Element: {}, OccurrenceShapeFeature.Element: {}, ShapeElement.Element: {}},
 }}
@@ -12371,7 +12451,7 @@ var OccurrenceShapeElement = occurrenceShapeElementI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{ShapeElement},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.Individual.Element: {}, Aspect.Element: {}, ShapeElement.Element: {}},
 }}
@@ -12411,7 +12491,7 @@ var OccurrenceShapeFeature = occurrenceShapeFeatureI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{OccurrenceShapeElement},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.Individual.Element: {}, Aspect.Element: {}, OccurrenceShapeElement.Element: {}, ShapeElement.Element: {}},
 }}
@@ -12453,7 +12533,7 @@ var OccurrenceTerminal = occurrenceTerminalI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{OccurrenceContactFeature},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.Individual.Element: {}, Aspect.Element: {}, OccurrenceContactFeature.Element: {}, OccurrenceShapeElement.Element: {}, OccurrenceShapeFeature.Element: {}, ShapeElement.Element: {}},
 }}
@@ -12494,7 +12574,7 @@ var OccurrenceTransportFeature = occurrenceTransportFeatureI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{OccurrenceShapeFeature},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.Individual.Element: {}, Aspect.Element: {}, OccurrenceShapeElement.Element: {}, OccurrenceShapeFeature.Element: {}, ShapeElement.Element: {}},
 }}
@@ -12535,7 +12615,7 @@ var OrientedToleranceZone = orientedToleranceZoneI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{ToleranceZoneWithDatumSystem},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.Individual.Element: {}, Aspect.Element: {}, ShapeElement.Element: {}, ToleranceZoneShapeElement.Element: {}, ToleranceZoneWithDatumSystem.Element: {}},
 }}
@@ -12564,7 +12644,7 @@ var OrientedToleranceZoneType = orientedToleranceZoneTypeI{sst.ElementInfo{
 	Element: sst.Element{Vocabulary: SSOVocabulary, Name: "OrientedToleranceZoneType"},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -12593,7 +12673,7 @@ var OrientedToleranceZoneType_angular = orientedToleranceZoneType_AngularI{sst.E
 	Element: sst.Element{Vocabulary: SSOVocabulary, Name: "OrientedToleranceZoneType_angular"},
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: true,
 }}
 
@@ -12622,7 +12702,7 @@ var OrientedToleranceZoneType_parallel = orientedToleranceZoneType_ParallelI{sst
 	Element: sst.Element{Vocabulary: SSOVocabulary, Name: "OrientedToleranceZoneType_parallel"},
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: true,
 }}
 
@@ -12651,7 +12731,7 @@ var OrientedToleranceZoneType_perpendicular = orientedToleranceZoneType_Perpendi
 	Element: sst.Element{Vocabulary: SSOVocabulary, Name: "OrientedToleranceZoneType_perpendicular"},
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: true,
 }}
 
@@ -12684,7 +12764,7 @@ var OtherBreakdown = otherBreakdownI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{Breakdown},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.Individual.Element: {}, Breakdown.Element: {}},
 }}
@@ -12718,7 +12798,7 @@ var OtherOccurrence = otherOccurrenceI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{BreakdownOccurrence},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.Individual.Element: {}, BreakdownOccurrence.Element: {}},
 }}
@@ -12756,7 +12836,7 @@ var PackagedPart = packagedPartI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{DiscretePart},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.Individual.Element: {}, ProduciblePart.Element: {}, TypicalPhysicalProduct.Element: {}},
 }}
@@ -12796,7 +12876,7 @@ var ParallelOffsetShapeElement = parallelOffsetShapeElementI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{DerivedShapeElement},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.Individual.Element: {}, Aspect.Element: {}, DerivedShapeElement.Element: {}, ShapeElement.Element: {}},
 }}
@@ -12835,7 +12915,7 @@ var ParallelismTolerance = parallelismToleranceI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{GeometricToleranceWithDatumSystem},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.Individual.Element: {}, Aspect.Element: {}, GeometricTolerance.Element: {}},
 }}
@@ -12872,7 +12952,7 @@ var Part = partI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{GenericPart},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.Individual.Element: {}, lci.PhysicalObject.Element: {}},
 }}
@@ -12905,7 +12985,7 @@ var PartCategory = partCategoryI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{ssmeta.OptionClass},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -12942,7 +13022,7 @@ var PartCategory_EMI_connector_housing = partCategory_EMI_Connector_HousingI{sst
 	ASubtypeOf:        []sst.ElementInformer{Part},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -12979,7 +13059,7 @@ var PartCategory_application_control = partCategory_Application_ControlI{sst.Ele
 	ASubtypeOf:        []sst.ElementInformer{Part},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -13016,7 +13096,7 @@ var PartCategory_assembly = partCategory_AssemblyI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{Part},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -13053,7 +13133,7 @@ var PartCategory_assembly_study = partCategory_Assembly_StudyI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{Part},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -13090,7 +13170,7 @@ var PartCategory_backshell = partCategory_BackshellI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{Part},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -13127,7 +13207,7 @@ var PartCategory_boxed = partCategory_BoxedI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{Part},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -13164,7 +13244,7 @@ var PartCategory_braid = partCategory_BraidI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{Part},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -13201,7 +13281,7 @@ var PartCategory_busbar = partCategory_BusbarI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{Part},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -13238,7 +13318,7 @@ var PartCategory_cable = partCategory_CableI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{Part},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -13275,7 +13355,7 @@ var PartCategory_cable_ferrule = partCategory_Cable_FerruleI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{Part},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -13312,7 +13392,7 @@ var PartCategory_cable_fixing_device = partCategory_Cable_Fixing_DeviceI{sst.Ele
 	ASubtypeOf:        []sst.ElementInformer{Part},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -13349,7 +13429,7 @@ var PartCategory_cable_support_sleeve = partCategory_Cable_Support_SleeveI{sst.E
 	ASubtypeOf:        []sst.ElementInformer{Part},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -13386,7 +13466,7 @@ var PartCategory_cavity_plug = partCategory_Cavity_PlugI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{Part},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -13423,7 +13503,7 @@ var PartCategory_collection = partCategory_CollectionI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{Part},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -13460,7 +13540,7 @@ var PartCategory_completely_knocked_down = partCategory_Completely_Knocked_DownI
 	ASubtypeOf:        []sst.ElementInformer{Part},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -13497,7 +13577,7 @@ var PartCategory_conduit = partCategory_ConduitI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{Part},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -13534,7 +13614,7 @@ var PartCategory_connector = partCategory_ConnectorI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{Part},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -13571,7 +13651,7 @@ var PartCategory_connector_cavity = partCategory_Connector_CavityI{sst.ElementIn
 	ASubtypeOf:        []sst.ElementInformer{Part},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -13608,7 +13688,7 @@ var PartCategory_connector_contact = partCategory_Connector_ContactI{sst.Element
 	ASubtypeOf:        []sst.ElementInformer{Part},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -13645,7 +13725,7 @@ var PartCategory_connector_housing = partCategory_Connector_HousingI{sst.Element
 	ASubtypeOf:        []sst.ElementInformer{Part},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -13682,7 +13762,7 @@ var PartCategory_connector_insert = partCategory_Connector_InsertI{sst.ElementIn
 	ASubtypeOf:        []sst.ElementInformer{Part},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -13719,7 +13799,7 @@ var PartCategory_connector_kit = partCategory_Connector_KitI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{Part},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -13756,7 +13836,7 @@ var PartCategory_contact_member = partCategory_Contact_MemberI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{Part},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -13793,7 +13873,7 @@ var PartCategory_contactor = partCategory_ContactorI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{Part},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -13830,7 +13910,7 @@ var PartCategory_continuous = partCategory_ContinuousI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{Part},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -13867,7 +13947,7 @@ var PartCategory_corrugated_conduit = partCategory_Corrugated_ConduitI{sst.Eleme
 	ASubtypeOf:        []sst.ElementInformer{Part},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -13904,7 +13984,7 @@ var PartCategory_detail = partCategory_DetailI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{Part},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -13941,7 +14021,7 @@ var PartCategory_digital_mockUp = partCategory_Digital_Mock_UpI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{Part},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -13978,7 +14058,7 @@ var PartCategory_discrete = partCategory_DiscreteI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{Part},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -14015,7 +14095,7 @@ var PartCategory_electrical_design = partCategory_Electrical_DesignI{sst.Element
 	ASubtypeOf:        []sst.ElementInformer{Part},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -14052,7 +14132,7 @@ var PartCategory_electrical_device = partCategory_Electrical_DeviceI{sst.Element
 	ASubtypeOf:        []sst.ElementInformer{Part},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -14089,7 +14169,7 @@ var PartCategory_electrified_backshell = partCategory_Electrified_BackshellI{sst
 	ASubtypeOf:        []sst.ElementInformer{Part},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -14126,7 +14206,7 @@ var PartCategory_end_cap = partCategory_End_CapI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{Part},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -14163,7 +14243,7 @@ var PartCategory_fishnet = partCategory_FishnetI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{Part},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -14200,7 +14280,7 @@ var PartCategory_fixing_device = partCategory_Fixing_DeviceI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{Part},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -14237,7 +14317,7 @@ var PartCategory_flat_cable = partCategory_Flat_CableI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{Part},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -14274,7 +14354,7 @@ var PartCategory_grommet = partCategory_GrommetI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{Part},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -14311,7 +14391,7 @@ var PartCategory_in_process = partCategory_In_ProcessI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{Part},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -14348,7 +14428,7 @@ var PartCategory_inseparable_assembly = partCategory_Inseparable_AssemblyI{sst.E
 	ASubtypeOf:        []sst.ElementInformer{Part},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -14385,7 +14465,7 @@ var PartCategory_insulation_piercing_connector = partCategory_Insulation_Piercin
 	ASubtypeOf:        []sst.ElementInformer{Part},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -14422,7 +14502,7 @@ var PartCategory_joint_ferrule = partCategory_Joint_FerruleI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{Part},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -14459,7 +14539,7 @@ var PartCategory_label = partCategory_LabelI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{Part},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -14496,7 +14576,7 @@ var PartCategory_mechanical_design = partCategory_Mechanical_DesignI{sst.Element
 	ASubtypeOf:        []sst.ElementInformer{Part},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -14533,7 +14613,7 @@ var PartCategory_not_specific = partCategory_Not_SpecificI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{Part},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -14570,7 +14650,7 @@ var PartCategory_overbraid = partCategory_OverbraidI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{Part},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -14607,7 +14687,7 @@ var PartCategory_plug = partCategory_PlugI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{Part},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -14644,7 +14724,7 @@ var PartCategory_preliminary_design = partCategory_Preliminary_DesignI{sst.Eleme
 	ASubtypeOf:        []sst.ElementInformer{Part},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -14681,7 +14761,7 @@ var PartCategory_process_planning = partCategory_Process_PlanningI{sst.ElementIn
 	ASubtypeOf:        []sst.ElementInformer{Part},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -14718,7 +14798,7 @@ var PartCategory_product_support = partCategory_Product_SupportI{sst.ElementInfo
 	ASubtypeOf:        []sst.ElementInformer{Part},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -14755,7 +14835,7 @@ var PartCategory_protective_covering = partCategory_Protective_CoveringI{sst.Ele
 	ASubtypeOf:        []sst.ElementInformer{Part},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -14792,7 +14872,7 @@ var PartCategory_prototype = partCategory_PrototypeI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{Part},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -14829,7 +14909,7 @@ var PartCategory_push_button = partCategory_Push_ButtonI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{Part},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -14866,7 +14946,7 @@ var PartCategory_raw_material = partCategory_Raw_MaterialI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{Part},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -14903,7 +14983,7 @@ var PartCategory_raw_material_by_area = partCategory_Raw_Material_By_AreaI{sst.E
 	ASubtypeOf:        []sst.ElementInformer{Part},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -14940,7 +15020,7 @@ var PartCategory_raw_material_by_length = partCategory_Raw_Material_By_LengthI{s
 	ASubtypeOf:        []sst.ElementInformer{Part},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -14977,7 +15057,7 @@ var PartCategory_raw_material_by_volume = partCategory_Raw_Material_By_VolumeI{s
 	ASubtypeOf:        []sst.ElementInformer{Part},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -15014,7 +15094,7 @@ var PartCategory_regulated = partCategory_RegulatedI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{Part},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -15051,7 +15131,7 @@ var PartCategory_relay = partCategory_RelayI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{Part},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -15088,7 +15168,7 @@ var PartCategory_safety = partCategory_SafetyI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{Part},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -15125,7 +15205,7 @@ var PartCategory_seal = partCategory_SealI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{Part},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -15162,7 +15242,7 @@ var PartCategory_service = partCategory_ServiceI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{Part},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -15199,7 +15279,7 @@ var PartCategory_shield = partCategory_ShieldI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{Part},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -15236,7 +15316,7 @@ var PartCategory_shield_connector = partCategory_Shield_ConnectorI{sst.ElementIn
 	ASubtypeOf:        []sst.ElementInformer{Part},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -15273,7 +15353,7 @@ var PartCategory_shielded_connector = partCategory_Shielded_ConnectorI{sst.Eleme
 	ASubtypeOf:        []sst.ElementInformer{Part},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -15310,7 +15390,7 @@ var PartCategory_shrink_boot = partCategory_Shrink_BootI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{Part},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -15347,7 +15427,7 @@ var PartCategory_socket = partCategory_SocketI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{Part},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -15384,7 +15464,7 @@ var PartCategory_spacer = partCategory_SpacerI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{Part},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -15421,7 +15501,7 @@ var PartCategory_splice = partCategory_SpliceI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{Part},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -15458,7 +15538,7 @@ var PartCategory_strain_relief_accessory = partCategory_Strain_Relief_AccessoryI
 	ASubtypeOf:        []sst.ElementInformer{Part},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -15495,7 +15575,7 @@ var PartCategory_switch = partCategory_SwitchI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{Part},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -15532,7 +15612,7 @@ var PartCategory_tape = partCategory_TapeI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{Part},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -15569,7 +15649,7 @@ var PartCategory_terminal_block = partCategory_Terminal_BlockI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{Part},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -15606,7 +15686,7 @@ var PartCategory_terminal_lug = partCategory_Terminal_LugI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{Part},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -15643,7 +15723,7 @@ var PartCategory_tool = partCategory_ToolI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{Part},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -15680,7 +15760,7 @@ var PartCategory_wire = partCategory_WireI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{Part},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -15717,7 +15797,7 @@ var PartCategory_wiring_harness = partCategory_Wiring_HarnessI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{Part},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -15756,7 +15836,7 @@ var PartConnectivityDefinition = partConnectivityDefinitionI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{PartShapeElement},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.Individual.Element: {}, Aspect.Element: {}, PartShapeElement.Element: {}, ShapeElement.Element: {}},
 }}
@@ -15797,7 +15877,7 @@ var PartContactFeature = partContactFeatureI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{PartFeature},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.Individual.Element: {}, Aspect.Element: {}, PartFeature.Element: {}, PartShapeElement.Element: {}, ShapeElement.Element: {}},
 }}
@@ -15830,7 +15910,7 @@ var PartDefinition = partDefinitionI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{lci.Individual},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.Individual.Element: {}},
 }}
@@ -15867,7 +15947,7 @@ var PartDesign = partDesignI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{lci.ArrangedIndividual, PartDefinition},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.Individual.Element: {}, PartDefinition.Element: {}},
 }}
@@ -15907,7 +15987,7 @@ var PartFeature = partFeatureI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{PartShapeElement},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.Individual.Element: {}, Aspect.Element: {}, PartShapeElement.Element: {}, ShapeElement.Element: {}},
 }}
@@ -15946,7 +16026,7 @@ var PartShapeElement = partShapeElementI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{ShapeElement},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.Individual.Element: {}, Aspect.Element: {}, ShapeElement.Element: {}},
 }}
@@ -15984,7 +16064,7 @@ var PartSpecification = partSpecificationI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{NonConfigurablePart},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.Individual.Element: {}, lci.PhysicalObject.Element: {}, NonConfigurablePart.Element: {}},
 }}
@@ -16026,7 +16106,7 @@ var PartTerminal = partTerminalI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{PartContactFeature},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.Individual.Element: {}, Aspect.Element: {}, PartContactFeature.Element: {}, PartFeature.Element: {}, PartShapeElement.Element: {}, ShapeElement.Element: {}},
 }}
@@ -16067,7 +16147,7 @@ var PartTransportFeature = partTransportFeatureI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{PartFeature},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.Individual.Element: {}, Aspect.Element: {}, PartFeature.Element: {}, PartShapeElement.Element: {}, ShapeElement.Element: {}},
 }}
@@ -16101,7 +16181,7 @@ var PartVersion = partVersionI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{lci.ArrangedIndividual},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.Individual.Element: {}},
 }}
@@ -16145,7 +16225,7 @@ var Part_AssemblyDesign = part_AssemblyDesignI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{AssemblyDesign, Part},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.Individual.Element: {}, lci.PhysicalObject.Element: {}, AssemblyDesign.Element: {}, Part.Element: {}, PartDefinition.Element: {}, PartDesign.Element: {}},
 }}
@@ -16185,7 +16265,7 @@ var Part_CollectionDefinition = part_CollectionDefinitionI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{CollectionDefinition, Part},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.Individual.Element: {}, lci.PhysicalObject.Element: {}, CollectionDefinition.Element: {}, Part.Element: {}, PartDefinition.Element: {}},
 }}
@@ -16230,7 +16310,7 @@ var Part_MatingDefinition = part_MatingDefinitionI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{MatingDefinition, Part},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.Individual.Element: {}, lci.PhysicalObject.Element: {}, AssemblyDesign.Element: {}, MatingDefinition.Element: {}, Part.Element: {}, PartDefinition.Element: {}, PartDesign.Element: {}},
 }}
@@ -16273,7 +16353,7 @@ var Part_PartDesign = part_PartDesignI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{Part, PartDesign},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.Individual.Element: {}, lci.PhysicalObject.Element: {}, Part.Element: {}, PartDefinition.Element: {}, PartDesign.Element: {}},
 }}
@@ -16319,7 +16399,7 @@ var Part_WiringHarnessAssemblyDesign = part_WiringHarnessAssemblyDesignI{sst.Ele
 	ASubtypeOf:        []sst.ElementInformer{Part, PartCategory_wiring_harness, WiringHarnessAssemblyDesign},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.Individual.Element: {}, lci.PhysicalObject.Element: {}, AssemblyDesign.Element: {}, Part.Element: {}, PartDefinition.Element: {}, PartDesign.Element: {}, WiringHarnessAssemblyDesign.Element: {}},
 }}
@@ -16372,7 +16452,7 @@ var Part_WiringHarnessAssemblyDesign_EdgeBasedTopologicalRepresentationWithLengt
 	ASubtypeOf:        []sst.ElementInformer{Part_WiringHarnessAssemblyDesign, WiringHarnessAssemblyDesign_EdgeBasedTopologicalRepresentationWithLengthConstraint},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.Individual.Element: {}, lci.PhysicalObject.Element: {}, rep.EdgeBasedTopologicalRepresentationWithLengthConstraint.Element: {}, rep.Representation.Element: {}, AssemblyDesign.Element: {}, Part.Element: {}, PartDefinition.Element: {}, PartDesign.Element: {}, Part_WiringHarnessAssemblyDesign.Element: {}, WiringHarnessAssemblyDesign.Element: {}, WiringHarnessAssemblyDesign_EdgeBasedTopologicalRepresentationWithLengthConstraint.Element: {}},
 }}
@@ -16405,7 +16485,7 @@ var PassageTechnology = passageTechnologyI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{lci.Individual},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: true, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -16441,7 +16521,7 @@ var PassageTechnologyAllocationToStackModel = passageTechnologyAllocationToStack
 	ASubtypeOf:        []sst.ElementInformer{StratumSubStack},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.Individual.Element: {}, StratumSubStack.Element: {}},
 }}
@@ -16481,7 +16561,7 @@ var PerpendicularToShapeElement = perpendicularToShapeElementI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{DerivedShapeElement},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.Individual.Element: {}, Aspect.Element: {}, DerivedShapeElement.Element: {}, ShapeElement.Element: {}},
 }}
@@ -16520,7 +16600,7 @@ var PerpendicularityTolerance = perpendicularityToleranceI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{GeometricToleranceWithDatumSystem},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.Individual.Element: {}, Aspect.Element: {}, GeometricTolerance.Element: {}},
 }}
@@ -16554,7 +16634,7 @@ var PlusMinusTolerance = plusMinusToleranceI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{lci.Individual},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.Individual.Element: {}},
 }}
@@ -16591,7 +16671,7 @@ var PlyAngleRepresentation = plyAngleRepresentationI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{rep.Representation},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.Individual.Element: {}, rep.Representation.Element: {}},
 }}
@@ -16610,21 +16690,21 @@ type KindPointAndVector interface {
 
 type pointAndVectorI struct{ sst.ElementInfo }
 
-func (pointAndVectorI) AsIs_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fsso_23PointAndVector()                    {}
-func (pointAndVectorI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Individual()                      {}
-func (pointAndVectorI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                           {}
-func (pointAndVectorI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CartesianTransformationOperator() {}
-func (pointAndVectorI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23FoundedItemSelect()               {}
-func (pointAndVectorI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23GeometricRepresentationItem()     {}
-func (pointAndVectorI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23LayeredItem()                     {}
-func (pointAndVectorI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23RepresentationItem()              {}
-func (pointAndVectorI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23StyleContextSelect()              {}
-func (pointAndVectorI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23StyleItemSelect()                 {}
-func (pointAndVectorI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects()          {}
-func (pointAndVectorI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fsso_23GeometricModelItem()              {}
-func (pointAndVectorI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fsso_23PointAndVector()                  {}
-func (pointAndVectorI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()                  {}
-func (pointAndVectorI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                              {}
+func (pointAndVectorI) AsIs_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fsso_23PointAndVector()                {}
+func (pointAndVectorI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Individual()                  {}
+func (pointAndVectorI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                       {}
+func (pointAndVectorI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23FoundedItemSelect()           {}
+func (pointAndVectorI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23GeometricRepresentationItem() {}
+func (pointAndVectorI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23LayeredItem()                 {}
+func (pointAndVectorI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ParameterValue()              {}
+func (pointAndVectorI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23RepresentationItem()          {}
+func (pointAndVectorI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23StyleContextSelect()          {}
+func (pointAndVectorI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23StyleItemSelect()             {}
+func (pointAndVectorI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects()      {}
+func (pointAndVectorI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fsso_23GeometricModelItem()          {}
+func (pointAndVectorI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fsso_23PointAndVector()              {}
+func (pointAndVectorI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()              {}
+func (pointAndVectorI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                          {}
 
 var pointAndVectorKindInterface reflect.Type
 
@@ -16633,7 +16713,7 @@ var PointAndVector = pointAndVectorI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{rep.GeometricRepresentationItem},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.Individual.Element: {}, rep.GeometricRepresentationItem.Element: {}, rep.RepresentationItem.Element: {}},
 }}
@@ -16652,21 +16732,21 @@ type KindPointArray interface {
 
 type pointArrayI struct{ sst.ElementInfo }
 
-func (pointArrayI) AsIs_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fsso_23PointArray()                        {}
-func (pointArrayI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Individual()                      {}
-func (pointArrayI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                           {}
-func (pointArrayI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CartesianTransformationOperator() {}
-func (pointArrayI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23FoundedItemSelect()               {}
-func (pointArrayI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23GeometricRepresentationItem()     {}
-func (pointArrayI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23LayeredItem()                     {}
-func (pointArrayI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23RepresentationItem()              {}
-func (pointArrayI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23StyleContextSelect()              {}
-func (pointArrayI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23StyleItemSelect()                 {}
-func (pointArrayI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects()          {}
-func (pointArrayI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fsso_23GeometricModelItem()              {}
-func (pointArrayI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fsso_23PointArray()                      {}
-func (pointArrayI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()                  {}
-func (pointArrayI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                              {}
+func (pointArrayI) AsIs_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fsso_23PointArray()                    {}
+func (pointArrayI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Individual()                  {}
+func (pointArrayI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                       {}
+func (pointArrayI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23FoundedItemSelect()           {}
+func (pointArrayI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23GeometricRepresentationItem() {}
+func (pointArrayI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23LayeredItem()                 {}
+func (pointArrayI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ParameterValue()              {}
+func (pointArrayI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23RepresentationItem()          {}
+func (pointArrayI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23StyleContextSelect()          {}
+func (pointArrayI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23StyleItemSelect()             {}
+func (pointArrayI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects()      {}
+func (pointArrayI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fsso_23GeometricModelItem()          {}
+func (pointArrayI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fsso_23PointArray()                  {}
+func (pointArrayI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()              {}
+func (pointArrayI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                          {}
 
 var pointArrayKindInterface reflect.Type
 
@@ -16675,7 +16755,7 @@ var PointArray = pointArrayI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{rep.GeometricRepresentationItem},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.Individual.Element: {}, rep.GeometricRepresentationItem.Element: {}, rep.RepresentationItem.Element: {}},
 }}
@@ -16694,21 +16774,21 @@ type KindPolar11 interface {
 
 type polar11I struct{ sst.ElementInfo }
 
-func (polar11I) AsIs_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fsso_23Polar11()                           {}
-func (polar11I) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Individual()                      {}
-func (polar11I) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                           {}
-func (polar11I) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CartesianTransformationOperator() {}
-func (polar11I) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23FoundedItemSelect()               {}
-func (polar11I) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23GeometricRepresentationItem()     {}
-func (polar11I) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23LayeredItem()                     {}
-func (polar11I) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23RepresentationItem()              {}
-func (polar11I) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23StyleContextSelect()              {}
-func (polar11I) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23StyleItemSelect()                 {}
-func (polar11I) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects()          {}
-func (polar11I) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fsso_23GeometricModelItem()              {}
-func (polar11I) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fsso_23Polar11()                         {}
-func (polar11I) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()                  {}
-func (polar11I) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                              {}
+func (polar11I) AsIs_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fsso_23Polar11()                       {}
+func (polar11I) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Individual()                  {}
+func (polar11I) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                       {}
+func (polar11I) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23FoundedItemSelect()           {}
+func (polar11I) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23GeometricRepresentationItem() {}
+func (polar11I) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23LayeredItem()                 {}
+func (polar11I) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ParameterValue()              {}
+func (polar11I) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23RepresentationItem()          {}
+func (polar11I) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23StyleContextSelect()          {}
+func (polar11I) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23StyleItemSelect()             {}
+func (polar11I) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects()      {}
+func (polar11I) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fsso_23GeometricModelItem()          {}
+func (polar11I) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fsso_23Polar11()                     {}
+func (polar11I) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()              {}
+func (polar11I) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                          {}
 
 var polar11KindInterface reflect.Type
 
@@ -16717,7 +16797,7 @@ var Polar11 = polar11I{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{rep.GeometricRepresentationItem},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.Individual.Element: {}, rep.GeometricRepresentationItem.Element: {}, rep.RepresentationItem.Element: {}},
 }}
@@ -16755,7 +16835,7 @@ var PositionTolerance = positionToleranceI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{GeometricTolerance},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.Individual.Element: {}, Aspect.Element: {}, GeometricTolerance.Element: {}},
 }}
@@ -16791,7 +16871,7 @@ var ProduciblePart = produciblePartI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{TypicalPhysicalProduct},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.Individual.Element: {}, TypicalPhysicalProduct.Element: {}},
 }}
@@ -16825,7 +16905,7 @@ var Product = productI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{lci.ArrangedIndividual},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: true, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -16858,7 +16938,7 @@ var ProductBreakdown = productBreakdownI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{Breakdown},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.Individual.Element: {}, Breakdown.Element: {}},
 }}
@@ -16896,7 +16976,7 @@ var ProductClass = productClassI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{CataloguePart},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.Individual.Element: {}, ProduciblePart.Element: {}, TypicalPhysicalProduct.Element: {}},
 }}
@@ -16934,39 +17014,9 @@ var ProductConfiguration = productConfigurationI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{CataloguePart},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.Individual.Element: {}, ProduciblePart.Element: {}, TypicalPhysicalProduct.Element: {}},
-}}
-
-// Definitions of sso.ProductDefinitionShape
-
-type IsProductDefinitionShape interface {
-	sst.ElementInformer
-	AsIs_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fsso_23ProductDefinitionShape()
-}
-
-type KindProductDefinitionShape interface {
-	sst.ElementInformer
-	AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fsso_23ProductDefinitionShape()
-}
-
-type productDefinitionShapeI struct{ sst.ElementInfo }
-
-func (productDefinitionShapeI) AsIs_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fsso_23ProductDefinitionShape()   {}
-func (productDefinitionShapeI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fsso_23ProductDefinitionShape() {}
-func (productDefinitionShapeI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fsso_23PropertyDefinition()     {}
-func (productDefinitionShapeI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()         {}
-
-var productDefinitionShapeKindInterface reflect.Type
-
-var ProductDefinitionShape = productDefinitionShapeI{sst.ElementInfo{
-	Element: sst.Element{Vocabulary: SSOVocabulary, Name: "ProductDefinitionShape"},
-	ASubtypeOf:        []sst.ElementInformer{PropertyDefinition},
-
-	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
-	ADatatype: false, AnIndividual: false,
 }}
 
 // Definitions of sso.ProductFamily
@@ -16993,7 +17043,7 @@ var ProductFamily = productFamilyI{sst.ElementInfo{
 	Element: sst.Element{Vocabulary: SSOVocabulary, Name: "ProductFamily"},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{},
 }}
@@ -17027,7 +17077,7 @@ var ProductOccurrence = productOccurrenceI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{BreakdownOccurrence},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.Individual.Element: {}, BreakdownOccurrence.Element: {}},
 }}
@@ -17059,7 +17109,7 @@ var ProductOccurrenceList = productOccurrenceListI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{rdf.List},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -17096,7 +17146,7 @@ var ProductSpecification = productSpecificationI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{DiscretePart},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.Individual.Element: {}, ProduciblePart.Element: {}, TypicalPhysicalProduct.Element: {}},
 }}
@@ -17132,7 +17182,7 @@ var ProjectedToleranceZoneDefinition = projectedToleranceZoneDefinitionI{sst.Ele
 	ASubtypeOf:        []sst.ElementInformer{ToleranceZoneDefinition},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.Individual.Element: {}, Aspect.Element: {}, ToleranceZoneDefinition.Element: {}},
 }}
@@ -17169,38 +17219,9 @@ var ProjectedToleranceZoneDefinitionWithOffset = projectedToleranceZoneDefinitio
 	ASubtypeOf:        []sst.ElementInformer{ProjectedToleranceZoneDefinition},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.Individual.Element: {}, Aspect.Element: {}, ProjectedToleranceZoneDefinition.Element: {}, ToleranceZoneDefinition.Element: {}},
-}}
-
-// Definitions of sso.PropertyDefinition
-
-type IsPropertyDefinition interface {
-	sst.ElementInformer
-	AsIs_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fsso_23PropertyDefinition()
-}
-
-type KindPropertyDefinition interface {
-	sst.ElementInformer
-	AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fsso_23PropertyDefinition()
-}
-
-type propertyDefinitionI struct{ sst.ElementInfo }
-
-func (propertyDefinitionI) AsIs_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fsso_23PropertyDefinition()   {}
-func (propertyDefinitionI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fsso_23PropertyDefinition() {}
-func (propertyDefinitionI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()     {}
-
-var propertyDefinitionKindInterface reflect.Type
-
-var PropertyDefinition = propertyDefinitionI{sst.ElementInfo{
-	Element: sst.Element{Vocabulary: SSOVocabulary, Name: "PropertyDefinition"},
-
-	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
-	ADatatype: false, AnIndividual: false,
-	AMainClassSupersedure: map[sst.Element]struct{}{},
 }}
 
 // Definitions of sso.QuantifiedOccurrence
@@ -17234,7 +17255,7 @@ var QuantifiedOccurrence = quantifiedOccurrenceI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{ProductOccurrence},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.Individual.Element: {}, BreakdownOccurrence.Element: {}, ProductOccurrence.Element: {}},
 }}
@@ -17271,7 +17292,7 @@ var ReinforcementOrientationBasis = reinforcementOrientationBasisI{sst.ElementIn
 	ASubtypeOf:        []sst.ElementInformer{rep.Representation},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.Individual.Element: {}, rep.Representation.Element: {}},
 }}
@@ -17290,21 +17311,21 @@ type KindRotationAboutDirection interface {
 
 type rotationAboutDirectionI struct{ sst.ElementInfo }
 
-func (rotationAboutDirectionI) AsIs_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fsso_23RotationAboutDirection()            {}
-func (rotationAboutDirectionI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Individual()                      {}
-func (rotationAboutDirectionI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                           {}
-func (rotationAboutDirectionI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CartesianTransformationOperator() {}
-func (rotationAboutDirectionI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23FoundedItemSelect()               {}
-func (rotationAboutDirectionI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23GeometricRepresentationItem()     {}
-func (rotationAboutDirectionI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23LayeredItem()                     {}
-func (rotationAboutDirectionI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23RepresentationItem()              {}
-func (rotationAboutDirectionI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23StyleContextSelect()              {}
-func (rotationAboutDirectionI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23StyleItemSelect()                 {}
-func (rotationAboutDirectionI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects()          {}
-func (rotationAboutDirectionI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fsso_23GeometricModelItem()              {}
-func (rotationAboutDirectionI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fsso_23RotationAboutDirection()          {}
-func (rotationAboutDirectionI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()                  {}
-func (rotationAboutDirectionI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                              {}
+func (rotationAboutDirectionI) AsIs_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fsso_23RotationAboutDirection()        {}
+func (rotationAboutDirectionI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Individual()                  {}
+func (rotationAboutDirectionI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                       {}
+func (rotationAboutDirectionI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23FoundedItemSelect()           {}
+func (rotationAboutDirectionI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23GeometricRepresentationItem() {}
+func (rotationAboutDirectionI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23LayeredItem()                 {}
+func (rotationAboutDirectionI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ParameterValue()              {}
+func (rotationAboutDirectionI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23RepresentationItem()          {}
+func (rotationAboutDirectionI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23StyleContextSelect()          {}
+func (rotationAboutDirectionI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23StyleItemSelect()             {}
+func (rotationAboutDirectionI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects()      {}
+func (rotationAboutDirectionI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fsso_23GeometricModelItem()          {}
+func (rotationAboutDirectionI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fsso_23RotationAboutDirection()      {}
+func (rotationAboutDirectionI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()              {}
+func (rotationAboutDirectionI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                          {}
 
 var rotationAboutDirectionKindInterface reflect.Type
 
@@ -17313,7 +17334,7 @@ var RotationAboutDirection = rotationAboutDirectionI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{rep.GeometricRepresentationItem},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.Individual.Element: {}, rep.GeometricRepresentationItem.Element: {}, rep.RepresentationItem.Element: {}},
 }}
@@ -17351,7 +17372,7 @@ var RoundnessTolerance = roundnessToleranceI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{GeometricTolerance},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.Individual.Element: {}, Aspect.Element: {}, GeometricTolerance.Element: {}},
 }}
@@ -17387,7 +17408,7 @@ var RunoutToleranceZoneDefinition = runoutToleranceZoneDefinitionI{sst.ElementIn
 	ASubtypeOf:        []sst.ElementInformer{ToleranceZoneDefinition},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.Individual.Element: {}, Aspect.Element: {}, ToleranceZoneDefinition.Element: {}},
 }}
@@ -17420,7 +17441,7 @@ var RunoutToleranceZoneOrientation = runoutToleranceZoneOrientationI{sst.Element
 	ASubtypeOf:        []sst.ElementInformer{lci.Individual},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.Individual.Element: {}},
 }}
@@ -17453,7 +17474,7 @@ var RunoutToleranceZoneOrientationReferenceDirection = runoutToleranceZoneOrient
 	ASubtypeOf:        []sst.ElementInformer{lci.Individual},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.Individual.Element: {}},
 }}
@@ -17491,7 +17512,7 @@ var ShapeElement = shapeElementI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{Aspect},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.Individual.Element: {}, Aspect.Element: {}},
 }}
@@ -17524,7 +17545,7 @@ var ShapeFeatureDefinition = shapeFeatureDefinitionI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{lci.Individual},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.Individual.Element: {}},
 }}
@@ -17563,7 +17584,7 @@ var ShapeFeatureDefinitionElement = shapeFeatureDefinitionElementI{sst.ElementIn
 	ASubtypeOf:        []sst.ElementInformer{ShapeElement},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.Individual.Element: {}, Aspect.Element: {}, ShapeElement.Element: {}},
 }}
@@ -17603,7 +17624,7 @@ var ShapeFeatureDefinitionOccurrenceElement = shapeFeatureDefinitionOccurrenceEl
 	ASubtypeOf:        []sst.ElementInformer{ShapeFeatureDefinitionElement},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.Individual.Element: {}, Aspect.Element: {}, ShapeElement.Element: {}, ShapeFeatureDefinitionElement.Element: {}},
 }}
@@ -17636,7 +17657,7 @@ var ShapeFeatureType = shapeFeatureTypeI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{ssmeta.OptionClass},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -17669,7 +17690,7 @@ var ShapeFeatureType_Connector_backshell_to_housing = shapeFeatureType_Connector
 	ASubtypeOf:        []sst.ElementInformer{ShapeFeatureDefinition},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -17702,7 +17723,7 @@ var ShapeFeatureType_Connector_backshell_to_shrink_boot = shapeFeatureType_Conne
 	ASubtypeOf:        []sst.ElementInformer{ShapeFeatureDefinition},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -17735,7 +17756,7 @@ var ShapeFeatureType_Connector_backshell_to_strain_relief = shapeFeatureType_Con
 	ASubtypeOf:        []sst.ElementInformer{ShapeFeatureDefinition},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -17768,7 +17789,7 @@ var ShapeFeatureType_Connector_housing_to_backshell = shapeFeatureType_Connector
 	ASubtypeOf:        []sst.ElementInformer{ShapeFeatureDefinition},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -17801,7 +17822,7 @@ var ShapeFeatureType_Connector_shrink_boot_to_backshell = shapeFeatureType_Conne
 	ASubtypeOf:        []sst.ElementInformer{ShapeFeatureDefinition},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -17834,7 +17855,7 @@ var ShapeFeatureType_Connector_strain_relief_to_backshell = shapeFeatureType_Con
 	ASubtypeOf:        []sst.ElementInformer{ShapeFeatureDefinition},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -17867,7 +17888,7 @@ var ShapeFeatureType_cavity_plug_or_contact_profile = shapeFeatureType_Cavity_Pl
 	ASubtypeOf:        []sst.ElementInformer{ShapeFeatureDefinition},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -17900,7 +17921,7 @@ var ShapeFeatureType_cavity_profile = shapeFeatureType_Cavity_ProfileI{sst.Eleme
 	ASubtypeOf:        []sst.ElementInformer{ShapeFeatureDefinition},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -17933,7 +17954,7 @@ var ShapeFeatureType_connector_insert_arrangement = shapeFeatureType_Connector_I
 	ASubtypeOf:        []sst.ElementInformer{ShapeFeatureDefinition},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -17966,7 +17987,7 @@ var ShapeFeatureType_connector_insert_profile = shapeFeatureType_Connector_Inser
 	ASubtypeOf:        []sst.ElementInformer{ShapeFeatureDefinition},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -17999,7 +18020,7 @@ var ShapeFeatureType_contact_barrel = shapeFeatureType_Contact_BarrelI{sst.Eleme
 	ASubtypeOf:        []sst.ElementInformer{ShapeFeatureDefinition},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -18032,7 +18053,7 @@ var ShapeFeatureType_contact_profile = shapeFeatureType_Contact_ProfileI{sst.Ele
 	ASubtypeOf:        []sst.ElementInformer{ShapeFeatureDefinition},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -18065,7 +18086,7 @@ var ShapeFeatureType_pin_profile = shapeFeatureType_Pin_ProfileI{sst.ElementInfo
 	ASubtypeOf:        []sst.ElementInformer{ShapeFeatureDefinition},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -18098,7 +18119,7 @@ var ShapeFeatureType_plug_profile = shapeFeatureType_Plug_ProfileI{sst.ElementIn
 	ASubtypeOf:        []sst.ElementInformer{ShapeFeatureDefinition},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -18131,7 +18152,7 @@ var ShapeFeatureType_slot_profile = shapeFeatureType_Slot_ProfileI{sst.ElementIn
 	ASubtypeOf:        []sst.ElementInformer{ShapeFeatureDefinition},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -18164,7 +18185,7 @@ var ShapeFeatureType_socket_profile = shapeFeatureType_Socket_ProfileI{sst.Eleme
 	ASubtypeOf:        []sst.ElementInformer{ShapeFeatureDefinition},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -18197,7 +18218,7 @@ var ShapeFeatureType_unspecified = shapeFeatureType_UnspecifiedI{sst.ElementInfo
 	ASubtypeOf:        []sst.ElementInformer{ShapeFeatureDefinition},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -18230,7 +18251,7 @@ var ShapeFeatureType_wire_profile = shapeFeatureType_Wire_ProfileI{sst.ElementIn
 	ASubtypeOf:        []sst.ElementInformer{ShapeFeatureDefinition},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -18258,7 +18279,7 @@ var ShapeToleranceSelect = shapeToleranceSelectI{sst.ElementInfo{
 	Element: sst.Element{Vocabulary: SSOVocabulary, Name: "ShapeToleranceSelect"},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -18287,7 +18308,7 @@ var SimpleDatumReferenceModifier = simpleDatumReferenceModifierI{sst.ElementInfo
 	Element: sst.Element{Vocabulary: SSOVocabulary, Name: "SimpleDatumReferenceModifier"},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -18316,7 +18337,7 @@ var SimpleDatumReferenceModifier_any_cross_section = simpleDatumReferenceModifie
 	Element: sst.Element{Vocabulary: SSOVocabulary, Name: "SimpleDatumReferenceModifier_any_cross_section"},
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: true,
 }}
 
@@ -18345,7 +18366,7 @@ var SimpleDatumReferenceModifier_any_longitudinal_section = simpleDatumReference
 	Element: sst.Element{Vocabulary: SSOVocabulary, Name: "SimpleDatumReferenceModifier_any_longitudinal_section"},
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: true,
 }}
 
@@ -18374,7 +18395,7 @@ var SimpleDatumReferenceModifier_basic = simpleDatumReferenceModifier_BasicI{sst
 	Element: sst.Element{Vocabulary: SSOVocabulary, Name: "SimpleDatumReferenceModifier_basic"},
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: true,
 }}
 
@@ -18403,7 +18424,7 @@ var SimpleDatumReferenceModifier_contacting_feature = simpleDatumReferenceModifi
 	Element: sst.Element{Vocabulary: SSOVocabulary, Name: "SimpleDatumReferenceModifier_contacting_feature"},
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: true,
 }}
 
@@ -18432,7 +18453,7 @@ var SimpleDatumReferenceModifier_degree_of_freedom_constraint_u = simpleDatumRef
 	Element: sst.Element{Vocabulary: SSOVocabulary, Name: "SimpleDatumReferenceModifier_degree_of_freedom_constraint_u"},
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: true,
 }}
 
@@ -18461,7 +18482,7 @@ var SimpleDatumReferenceModifier_degree_of_freedom_constraint_v = simpleDatumRef
 	Element: sst.Element{Vocabulary: SSOVocabulary, Name: "SimpleDatumReferenceModifier_degree_of_freedom_constraint_v"},
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: true,
 }}
 
@@ -18490,7 +18511,7 @@ var SimpleDatumReferenceModifier_degree_of_freedom_constraint_w = simpleDatumRef
 	Element: sst.Element{Vocabulary: SSOVocabulary, Name: "SimpleDatumReferenceModifier_degree_of_freedom_constraint_w"},
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: true,
 }}
 
@@ -18519,7 +18540,7 @@ var SimpleDatumReferenceModifier_degree_of_freedom_constraint_x = simpleDatumRef
 	Element: sst.Element{Vocabulary: SSOVocabulary, Name: "SimpleDatumReferenceModifier_degree_of_freedom_constraint_x"},
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: true,
 }}
 
@@ -18548,7 +18569,7 @@ var SimpleDatumReferenceModifier_degree_of_freedom_constraint_y = simpleDatumRef
 	Element: sst.Element{Vocabulary: SSOVocabulary, Name: "SimpleDatumReferenceModifier_degree_of_freedom_constraint_y"},
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: true,
 }}
 
@@ -18577,7 +18598,7 @@ var SimpleDatumReferenceModifier_degree_of_freedom_constraint_z = simpleDatumRef
 	Element: sst.Element{Vocabulary: SSOVocabulary, Name: "SimpleDatumReferenceModifier_degree_of_freedom_constraint_z"},
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: true,
 }}
 
@@ -18606,7 +18627,7 @@ var SimpleDatumReferenceModifier_distance_variable = simpleDatumReferenceModifie
 	Element: sst.Element{Vocabulary: SSOVocabulary, Name: "SimpleDatumReferenceModifier_distance_variable"},
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: true,
 }}
 
@@ -18635,7 +18656,7 @@ var SimpleDatumReferenceModifier_free_state = simpleDatumReferenceModifier_Free_
 	Element: sst.Element{Vocabulary: SSOVocabulary, Name: "SimpleDatumReferenceModifier_free_state"},
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: true,
 }}
 
@@ -18664,7 +18685,7 @@ var SimpleDatumReferenceModifier_least_material_requirement = simpleDatumReferen
 	Element: sst.Element{Vocabulary: SSOVocabulary, Name: "SimpleDatumReferenceModifier_least_material_requirement"},
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: true,
 }}
 
@@ -18693,7 +18714,7 @@ var SimpleDatumReferenceModifier_line = simpleDatumReferenceModifier_LineI{sst.E
 	Element: sst.Element{Vocabulary: SSOVocabulary, Name: "SimpleDatumReferenceModifier_line"},
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: true,
 }}
 
@@ -18722,7 +18743,7 @@ var SimpleDatumReferenceModifier_major_diameter = simpleDatumReferenceModifier_M
 	Element: sst.Element{Vocabulary: SSOVocabulary, Name: "SimpleDatumReferenceModifier_major_diameter"},
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: true,
 }}
 
@@ -18751,7 +18772,7 @@ var SimpleDatumReferenceModifier_maximum_material_requirement = simpleDatumRefer
 	Element: sst.Element{Vocabulary: SSOVocabulary, Name: "SimpleDatumReferenceModifier_maximum_material_requirement"},
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: true,
 }}
 
@@ -18780,7 +18801,7 @@ var SimpleDatumReferenceModifier_minor_diameter = simpleDatumReferenceModifier_M
 	Element: sst.Element{Vocabulary: SSOVocabulary, Name: "SimpleDatumReferenceModifier_minor_diameter"},
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: true,
 }}
 
@@ -18809,7 +18830,7 @@ var SimpleDatumReferenceModifier_orientation = simpleDatumReferenceModifier_Orie
 	Element: sst.Element{Vocabulary: SSOVocabulary, Name: "SimpleDatumReferenceModifier_orientation"},
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: true,
 }}
 
@@ -18838,7 +18859,7 @@ var SimpleDatumReferenceModifier_pitch_diameter = simpleDatumReferenceModifier_P
 	Element: sst.Element{Vocabulary: SSOVocabulary, Name: "SimpleDatumReferenceModifier_pitch_diameter"},
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: true,
 }}
 
@@ -18867,7 +18888,7 @@ var SimpleDatumReferenceModifier_plane = simpleDatumReferenceModifier_PlaneI{sst
 	Element: sst.Element{Vocabulary: SSOVocabulary, Name: "SimpleDatumReferenceModifier_plane"},
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: true,
 }}
 
@@ -18896,7 +18917,7 @@ var SimpleDatumReferenceModifier_point = simpleDatumReferenceModifier_PointI{sst
 	Element: sst.Element{Vocabulary: SSOVocabulary, Name: "SimpleDatumReferenceModifier_point"},
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: true,
 }}
 
@@ -18925,7 +18946,7 @@ var SimpleDatumReferenceModifier_translation = simpleDatumReferenceModifier_Tran
 	Element: sst.Element{Vocabulary: SSOVocabulary, Name: "SimpleDatumReferenceModifier_translation"},
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: true,
 }}
 
@@ -18960,7 +18981,7 @@ var SingleOccurrence = singleOccurrenceI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{ProductOccurrence},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.Individual.Element: {}, BreakdownOccurrence.Element: {}, ProductOccurrence.Element: {}},
 }}
@@ -18996,7 +19017,7 @@ var SpecificPhysicalProduct = specificPhysicalProductI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{lci.MaterializedPhysicalObject, lci.PhysicalObject, lci.SpecificIndividual},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.Individual.Element: {}, lci.PhysicalObject.Element: {}},
 }}
@@ -19031,7 +19052,7 @@ var SpecificationItem = specificationItemI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{Aspect},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.Individual.Element: {}, Aspect.Element: {}},
 }}
@@ -19066,7 +19087,7 @@ var SpecificationItemCategory = specificationItemCategoryI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{Aspect},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.Individual.Element: {}, Aspect.Element: {}},
 }}
@@ -19102,7 +19123,7 @@ var SpecificationItemCategoryExclusive = specificationItemCategoryExclusiveI{sst
 	ASubtypeOf:        []sst.ElementInformer{SpecificationItemCategory},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -19133,7 +19154,7 @@ var SpecificationItemCategoryList = specificationItemCategoryListI{sst.ElementIn
 	ASubtypeOf:        []sst.ElementInformer{rdf.List},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -19167,7 +19188,7 @@ var SpecifiedOccurrence = specifiedOccurrenceI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{ProductOccurrence},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.Individual.Element: {}, BreakdownOccurrence.Element: {}, ProductOccurrence.Element: {}},
 }}
@@ -19205,7 +19226,7 @@ var StraightnessTolerance = straightnessToleranceI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{GeometricTolerance},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.Individual.Element: {}, Aspect.Element: {}, GeometricTolerance.Element: {}},
 }}
@@ -19239,7 +19260,7 @@ var Stratum = stratumI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{lci.ArrangedIndividual, lci.Individual},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.Individual.Element: {}},
 }}
@@ -19272,7 +19293,7 @@ var StratumFeature = stratumFeatureI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{lci.Individual},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.Individual.Element: {}},
 }}
@@ -19310,7 +19331,7 @@ var StratumFeatureTemplateComponent = stratumFeatureTemplateComponentI{sst.Eleme
 	ASubtypeOf:        []sst.ElementInformer{LaminateComponent},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.Individual.Element: {}, BreakdownOccurrence.Element: {}, LaminateComponent.Element: {}, ProductOccurrence.Element: {}, SingleOccurrence.Element: {}},
 }}
@@ -19350,7 +19371,7 @@ var StratumFeatureTemplateComponentWithStratumFeature = stratumFeatureTemplateCo
 	ASubtypeOf:        []sst.ElementInformer{StratumFeature, StratumFeatureTemplateComponent},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.Individual.Element: {}, BreakdownOccurrence.Element: {}, LaminateComponent.Element: {}, ProductOccurrence.Element: {}, SingleOccurrence.Element: {}, StratumFeature.Element: {}, StratumFeatureTemplateComponent.Element: {}},
 }}
@@ -19386,7 +19407,7 @@ var StratumStackModel = stratumStackModelI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{StratumStackTemplate},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.Individual.Element: {}},
 }}
@@ -19421,7 +19442,7 @@ var StratumStackTemplate = stratumStackTemplateI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{StratumTemplate},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: true, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -19456,7 +19477,7 @@ var StratumSubStack = stratumSubStackI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{StratumStackTemplate},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.Individual.Element: {}},
 }}
@@ -19489,7 +19510,7 @@ var StratumSurfaceTechnology = stratumSurfaceTechnologyI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{lci.Individual},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: true, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -19521,7 +19542,7 @@ var StratumTechnology = stratumTechnologyI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{lci.Individual},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: true, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -19553,7 +19574,7 @@ var StratumTechnologyOccurrence = stratumTechnologyOccurrenceI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{lci.Individual},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: true, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -19585,7 +19606,7 @@ var StratumTechnologyOccurrenceRelationship = stratumTechnologyOccurrenceRelatio
 	ASubtypeOf:        []sst.ElementInformer{lci.Individual},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: true, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -19618,7 +19639,7 @@ var StratumTemplate = stratumTemplateI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{lci.ArrangedIndividual, lci.Individual},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: true, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -19648,7 +19669,7 @@ var StyledModel = styledModelI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{rep.GeometricRepresentation},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{},
 }}
@@ -19686,7 +19707,7 @@ var SurfaceProfileTolerance = surfaceProfileToleranceI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{GeometricTolerance},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.Individual.Element: {}, Aspect.Element: {}, GeometricTolerance.Element: {}},
 }}
@@ -19725,7 +19746,7 @@ var SymmetricShapeElement = symmetricShapeElementI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{ShapeElement},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.Individual.Element: {}, Aspect.Element: {}, ShapeElement.Element: {}},
 }}
@@ -19764,7 +19785,7 @@ var SymmetryTolerance = symmetryToleranceI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{GeometricToleranceWithDatumSystem},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.Individual.Element: {}, Aspect.Element: {}, GeometricTolerance.Element: {}},
 }}
@@ -19804,7 +19825,7 @@ var TangentShapeElement = tangentShapeElementI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{DerivedShapeElement},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.Individual.Element: {}, Aspect.Element: {}, DerivedShapeElement.Element: {}, ShapeElement.Element: {}},
 }}
@@ -19840,7 +19861,7 @@ var TemplatePart = templatePartI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{TypicalPhysicalProduct},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.Individual.Element: {}, TypicalPhysicalProduct.Element: {}},
 }}
@@ -19873,7 +19894,7 @@ var TerminalAndTransportDomainType = terminalAndTransportDomainTypeI{sst.Element
 	ASubtypeOf:        []sst.ElementInformer{ssmeta.OptionClass},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -19911,7 +19932,7 @@ var TerminalAndTransportDomainType_electrical = terminalAndTransportDomainType_E
 	ASubtypeOf:        []sst.ElementInformer{ShapeElement},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -19949,7 +19970,7 @@ var TerminalAndTransportDomainType_magnetic = terminalAndTransportDomainType_Mag
 	ASubtypeOf:        []sst.ElementInformer{ShapeElement},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -19987,7 +20008,7 @@ var TerminalAndTransportDomainType_matter = terminalAndTransportDomainType_Matte
 	ASubtypeOf:        []sst.ElementInformer{ShapeElement},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -20025,7 +20046,7 @@ var TerminalAndTransportDomainType_multiple = terminalAndTransportDomainType_Mul
 	ASubtypeOf:        []sst.ElementInformer{ShapeElement},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -20063,7 +20084,7 @@ var TerminalAndTransportDomainType_optical = terminalAndTransportDomainType_Opti
 	ASubtypeOf:        []sst.ElementInformer{ShapeElement},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -20101,7 +20122,7 @@ var TerminalAndTransportDomainType_thermal = terminalAndTransportDomainType_Ther
 	ASubtypeOf:        []sst.ElementInformer{ShapeElement},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -20135,7 +20156,7 @@ var TerminalDefinition = terminalDefinitionI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{ContactFeatureDefinition},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.Individual.Element: {}, ContactFeatureDefinition.Element: {}, ShapeFeatureDefinition.Element: {}},
 }}
@@ -20168,7 +20189,7 @@ var TerminalJointType = terminalJointTypeI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{ssmeta.OptionClass},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -20206,7 +20227,7 @@ var TerminalJointType_crimp_terminal = terminalJointType_Crimp_TerminalI{sst.Ele
 	ASubtypeOf:        []sst.ElementInformer{ShapeElement},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -20244,7 +20265,7 @@ var TerminalJointType_fusion_fibre_splice = terminalJointType_Fusion_Fibre_Splic
 	ASubtypeOf:        []sst.ElementInformer{ShapeElement},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -20282,7 +20303,7 @@ var TerminalJointType_insulation_displacement_termination = terminalJointType_In
 	ASubtypeOf:        []sst.ElementInformer{ShapeElement},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -20320,7 +20341,7 @@ var TerminalJointType_lug_terminal = terminalJointType_Lug_TerminalI{sst.Element
 	ASubtypeOf:        []sst.ElementInformer{ShapeElement},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -20358,7 +20379,7 @@ var TerminalJointType_mantle_terminal = terminalJointType_Mantle_TerminalI{sst.E
 	ASubtypeOf:        []sst.ElementInformer{ShapeElement},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -20396,7 +20417,7 @@ var TerminalJointType_mechanical_fibre_splice = terminalJointType_Mechanical_Fib
 	ASubtypeOf:        []sst.ElementInformer{ShapeElement},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -20434,7 +20455,7 @@ var TerminalJointType_non_reusable_insulation_displacement_termination = termina
 	ASubtypeOf:        []sst.ElementInformer{ShapeElement},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -20472,7 +20493,7 @@ var TerminalJointType_optical_fiber_splice = terminalJointType_Optical_Fiber_Spl
 	ASubtypeOf:        []sst.ElementInformer{ShapeElement},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -20510,7 +20531,7 @@ var TerminalJointType_pillar_terminal = terminalJointType_Pillar_TerminalI{sst.E
 	ASubtypeOf:        []sst.ElementInformer{ShapeElement},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -20548,7 +20569,7 @@ var TerminalJointType_pin_terminal = terminalJointType_Pin_TerminalI{sst.Element
 	ASubtypeOf:        []sst.ElementInformer{ShapeElement},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -20586,7 +20607,7 @@ var TerminalJointType_push_on_contact_terminal = terminalJointType_Push_On_Conta
 	ASubtypeOf:        []sst.ElementInformer{ShapeElement},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -20624,7 +20645,7 @@ var TerminalJointType_resilient_contact_terminal = terminalJointType_Resilient_C
 	ASubtypeOf:        []sst.ElementInformer{ShapeElement},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -20662,7 +20683,7 @@ var TerminalJointType_saddle_terminal = terminalJointType_Saddle_TerminalI{sst.E
 	ASubtypeOf:        []sst.ElementInformer{ShapeElement},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -20700,7 +20721,7 @@ var TerminalJointType_screw_terminal = terminalJointType_Screw_TerminalI{sst.Ele
 	ASubtypeOf:        []sst.ElementInformer{ShapeElement},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -20738,7 +20759,7 @@ var TerminalJointType_snap_on_contact_terminal = terminalJointType_Snap_On_Conta
 	ASubtypeOf:        []sst.ElementInformer{ShapeElement},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -20776,7 +20797,7 @@ var TerminalJointType_socket_terminal = terminalJointType_Socket_TerminalI{sst.E
 	ASubtypeOf:        []sst.ElementInformer{ShapeElement},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -20814,7 +20835,7 @@ var TerminalJointType_solder_terminal = terminalJointType_Solder_TerminalI{sst.E
 	ASubtypeOf:        []sst.ElementInformer{ShapeElement},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -20852,7 +20873,7 @@ var TerminalJointType_stud_terminal = terminalJointType_Stud_TerminalI{sst.Eleme
 	ASubtypeOf:        []sst.ElementInformer{ShapeElement},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -20890,8 +20911,51 @@ var TerminalJointType_tuning_fork_contact_terminal = terminalJointType_Tuning_Fo
 	ASubtypeOf:        []sst.ElementInformer{ShapeElement},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
+}}
+
+// Definitions of sso.TerminalNode
+
+type IsTerminalNode interface {
+	sst.ElementInformer
+	AsIs_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fsso_23TerminalNode()
+}
+
+type KindTerminalNode interface {
+	sst.ElementInformer
+	AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fsso_23TerminalNode()
+}
+
+type terminalNodeI struct{ sst.ElementInfo }
+
+func (terminalNodeI) AsIs_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fsso_23TerminalNode()                       {}
+func (terminalNodeI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23ArrangedIndividual()               {}
+func (terminalNodeI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Individual()                       {}
+func (terminalNodeI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                            {}
+func (terminalNodeI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fsso_23Aspect()                           {}
+func (terminalNodeI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fsso_23DraughtingModelItemDefinition()    {}
+func (terminalNodeI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fsso_23GeometricItemSpecificUsageSelect() {}
+func (terminalNodeI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fsso_23GeometricToleranceTarget()         {}
+func (terminalNodeI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fsso_23Node()                             {}
+func (terminalNodeI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fsso_23PartContactFeature()               {}
+func (terminalNodeI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fsso_23PartFeature()                      {}
+func (terminalNodeI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fsso_23PartShapeElement()                 {}
+func (terminalNodeI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fsso_23ShapeElement()                     {}
+func (terminalNodeI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fsso_23TerminalNode()                     {}
+func (terminalNodeI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()                   {}
+func (terminalNodeI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                               {}
+
+var terminalNodeKindInterface reflect.Type
+
+var TerminalNode = terminalNodeI{sst.ElementInfo{
+	Element: sst.Element{Vocabulary: SSOVocabulary, Name: "TerminalNode"},
+	ASubtypeOf:        []sst.ElementInformer{Node, PartContactFeature},
+
+	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
+	ADatatype: false, AnIndividual: false,
+	AMainClassSupersedure: map[sst.Element]struct{}{lci.Individual.Element: {}, Aspect.Element: {}, PartContactFeature.Element: {}, PartFeature.Element: {}, PartShapeElement.Element: {}, ShapeElement.Element: {}},
 }}
 
 // Definitions of sso.ThreeDGeometrySet
@@ -20921,7 +20985,7 @@ var ThreeDGeometrySet = threeDGeometrySetI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{ConstituentShapeRepresentation},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{ConstituentShapeRepresentation.Element: {}},
 }}
@@ -20950,7 +21014,7 @@ var ToleranceMethodDefinition = toleranceMethodDefinitionI{sst.ElementInfo{
 	Element: sst.Element{Vocabulary: SSOVocabulary, Name: "ToleranceMethodDefinition"},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -20983,7 +21047,7 @@ var ToleranceValue = toleranceValueI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{lci.Individual},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.Individual.Element: {}},
 }}
@@ -21018,7 +21082,7 @@ var ToleranceZoneDefinition = toleranceZoneDefinitionI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{Aspect},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.Individual.Element: {}, Aspect.Element: {}},
 }}
@@ -21051,7 +21115,7 @@ var ToleranceZoneForm = toleranceZoneFormI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{lci.Individual},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.Individual.Element: {}},
 }}
@@ -21090,7 +21154,7 @@ var ToleranceZoneShapeElement = toleranceZoneShapeElementI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{ShapeElement},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.Individual.Element: {}, Aspect.Element: {}, ShapeElement.Element: {}},
 }}
@@ -21119,7 +21183,7 @@ var ToleranceZoneTarget = toleranceZoneTargetI{sst.ElementInfo{
 	Element: sst.Element{Vocabulary: SSOVocabulary, Name: "ToleranceZoneTarget"},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -21158,7 +21222,7 @@ var ToleranceZoneWithDatumSystem = toleranceZoneWithDatumSystemI{sst.ElementInfo
 	ASubtypeOf:        []sst.ElementInformer{ToleranceZoneShapeElement},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.Individual.Element: {}, Aspect.Element: {}, ShapeElement.Element: {}, ToleranceZoneShapeElement.Element: {}},
 }}
@@ -21177,23 +21241,23 @@ type KindToolAttachmentPointFrame interface {
 
 type toolAttachmentPointFrameI struct{ sst.ElementInfo }
 
-func (toolAttachmentPointFrameI) AsIs_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fsso_23ToolAttachmentPointFrame()          {}
-func (toolAttachmentPointFrameI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Individual()                      {}
-func (toolAttachmentPointFrameI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                           {}
-func (toolAttachmentPointFrameI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CartesianTransformationOperator() {}
-func (toolAttachmentPointFrameI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23FoundedItemSelect()               {}
-func (toolAttachmentPointFrameI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23GeometricRepresentationItem()     {}
-func (toolAttachmentPointFrameI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23GeometricSetSelect()              {}
-func (toolAttachmentPointFrameI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23LayeredItem()                     {}
-func (toolAttachmentPointFrameI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23Placement()                       {}
-func (toolAttachmentPointFrameI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23RepresentationItem()              {}
-func (toolAttachmentPointFrameI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23StyleContextSelect()              {}
-func (toolAttachmentPointFrameI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23StyleItemSelect()                 {}
-func (toolAttachmentPointFrameI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects()          {}
-func (toolAttachmentPointFrameI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fsso_23GeometricModelItem()              {}
-func (toolAttachmentPointFrameI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fsso_23ToolAttachmentPointFrame()        {}
-func (toolAttachmentPointFrameI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()                  {}
-func (toolAttachmentPointFrameI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                              {}
+func (toolAttachmentPointFrameI) AsIs_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fsso_23ToolAttachmentPointFrame()      {}
+func (toolAttachmentPointFrameI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Individual()                  {}
+func (toolAttachmentPointFrameI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                       {}
+func (toolAttachmentPointFrameI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23FoundedItemSelect()           {}
+func (toolAttachmentPointFrameI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23GeometricRepresentationItem() {}
+func (toolAttachmentPointFrameI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23GeometricSetSelect()          {}
+func (toolAttachmentPointFrameI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23LayeredItem()                 {}
+func (toolAttachmentPointFrameI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ParameterValue()              {}
+func (toolAttachmentPointFrameI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23Placement()                   {}
+func (toolAttachmentPointFrameI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23RepresentationItem()          {}
+func (toolAttachmentPointFrameI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23StyleContextSelect()          {}
+func (toolAttachmentPointFrameI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23StyleItemSelect()             {}
+func (toolAttachmentPointFrameI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects()      {}
+func (toolAttachmentPointFrameI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fsso_23GeometricModelItem()          {}
+func (toolAttachmentPointFrameI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fsso_23ToolAttachmentPointFrame()    {}
+func (toolAttachmentPointFrameI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()              {}
+func (toolAttachmentPointFrameI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                          {}
 
 var toolAttachmentPointFrameKindInterface reflect.Type
 
@@ -21202,7 +21266,7 @@ var ToolAttachmentPointFrame = toolAttachmentPointFrameI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{rep.Placement},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.Individual.Element: {}, rep.GeometricRepresentationItem.Element: {}, rep.Placement.Element: {}, rep.RepresentationItem.Element: {}},
 }}
@@ -21221,23 +21285,23 @@ type KindToolCentrePointFrame interface {
 
 type toolCentrePointFrameI struct{ sst.ElementInfo }
 
-func (toolCentrePointFrameI) AsIs_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fsso_23ToolCentrePointFrame()              {}
-func (toolCentrePointFrameI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Individual()                      {}
-func (toolCentrePointFrameI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                           {}
-func (toolCentrePointFrameI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CartesianTransformationOperator() {}
-func (toolCentrePointFrameI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23FoundedItemSelect()               {}
-func (toolCentrePointFrameI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23GeometricRepresentationItem()     {}
-func (toolCentrePointFrameI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23GeometricSetSelect()              {}
-func (toolCentrePointFrameI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23LayeredItem()                     {}
-func (toolCentrePointFrameI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23Placement()                       {}
-func (toolCentrePointFrameI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23RepresentationItem()              {}
-func (toolCentrePointFrameI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23StyleContextSelect()              {}
-func (toolCentrePointFrameI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23StyleItemSelect()                 {}
-func (toolCentrePointFrameI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects()          {}
-func (toolCentrePointFrameI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fsso_23GeometricModelItem()              {}
-func (toolCentrePointFrameI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fsso_23ToolCentrePointFrame()            {}
-func (toolCentrePointFrameI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()                  {}
-func (toolCentrePointFrameI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                              {}
+func (toolCentrePointFrameI) AsIs_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fsso_23ToolCentrePointFrame()          {}
+func (toolCentrePointFrameI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Individual()                  {}
+func (toolCentrePointFrameI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                       {}
+func (toolCentrePointFrameI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23FoundedItemSelect()           {}
+func (toolCentrePointFrameI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23GeometricRepresentationItem() {}
+func (toolCentrePointFrameI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23GeometricSetSelect()          {}
+func (toolCentrePointFrameI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23LayeredItem()                 {}
+func (toolCentrePointFrameI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ParameterValue()              {}
+func (toolCentrePointFrameI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23Placement()                   {}
+func (toolCentrePointFrameI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23RepresentationItem()          {}
+func (toolCentrePointFrameI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23StyleContextSelect()          {}
+func (toolCentrePointFrameI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23StyleItemSelect()             {}
+func (toolCentrePointFrameI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects()      {}
+func (toolCentrePointFrameI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fsso_23GeometricModelItem()          {}
+func (toolCentrePointFrameI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fsso_23ToolCentrePointFrame()        {}
+func (toolCentrePointFrameI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()              {}
+func (toolCentrePointFrameI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                          {}
 
 var toolCentrePointFrameKindInterface reflect.Type
 
@@ -21246,7 +21310,7 @@ var ToolCentrePointFrame = toolCentrePointFrameI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{rep.Placement},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.Individual.Element: {}, rep.GeometricRepresentationItem.Element: {}, rep.Placement.Element: {}, rep.RepresentationItem.Element: {}},
 }}
@@ -21285,7 +21349,7 @@ var TotalRunoutTolerance = totalRunoutToleranceI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{GeometricToleranceWithDatumSystem},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.Individual.Element: {}, Aspect.Element: {}, GeometricTolerance.Element: {}},
 }}
@@ -21325,7 +21389,7 @@ var TransformedGeometricModel = transformedGeometricModelI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{rep.GeometricModel},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.Individual.Element: {}, rep.GeometricModel.Element: {}, rep.Representation.Element: {}, rep.ShapeRepresentation.Element: {}},
 }}
@@ -21358,7 +21422,7 @@ var TransitionCode = transitionCodeI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{ssmeta.OptionClass},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -21396,7 +21460,7 @@ var TransitionCode_cont_same_gradient = transitionCode_Cont_Same_GradientI{sst.E
 	ASubtypeOf:        []sst.ElementInformer{ShapeElement},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -21434,7 +21498,7 @@ var TransitionCode_cont_same_gradient_same_curvature = transitionCode_Cont_Same_
 	ASubtypeOf:        []sst.ElementInformer{ShapeElement},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -21472,7 +21536,7 @@ var TransitionCode_continuous = transitionCode_ContinuousI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{ShapeElement},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -21510,7 +21574,7 @@ var TransitionCode_discontinuous = transitionCode_DiscontinuousI{sst.ElementInfo
 	ASubtypeOf:        []sst.ElementInformer{ShapeElement},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -21549,7 +21613,7 @@ var TransportFeatureType_blank_wire = transportFeatureType_Blank_WireI{sst.Eleme
 	ASubtypeOf:        []sst.ElementInformer{TerminalAndTransportDomainType_electrical},
 
 	AClass: true, AnOptionClass: true, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -21588,7 +21652,7 @@ var TransportFeatureType_hose = transportFeatureType_HoseI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{TerminalAndTransportDomainType_matter},
 
 	AClass: true, AnOptionClass: true, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -21627,7 +21691,7 @@ var TransportFeatureType_insulated_wire = transportFeatureType_Insulated_WireI{s
 	ASubtypeOf:        []sst.ElementInformer{TerminalAndTransportDomainType_electrical},
 
 	AClass: true, AnOptionClass: true, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -21666,7 +21730,7 @@ var TransportFeatureType_optical_fibre = transportFeatureType_Optical_FibreI{sst
 	ASubtypeOf:        []sst.ElementInformer{TerminalAndTransportDomainType_optical},
 
 	AClass: true, AnOptionClass: true, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -21705,7 +21769,7 @@ var TransportFeatureType_pipe = transportFeatureType_PipeI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{TerminalAndTransportDomainType_matter},
 
 	AClass: true, AnOptionClass: true, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -21744,7 +21808,7 @@ var TransportFeatureType_shield = transportFeatureType_ShieldI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{TerminalAndTransportDomainType_electrical},
 
 	AClass: true, AnOptionClass: true, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -21783,7 +21847,7 @@ var TransportFeatureType_ventilation_duct = transportFeatureType_Ventilation_Duc
 	ASubtypeOf:        []sst.ElementInformer{TerminalAndTransportDomainType_matter},
 
 	AClass: true, AnOptionClass: true, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -21815,7 +21879,7 @@ var TwistDirection = twistDirectionI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{ssmeta.OptionClass},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -21853,7 +21917,7 @@ var TwistDirection_clockwise = twistDirection_ClockwiseI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{ShapeElement},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -21891,7 +21955,7 @@ var TwistDirection_counter_clockwise = twistDirection_Counter_ClockwiseI{sst.Ele
 	ASubtypeOf:        []sst.ElementInformer{ShapeElement},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -21933,7 +21997,7 @@ var TwistedCrossSectionalGroupShapeElement = twistedCrossSectionalGroupShapeElem
 	ASubtypeOf:        []sst.ElementInformer{CrossSectionalGroupShapeElement},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.Individual.Element: {}, Aspect.Element: {}, CrossSectionalGroupShapeElement.Element: {}, CrossSectionalPartShapeElement.Element: {}, PartShapeElement.Element: {}, ShapeElement.Element: {}},
 }}
@@ -21967,7 +22031,7 @@ var TypeBreakdown = typeBreakdownI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{Breakdown},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.Individual.Element: {}, Breakdown.Element: {}},
 }}
@@ -22001,7 +22065,7 @@ var TypeOccurrence = typeOccurrenceI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{BreakdownOccurrence},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.Individual.Element: {}, BreakdownOccurrence.Element: {}},
 }}
@@ -22036,7 +22100,7 @@ var TypicalPhysicalProduct = typicalPhysicalProductI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{Product},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.Individual.Element: {}},
 }}
@@ -22074,7 +22138,7 @@ var UnequallyDisposedGeometricTolerance = unequallyDisposedGeometricToleranceI{s
 	ASubtypeOf:        []sst.ElementInformer{GeometricTolerance},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.Individual.Element: {}, Aspect.Element: {}, GeometricTolerance.Element: {}},
 }}
@@ -22098,6 +22162,7 @@ func (userDefined11I) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23
 func (userDefined11I) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                  {}
 func (userDefined11I) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23FoundedItemSelect()      {}
 func (userDefined11I) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23LayeredItem()            {}
+func (userDefined11I) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ParameterValue()         {}
 func (userDefined11I) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23RepresentationItem()     {}
 func (userDefined11I) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23StyleContextSelect()     {}
 func (userDefined11I) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects() {}
@@ -22112,7 +22177,7 @@ var UserDefined11 = userDefined11I{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{rep.RepresentationItem},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.Individual.Element: {}, rep.RepresentationItem.Element: {}},
 }}
@@ -22146,7 +22211,7 @@ var VariantOccurrence2 = variantOccurrence2I{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{BreakdownOccurrence},
 
 	AClass: true, AnOptionClass: true, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -22179,39 +22244,7 @@ var VariantOccurrence3 = variantOccurrence3I{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{BreakdownOccurrence},
 
 	AClass: true, AnOptionClass: true, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
-	ADatatype: false, AnIndividual: false,
-}}
-
-// Definitions of sso.VariantOccurrenceType
-
-type IsVariantOccurrenceType interface {
-	sst.ElementInformer
-	AsIs_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fsso_23VariantOccurrenceType()
-}
-
-type KindVariantOccurrenceType interface {
-	sst.ElementInformer
-	AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fsso_23VariantOccurrenceType()
-}
-
-type variantOccurrenceTypeI struct{ sst.ElementInfo }
-
-func (variantOccurrenceTypeI) AsIs_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fsso_23VariantOccurrenceType()   {}
-func (variantOccurrenceTypeI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fssmeta_23MainClass()          {}
-func (variantOccurrenceTypeI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fssmeta_23OptionClass()        {}
-func (variantOccurrenceTypeI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fssmeta_23SelectClass()        {}
-func (variantOccurrenceTypeI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fsso_23VariantOccurrenceType() {}
-func (variantOccurrenceTypeI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()        {}
-
-var variantOccurrenceTypeKindInterface reflect.Type
-
-var VariantOccurrenceType = variantOccurrenceTypeI{sst.ElementInfo{
-	Element: sst.Element{Vocabulary: SSOVocabulary, Name: "VariantOccurrenceType"},
-	ASubtypeOf:        []sst.ElementInformer{ssmeta.OptionClass},
-
-	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -22242,7 +22275,7 @@ var WireColourBasedIdentificationCode = wireColourBasedIdentificationCodeI{sst.E
 	ASubtypeOf:        []sst.ElementInformer{lci.PropertyDefinition},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -22278,7 +22311,7 @@ var WireOccurrence = wireOccurrenceI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{QuantifiedOccurrence},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.Individual.Element: {}, BreakdownOccurrence.Element: {}, ProductOccurrence.Element: {}, QuantifiedOccurrence.Element: {}},
 }}
@@ -22320,7 +22353,7 @@ var WireOccurrenceIdentification = wireOccurrenceIdentificationI{sst.ElementInfo
 	ASubtypeOf:        []sst.ElementInformer{OccurrenceTransportFeature},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.Individual.Element: {}, Aspect.Element: {}, OccurrenceShapeElement.Element: {}, OccurrenceShapeFeature.Element: {}, OccurrenceTransportFeature.Element: {}, ShapeElement.Element: {}},
 }}
@@ -22363,7 +22396,7 @@ var WireOccurrenceTerminal = wireOccurrenceTerminalI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{OccurrenceTerminal},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.Individual.Element: {}, Aspect.Element: {}, OccurrenceContactFeature.Element: {}, OccurrenceShapeElement.Element: {}, OccurrenceShapeFeature.Element: {}, OccurrenceTerminal.Element: {}, ShapeElement.Element: {}},
 }}
@@ -22408,7 +22441,7 @@ var WirePartIdentification = wirePartIdentificationI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{CrossSectionalPartTransportFeature},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.Individual.Element: {}, Aspect.Element: {}, CrossSectionalPartShapeElement.Element: {}, CrossSectionalPartTransportFeature.Element: {}, PartFeature.Element: {}, PartShapeElement.Element: {}, PartTransportFeature.Element: {}, ShapeElement.Element: {}},
 }}
@@ -22447,7 +22480,7 @@ var WiringHarnessAssemblyDesign = wiringHarnessAssemblyDesignI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{AssemblyDesign},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.Individual.Element: {}, AssemblyDesign.Element: {}, PartDefinition.Element: {}, PartDesign.Element: {}},
 }}
@@ -22492,7 +22525,7 @@ var WiringHarnessAssemblyDesign_EdgeBasedTopologicalRepresentationWithLengthCons
 	ASubtypeOf:        []sst.ElementInformer{rep.EdgeBasedTopologicalRepresentationWithLengthConstraint, WiringHarnessAssemblyDesign},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.Individual.Element: {}, rep.EdgeBasedTopologicalRepresentationWithLengthConstraint.Element: {}, rep.Representation.Element: {}, AssemblyDesign.Element: {}, PartDefinition.Element: {}, PartDesign.Element: {}, WiringHarnessAssemblyDesign.Element: {}},
 }}
@@ -22524,7 +22557,7 @@ var AddressByLiteral = addressByLiteralI{sst.ElementInfo{
 	ASubPropertyOf:    lci.RepresentationByLiteral,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -22554,7 +22587,7 @@ var AngleSelection = angleSelectionI{sst.ElementInfo{
 	ARange:            AngleRelator,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, 
+	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -22589,7 +22622,7 @@ var AngularLocation = angularLocationI{sst.ElementInfo{
 	ASubPropertyOf:    DimensionalLocation,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, 
+	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -22624,7 +22657,7 @@ var AssembledGroupOccurrenceOf = assembledGroupOccurrenceOfI{sst.ElementInfo{
 	AnInverseOf:       HasAssembledGroupOccurrence,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, 
+	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -22661,7 +22694,7 @@ var AssemblyGroupMemberOf = assemblyGroupMemberOfI{sst.ElementInfo{
 	AnInverseOf:       HasAssemblyGroupMember,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, 
+	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -22698,7 +22731,7 @@ var AssemblyGroupOf = assemblyGroupOfI{sst.ElementInfo{
 	AnInverseOf:       HasAssemblyGroup,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, 
+	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -22736,7 +22769,7 @@ var AssemblyShapeConstraintItemRelationship = assemblyShapeConstraintItemRelatio
 	ASubPropertyOf:    ShapeElementRelationship,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, 
+	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -22769,7 +22802,7 @@ var AssemblyShapeJointAuxiliaryMaterialRelationship = assemblyShapeJointAuxiliar
 	ASubPropertyOf:    lci.DirectlyConnectedTo,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, 
+	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -22802,7 +22835,37 @@ var AssemblyShapeJointItemRelationship = assemblyShapeJointItemRelationshipI{sst
 	ASubPropertyOf:    lci.DirectlyConnectedTo,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, 
+	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, AnIrreflexiveProperty: false,
+	ADatatype: false, AnIndividual: false,
+}}
+
+// Definitions of sso.associatedPresentation
+
+type IsAssociatedPresentation interface {
+	sst.ElementInformer
+	AsIs_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fsso_23associatedPresentation()
+}
+
+type KindAssociatedPresentation interface {
+	sst.ElementInformer
+	AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fsso_23associatedPresentation()
+}
+
+type associatedPresentationI struct{ sst.ElementInfo }
+
+func (associatedPresentationI) AsIs_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fsso_23associatedPresentation()   {}
+func (associatedPresentationI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fsso_23associatedPresentation() {}
+func (associatedPresentationI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()         {}
+
+var associatedPresentationKindInterface reflect.Type
+
+var AssociatedPresentation = associatedPresentationI{sst.ElementInfo{
+	Element: sst.Element{Vocabulary: SSOVocabulary, Name: "associatedPresentation"},
+	ADomain:           BreakdownSystem,
+	ARange:            rep.ListOfPresentationRepresentation,
+
+	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
+	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -22835,7 +22898,7 @@ var AttachedFeature = attachedFeatureI{sst.ElementInfo{
 	ASubPropertyOf:    lci.DirectlyConnectedTo,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, 
+	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -22868,7 +22931,7 @@ var AttachedOccurrence = attachedOccurrenceI{sst.ElementInfo{
 	ASubPropertyOf:    lci.DirectlyConnectedTo,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, 
+	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -22886,21 +22949,19 @@ type KindAuxiliaryGeometry interface {
 
 type auxiliaryGeometryI struct{ sst.ElementInfo }
 
-func (auxiliaryGeometryI) AsIs_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fsso_23auxiliaryGeometry()                  {}
-func (auxiliaryGeometryI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fsso_23auxiliaryGeometry()                {}
-func (auxiliaryGeometryI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fsso_23propertyDefinitionRepresentation() {}
-func (auxiliaryGeometryI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()                   {}
+func (auxiliaryGeometryI) AsIs_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fsso_23auxiliaryGeometry()   {}
+func (auxiliaryGeometryI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fsso_23auxiliaryGeometry() {}
+func (auxiliaryGeometryI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()    {}
 
 var auxiliaryGeometryKindInterface reflect.Type
 
 var AuxiliaryGeometry = auxiliaryGeometryI{sst.ElementInfo{
 	Element: sst.Element{Vocabulary: SSOVocabulary, Name: "auxiliaryGeometry"},
 	ADomain:           PartDefinition,
-	ARange:            rep.Representation,
-	ASubPropertyOf:    PropertyDefinitionRepresentation,
+	ARange:            rep.ShapeRepresentation,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, 
+	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -22930,7 +22991,7 @@ var BaseDatum = baseDatumI{sst.ElementInfo{
 	ARange:            DatumOrCommonDatum,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, 
+	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -22959,7 +23020,7 @@ var BendRadius = bendRadiusI{sst.ElementInfo{
 	ADomain:           CrossSectionalPartShapeElement,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, 
+	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -22993,7 +23054,7 @@ var BreakdownOccurrenceOf = breakdownOccurrenceOfI{sst.ElementInfo{
 	AnInverseOf:       HasBreakdownOccurrence,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, 
+	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -23029,7 +23090,7 @@ var BreakdownOccurrenceViewOf = breakdownOccurrenceViewOfI{sst.ElementInfo{
 	AnInverseOf:       HasBreakdownOccurrenceView,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, 
+	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -23065,7 +23126,7 @@ var BreakdownOf = breakdownOfI{sst.ElementInfo{
 	AnInverseOf:       HasBreakdown,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, 
+	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -23102,7 +23163,7 @@ var CageID = cageIdI{sst.ElementInfo{
 	ASubPropertyOf:    ID,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -23136,7 +23197,7 @@ var ChainBasedGeometricItemUsage = chainBasedGeometricItemUsageI{sst.ElementInfo
 	ASubPropertyOf:    ChainBasedRepresentationItemUsage,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, 
+	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -23163,12 +23224,12 @@ var chainBasedRepresentationItemUsageKindInterface reflect.Type
 
 var ChainBasedRepresentationItemUsage = chainBasedRepresentationItemUsageI{sst.ElementInfo{
 	Element: sst.Element{Vocabulary: SSOVocabulary, Name: "chainBasedRepresentationItemUsage"},
-	ADomain:           DraughtingModelItemDefinition,
-	ARange:            DraughtingModelItemAssociationSelect,
+	ADomain:           lci.Individual,
+	ARange:            rep.RepresentationItem,
 	ASubPropertyOf:    RepresentationItemUsage,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, 
+	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -23198,7 +23259,7 @@ var ChainBasedRepresentationItemUsage_nodes = chainBasedRepresentationItemUsage_
 	ARange:            rep.ListOfRepresentation,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, 
+	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -23228,7 +23289,7 @@ var ChainBasedRepresentationItemUsage_undirected_link = chainBasedRepresentation
 	ARange:            rep.ChainedRepresentationLink,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, 
+	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -23262,7 +23323,7 @@ var CollectedPartRelationship = collectedPartRelationshipI{sst.ElementInfo{
 	AnInverseOf:       PartCollectionRelationship,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, 
+	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -23293,7 +23354,7 @@ var ColourCode = colourCodeI{sst.ElementInfo{
 	ARange:            WireColourBasedIdentificationCode,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, 
+	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -23323,7 +23384,7 @@ var ContactFeatureDefinitionFitRelationship = contactFeatureDefinitionFitRelatio
 	ARange:            ContactFeatureDefinition,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, 
+	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -23349,11 +23410,11 @@ var contextDependentShapeRepresentationKindInterface reflect.Type
 
 var ContextDependentShapeRepresentation = contextDependentShapeRepresentationI{sst.ElementInfo{
 	Element: sst.Element{Vocabulary: SSOVocabulary, Name: "contextDependentShapeRepresentation"},
-	ADomain:           lci.AssembledPartOf,
-	ARange:            rep.ShapeRepresentationRelationship,
+	ADomain:           rdf.Statement,
+	ARange:            rdf.Statement,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, 
+	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -23382,7 +23443,7 @@ var CrossSectionArea = crossSectionAreaI{sst.ElementInfo{
 	ADomain:           CrossSectionalPartShapeElement,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, 
+	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -23411,7 +23472,7 @@ var CrossSectionDiameter = crossSectionDiameterI{sst.ElementInfo{
 	ADomain:           CrossSectionalPartShapeElement,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, 
+	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -23441,7 +23502,7 @@ var CrossSectionStructure = crossSectionStructureI{sst.ElementInfo{
 	ARange:            CrossSectionalConstituentElementSelect,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, 
+	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -23475,7 +23536,7 @@ var DatumIdentification = datumIdentificationI{sst.ElementInfo{
 	ASubPropertyOf:    lci.IdentificationByLiteral,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -23505,7 +23566,7 @@ var DatumModifiedType = datumModifiedTypeI{sst.ElementInfo{
 	ARange:            DatumReferenceModifierType,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, 
+	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -23535,7 +23596,7 @@ var DatumModifiers = datumModifiersI{sst.ElementInfo{
 	ARange:            DatumReferenceModifier,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, 
+	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -23567,7 +23628,7 @@ var DatumSystemConstituents = datumSystemConstituentsI{sst.ElementInfo{
 	ASubPropertyOf:    ItemIdentifiedRepresentationUsage,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, 
+	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -23597,7 +23658,7 @@ var DatumSystemX = datumSystemXI{sst.ElementInfo{
 	ARange:            DatumSystem,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, 
+	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -23631,7 +23692,7 @@ var DatumTargetID = datumTargetIdI{sst.ElementInfo{
 	ASubPropertyOf:    lci.IdentificationByLiteral,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -23649,22 +23710,19 @@ type KindDefiningGeometry interface {
 
 type definingGeometryI struct{ sst.ElementInfo }
 
-func (definingGeometryI) AsIs_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fsso_23definingGeometry()                   {}
-func (definingGeometryI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fsso_23definingGeometry()                 {}
-func (definingGeometryI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fsso_23propertyDefinitionRepresentation() {}
-func (definingGeometryI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fsso_23shapeDefinitionRepresentation()    {}
-func (definingGeometryI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()                   {}
+func (definingGeometryI) AsIs_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fsso_23definingGeometry()   {}
+func (definingGeometryI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fsso_23definingGeometry() {}
+func (definingGeometryI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()   {}
 
 var definingGeometryKindInterface reflect.Type
 
 var DefiningGeometry = definingGeometryI{sst.ElementInfo{
 	Element: sst.Element{Vocabulary: SSOVocabulary, Name: "definingGeometry"},
 	ADomain:           lci.Individual,
-	ARange:            rep.Representation,
-	ASubPropertyOf:    ShapeDefinitionRepresentation,
+	ARange:            rep.ShapeRepresentation,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, 
+	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -23694,37 +23752,37 @@ var DefiningSpecificationItem = definingSpecificationItemI{sst.ElementInfo{
 	ARange:            SpecificationItem,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, 
+	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
-// Definitions of sso.dimensionalCharacteristicRepresentation
+// Definitions of sso.dimensionalCharacteristicValue
 
-type IsDimensionalCharacteristicRepresentation interface {
+type IsDimensionalCharacteristicValue interface {
 	sst.ElementInformer
-	AsIs_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fsso_23dimensionalCharacteristicRepresentation()
+	AsIs_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fsso_23dimensionalCharacteristicValue()
 }
 
-type KindDimensionalCharacteristicRepresentation interface {
+type KindDimensionalCharacteristicValue interface {
 	sst.ElementInformer
-	AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fsso_23dimensionalCharacteristicRepresentation()
+	AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fsso_23dimensionalCharacteristicValue()
 }
 
-type dimensionalCharacteristicRepresentationI struct{ sst.ElementInfo }
+type dimensionalCharacteristicValueI struct{ sst.ElementInfo }
 
-func (dimensionalCharacteristicRepresentationI) AsIs_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fsso_23dimensionalCharacteristicRepresentation()   {}
-func (dimensionalCharacteristicRepresentationI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fsso_23dimensionalCharacteristicRepresentation() {}
-func (dimensionalCharacteristicRepresentationI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()                          {}
+func (dimensionalCharacteristicValueI) AsIs_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fsso_23dimensionalCharacteristicValue()   {}
+func (dimensionalCharacteristicValueI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fsso_23dimensionalCharacteristicValue() {}
+func (dimensionalCharacteristicValueI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()                 {}
 
-var dimensionalCharacteristicRepresentationKindInterface reflect.Type
+var dimensionalCharacteristicValueKindInterface reflect.Type
 
-var DimensionalCharacteristicRepresentation = dimensionalCharacteristicRepresentationI{sst.ElementInfo{
-	Element: sst.Element{Vocabulary: SSOVocabulary, Name: "dimensionalCharacteristicRepresentation"},
+var DimensionalCharacteristicValue = dimensionalCharacteristicValueI{sst.ElementInfo{
+	Element: sst.Element{Vocabulary: SSOVocabulary, Name: "dimensionalCharacteristicValue"},
 	ADomain:           DimensionalCharacteristic,
-	ARange:            rep.ShapeDimensionRepresentation,
+	ARange:            LengthOrAngle,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, 
+	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -23757,7 +23815,7 @@ var DimensionalLocation = dimensionalLocationI{sst.ElementInfo{
 	ARange:            ShapeElement,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, 
+	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -23802,7 +23860,7 @@ var DimensionalLocationWithDatumFeature = dimensionalLocationWithDatumFeatureI{s
 	ASubPropertyOf:    DimensionalLocation,
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, 
+	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -23838,7 +23896,7 @@ var DimensionalLocationWithNormalConstraint = dimensionalLocationWithNormalConst
 	ASubPropertyOf:    DirectedDimensionalLocation,
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{},
 }}
@@ -23869,7 +23927,7 @@ var DimensionalLocationWithNormalConstraint_classification = dimensionalLocation
 	ARange:            DimensionalLocationWithNormalConstraintType,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, 
+	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -23904,7 +23962,7 @@ var DimensionalLocationWithPath = dimensionalLocationWithPathI{sst.ElementInfo{
 	ASubPropertyOf:    DimensionalLocation,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, 
+	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -23938,10 +23996,9 @@ var DirectedDimensionalLocation = directedDimensionalLocationI{sst.ElementInfo{
 	ARange:            ShapeElement,
 	ASubPropertyOf:    DimensionalLocation,
 
-	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: false, AnObjectProperty: false, 
+	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
+	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
-	AMainClassSupersedure: map[sst.Element]struct{}{},
 }}
 
 // Definitions of sso.directedToleranceZoneDirection
@@ -23970,7 +24027,7 @@ var DirectedToleranceZoneDirection = directedToleranceZoneDirectionI{sst.Element
 	ARange:            DirectedToleranceZoneType,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, 
+	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -24003,7 +24060,7 @@ var DraughtingModelItemAssociationWithPlaceholder = draughtingModelItemAssociati
 	ASubPropertyOf:    DraughtingModelItemUsage,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, 
+	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -24035,7 +24092,7 @@ var DraughtingModelItemUsage = draughtingModelItemUsageI{sst.ElementInfo{
 	ASubPropertyOf:    RepresentationItemUsage,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, 
+	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -24065,7 +24122,7 @@ var DraughtingModelItemUsage_annotation_placeholder = draughtingModelItemUsage_A
 	ARange:            rep.AnnotationPlaceholderOccurrence,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, 
+	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -24100,7 +24157,7 @@ var DunsID = dunsIdI{sst.ElementInfo{
 	ASubPropertyOf:    ID,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -24135,7 +24192,7 @@ var EuropeanVatID = europeanVatIdI{sst.ElementInfo{
 	ASubPropertyOf:    ID,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -24163,7 +24220,7 @@ var GeometricToleranceAuxiliaryClassification = geometricToleranceAuxiliaryClass
 	Element: sst.Element{Vocabulary: SSOVocabulary, Name: "geometricToleranceAuxiliaryClassification"},
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, 
+	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -24195,7 +24252,7 @@ var GeometricToleranceMagnitude = geometricToleranceMagnitudeI{sst.ElementInfo{
 	ASubPropertyOf:    lci.PartOf,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, 
+	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -24227,7 +24284,7 @@ var GeometricToleranceModifierX = geometricToleranceModifierXI{sst.ElementInfo{
 	ASubPropertyOf:    lci.PartOf,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, 
+	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -24255,7 +24312,7 @@ var GeometricToleranceRelationship = geometricToleranceRelationshipI{sst.Element
 	Element: sst.Element{Vocabulary: SSOVocabulary, Name: "geometricToleranceRelationship"},
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, 
+	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -24282,12 +24339,12 @@ var geometricToleranceWithDefinedAreaUnitTypeKindInterface reflect.Type
 
 var GeometricToleranceWithDefinedAreaUnitType = geometricToleranceWithDefinedAreaUnitTypeI{sst.ElementInfo{
 	Element: sst.Element{Vocabulary: SSOVocabulary, Name: "geometricToleranceWithDefinedAreaUnitType"},
-	ADomain:           GeometricToleranceWithDefinedUnitAreaSize,
+	ADomain:           GeometricTolerance,
 	ARange:            AreaUnitType,
 	ASubPropertyOf:    lci.PartOf,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, 
+	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -24314,12 +24371,12 @@ var geometricToleranceWithDefinedUnitSizeKindInterface reflect.Type
 
 var GeometricToleranceWithDefinedUnitSize = geometricToleranceWithDefinedUnitSizeI{sst.ElementInfo{
 	Element: sst.Element{Vocabulary: SSOVocabulary, Name: "geometricToleranceWithDefinedUnitSize"},
-	ADomain:           GeometricToleranceWithDefinedUnit,
+	ADomain:           GeometricTolerance,
 	ARange:            LengthOrAngle,
 	ASubPropertyOf:    lci.PartOf,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, 
+	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -24346,12 +24403,12 @@ var geometricToleranceWithDefinedUnitSize2KindInterface reflect.Type
 
 var GeometricToleranceWithDefinedUnitSize2 = geometricToleranceWithDefinedUnitSize2I{sst.ElementInfo{
 	Element: sst.Element{Vocabulary: SSOVocabulary, Name: "geometricToleranceWithDefinedUnitSize2"},
-	ADomain:           GeometricToleranceWithDefinedUnitAreaSize,
+	ADomain:           GeometricTolerance,
 	ARange:            LengthOrAngle,
 	ASubPropertyOf:    lci.PartOf,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, 
+	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -24378,12 +24435,12 @@ var geometricToleranceWithMaximumToleranceValueKindInterface reflect.Type
 
 var GeometricToleranceWithMaximumToleranceValue = geometricToleranceWithMaximumToleranceValueI{sst.ElementInfo{
 	Element: sst.Element{Vocabulary: SSOVocabulary, Name: "geometricToleranceWithMaximumToleranceValue"},
-	ADomain:           GeometricToleranceWithDefinedUnit,
+	ADomain:           GeometricTolerance,
 	ARange:            LengthOrAngle,
 	ASubPropertyOf:    lci.PartOf,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, 
+	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -24418,7 +24475,7 @@ var GinID = ginIdI{sst.ElementInfo{
 	ASubPropertyOf:    ID,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -24448,7 +24505,7 @@ var GpsFilterData = gpsFilterDataI{sst.ElementInfo{
 	ARange:            qau.Length,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, 
+	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -24478,7 +24535,7 @@ var GpsFilterType = gpsFilterTypeI{sst.ElementInfo{
 	ARange:            GeometricToleranceModifier,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, 
+	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -24508,7 +24565,7 @@ var GpsFiltrationSpecificationBaseTarget = gpsFiltrationSpecificationBaseTargetI
 	ARange:            GeometricTolerance,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, 
+	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -24538,7 +24595,7 @@ var GpsFiltrationSpecificationFilterData = gpsFiltrationSpecificationFilterDataI
 	ARange:            GpsFilter,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, 
+	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -24572,7 +24629,7 @@ var HasAssembledGroupOccurrence = hasAssembledGroupOccurrenceI{sst.ElementInfo{
 	ASubPropertyOf:    lci.HasAssembledPart,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, 
+	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -24608,7 +24665,7 @@ var HasAssemblyGroup = hasAssemblyGroupI{sst.ElementInfo{
 	ASubPropertyOf:    lci.HasAssembledPart,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, 
+	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -24644,7 +24701,7 @@ var HasAssemblyGroupMember = hasAssemblyGroupMemberI{sst.ElementInfo{
 	ASubPropertyOf:    lci.HasAssembledPart,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, 
+	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -24679,7 +24736,7 @@ var HasBreakdown = hasBreakdownI{sst.ElementInfo{
 	ASubPropertyOf:    lci.HasArrangedPart,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, 
+	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -24714,7 +24771,7 @@ var HasBreakdownOccurrence = hasBreakdownOccurrenceI{sst.ElementInfo{
 	ASubPropertyOf:    lci.HasArrangedPart,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, 
+	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -24749,7 +24806,7 @@ var HasBreakdownOccurrenceView = hasBreakdownOccurrenceViewI{sst.ElementInfo{
 	ASubPropertyOf:    lci.HasArrangedPart,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, 
+	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -24784,7 +24841,7 @@ var HasHigherUsage = hasHigherUsageI{sst.ElementInfo{
 	AnInverseOf:       HigherUsageOf,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, 
+	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -24821,7 +24878,7 @@ var HasMatingMaterial = hasMatingMaterialI{sst.ElementInfo{
 	AnInverseOf:       MatingMaterialOf,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, 
+	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -24857,7 +24914,7 @@ var HasPartVersion = hasPartVersionI{sst.ElementInfo{
 	AnInverseOf:       PartVersionOf,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, 
+	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -24892,11 +24949,48 @@ var HasProductDefinition = hasProductDefinitionI{sst.ElementInfo{
 	AnInverseOf:       PartDefinitionOf,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, 
+	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
 func (partDefinitionOfI) InverseOf() sst.ElementInformer { return HasProductDefinition }
+
+// Definitions of sso.hasSubBreakdownOccurrenceView
+
+type IsHasSubBreakdownOccurrenceView interface {
+	sst.ElementInformer
+	AsIs_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fsso_23hasSubBreakdownOccurrenceView()
+}
+
+type KindHasSubBreakdownOccurrenceView interface {
+	sst.ElementInformer
+	AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fsso_23hasSubBreakdownOccurrenceView()
+}
+
+type hasSubBreakdownOccurrenceViewI struct{ sst.ElementInfo }
+
+func (hasSubBreakdownOccurrenceViewI) AsIs_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fsso_23hasSubBreakdownOccurrenceView()   {}
+func (hasSubBreakdownOccurrenceViewI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23hasArrangedPart()               {}
+func (hasSubBreakdownOccurrenceViewI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23hasPart()                       {}
+func (hasSubBreakdownOccurrenceViewI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fsso_23hasBreakdownOccurrenceView()    {}
+func (hasSubBreakdownOccurrenceViewI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fsso_23hasSubBreakdownOccurrenceView() {}
+func (hasSubBreakdownOccurrenceViewI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()                {}
+
+var hasSubBreakdownOccurrenceViewKindInterface reflect.Type
+
+var HasSubBreakdownOccurrenceView = hasSubBreakdownOccurrenceViewI{sst.ElementInfo{
+	Element: sst.Element{Vocabulary: SSOVocabulary, Name: "hasSubBreakdownOccurrenceView"},
+	ADomain:           BreakdownObject,
+	ARange:            BreakdownOccurrence,
+	ASubPropertyOf:    HasBreakdownOccurrenceView,
+	AnInverseOf:       SubBreakdownOccurrenceViewOf,
+
+	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
+	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, AnIrreflexiveProperty: false,
+	ADatatype: false, AnIndividual: false,
+}}
+
+func (subBreakdownOccurrenceViewOfI) InverseOf() sst.ElementInformer { return HasSubBreakdownOccurrenceView }
 
 // Definitions of sso.higherUsageOf
 
@@ -24926,7 +25020,7 @@ var HigherUsageOf = higherUsageOfI{sst.ElementInfo{
 	ASubPropertyOf:    lci.HasPart,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, 
+	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -24962,7 +25056,7 @@ var ID = idI{sst.ElementInfo{
 	ASubPropertyOf:    lci.IdentificationByLiteral,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -24990,7 +25084,37 @@ var IDOwner = idOwnerI{sst.ElementInfo{
 	Element: sst.Element{Vocabulary: SSOVocabulary, Name: "idOwner"},
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, 
+	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, AnIrreflexiveProperty: false,
+	ADatatype: false, AnIndividual: false,
+}}
+
+// Definitions of sso.individualPresentationRepresentation
+
+type IsIndividualPresentationRepresentation interface {
+	sst.ElementInformer
+	AsIs_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fsso_23individualPresentationRepresentation()
+}
+
+type KindIndividualPresentationRepresentation interface {
+	sst.ElementInformer
+	AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fsso_23individualPresentationRepresentation()
+}
+
+type individualPresentationRepresentationI struct{ sst.ElementInfo }
+
+func (individualPresentationRepresentationI) AsIs_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fsso_23individualPresentationRepresentation()   {}
+func (individualPresentationRepresentationI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fsso_23individualPresentationRepresentation() {}
+func (individualPresentationRepresentationI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()                       {}
+
+var individualPresentationRepresentationKindInterface reflect.Type
+
+var IndividualPresentationRepresentation = individualPresentationRepresentationI{sst.ElementInfo{
+	Element: sst.Element{Vocabulary: SSOVocabulary, Name: "individualPresentationRepresentation"},
+	ADomain:           lci.Individual,
+	ARange:            rep.PresentationRepresentation,
+
+	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
+	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -25025,7 +25149,7 @@ var IsbnID = isbnIdI{sst.ElementInfo{
 	ASubPropertyOf:    ID,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -25060,7 +25184,7 @@ var IsmnID = ismnIdI{sst.ElementInfo{
 	ASubPropertyOf:    ID,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -25095,7 +25219,7 @@ var IssnID = issnIdI{sst.ElementInfo{
 	ASubPropertyOf:    ID,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -25124,7 +25248,7 @@ var ItemIdentifiedRepresentationUsage = itemIdentifiedRepresentationUsageI{sst.E
 	ARange:            rep.Representation,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, 
+	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -25154,7 +25278,7 @@ var LimitsAndFitsFormVariance = limitsAndFitsFormVarianceI{sst.ElementInfo{
 	ARange:            xsd.String,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -25184,7 +25308,7 @@ var LimitsAndFitsGrade = limitsAndFitsGradeI{sst.ElementInfo{
 	ARange:            xsd.String,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -25214,7 +25338,7 @@ var LimitsAndFitsSource = limitsAndFitsSourceI{sst.ElementInfo{
 	ARange:            xsd.String,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -25244,7 +25368,7 @@ var LimitsAndFitsZoneVariance = limitsAndFitsZoneVarianceI{sst.ElementInfo{
 	ARange:            xsd.String,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -25274,7 +25398,7 @@ var MandatorySpecificationItemOfMembers = mandatorySpecificationItemOfMembersI{s
 	ARange:            SpecificationItem,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, 
+	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -25310,7 +25434,7 @@ var MatedPartAssociation = matedPartAssociationI{sst.ElementInfo{
 	AnInverseOf:       OccurrenceMatedUsage,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, 
+	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -25346,7 +25470,7 @@ var MatingMaterialOf = matingMaterialOfI{sst.ElementInfo{
 	ASubPropertyOf:    lci.AssembledPartOf,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, 
+	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -25378,7 +25502,7 @@ var MembersHaveMandatorySpecificationItemCategory = membersHaveMandatorySpecific
 	ARange:            SpecificationItemCategory,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, 
+	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -25408,7 +25532,7 @@ var MembersHaveNotSpecificationItemCategory = membersHaveNotSpecificationItemCat
 	ARange:            SpecificationItemCategory,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, 
+	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -25438,7 +25562,7 @@ var MembersHaveOptionalSpecificationItemCategory = membersHaveOptionalSpecificat
 	ARange:            SpecificationItemCategory,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, 
+	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -25466,7 +25590,7 @@ var NetWeight = netWeightI{sst.ElementInfo{
 	Element: sst.Element{Vocabulary: SSOVocabulary, Name: "netWeight"},
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, 
+	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -25494,7 +25618,7 @@ var NetWeightPerArea = netWeightPerAreaI{sst.ElementInfo{
 	Element: sst.Element{Vocabulary: SSOVocabulary, Name: "netWeightPerArea"},
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, 
+	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -25522,7 +25646,7 @@ var NetWeightPerLength = netWeightPerLengthI{sst.ElementInfo{
 	Element: sst.Element{Vocabulary: SSOVocabulary, Name: "netWeightPerLength"},
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, 
+	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -25550,7 +25674,7 @@ var NetWeightPerVolume = netWeightPerVolumeI{sst.ElementInfo{
 	Element: sst.Element{Vocabulary: SSOVocabulary, Name: "netWeightPerVolume"},
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, 
+	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -25585,11 +25709,43 @@ var NextAssemblyOccurrenceUsage = nextAssemblyOccurrenceUsageI{sst.ElementInfo{
 	AnInverseOf:       OccurrenceNextAssemblyUsage,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, 
+	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
 func (occurrenceNextAssemblyUsageI) InverseOf() sst.ElementInformer { return NextAssemblyOccurrenceUsage }
+
+// Definitions of sso.nodeConnection
+
+type IsNodeConnection interface {
+	sst.ElementInformer
+	AsIs_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fsso_23nodeConnection()
+}
+
+type KindNodeConnection interface {
+	sst.ElementInformer
+	AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fsso_23nodeConnection()
+}
+
+type nodeConnectionI struct{ sst.ElementInfo }
+
+func (nodeConnectionI) AsIs_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fsso_23nodeConnection()   {}
+func (nodeConnectionI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23connectedTo()    {}
+func (nodeConnectionI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fsso_23nodeConnection() {}
+func (nodeConnectionI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource() {}
+
+var nodeConnectionKindInterface reflect.Type
+
+var NodeConnection = nodeConnectionI{sst.ElementInfo{
+	Element: sst.Element{Vocabulary: SSOVocabulary, Name: "nodeConnection"},
+	ADomain:           Node,
+	ARange:            OccurrenceTerminal,
+	ASubPropertyOf:    lci.ConnectedTo,
+
+	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
+	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, AnIrreflexiveProperty: false,
+	ADatatype: false, AnIndividual: false,
+}}
 
 // Definitions of sso.nsnId
 
@@ -25622,7 +25778,7 @@ var NsnID = nsnIdI{sst.ElementInfo{
 	ASubPropertyOf:    ID,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -25657,7 +25813,7 @@ var OccurrenceMatedUsage = occurrenceMatedUsageI{sst.ElementInfo{
 	ASubPropertyOf:    OccurrenceNextAssemblyUsage,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, 
+	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -25693,7 +25849,7 @@ var OccurrenceNextAssemblyUsage = occurrenceNextAssemblyUsageI{sst.ElementInfo{
 	ASubPropertyOf:    lci.HasAssembledPart,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, 
+	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -25730,7 +25886,7 @@ var OccurrencePromissoryAssemblyUsage = occurrencePromissoryAssemblyUsageI{sst.E
 	AnInverseOf:       PromissoryAssemblyOccurrenceUsage,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, 
+	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -25761,7 +25917,7 @@ var OccurrenceQuantity = occurrenceQuantityI{sst.ElementInfo{
 	ADomain:           QuantifiedOccurrence,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, 
+	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -25791,7 +25947,7 @@ var OptionalSpecificationItemOfMembers = optionalSpecificationItemOfMembersI{sst
 	ARange:            SpecificationItem,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, 
+	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -25826,7 +25982,7 @@ var OrganizationDomainID = organizationDomainIdI{sst.ElementInfo{
 	ASubPropertyOf:    ID,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -25856,7 +26012,7 @@ var OrientedToleranceZoneAngle = orientedToleranceZoneAngleI{sst.ElementInfo{
 	ARange:            xsd.Double,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -25886,7 +26042,7 @@ var OrientedToleranceZoneOrientation = orientedToleranceZoneOrientationI{sst.Ele
 	ARange:            OrientedToleranceZoneType,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, 
+	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -25919,7 +26075,7 @@ var PartCollectionRelationship = partCollectionRelationshipI{sst.ElementInfo{
 	ASubPropertyOf:    lci.ArrangedPartOf,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, 
+	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -25953,7 +26109,7 @@ var PartDefinitionOf = partDefinitionOfI{sst.ElementInfo{
 	ASubPropertyOf:    lci.PartOf,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, 
+	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -25988,7 +26144,7 @@ var PartVersionOf = partVersionOfI{sst.ElementInfo{
 	ASubPropertyOf:    lci.ArrangedPartOf,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, 
+	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -26020,7 +26176,7 @@ var PlusMinusToleranceDimension = plusMinusToleranceDimensionI{sst.ElementInfo{
 	ARange:            DimensionalCharacteristic,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, 
+	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -26050,7 +26206,7 @@ var PlusMinusToleranceRange = plusMinusToleranceRangeI{sst.ElementInfo{
 	ARange:            ToleranceMethodDefinition,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, 
+	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -26081,7 +26237,7 @@ var ProductConfigurationAssociation = productConfigurationAssociationI{sst.Eleme
 	AnInverseOf:       ProductDesignAssociation,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, 
+	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -26113,7 +26269,7 @@ var ProductDefinitional = productDefinitionalI{sst.ElementInfo{
 	ARange:            xsd.Boolean,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -26143,7 +26299,7 @@ var ProductDesignAssociation = productDesignAssociationI{sst.ElementInfo{
 	ARange:            GenericPart,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, 
+	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -26175,7 +26331,7 @@ var ProjectedToleranceZoneDefinitionEnd = projectedToleranceZoneDefinitionEndI{s
 	ARange:            ShapeElement,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, 
+	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -26205,7 +26361,7 @@ var ProjectedToleranceZoneDefinitionLength = projectedToleranceZoneDefinitionLen
 	ARange:            qau.Length,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, 
+	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -26239,41 +26395,11 @@ var PromissoryAssemblyOccurrenceUsage = promissoryAssemblyOccurrenceUsageI{sst.E
 	ASubPropertyOf:    lci.AssembledPartOf,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, 
+	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
 func (occurrencePromissoryAssemblyUsageI) InverseOf() sst.ElementInformer { return PromissoryAssemblyOccurrenceUsage }
-
-// Definitions of sso.propertyDefinitionRepresentation
-
-type IsPropertyDefinitionRepresentation interface {
-	sst.ElementInformer
-	AsIs_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fsso_23propertyDefinitionRepresentation()
-}
-
-type KindPropertyDefinitionRepresentation interface {
-	sst.ElementInformer
-	AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fsso_23propertyDefinitionRepresentation()
-}
-
-type propertyDefinitionRepresentationI struct{ sst.ElementInfo }
-
-func (propertyDefinitionRepresentationI) AsIs_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fsso_23propertyDefinitionRepresentation()   {}
-func (propertyDefinitionRepresentationI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fsso_23propertyDefinitionRepresentation() {}
-func (propertyDefinitionRepresentationI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()                   {}
-
-var propertyDefinitionRepresentationKindInterface reflect.Type
-
-var PropertyDefinitionRepresentation = propertyDefinitionRepresentationI{sst.ElementInfo{
-	Element: sst.Element{Vocabulary: SSOVocabulary, Name: "propertyDefinitionRepresentation"},
-	ADomain:           lci.Individual,
-	ARange:            rep.Representation,
-
-	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, 
-	ADatatype: false, AnIndividual: false,
-}}
 
 // Definitions of sso.quantifiedOccurrenceCriterionAsString
 
@@ -26301,7 +26427,7 @@ var QuantifiedOccurrenceCriterionAsString = quantifiedOccurrenceCriterionAsStrin
 	ARange:            xsd.String,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -26336,7 +26462,7 @@ var RefDes = refDesI{sst.ElementInfo{
 	ASubPropertyOf:    ID,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -26372,7 +26498,7 @@ var RefDes1 = refDes1I{sst.ElementInfo{
 	ASubPropertyOf:    RefDes,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -26410,7 +26536,7 @@ var RefDes81346 = refDes81346I{sst.ElementInfo{
 	ASubPropertyOf:    RefDesClass,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -26449,7 +26575,7 @@ var RefDes81346_10_construction_complex = refDes81346_10_Construction_ComplexI{s
 	ASubPropertyOf:    RefDes81346,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -26488,7 +26614,7 @@ var RefDes81346_10_construction_entity = refDes81346_10_Construction_EntityI{sst
 	ASubPropertyOf:    RefDes81346,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -26527,7 +26653,7 @@ var RefDes81346_10_power_supply_system = refDes81346_10_Power_Supply_SystemI{sst
 	ASubPropertyOf:    RefDes81346,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -26566,7 +26692,7 @@ var RefDes81346_10_technical_system = refDes81346_10_Technical_SystemI{sst.Eleme
 	ASubPropertyOf:    RefDes81346,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -26605,7 +26731,7 @@ var RefDes81346_12_functional_system = refDes81346_12_Functional_SystemI{sst.Ele
 	ASubPropertyOf:    RefDes81346,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -26644,7 +26770,7 @@ var RefDes81346_12_technical_system = refDes81346_12_Technical_SystemI{sst.Eleme
 	ASubPropertyOf:    RefDes81346,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -26683,7 +26809,7 @@ var RefDes81346_14_prime_system = refDes81346_14_Prime_SystemI{sst.ElementInfo{
 	ASubPropertyOf:    RefDes81346,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -26722,7 +26848,7 @@ var RefDes81346_14_technical_system = refDes81346_14_Technical_SystemI{sst.Eleme
 	ASubPropertyOf:    RefDes81346,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -26761,7 +26887,7 @@ var RefDes81346_20_prime_process = refDes81346_20_Prime_ProcessI{sst.ElementInfo
 	ASubPropertyOf:    RefDes81346,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -26800,7 +26926,7 @@ var RefDes81346_2_infrastructure = refDes81346_2_InfrastructureI{sst.ElementInfo
 	ASubPropertyOf:    RefDes81346,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -26839,7 +26965,7 @@ var RefDes81346_2_inherent_function = refDes81346_2_Inherent_FunctionI{sst.Eleme
 	ASubPropertyOf:    RefDes81346,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -26878,7 +27004,7 @@ var RefDes81346_2_space = refDes81346_2_SpaceI{sst.ElementInfo{
 	ASubPropertyOf:    RefDes81346,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -26917,7 +27043,7 @@ var RefDes81346_50_activity_process = refDes81346_50_Activity_ProcessI{sst.Eleme
 	ASubPropertyOf:    RefDes81346,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -26956,7 +27082,7 @@ var RefDes81346_50_task_processes = refDes81346_50_Task_ProcessesI{sst.ElementIn
 	ASubPropertyOf:    RefDes81346,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -26993,7 +27119,7 @@ var RefDesClass = refDesClassI{sst.ElementInfo{
 	ASubPropertyOf:    RefDes1,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -27029,7 +27155,7 @@ var RefDesN = refDesNI{sst.ElementInfo{
 	ASubPropertyOf:    RefDes,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -27059,7 +27185,7 @@ var RepresentationItemUsage = representationItemUsageI{sst.ElementInfo{
 	ARange:            rep.RepresentationItem,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, 
+	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -27091,7 +27217,7 @@ var RepresentationItemUsageWithRequirement = representationItemUsageWithRequirem
 	ASubPropertyOf:    RepresentationItemUsage,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, 
+	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -27121,7 +27247,7 @@ var RepresentationItemUsageWithRequirementX = representationItemUsageWithRequire
 	ARange:            rep.AnnotationPlaceholderOccurrence,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, 
+	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -27153,7 +27279,7 @@ var RepresentedGeometry = representedGeometryI{sst.ElementInfo{
 	ASubPropertyOf:    ItemIdentifiedRepresentationUsage,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, 
+	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -27183,7 +27309,7 @@ var RunoutToleranceZoneDefinitionOrientation = runoutToleranceZoneDefinitionOrie
 	ARange:            RunoutToleranceZoneOrientation,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, 
+	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -27210,10 +27336,10 @@ var runoutToleranceZoneOrientationAngleKindInterface reflect.Type
 var RunoutToleranceZoneOrientationAngle = runoutToleranceZoneOrientationAngleI{sst.ElementInfo{
 	Element: sst.Element{Vocabulary: SSOVocabulary, Name: "runoutToleranceZoneOrientationAngle"},
 	ADomain:           RunoutToleranceZoneOrientation,
-	ARange:            xsd.Double,
+	ARange:            qau.Angle,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, 
+	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -27243,7 +27369,7 @@ var RunoutToleranceZoneOrientationReferenceDirectionRelationship = runoutToleran
 	ARange:            ShapeElementRelationship,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, 
+	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -27271,39 +27397,7 @@ var ShapeAspectDerivingRelationship = shapeAspectDerivingRelationshipI{sst.Eleme
 	Element: sst.Element{Vocabulary: SSOVocabulary, Name: "shapeAspectDerivingRelationship"},
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, 
-	ADatatype: false, AnIndividual: false,
-}}
-
-// Definitions of sso.shapeDefinitionRepresentation
-
-type IsShapeDefinitionRepresentation interface {
-	sst.ElementInformer
-	AsIs_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fsso_23shapeDefinitionRepresentation()
-}
-
-type KindShapeDefinitionRepresentation interface {
-	sst.ElementInformer
-	AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fsso_23shapeDefinitionRepresentation()
-}
-
-type shapeDefinitionRepresentationI struct{ sst.ElementInfo }
-
-func (shapeDefinitionRepresentationI) AsIs_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fsso_23shapeDefinitionRepresentation()      {}
-func (shapeDefinitionRepresentationI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fsso_23propertyDefinitionRepresentation() {}
-func (shapeDefinitionRepresentationI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fsso_23shapeDefinitionRepresentation()    {}
-func (shapeDefinitionRepresentationI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()                   {}
-
-var shapeDefinitionRepresentationKindInterface reflect.Type
-
-var ShapeDefinitionRepresentation = shapeDefinitionRepresentationI{sst.ElementInfo{
-	Element: sst.Element{Vocabulary: SSOVocabulary, Name: "shapeDefinitionRepresentation"},
-	ADomain:           lci.Individual,
-	ARange:            rep.ShapeRepresentation,
-	ASubPropertyOf:    PropertyDefinitionRepresentation,
-
-	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, 
+	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -27333,7 +27427,7 @@ var ShapeElementLocationPath = shapeElementLocationPathI{sst.ElementInfo{
 	ARange:            ShapeElement,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, 
+	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -27369,7 +27463,7 @@ var ShapeElementRelationship = shapeElementRelationshipI{sst.ElementInfo{
 	AnInverseOf:       ShapeElementRelationshipInverse,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, 
+	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -27404,7 +27498,7 @@ var ShapeElementRelationshipInverse = shapeElementRelationshipInverseI{sst.Eleme
 	ASubPropertyOf:    lci.HasArrangedPart,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, 
+	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -27436,7 +27530,7 @@ var ShapeElementSizePath = shapeElementSizePathI{sst.ElementInfo{
 	ARange:            ShapeElement,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, 
+	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -27472,7 +27566,7 @@ var ShapeFeatureDefinitionElementRelationship = shapeFeatureDefinitionElementRel
 	ASubPropertyOf:    ShapeElementRelationship,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, 
+	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -27509,7 +27603,37 @@ var ShapeFeatureDefinitionOccurrenceElementRelationship = shapeFeatureDefinition
 	ASubPropertyOf:    ShapeFeatureDefinitionElementRelationship,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, 
+	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, AnIrreflexiveProperty: false,
+	ADatatype: false, AnIndividual: false,
+}}
+
+// Definitions of sso.signalName
+
+type IsSignalName interface {
+	sst.ElementInformer
+	AsIs_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fsso_23signalName()
+}
+
+type KindSignalName interface {
+	sst.ElementInformer
+	AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fsso_23signalName()
+}
+
+type signalNameI struct{ sst.ElementInfo }
+
+func (signalNameI) AsIs_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fsso_23signalName()       {}
+func (signalNameI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fsso_23signalName()     {}
+func (signalNameI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource() {}
+
+var signalNameKindInterface reflect.Type
+
+var SignalName = signalNameI{sst.ElementInfo{
+	Element: sst.Element{Vocabulary: SSOVocabulary, Name: "signalName"},
+	ADomain:           lci.Individual,
+	ARange:            xsd.String,
+
+	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
+	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -27539,9 +27663,45 @@ var SpecificationItemCategoryOrder = specificationItemCategoryOrderI{sst.Element
 	ARange:            SpecificationItemCategoryList,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, 
+	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
+
+// Definitions of sso.subBreakdownOccurrenceViewOf
+
+type IsSubBreakdownOccurrenceViewOf interface {
+	sst.ElementInformer
+	AsIs_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fsso_23subBreakdownOccurrenceViewOf()
+}
+
+type KindSubBreakdownOccurrenceViewOf interface {
+	sst.ElementInformer
+	AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fsso_23subBreakdownOccurrenceViewOf()
+}
+
+type subBreakdownOccurrenceViewOfI struct{ sst.ElementInfo }
+
+func (subBreakdownOccurrenceViewOfI) AsIs_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fsso_23subBreakdownOccurrenceViewOf()   {}
+func (subBreakdownOccurrenceViewOfI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23arrangedPartOf()               {}
+func (subBreakdownOccurrenceViewOfI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23partOf()                       {}
+func (subBreakdownOccurrenceViewOfI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fsso_23breakdownOccurrenceViewOf()    {}
+func (subBreakdownOccurrenceViewOfI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fsso_23subBreakdownOccurrenceViewOf() {}
+func (subBreakdownOccurrenceViewOfI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()               {}
+
+var subBreakdownOccurrenceViewOfKindInterface reflect.Type
+
+var SubBreakdownOccurrenceViewOf = subBreakdownOccurrenceViewOfI{sst.ElementInfo{
+	Element: sst.Element{Vocabulary: SSOVocabulary, Name: "subBreakdownOccurrenceViewOf"},
+	ADomain:           BreakdownOccurrence,
+	ARange:            BreakdownObject,
+	ASubPropertyOf:    BreakdownOccurrenceViewOf,
+
+	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
+	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, AnIrreflexiveProperty: false,
+	ADatatype: false, AnIndividual: false,
+}}
+
+func (hasSubBreakdownOccurrenceViewI) InverseOf() sst.ElementInformer { return SubBreakdownOccurrenceViewOf }
 
 // Definitions of sso.toleranceValueLowerBound
 
@@ -27566,10 +27726,10 @@ var toleranceValueLowerBoundKindInterface reflect.Type
 var ToleranceValueLowerBound = toleranceValueLowerBoundI{sst.ElementInfo{
 	Element: sst.Element{Vocabulary: SSOVocabulary, Name: "toleranceValueLowerBound"},
 	ADomain:           ToleranceValue,
-	ARange:            qau.Length,
+	ARange:            LengthOrAngle,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, 
+	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -27596,10 +27756,10 @@ var toleranceValueUpperBoundKindInterface reflect.Type
 var ToleranceValueUpperBound = toleranceValueUpperBoundI{sst.ElementInfo{
 	Element: sst.Element{Vocabulary: SSOVocabulary, Name: "toleranceValueUpperBound"},
 	ADomain:           ToleranceValue,
-	ARange:            qau.Length,
+	ARange:            LengthOrAngle,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, 
+	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -27627,7 +27787,7 @@ var ToleranceWithStatisticalDistribution = toleranceWithStatisticalDistributionI
 	Element: sst.Element{Vocabulary: SSOVocabulary, Name: "toleranceWithStatisticalDistribution"},
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, 
+	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -27657,7 +27817,7 @@ var ToleranceZoneDefiningTolerance = toleranceZoneDefiningToleranceI{sst.Element
 	ARange:            ToleranceZoneTarget,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, 
+	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -27687,7 +27847,7 @@ var ToleranceZoneDefinitionBoundaries = toleranceZoneDefinitionBoundariesI{sst.E
 	ARange:            ShapeElement,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, 
+	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -27714,10 +27874,10 @@ var toleranceZoneDefinitionZoneKindInterface reflect.Type
 var ToleranceZoneDefinitionZone = toleranceZoneDefinitionZoneI{sst.ElementInfo{
 	Element: sst.Element{Vocabulary: SSOVocabulary, Name: "toleranceZoneDefinitionZone"},
 	ADomain:           ToleranceZoneDefinition,
-	ARange:            ToleranceZoneForm,
+	ARange:            ToleranceZoneShapeElement,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, 
+	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -27747,7 +27907,7 @@ var ToleranceZoneFormX = toleranceZoneFormXI{sst.ElementInfo{
 	ARange:            ToleranceZoneForm,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, 
+	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -27777,7 +27937,7 @@ var ToleranceZoneWithDatumSystemReference = toleranceZoneWithDatumSystemReferenc
 	ARange:            DatumSystem,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, 
+	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -27809,7 +27969,7 @@ var TolerancedShapeAspect = tolerancedShapeAspectI{sst.ElementInfo{
 	ASubPropertyOf:    lci.PartOf,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -27827,10 +27987,9 @@ type KindTopology interface {
 
 type topologyI struct{ sst.ElementInfo }
 
-func (topologyI) AsIs_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fsso_23topology()                           {}
-func (topologyI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fsso_23propertyDefinitionRepresentation() {}
-func (topologyI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fsso_23topology()                         {}
-func (topologyI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()                   {}
+func (topologyI) AsIs_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fsso_23topology()         {}
+func (topologyI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fsso_23topology()       {}
+func (topologyI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource() {}
 
 var topologyKindInterface reflect.Type
 
@@ -27838,10 +27997,9 @@ var Topology = topologyI{sst.ElementInfo{
 	Element: sst.Element{Vocabulary: SSOVocabulary, Name: "topology"},
 	ADomain:           PartDesign,
 	ARange:            rep.Representation,
-	ASubPropertyOf:    PropertyDefinitionRepresentation,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, 
+	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -27871,7 +28029,7 @@ var UnequallyDisposedGeometricToleranceDisplacement = unequallyDisposedGeometric
 	ARange:            qau.Length,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, 
+	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -27906,7 +28064,7 @@ var UpcID = upcIdI{sst.ElementInfo{
 	ASubPropertyOf:    ID,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -27940,7 +28098,7 @@ var VersionID = versionIdI{sst.ElementInfo{
 	ASubPropertyOf:    lci.IdentificationByLiteral,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -27974,6 +28132,6 @@ var ViewID = viewIdI{sst.ElementInfo{
 	ASubPropertyOf:    lci.IdentificationByLiteral,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}

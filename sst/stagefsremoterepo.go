@@ -4,9 +4,6 @@ package sst
 
 import (
 	"bytes"
-	"crypto/sha256"
-	"io"
-	"os"
 	"sort"
 
 	"github.com/google/uuid"
@@ -81,50 +78,4 @@ func (f remoteRepoFS) ReadDir(name string) ([]fs.DirEntry, error) {
 	return dirEntries, nil
 }
 
-func (f remoteRepoFS) OpenFile(name string, flag int, _ fs.FileMode) (fs.File, error) {
-	nameKey, err := uuid.Parse(name)
-	if err != nil {
-		if flag&os.O_TRUNC == 0 {
-			return nil, &fs.PathError{Op: "open file", Path: name, Err: err}
-		}
-		nameKey = uuid.Nil
-	}
-	var content []byte
-	if flag&os.O_TRUNC == 0 {
-		return nil, &fs.PathError{Op: "open file", Path: name, Err: errOpenFileMissedTruncFlagUnsupported}
-	}
-	buffer := bytes.NewBuffer(content)
-	return memRevFileReadWriter{
-		keyedFile:  keyedFile{nameKey},
-		byteBuffer: buffer,
-		fs:         f,
-	}, nil
-}
-
 func (f remoteRepoFS) StageFileSystem() {}
-
-type memRevFileReadWriter struct {
-	keyedFile
-	*byteBuffer
-	fs remoteRepoFS
-}
-
-var (
-	_ fs.File        = (*datasetFileReadWriter)(nil)
-	_ io.ReadCloser  = (*datasetFileReadWriter)(nil)
-	_ io.WriteCloser = (*datasetFileReadWriter)(nil)
-	_ fs.FileInfo    = (*datasetFileReadWriter)(nil)
-)
-
-func (f memRevFileReadWriter) Stat() (fs.FileInfo, error) { return f, nil }
-func (f memRevFileReadWriter) Size() int64                { return int64(f.Len()) }
-
-func (f memRevFileReadWriter) Close() error {
-	content := f.Bytes()
-	hash := sha256.Sum256(content)
-	f.fs.ngRevisions[hash] = content
-	if f.fs.namedGraphs != nil {
-		f.fs.namedGraphs[f.nameKey] = hash
-	}
-	return nil
-}

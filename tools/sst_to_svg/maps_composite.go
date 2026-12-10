@@ -9,14 +9,13 @@ import (
 
 	"github.com/semanticstep/sst-core/sst"
 	"github.com/semanticstep/sst-core/vocabularies/rep"
-	"github.com/google/uuid"
 )
 
-func getStyledItemMap(o sst.Term, styleMap map[uuid.UUID]map[string]string) map[string]string {
+func getStyledItemMap(o sst.Term, styleMap map[string]map[string]string) map[string]string {
 	resultMap := make(map[string]string)
 	resultMap["kind"] = "styledItem"
 
-	if styles, found := styleMap[o.(sst.IBNode).ID()]; found {
+	if styles, found := styleMap[styleNodeKey(o.(sst.IBNode))]; found {
 		for key, value := range styles {
 			resultMap[key] = value
 		}
@@ -57,13 +56,13 @@ func getStyledItemMap(o sst.Term, styleMap map[uuid.UUID]map[string]string) map[
 	return resultMap
 }
 
-func getCompositeCurveMap(o sst.Term, styleMap map[uuid.UUID]map[string]string) map[string]string {
+func getCompositeCurveMap(o sst.Term, styleMap map[string]map[string]string) map[string]string {
 	resultMap := make(map[string]string)
 	resultMap["kind"] = "CompositeCurve"
 
 	var segments []map[string]string
 
-	if styles, found := styleMap[o.(sst.IBNode).ID()]; found {
+	if styles, found := styleMap[styleNodeKey(o.(sst.IBNode))]; found {
 		for key, value := range styles {
 			resultMap[key] = value
 		}
@@ -140,12 +139,11 @@ func isSVGCommand(ch byte) bool {
 	}
 }
 
-func processCompositeCurveSegment(segmentNode sst.Term, styleMap map[uuid.UUID]map[string]string) map[string]string {
+func processCompositeCurveSegment(segmentNode sst.Term, styleMap map[string]map[string]string) map[string]string {
 	var parentCurveNode sst.Term
 	segmentResult := make(map[string]string)
 
 	segmentNode.(sst.IBNode).ForAll(func(_ int, s, p sst.IBNode, o sst.Term) error {
-
 		if p.Is(rep.ParentCurve) {
 			parentCurveNode = o
 		}
@@ -237,4 +235,3 @@ func processCompositeCurveSegment(segmentNode sst.Term, styleMap map[uuid.UUID]m
 
 	return segmentResult
 }
-

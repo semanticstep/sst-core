@@ -9,7 +9,6 @@ import "google/protobuf/field_mask.proto";
 import "google/protobuf/timestamp.proto";
 import "fieldmask/option.proto";
 
-
 service RepoManagerService {
   rpc ListRepos(ListReposRequest) returns (ListReposReply);
   rpc CreateRepo(CreateRepoRequest) returns (CreateRepoReply);
@@ -116,6 +115,8 @@ service DatasetService {
 
   rpc Documents(DocumentsListRequest) returns (DocumentsListResponse);
 
+  rpc DocumentClassificationsSet(DocumentClassificationsSetRequest) returns (DocumentClassificationsSetResponse);
+
   rpc DocumentDelete(DocumentDeleteRequest) returns (DocumentDeleteResponse);
 
   rpc DownloadNamedGraphRevision(DownloadNamedGraphRevisionRequest) returns (stream DownloadNamedGraphRevisionResponse);
@@ -126,8 +127,16 @@ service DatasetService {
 
   rpc SyncFrom(stream SyncFromRequest) returns (SyncFromResponse);
 
+  // SyncFromChunked is SyncFrom whose bucket values may be split across messages (see
+  // SyncFromBucketData.continued). The server sends response headers at once, so a client can
+  // tell it from a server without this RPC, which answers UNIMPLEMENTED.
+  rpc SyncFromChunked(stream SyncFromRequest) returns (SyncFromResponse);
+
   // SyncTo streams bucket data from server to client (for remote to local sync)
   rpc SyncTo(SyncToRequest) returns (stream SyncToResponse);
+
+  // CheckIntegrity runs a read-only integrity check in the Repository server.
+  rpc CheckIntegrity(CheckIntegrityRequest) returns (stream CheckIntegrityEvent);
 }
 
 message FindCommonParentRevisionRequest {
@@ -148,7 +157,7 @@ message GetCommitForDatasetRevisionRequest {
 }
 
 message GetCommitForDatasetRevisionResponse {
-  bytes commit_hash = 1;
+  repeated bytes commit_hashes = 1;
 }
 
 message RemoveBranchRequest {
@@ -290,18 +299,34 @@ message DatasetInquiry {
 
     RefName want_dataset_with_commit_parents = 8;
     RefName want_dataset_no_commit_parents = 9;
-    bytes want_dataset_revision = 14;
     // TODO: Add support for following want requests
     // bytes want_commit_id_with_parents = 10;
     // bytes want_commit_id_no_parents = 11;
     // bytes want_dataset_hash = 12;
   }
   string repoName = 13;
+  // When non-zero, a NamedGraphRevision whose content exceeds this many bytes is sent
+  // without its content and with content_deferred set; the client fetches it with
+  // DownloadNamedGraphRevision. The first inquiry on a stream that sets it fixes it for the
+  // rest of that stream; a later inquiry with a different non-zero value fails the stream with
+  // INVALID_ARGUMENT. Servers that predate this field send all contents inline.
+  uint64 max_inline_content_bytes = 14;
+  // When set with want_dataset_no_commit_parents, the NamedGraphRevisions of the Datasets the
+  // wanted Dataset imports, directly or not, are sent without their content and with
+  // content_deferred set, whatever their size; their DatasetRevisions are sent as without it.
+  // Set by a checkout that will not read them; with-parents inquiries ignore it.
+  // The first inquiry on a stream that sets it fixes it for the rest of that stream. Servers
+  // that predate this field send those contents as without it.
+  bool without_imports = 15;
 }
 
 message NamedGraphRevision {
   bytes hash = 1;
   bytes content = 2;  // binary NamedGraph format
+  // content is left out because it exceeds the requester's max_inline_content_bytes.
+  bool content_deferred = 3;
+  // The size of the left-out content, set with content_deferred.
+  uint64 content_size = 4;
 }
 
 message DatasetRevision {
@@ -350,6 +375,11 @@ message DatasetRevisionToCommitHash {
   bytes commit_hash = 2;
 }
 
+message ImportedNamedGraphCommitContext {
+  bytes named_graph_uuid = 1;
+  repeated bytes commit_hashes = 2;
+}
+
 // DatasetObject represents streamed responses from Dataset fetch call.
 message DatasetObject {
   oneof obj {
@@ -358,10 +388,10 @@ message DatasetObject {
     DatasetRevision dataset_revision = 3;
     Commit commit = 4;
     DatasetRevisionToCommitHash dataset_revision_commit_hash = 5;
+    ImportedNamedGraphCommitContext imported_named_graph_commit_context = 6;
 
     Ref wanted_dataset_with_commit_parents = 8;
     Ref wanted_dataset_no_commit_parents = 9;
-    bytes wanted_dataset_revision = 14;
     // TODO: Add support for following wanted responses
     // bytes wanted_commit_id_with_parents = 10;
     // bytes wanted_commit_id_no_parents = 11;
@@ -452,9 +482,17 @@ service CommitService {
 
   rpc CreateCommit(CreateCommitRequest) returns (CreateCommitResponse);
 
+  // CreateCommitStream creates a Commit like CreateCommit, without gRPC's limit on one message. The first
+  // message carries the request; the NamedGraph contents not named in its stored_named_graphs follow in
+  // chunks. A stored_named_graphs hash the Repository does not hold fails the call with NOT_FOUND and one
+  // google.rpc.ResourceInfo of type "NamedGraphRevision", named by the Base58 hash, per missing revision.
+  rpc CreateCommitStream(stream CreateCommitPart) returns (CreateCommitResponse);
+
   rpc CompareCommits(CompareCommitsRequest) returns (CompareCommitsResponse);
 
   rpc GetCommitDetailsBatch(GetCommitDetailsBatchRequest) returns (GetCommitDetailsBatchResponse);
+
+  rpc GetDatasetHistoryPage(GetDatasetHistoryPageRequest) returns (GetDatasetHistoryPageResponse);
 }
 
 message ListCommitsRequest {
@@ -516,6 +554,24 @@ message CreateCommitRequest {
   repeated NamedGraphSignature CheckoutNamedGraphSignatures = 10;
   repeated DatasetSignature CheckoutDatasetSignatures = 11;
   string repoName = 12;
+  // Hashes of NamedGraphRevisions the Repository already stores, standing in for their content.
+  repeated bytes stored_named_graphs = 13;
+}
+
+message CreateCommitPart {
+  oneof part {
+    CreateCommitRequest request = 1;
+    NamedGraphChunk named_graph_chunk = 2;
+  }
+}
+
+// NamedGraphChunk is a piece of a NamedGraph content in binary NamedGraph format, appended to the
+// pieces before it until one is the last.
+message NamedGraphChunk {
+  bytes content = 1;
+  bool last = 2;
+  // The size of the whole NamedGraph content, on its first chunk; 0 when sent while it is written.
+  uint64 size = 3;
 }
 
 message CreateCommitResponse {
@@ -566,6 +622,8 @@ message GetRepositoryInfoResponse {
     string version_hash = 12;
     int64 actual_repository_size = 13;
     int64 max_repository_size = 14;
+    string created_at = 15;
+    string updated_at = 16;
 }
 
 message RepositoryLogEntry {
@@ -594,6 +652,31 @@ message GetCommitDetailsBatchResponse {
   repeated CommitDetail Details = 1;
 }
 
+message GetDatasetHistoryPageRequest {
+  bytes dataset_uuid = 1;
+  repeated bytes start_commits = 2;
+  int32 page_size = 3;
+  string cursor = 4;
+  string repoName = 5;
+}
+
+message DatasetHistoryEntry {
+  bytes commit = 1;
+  bytes dataset_revision = 2;
+  repeated bytes parent_commits = 3;
+  string author = 4;
+  int64 timestamp = 5;
+  string message = 6;
+  bytes default_named_graph_revision = 7;
+  map<string, bytes> imported_dataset_revisions = 8;
+  map<string, bytes> imported_named_graph_revisions = 9;
+}
+
+message GetDatasetHistoryPageResponse {
+  repeated DatasetHistoryEntry entries = 1;
+  string next_cursor = 2;
+}
+
 // A single commit detail
 message CommitDetail {
   bytes CommitId = 1;                      // Commit hash
@@ -610,12 +693,21 @@ message ParentHashes {
 }
 
 
+message DocumentClassificationsSetRequest {
+  bytes hash = 1;
+  string repoName = 2;
+  map<string, string> updates = 3;
+}
+
+message DocumentClassificationsSetResponse {}
+
 message DocumentInfo {
   bytes hash = 1;
   string mime_type = 2;
   string author = 3;
   google.protobuf.Timestamp timestamp = 4;
   int64 size_bytes = 5;
+  map<string, string> classifications = 6;
 }
 
 message DocumentSetRequest {
@@ -691,6 +783,16 @@ message SyncFromBucketData {
   bool is_bucket = 4;  // true if this is a sub-bucket entry
   bytes sub_key = 5;   // sub-key if is_bucket is true
   bytes sub_value = 6; // sub-value if is_bucket is true
+  // More of this entry's value (sub_value for a bucket entry) follows in the next message, which
+  // repeats the entry's bucket_name, key and sub_key. Only sent through SyncFromChunked.
+  bool continued = 7;
+  // The size of the whole value, set on the first piece of a split value.
+  uint64 value_size = 8;
+}
+
+message SyncFromDatasetSummary {
+  string dataset_iri = 1;
+  int32 new_revisions = 2;
 }
 
 message SyncFromResponse {
@@ -700,6 +802,9 @@ message SyncFromResponse {
   int32 datasets_synced = 3;
   int32 commits_synced = 4;
   int32 document_info_synced = 5;
+  // Newly synced DatasetRevisions per Dataset (specified vs imported dependencies).
+  repeated SyncFromDatasetSummary specified_datasets = 6;
+  repeated SyncFromDatasetSummary imported_datasets = 7;
 }
 
 // SyncTo is used for remote to local sync (server streams data to client)
@@ -714,6 +819,12 @@ message SyncToMetadata {
   repeated bytes dataset_ids = 1;
   // Optional: branch name to sync. If empty or "*", sync all branches.
   string branch_name = 2;
+  // Source Repository Entry name in a SuperRepository. Empty means "default"
+  // (or the single Repository of a non-Super server).
+  string repoName = 3;
+  // The client joins values split across messages (see SyncToBucketData.continued). Servers that
+  // predate this field send every value whole.
+  bool accepts_continued = 4;
 }
 
 message SyncToResponse {
@@ -730,6 +841,11 @@ message SyncToBucketData {
   bool is_bucket = 4;  // true if this is a sub-bucket entry
   bytes sub_key = 5;   // sub-key if is_bucket is true
   bytes sub_value = 6; // sub-value if is_bucket is true
+  // More of this entry's value (sub_value for a bucket entry) follows in the next message, which
+  // repeats the entry's bucket_name, key and sub_key. Only sent when the request accepts it.
+  bool continued = 7;
+  // The size of the whole value, set on the first piece of a split value.
+  uint64 value_size = 8;
 }
 
 message SyncToComplete {
@@ -739,4 +855,34 @@ message SyncToComplete {
   int32 datasets_synced = 3;
   int32 commits_synced = 4;
   int32 document_info_synced = 5;
+}
+
+message CheckIntegrityRequest {
+  string repo_name = 1;
+  // 0 checks Core BBolt/SST data; 1 is reserved for a future Full check.
+  int32 level = 2;
+  int32 max_issues = 3;
+}
+
+message RepositoryIntegrityIssue {
+  string code = 1;
+  string bucket = 2;
+  string key = 3;
+  string message = 4;
+}
+
+message RepositoryIntegritySummary {
+  bool valid = 1;
+  int64 named_graph_revisions = 2;
+  int64 dataset_revisions = 3;
+  int64 commits = 4;
+  int64 datasets = 5;
+  int64 documents = 6;
+}
+
+message CheckIntegrityEvent {
+  oneof event {
+    RepositoryIntegrityIssue issue = 1;
+    RepositoryIntegritySummary summary = 2;
+  }
 }

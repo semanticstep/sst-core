@@ -183,7 +183,8 @@ func TestReadDiff(t *testing.T) {
 					switch o.TermKind() {
 					case TermKindLiteral:
 						assert.Nil(t, litInt)
-						i := int64(o.(Integer))
+						i, ok := o.(Integer).Int64()
+						assert.True(t, ok)
 						litInt = &i
 					case TermKindLiteralCollection:
 						assert.Equal(t, &literalCollection{}, litCol)
@@ -230,7 +231,8 @@ func TestReadDiff(t *testing.T) {
 					switch o.TermKind() {
 					case TermKindLiteral:
 						assert.Nil(t, litInt)
-						i := int64(o.(Integer))
+						i, ok := o.(Integer).Int64()
+						assert.True(t, ok)
 						litInt = &i
 					case TermKindLiteralCollection:
 						assert.Equal(t, &literalCollection{}, litCol)

@@ -262,6 +262,22 @@ func PrintDocumentInfo(doc *sst.DocumentInfo) {
 	fmt.Printf("  - AUTHOR:    %s\n", doc.Author)
 	fmt.Printf("  - TIMESTAMP: %s\n", doc.Timestamp.UTC().Format(time.RFC3339))
 	fmt.Printf("  - SIZE:      %s (%d bytes)\n", HumanBytes(doc.Size), doc.Size)
+	printDocumentClassifications(doc.Classifications)
+}
+
+func printDocumentClassifications(classifications map[string]sst.IRI) {
+	if len(classifications) == 0 {
+		return
+	}
+	keys := make([]string, 0, len(classifications))
+	for key := range classifications {
+		keys = append(keys, key)
+	}
+	sort.Strings(keys)
+	fmt.Println("  - CLASSIFICATIONS:")
+	for _, key := range keys {
+		fmt.Printf("    - %s: %s\n", key, classifications[key])
+	}
 }
 
 func PrintDocumentList(docs []sst.DocumentInfo) {
@@ -280,5 +296,6 @@ func PrintDocumentList(docs []sst.DocumentInfo) {
 		fmt.Printf("  - AUTHOR:    %s\n", doc.Author)
 		fmt.Printf("  - TIMESTAMP: %s\n", doc.Timestamp.UTC().Format(time.RFC3339))
 		fmt.Printf("  - SIZE:      %s (%d bytes)\n", HumanBytes(doc.Size), doc.Size)
+		printDocumentClassifications(doc.Classifications)
 	}
 }

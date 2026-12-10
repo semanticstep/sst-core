@@ -42,7 +42,7 @@ var AnySimpleType = anySimpleTypeI{sst.ElementInfo{
 	Element: sst.Element{Vocabulary: XSDVocabulary, Name: "anySimpleType"},
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: true, AnIndividual: false,
 }}
 
@@ -71,7 +71,7 @@ var AnyURI = anyURII{sst.ElementInfo{
 	Element: sst.Element{Vocabulary: XSDVocabulary, Name: "anyURI"},
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: true, AnIndividual: false,
 }}
 
@@ -100,7 +100,7 @@ var Base64Binary = base64BinaryI{sst.ElementInfo{
 	Element: sst.Element{Vocabulary: XSDVocabulary, Name: "base64Binary"},
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: true, AnIndividual: false,
 }}
 
@@ -129,7 +129,7 @@ var Boolean = booleanI{sst.ElementInfo{
 	Element: sst.Element{Vocabulary: XSDVocabulary, Name: "boolean"},
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: true, AnIndividual: false,
 }}
 
@@ -148,6 +148,7 @@ type KindByte interface {
 type byteI struct{ sst.ElementInfo }
 
 func (byteI) AsIs_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2001_2FXMLSchema_23byte()               {}
+func (byteI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ParameterValue() {}
 func (byteI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource() {}
 func (byteI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2001_2FXMLSchema_23anySimpleType()    {}
 func (byteI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2001_2FXMLSchema_23byte()             {}
@@ -163,7 +164,7 @@ var Byte = byteI{sst.ElementInfo{
 	Element: sst.Element{Vocabulary: XSDVocabulary, Name: "byte"},
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: true, AnIndividual: false,
 }}
 
@@ -192,7 +193,7 @@ var Date = dateI{sst.ElementInfo{
 	Element: sst.Element{Vocabulary: XSDVocabulary, Name: "date"},
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: true, AnIndividual: false,
 }}
 
@@ -221,7 +222,7 @@ var DateTime = dateTimeI{sst.ElementInfo{
 	Element: sst.Element{Vocabulary: XSDVocabulary, Name: "dateTime"},
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: true, AnIndividual: false,
 }}
 
@@ -250,7 +251,7 @@ var DateTimeStamp = dateTimeStampI{sst.ElementInfo{
 	Element: sst.Element{Vocabulary: XSDVocabulary, Name: "dateTimeStamp"},
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: true, AnIndividual: false,
 }}
 
@@ -279,7 +280,7 @@ var Decimal = decimalI{sst.ElementInfo{
 	Element: sst.Element{Vocabulary: XSDVocabulary, Name: "decimal"},
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: true, AnIndividual: false,
 }}
 
@@ -299,7 +300,8 @@ type doubleI struct{ sst.ElementInfo }
 
 func (doubleI) AsIs_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2001_2FXMLSchema_23double()                       {}
 func (doubleI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect()   {}
-func (doubleI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()               {}
+func (doubleI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ParameterValue()           {}
+func (doubleI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectLiteral()        {}
 func (doubleI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ToleranceDeviationSelect() {}
 func (doubleI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()           {}
 func (doubleI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2001_2FXMLSchema_23anySimpleType()              {}
@@ -311,7 +313,7 @@ var Double = doubleI{sst.ElementInfo{
 	Element: sst.Element{Vocabulary: XSDVocabulary, Name: "double"},
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: true, AnIndividual: false,
 }}
 
@@ -340,7 +342,7 @@ var Duration = durationI{sst.ElementInfo{
 	Element: sst.Element{Vocabulary: XSDVocabulary, Name: "duration"},
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: true, AnIndividual: false,
 }}
 
@@ -369,7 +371,7 @@ var Float = floatI{sst.ElementInfo{
 	Element: sst.Element{Vocabulary: XSDVocabulary, Name: "float"},
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: true, AnIndividual: false,
 }}
 
@@ -398,7 +400,7 @@ var FractionDigits = fractionDigitsI{sst.ElementInfo{
 	ARange:            NonNegativeInteger,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -427,7 +429,7 @@ var HexBinary = hexBinaryI{sst.ElementInfo{
 	Element: sst.Element{Vocabulary: XSDVocabulary, Name: "hexBinary"},
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: true, AnIndividual: false,
 }}
 
@@ -446,6 +448,7 @@ type KindInt interface {
 type intI struct{ sst.ElementInfo }
 
 func (intI) AsIs_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2001_2FXMLSchema_23int()                {}
+func (intI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ParameterValue() {}
 func (intI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource() {}
 func (intI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2001_2FXMLSchema_23anySimpleType()    {}
 func (intI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2001_2FXMLSchema_23decimal()          {}
@@ -459,7 +462,7 @@ var Int = intI{sst.ElementInfo{
 	Element: sst.Element{Vocabulary: XSDVocabulary, Name: "int"},
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: true, AnIndividual: false,
 }}
 
@@ -489,7 +492,7 @@ var Integer = integerI{sst.ElementInfo{
 	Element: sst.Element{Vocabulary: XSDVocabulary, Name: "integer"},
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: true, AnIndividual: false,
 }}
 
@@ -509,7 +512,8 @@ type languageI struct{ sst.ElementInfo }
 
 func (languageI) AsIs_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2001_2FXMLSchema_23language()                   {}
 func (languageI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect() {}
-func (languageI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()             {}
+func (languageI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ParameterValue()         {}
+func (languageI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectLiteral()      {}
 func (languageI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()         {}
 func (languageI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2001_2FXMLSchema_23anySimpleType()            {}
 func (languageI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2001_2FXMLSchema_23language()                 {}
@@ -523,7 +527,7 @@ var Language = languageI{sst.ElementInfo{
 	Element: sst.Element{Vocabulary: XSDVocabulary, Name: "language"},
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: true, AnIndividual: false,
 }}
 
@@ -552,7 +556,7 @@ var Length = lengthI{sst.ElementInfo{
 	ARange:            NonNegativeInteger,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -583,7 +587,7 @@ var Long = longI{sst.ElementInfo{
 	Element: sst.Element{Vocabulary: XSDVocabulary, Name: "long"},
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: true, AnIndividual: false,
 }}
 
@@ -611,7 +615,7 @@ var MaxExclusive = maxExclusiveI{sst.ElementInfo{
 	Element: sst.Element{Vocabulary: XSDVocabulary, Name: "maxExclusive"},
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -639,7 +643,7 @@ var MaxInclusive = maxInclusiveI{sst.ElementInfo{
 	Element: sst.Element{Vocabulary: XSDVocabulary, Name: "maxInclusive"},
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -668,7 +672,7 @@ var MaxLength = maxLengthI{sst.ElementInfo{
 	ARange:            NonNegativeInteger,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -696,7 +700,7 @@ var MinExclusive = minExclusiveI{sst.ElementInfo{
 	Element: sst.Element{Vocabulary: XSDVocabulary, Name: "minExclusive"},
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -724,7 +728,7 @@ var MinInclusive = minInclusiveI{sst.ElementInfo{
 	Element: sst.Element{Vocabulary: XSDVocabulary, Name: "minInclusive"},
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -753,7 +757,7 @@ var MinLength = minLengthI{sst.ElementInfo{
 	ARange:            NonNegativeInteger,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -785,7 +789,7 @@ var NegativeInteger = negativeIntegerI{sst.ElementInfo{
 	Element: sst.Element{Vocabulary: XSDVocabulary, Name: "negativeInteger"},
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: true, AnIndividual: false,
 }}
 
@@ -816,7 +820,7 @@ var NonNegativeInteger = nonNegativeIntegerI{sst.ElementInfo{
 	Element: sst.Element{Vocabulary: XSDVocabulary, Name: "nonNegativeInteger"},
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: true, AnIndividual: false,
 }}
 
@@ -847,7 +851,7 @@ var NonPositiveInteger = nonPositiveIntegerI{sst.ElementInfo{
 	Element: sst.Element{Vocabulary: XSDVocabulary, Name: "nonPositiveInteger"},
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: true, AnIndividual: false,
 }}
 
@@ -867,7 +871,8 @@ type normalizedStringI struct{ sst.ElementInfo }
 
 func (normalizedStringI) AsIs_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2001_2FXMLSchema_23normalizedString()           {}
 func (normalizedStringI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect() {}
-func (normalizedStringI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()             {}
+func (normalizedStringI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ParameterValue()         {}
+func (normalizedStringI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectLiteral()      {}
 func (normalizedStringI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()         {}
 func (normalizedStringI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2001_2FXMLSchema_23anySimpleType()            {}
 func (normalizedStringI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2001_2FXMLSchema_23normalizedString()         {}
@@ -879,7 +884,7 @@ var NormalizedString = normalizedStringI{sst.ElementInfo{
 	Element: sst.Element{Vocabulary: XSDVocabulary, Name: "normalizedString"},
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: true, AnIndividual: false,
 }}
 
@@ -908,7 +913,7 @@ var Pattern = patternI{sst.ElementInfo{
 	ARange:            String,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -940,7 +945,7 @@ var PositiveInteger = positiveIntegerI{sst.ElementInfo{
 	Element: sst.Element{Vocabulary: XSDVocabulary, Name: "positiveInteger"},
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: true, AnIndividual: false,
 }}
 
@@ -959,6 +964,7 @@ type KindShort interface {
 type shortI struct{ sst.ElementInfo }
 
 func (shortI) AsIs_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2001_2FXMLSchema_23short()              {}
+func (shortI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ParameterValue() {}
 func (shortI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource() {}
 func (shortI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2001_2FXMLSchema_23anySimpleType()    {}
 func (shortI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2001_2FXMLSchema_23decimal()          {}
@@ -973,7 +979,7 @@ var Short = shortI{sst.ElementInfo{
 	Element: sst.Element{Vocabulary: XSDVocabulary, Name: "short"},
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: true, AnIndividual: false,
 }}
 
@@ -993,7 +999,8 @@ type stringI struct{ sst.ElementInfo }
 
 func (stringI) AsIs_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2001_2FXMLSchema_23string()                     {}
 func (stringI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect() {}
-func (stringI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()             {}
+func (stringI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ParameterValue()         {}
+func (stringI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectLiteral()      {}
 func (stringI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()         {}
 func (stringI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2001_2FXMLSchema_23anySimpleType()            {}
 func (stringI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2001_2FXMLSchema_23string()                   {}
@@ -1004,7 +1011,7 @@ var String = stringI{sst.ElementInfo{
 	Element: sst.Element{Vocabulary: XSDVocabulary, Name: "string"},
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: true, AnIndividual: false,
 }}
 
@@ -1033,7 +1040,7 @@ var Time = timeI{sst.ElementInfo{
 	Element: sst.Element{Vocabulary: XSDVocabulary, Name: "time"},
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: true, AnIndividual: false,
 }}
 
@@ -1053,7 +1060,8 @@ type tokenI struct{ sst.ElementInfo }
 
 func (tokenI) AsIs_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2001_2FXMLSchema_23token()                      {}
 func (tokenI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect() {}
-func (tokenI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()             {}
+func (tokenI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ParameterValue()         {}
+func (tokenI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectLiteral()      {}
 func (tokenI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()         {}
 func (tokenI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2001_2FXMLSchema_23anySimpleType()            {}
 func (tokenI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2001_2FXMLSchema_23normalizedString()         {}
@@ -1066,7 +1074,7 @@ var Token = tokenI{sst.ElementInfo{
 	Element: sst.Element{Vocabulary: XSDVocabulary, Name: "token"},
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: true, AnIndividual: false,
 }}
 
@@ -1095,7 +1103,7 @@ var TotalDigits = totalDigitsI{sst.ElementInfo{
 	ARange:            NonNegativeInteger,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -1130,7 +1138,7 @@ var UnsignedByte = unsignedByteI{sst.ElementInfo{
 	Element: sst.Element{Vocabulary: XSDVocabulary, Name: "unsignedByte"},
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: true, AnIndividual: false,
 }}
 
@@ -1163,7 +1171,7 @@ var UnsignedInt = unsignedIntI{sst.ElementInfo{
 	Element: sst.Element{Vocabulary: XSDVocabulary, Name: "unsignedInt"},
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: true, AnIndividual: false,
 }}
 
@@ -1195,7 +1203,7 @@ var UnsignedLong = unsignedLongI{sst.ElementInfo{
 	Element: sst.Element{Vocabulary: XSDVocabulary, Name: "unsignedLong"},
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: true, AnIndividual: false,
 }}
 
@@ -1229,7 +1237,7 @@ var UnsignedShort = unsignedShortI{sst.ElementInfo{
 	Element: sst.Element{Vocabulary: XSDVocabulary, Name: "unsignedShort"},
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: true, AnIndividual: false,
 }}
 
@@ -1257,6 +1265,6 @@ var WhiteSpace = whiteSpaceI{sst.ElementInfo{
 	Element: sst.Element{Vocabulary: XSDVocabulary, Name: "whiteSpace"},
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}

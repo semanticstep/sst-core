@@ -43,7 +43,7 @@ var Alt = altI{sst.ElementInfo{
 	Element: sst.Element{Vocabulary: RDFVocabulary, Name: "Alt"},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -72,7 +72,7 @@ var Bag = bagI{sst.ElementInfo{
 	Element: sst.Element{Vocabulary: RDFVocabulary, Name: "Bag"},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -100,7 +100,7 @@ var CompoundLiteral = compoundLiteralI{sst.ElementInfo{
 	Element: sst.Element{Vocabulary: RDFVocabulary, Name: "CompoundLiteral"},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -129,7 +129,7 @@ var HTML = htmlI{sst.ElementInfo{
 	Element: sst.Element{Vocabulary: RDFVocabulary, Name: "HTML"},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: true, AnIndividual: false,
 }}
 
@@ -158,7 +158,7 @@ var JSON = jsonI{sst.ElementInfo{
 	Element: sst.Element{Vocabulary: RDFVocabulary, Name: "JSON"},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: true, AnIndividual: false,
 }}
 
@@ -186,7 +186,7 @@ var List = listI{sst.ElementInfo{
 	Element: sst.Element{Vocabulary: RDFVocabulary, Name: "List"},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -215,7 +215,7 @@ var PlainLiteral = plainLiteralI{sst.ElementInfo{
 	Element: sst.Element{Vocabulary: RDFVocabulary, Name: "PlainLiteral"},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: true, AnIndividual: false,
 }}
 
@@ -243,7 +243,7 @@ var Property = propertyI{sst.ElementInfo{
 	Element: sst.Element{Vocabulary: RDFVocabulary, Name: "Property"},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -272,7 +272,7 @@ var Seq = seqI{sst.ElementInfo{
 	Element: sst.Element{Vocabulary: RDFVocabulary, Name: "Seq"},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -291,6 +291,7 @@ type KindStatement interface {
 type statementI struct{ sst.ElementInfo }
 
 func (statementI) AsIs_http_3A_2F_2Fwww_2Ew3_2Eorg_2F1999_2F02_2F22_2Drdf_2Dsyntax_2Dns_23Statement()   {}
+func (statementI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23TransformationSelect()      {}
 func (statementI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F1999_2F02_2F22_2Drdf_2Dsyntax_2Dns_23Statement() {}
 func (statementI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()            {}
 
@@ -300,8 +301,9 @@ var Statement = statementI{sst.ElementInfo{
 	Element: sst.Element{Vocabulary: RDFVocabulary, Name: "Statement"},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
+	AMainClassSupersedure: map[sst.Element]struct{}{},
 }}
 
 // Definitions of rdf.XMLLiteral
@@ -329,7 +331,7 @@ var XMLLiteral = xmlliteralI{sst.ElementInfo{
 	Element: sst.Element{Vocabulary: RDFVocabulary, Name: "XMLLiteral"},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: true, AnIndividual: false,
 }}
 
@@ -358,7 +360,7 @@ var Direction = directionI{sst.ElementInfo{
 	ADomain:           CompoundLiteral,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -387,7 +389,7 @@ var First = firstI{sst.ElementInfo{
 	ADomain:           List,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -416,7 +418,7 @@ var LangString = langStringI{sst.ElementInfo{
 	Element: sst.Element{Vocabulary: RDFVocabulary, Name: "langString"},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: true, AnIndividual: false,
 }}
 
@@ -445,7 +447,7 @@ var Language = languageI{sst.ElementInfo{
 	ADomain:           CompoundLiteral,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -474,7 +476,7 @@ var Nil = nilI{sst.ElementInfo{
 	Element: sst.Element{Vocabulary: RDFVocabulary, Name: "nil"},
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: true,
 }}
 
@@ -503,7 +505,7 @@ var Object = objectI{sst.ElementInfo{
 	ADomain:           Statement,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -532,7 +534,7 @@ var Predicate = predicateI{sst.ElementInfo{
 	ADomain:           Statement,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -562,7 +564,7 @@ var Rest = restI{sst.ElementInfo{
 	ARange:            List,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -591,7 +593,7 @@ var Subject = subjectI{sst.ElementInfo{
 	ADomain:           Statement,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -619,7 +621,7 @@ var Type = typeI{sst.ElementInfo{
 	Element: sst.Element{Vocabulary: RDFVocabulary, Name: "type"},
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -647,6 +649,6 @@ var Value = valueI{sst.ElementInfo{
 	Element: sst.Element{Vocabulary: RDFVocabulary, Name: "value"},
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}

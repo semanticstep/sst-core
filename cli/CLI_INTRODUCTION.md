@@ -15,7 +15,7 @@ The CLI tool is started by invoking the ``sst`` executable.
 
 ```
 $ ./sst 
-Entering SST CLI tool in interactive mode. Type 'q' to quit, 'help' to see available commands.
+SST-CLI tool started in interactive mode. Type 'q' to quit, 'help' to see available commands.
 sst > q
 Exiting SST CLI tool
 ```
@@ -25,41 +25,29 @@ Exiting SST CLI tool
 
 Command line Interface (CLI) to SST
 
-The (planned) command line application sst - we name it SST-CLI - is similar to the "git" command line application as defined in https://git-scm.com/docs. This means that SST functionality, that is equivalent to GIT functionality will has the same or at lease similar commands, options and interface.SST-CLI is implemented directly on top of the SST-Core API. 
+The command line application sst - we name it SST-CLI - is implemented directly on top of the SST-Core API.
 
 Main use cases for SST-CLI is to:
 * to play with and test out SST functionality
 * being able to easily provide SST test cases without developing software
 * being able to identify and report issues that might be in the core SST API, but without the need of programming
 * being able to execute specific functionality that an SST application might not (yet) support
-* But unlike the GIT-CLI, the SST-LCI is not intended to be used on a daily basis to work with SST data. 
+* SST-CLI is not intended to be used on a daily basis to work with SST data.
 
-All checked out SST data will be presented to and accepted from the user in the form of readable Turtle (*.ttl) files. These Turtle (*.ttl) files will be named by their corresponding NamedGraph UUID. Question is on how to show the user also the corresponding URL if provided? The Turtle files will be stored in a flat **working directory**  (instead of the **working tree**  in GIT).
+All checked out SST data will be presented to and accepted from the user in the form of readable Turtle (*.ttl) files. These Turtle (*.ttl) files will be named by their corresponding NamedGraph UUID. The Turtle files will be stored in a flat **working directory**.
 Note that SST stores internally all data in the form of SST binary files that a user can not easily inspect.
 
-Like GIT, the SST-CLI is supporting a local SST repository (storage type with history information); but his should be optional. Users should also be able to directly work to/from a remote SST repository without a local one. Configuration data and the optionally local SST Repository will be be stored in a (hidden) sub-directory `.sst`, similar to the `.git` directory for GIT. 
+The SST-CLI supports a local SST repository (storage type with history information); but this should be optional. Users should also be able to directly work to/from a remote SST repository without a local one. Configuration data and the optionally local SST Repository will be stored in a (hidden) sub-directory `.sst`.
 
 Checkout of SST data is done on Datasets, and so consequently the resulting working directories will be identified by the UUID of the datasets followed by "_" and the branch name. By default the working directories are stored in parallel to the `.sst` directory.
 
 ## SST commands
-
-Big question: In git, the current path defines the "git repository" to use. Do we want to have something similar for SST CLI?
-
-### sst-version
-
-```
-$ sst --version
-```
 
 ### sst-statistics
 
 ```
 $ sst --statistics
 ```
-
-### ... many more commands to follow
-
-[[CLI comparison]] with GIT-CLI
 
 Naming of parameters:
 - r1, r2, r3 ... Repositories
@@ -90,6 +78,14 @@ sst > help
 ```
 
 This displays a comprehensive list of interactive commands organized by category.
+
+To print the sst-core and sst-ontologies versions:
+
+```
+sst > version
+sst-core version: ...
+sst-ontologies version: ...
+```
 
 ### Status and Information
 
@@ -187,6 +183,18 @@ Example:
 ```
 sst > r1.datasets
 ```
+
+### Validate Repository
+
+Validate every Branch of every Dataset in the repository:
+
+```
+sst > <repo-alias>.validate
+```
+
+Each Dataset Branch is checked out into a temporary Stage, validated, reported,
+and closed before the next Branch is processed. Repositories without Branch
+history validate the current state of each Dataset once.
 
 ### Get Dataset by IRI
 
@@ -311,12 +319,13 @@ sst > <repo-alias>.documentinfo <hash>
 Upload a document file:
 
 ```
-sst > <repo-alias>.documentset <file>
+sst > <repo-alias>.documentset <file> [classificationN=IRI ...]
 ```
 
 Example:
 ```
 sst > r1.documentset /path/to/document.pdf
+sst > r1.documentset /path/to/document.pdf classification1=urn:example:equipment#Pump
 ```
 
 Download a document by hash:
@@ -360,12 +369,6 @@ Examples:
 sst > r1.dump ds
 sst > r1.dump "c/<commit-hash>"
 sst > r1.dump c
-```
-
-Clone a repository to a local directory:
-
-```
-sst > <repo-alias>.clone <target-directory>
 ```
 
 Sync data from another repository:
@@ -484,19 +487,6 @@ Example:
 sst > d1.checkoutcommit abc123def456... -a s2
 ```
 
-Checkout a specific dataset revision:
-
-```
-sst > <dataset-alias>.checkoutrevision <hash>
-```
-
-This creates a new stage from the specified dataset revision hash. Use this when a dataset revision exists that is not associated with a branch name. If you do not pass `-a`, a stage alias is auto-generated (`s1`, `s2`, …).
-
-Example:
-```
-sst > d1.checkoutrevision abc123def456... -a s2
-```
-
 Checkout a branch:
 
 ```
@@ -522,17 +512,6 @@ sst > <dataset-alias>.setbranchcommit <commit-hash> <branch-name>
 Example:
 ```
 sst > d1.setbranchcommit abc123def456... feature
-```
-
-Set a branch to point to a dataset revision (when the revision is not tied to a commit lookup):
-
-```
-sst > <dataset-alias>.setbranchrevision <dataset-revision-hash> <branch-name>
-```
-
-Example:
-```
-sst > d1.setbranchrevision def456ghi789... feature
 ```
 
 Remove a branch:
@@ -635,10 +614,12 @@ Validate stage content:
 
 ```
 sst > <stage-alias>.validate
+sst > <stage-alias>.validate rdf_type
+sst > <stage-alias>.validate rdf_type domain_range -o <file>
 sst > <stage-alias>.validate -o <file>
 ```
 
-This validates the stage content for RDF syntax and domain-range constraints. Without `-o`, the detailed report is printed to the console (organized by NamedGraph, with each finding showing the message and the related triple). With `-o <file>`, the full report is written to a file; if the path has no extension, `.txt` is appended automatically.
+This validates the stage content. The optional kinds are `rdf_type`, `domain_range`, and `functional_property`. When no kind is given, all three run. Without `-o`, the detailed report is printed to the console (organized by NamedGraph, with each finding showing the message and the related triple). With `-o <file>`, the full report is written to a file; if the path has no extension, `.txt` is appended automatically.
 
 ### Commit Changes
 
@@ -922,7 +903,7 @@ sst > r1.query connector --limit 20
 
 ## See also
 
-- **[sst.1.md](sst.1.md)** — Git-style command reference (NAME, SYNOPSIS, OPTIONS, full interactive command tables).
+- **[sst.1.md](sst.1.md)** — Command reference (NAME, SYNOPSIS, OPTIONS, full interactive command tables).
 
 ## Exiting
 

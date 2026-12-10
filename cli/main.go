@@ -5,13 +5,17 @@
 package main
 
 import (
+	"fmt"
+	"os"
+
 	cli "github.com/semanticstep/sst-core/cli/cmd"
-	"github.com/semanticstep/sst-core/cli/cmd/utils"
 )
 
 // main function to execute the CLI commands
-// go build -o ./cli/sst ./cli/main.go
+// go build -o ./cli/sst ./cli
 func main() {
-	utils.LoadEnvSstCLI()
-	cli.Execute()
+	if err := cli.Execute(); err != nil {
+		fmt.Fprintln(os.Stderr, err)
+		os.Exit(1)
+	}
 }

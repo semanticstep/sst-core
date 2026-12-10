@@ -1,0 +1,195 @@
+// Copyright Semantic STEP Technology GmbH, Germany & DCT Co., Ltd. Tianjin, China
+syntax = "proto3";
+
+option go_package = "github.com/semanticstep/sst-core/bboltproto";
+
+package sst.repository;
+
+import "google/protobuf/timestamp.proto";
+
+// Repository maintenance runs on the server hosting the Local Full Repository.
+// Business requests are unavailable for that Repository while an upgrade runs.
+service RepositoryMaintenanceService {
+  rpc PlanUpgrade(PlanRepositoryUpgradeRequest) returns (RepositoryUpgradePlan);
+  rpc StartUpgrade(StartRepositoryUpgradeRequest) returns (RepositoryUpgradeStatus);
+  rpc GetUpgradeStatus(GetRepositoryUpgradeStatusRequest) returns (RepositoryUpgradeStatus);
+}
+
+message RepositoryUpgradeOptions {
+  // Zero selects the server default of 512 MiB of serialized core data.
+  int64 max_rewrite_bytes = 1;
+  // Zero selects 30 seconds for draining active RPCs.
+  int64 drain_timeout_seconds = 2;
+  // Start only: explicitly accept Snapshot losses and atomic activation when history is unsupported.
+  bool allow_snapshot = 3;
+  string snapshot_branch = 4;
+  map<string, string> snapshot_revisions = 5;
+  // Required for Snapshot activation; returned by PlanUpgrade for the selected Branch.
+  string snapshot_plan_hash = 6;
+}
+
+message PlanRepositoryUpgradeRequest {
+  string repo_name = 1;
+  RepositoryUpgradeOptions options = 2;
+}
+
+message StartRepositoryUpgradeRequest {
+  string repo_name = 1;
+  RepositoryUpgradeOptions options = 2;
+}
+
+message GetRepositoryUpgradeStatusRequest {
+  string repo_name = 1;
+  string job_id = 2;
+}
+
+message RepositoryUpgradePlan {
+  string target_encoding = 1;
+  bool needs_upgrade = 2;
+  int64 named_graph_revisions = 3;
+  int64 legacy_named_graph_revisions = 4;
+  int64 dataset_revisions = 5;
+  int64 commits = 6;
+  int64 datasets = 7;
+  int64 estimated_rewrite_bytes = 8;
+  string strategy = 9; // "history" or "snapshot"
+  string snapshot_branch = 10;
+  repeated string snapshot_losses = 11;
+  repeated RepositorySnapshotConflict snapshot_conflicts = 12;
+  string snapshot_plan_hash = 13;
+}
+
+message RepositorySnapshotConflict {
+  string named_graph_iri = 1;
+  repeated RepositorySnapshotRevision revisions = 2;
+}
+
+message RepositorySnapshotRevision {
+  string hash = 1;
+  repeated RepositorySnapshotSource sources = 2;
+}
+
+message RepositorySnapshotSource {
+  string dataset_iri = 1;
+  string commit_hash = 2;
+  string relation = 3;
+}
+
+message RepositoryUpgradeStatus {
+  string job_id = 1;
+  string state = 2;
+  string phase = 3;
+  google.protobuf.Timestamp created_at = 4;
+  google.protobuf.Timestamp updated_at = 5;
+  RepositoryUpgradePlan plan = 6;
+  int64 processed = 7;
+  string backup_path = 8;
+  string hash_mapping_path = 9;
+  string error = 10;
+  bool committed = 11;
+  bool index_rebuild_required = 12;
+  // Validated server-local Snapshot prepared before atomic activation; empty for history upgrades.
+  string snapshot_path = 13;
+}
+
+
+// Admin-only inspection of the selected Repository's open BBolt database.
+// Every request uses a short-lived read transaction. Subsequent pages may
+// require the same transaction ID to detect concurrent changes.
+service RepositoryInspectionService {
+  rpc ReadBucket(ReadBucketRequest) returns (ReadBucketReply);
+  rpc ReadValue(ReadValueRequest) returns (ReadValueReply);
+  rpc FindHashReferences(FindHashReferencesRequest) returns (FindHashReferencesReply);
+}
+
+message ReadBucketRequest {
+  string repo_name = 1;
+  repeated bytes path = 2; // Empty selects the top-level Buckets.
+  bytes after = 3;        // Exclusive key cursor.
+  bytes focus = 4;        // Nonempty selects one exact entry instead of a page.
+  int32 limit = 5;        // Zero selects 100; maximum 500.
+  uint64 expected_transaction_id = 6; // Zero accepts the current snapshot.
+  bool include_summaries = 7; // Read bounded summaries for top-level object lists.
+  bool reverse = 8; // Descending key order with the same exclusive cursor semantics.
+  bool sort_commits_by_time = 9; // c only, descending valid time, then ascending Hash.
+}
+
+message InspectionEntry {
+  bytes key = 1;
+  bool is_bucket = 2;
+  int64 value_size = 3;
+  bytes value_preview = 4; // At most 4096 bytes.
+  uint64 sequence = 5;
+  InspectionSummary summary = 6;
+}
+
+message InspectionSummary {
+  string message = 1;
+  string author = 2;
+  string timestamp = 3;
+  string dataset_iri = 4;
+  repeated string branches = 5;
+  bytes default_named_graph_revision = 6;
+  uint64 direct_import_count = 7;
+  uint64 named_graph_index_count = 8;
+  bool counts_complete = 9;
+  string operation = 10;
+  string details = 11;
+  bool truncated = 12;
+  string named_graph_iri = 13;
+  string reference_type = 14;
+  string reference_name = 15;
+  bytes referenced_commit = 16;
+}
+
+message ReadBucketReply {
+  repeated InspectionEntry entries = 1;
+  bytes next_after = 2;
+  uint64 transaction_id = 3;
+  uint64 sequence = 4;
+  int64 database_size = 5;
+  int32 page_size = 6;
+  int64 free_pages = 7;
+  int64 pending_pages = 8;
+  bool summaries_included = 9;
+  bool reversed = 10;
+  bool commits_time_sorted = 11;
+  string dataset_iri = 12;
+}
+
+message ReadValueRequest {
+  string repo_name = 1;
+  repeated bytes path = 2;
+  bytes key = 3;
+  int64 offset = 4;
+  int32 limit = 5; // Zero selects 64 KiB; maximum 1 MiB.
+  uint64 expected_transaction_id = 6;
+}
+
+message ReadValueReply {
+  bytes data = 1;
+  int64 total_size = 2;
+  int64 next_offset = 3; // Zero indicates the end of the value.
+  uint64 transaction_id = 4;
+}
+
+message FindHashReferencesRequest {
+  string repo_name = 1;
+  bytes hash = 2;          // Exactly 32 bytes.
+  repeated bytes path = 3; // Empty scans c, ds, dsr, and log.
+  bytes cursor = 4;        // Opaque continuation cursor.
+  int32 limit = 5;         // Zero selects 100; maximum 500.
+  uint64 expected_transaction_id = 6;
+}
+
+message HashReferenceMatch {
+  repeated bytes path = 1;
+  InspectionEntry entry = 2;
+}
+
+message FindHashReferencesReply {
+  repeated HashReferenceMatch matches = 1;
+  bytes next_cursor = 2;
+  uint64 transaction_id = 3;
+  uint32 scanned_entries = 4;
+}

@@ -1,0 +1,36 @@
+ISO-10303-21;
+HEADER;
+FILE_DESCRIPTION(
+/* description */ ('A minimal AP214 part whose design carries associated documents'),
+/* implementation_level */ '2;1');
+FILE_NAME(
+/* name */ 'demo',
+/* time_stamp */ '2003-12-27T11:57:53',
+/* author */ ('Lothar Klein'),
+/* organization */ ('LKSoft'),
+/* preprocessor_version */ ' ',
+/* originating_system */ 'IDA-STEP',
+/* authorization */ ' ');
+FILE_SCHEMA (('AUTOMOTIVE_DESIGN { 1 0 10303 214 2 1 1}'));
+ENDSEC;
+DATA;
+#11=PRODUCT_DEFINITION_CONTEXT('part definition',#12,'design');
+#12=APPLICATION_CONTEXT('mechanical design');
+#13=APPLICATION_PROTOCOL_DEFINITION('','automotive_design',2003,#12);
+#14=PRODUCT_DEFINITION_WITH_ASSOCIATED_DOCUMENTS('0',$,#15,#11,(#29));
+#15=PRODUCT_DEFINITION_FORMATION('1',$,#16);
+#16=PRODUCT('A0001','Test Part 1','',(#18));
+#17=PRODUCT_RELATED_PRODUCT_CATEGORY('part',$,(#16));
+#18=PRODUCT_CONTEXT('',#12,'');
+#21=(NAMED_UNIT(*)SI_UNIT($,.METRE.)LENGTH_UNIT());
+#22=(NAMED_UNIT(*)PLANE_ANGLE_UNIT()SI_UNIT($,.RADIAN.));
+#23=(NAMED_UNIT(*)SI_UNIT($,.STERADIAN.)SOLID_ANGLE_UNIT());
+#24=(GEOMETRIC_REPRESENTATION_CONTEXT(3)GLOBAL_UNIT_ASSIGNED_CONTEXT((#21,#22,#23))REPRESENTATION_CONTEXT('',''));
+#25=CARTESIAN_POINT('',(0.,0.,0.));
+#26=SHAPE_REPRESENTATION('',(#25),#24);
+#27=PRODUCT_DEFINITION_SHAPE('','',#14);
+#28=DOCUMENT_TYPE('cad_filename');
+#29=DOCUMENT('2','Test Part 1.CATPart','Name of associated part',#28);
+#30=SHAPE_DEFINITION_REPRESENTATION(#27,#26);
+ENDSEC;
+END-ISO-10303-21;

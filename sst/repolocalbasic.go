@@ -56,12 +56,7 @@ func (r *localBasicRepository) OpenStage(mode TriplexMode) Stage {
 	}
 	defer r.leave()
 
-	return &stage{
-		repo:                     r,
-		localGraphs:              map[uuid.UUID]*namedGraph{},
-		referencedGraphs:         map[string]*namedGraph{},
-		assignedNamedGraphNumber: 1,
-	}
+	return newStage(r, mode)
 }
 
 func (r *localBasicRepository) RegisterIndexHandler(sdi *SSTDeriveInfo) error {
@@ -128,7 +123,10 @@ func (r *localBasicRepository) RegisterIndexHandler(sdi *SSTDeriveInfo) error {
 			}
 			r.bleveIndex = newHealthAwareIndex(bleve)
 			r.config.bleveIndexUpdater = newDefaultBleveIndexUpdater(r.bleveIndex.(*healthAwareIndex))
+			logLoadedBleveIndex(bleve, blevePath)
 		} else {
+			GlobalLogger.Info("bleve index version changed, rebuilding", zap.String("path", blevePath),
+				zap.String("previousVersion", p.DerivePackageVersion), zap.String("version", sdi.DerivePackageVersion))
 			// if same is false, it will recreate all in index.bleve
 			bleve.Close()
 			if err := r.buildBleveIndex(); err != nil {
@@ -137,6 +135,7 @@ func (r *localBasicRepository) RegisterIndexHandler(sdi *SSTDeriveInfo) error {
 		}
 	} else {
 		// If there is no index folder before, create a new one
+		GlobalLogger.Info("bleve index unavailable, rebuilding", zap.String("path", blevePath), zap.Error(err))
 		if err := r.buildBleveIndex(); err != nil {
 			return wrapError(fmt.Errorf("failed to create bleve index: %w", err))
 		}
@@ -144,9 +143,11 @@ func (r *localBasicRepository) RegisterIndexHandler(sdi *SSTDeriveInfo) error {
 	return nil
 }
 
-func (r *localBasicRepository) buildBleveIndex() error {
+func (r *localBasicRepository) buildBleveIndex() (returnErr error) {
 	indexDir := filepath.Join(r.config.repositoryDir, indexBleveDir)
 	bleveInfoPath := filepath.Join(indexDir, bleveInfoName)
+	finish := logBleveIndexRebuild(indexDir)
+	defer func() { finish(returnErr) }()
 
 	// Check if the directory exists
 	if _, err := os.Stat(indexDir); os.IsNotExist(err) {
@@ -308,6 +309,9 @@ func (r *localBasicRepository) Datasets(ctx context.Context) ([]IRI, error) {
 			return nil
 		})
 	})
+	if err != nil {
+		return nil, err
+	}
 
 	err = r.view(func(stageFS fs.FS) error {
 		for _, val := range datasetIDs {
@@ -316,11 +320,14 @@ func (r *localBasicRepository) Datasets(ctx context.Context) ([]IRI, error) {
 			if err != nil {
 				return fmt.Errorf("failed to open dataset file %s: %w", val.String(), err)
 			}
-			defer dgFile.Close()
 			// read current Dataset's main NG and referenced NG into stage
-			iri, err := sstReadGraphURI(bufio.NewReader(dgFile))
-			if err != nil {
-				return fmt.Errorf("failed to read graph URI from dataset file %s: %w", val.String(), err)
+			iri, readErr := sstReadGraphURI(bufio.NewReader(dgFile))
+			closeErr := dgFile.Close()
+			if readErr != nil {
+				return fmt.Errorf("failed to read graph URI from dataset file %s: %w", val.String(), readErr)
+			}
+			if closeErr != nil {
+				return fmt.Errorf("failed to close dataset file %s: %w", val.String(), closeErr)
 			}
 			iri = strings.TrimSuffix(iri, "#")
 			datasetIRIs = append(datasetIRIs, IRI(iri))
@@ -411,13 +418,15 @@ func (r *localBasicRepository) CommitDetails(ctx context.Context, hashes []Hash)
 	return nil, fmt.Errorf("CommitDetails not supported in localBasicRepository")
 }
 
-func (r *localBasicRepository) CheckoutCommit(ctx context.Context, commitID Hash, mode TriplexMode) (Stage, error) {
+func (r *localBasicRepository) CheckoutCommit(ctx context.Context, commitID Hash, mode TriplexMode, _ ...CheckoutOption) (Stage, error) {
 	return nil, wrapError(ErrNotSupported)
 }
 
 func (r *localBasicRepository) Close() error {
 	// mark stateClosing - CompareAndSwap will make sure only marked once
-	r.state.CompareAndSwap(int32(stateOpen), int32(stateClosing))
+	if !r.beginClose() {
+		return nil
+	}
 
 	// Wait for all operations that have been entered to exit
 	r.wg.Wait()
@@ -489,10 +498,6 @@ func (d *localBasicDataset) SetBranchCommit(ctx context.Context, commit Hash, br
 	return wrapError(ErrNotSupported)
 }
 
-func (d *localBasicDataset) SetBranchRevision(ctx context.Context, datasetRevision Hash, branch string) error {
-	return wrapError(ErrNotSupported)
-}
-
 func (d *localBasicDataset) RemoveBranch(ctx context.Context, branch string) error {
 	return wrapError(ErrNotSupported)
 }
@@ -501,7 +506,7 @@ func (d *localBasicDataset) ID() uuid.UUID {
 	return d.id
 }
 
-func (d *localBasicDataset) CheckoutBranch(ctx context.Context, b string, mode TriplexMode) (Stage, error) {
+func (d *localBasicDataset) CheckoutBranch(ctx context.Context, b string, mode TriplexMode, _ ...CheckoutOption) (Stage, error) {
 	var err error
 	var st Stage
 
@@ -514,7 +519,7 @@ func (d *localBasicDataset) CheckoutBranch(ctx context.Context, b string, mode T
 		}
 		defer dgFile.Close()
 		// read current Dataset's main NG and referenced NG into stage
-		ng, err := SstRead(bufio.NewReader(dgFile), DefaultTriplexMode)
+		ng, err := SstRead(bufio.NewReader(dgFile), mode)
 		if err != nil {
 			return fmt.Errorf("failed to read SST file %s: %w", datasetID.String(), err)
 		}
@@ -522,12 +527,12 @@ func (d *localBasicDataset) CheckoutBranch(ctx context.Context, b string, mode T
 		st = ng.Stage()
 		st.(*stage).repo = d.r
 
-		alreadyLoaded := make(map[uuid.UUID]struct{})
+		alreadyLoaded := map[uuid.UUID]struct{}{ng.ID(): {}}
 
 		if err := getAllImportsForLocalBasicRepo(stageFS, ng, st, alreadyLoaded); err != nil {
 			return err
 		}
-		return nil
+		return rebuildAfterImports(st.(*stage), alreadyLoaded)
 	})
 	if err != nil {
 		return nil, wrapError(err)
@@ -538,25 +543,29 @@ func (d *localBasicDataset) CheckoutBranch(ctx context.Context, b string, mode T
 
 func getAllImportsForLocalBasicRepo(stageDir fs.FS, ng NamedGraph, s Stage, alreadyLoaded map[uuid.UUID]struct{}) error {
 	for _, di := range ng.DirectImports() {
+		if _, found := alreadyLoaded[di.ID()]; found {
+			continue
+		}
+
 		var dgFile fs.File
 		dgFile, err := stageDir.Open(di.ID().String())
 		if err != nil {
 			return wrapError(fmt.Errorf("failed to open import file %s: %w", di.ID().String(), err))
 		}
-		defer dgFile.Close()
 
-		ng, err := SstRead(bufio.NewReader(dgFile), DefaultTriplexMode)
-		if err != nil {
-			return wrapError(fmt.Errorf("failed to read import file %s: %w", di.ID().String(), err))
+		importedGraph, readErr := SstRead(bufio.NewReader(dgFile), s.(*stage).mode)
+		closeErr := dgFile.Close()
+		if readErr != nil {
+			return wrapError(fmt.Errorf("failed to read import file %s: %w", di.ID().String(), readErr))
+		}
+		if closeErr != nil {
+			return wrapError(fmt.Errorf("failed to close import file %s: %w", di.ID().String(), closeErr))
 		}
 
-		// merge temp info into main
-		if _, found := alreadyLoaded[di.ID()]; !found {
-			if _, err := s.MoveAndMerge(context.TODO(), ng.Stage()); err != nil {
-				return wrapError(fmt.Errorf("failed to merge import %s: %w", di.ID().String(), err))
-			}
-			alreadyLoaded[di.ID()] = struct{}{}
+		if _, err := s.(*stage).moveAndMerge(context.TODO(), importedGraph.Stage(), false); err != nil {
+			return wrapError(fmt.Errorf("failed to merge import %s: %w", di.ID().String(), err))
 		}
+		alreadyLoaded[di.ID()] = struct{}{}
 
 		// run this recursively
 		if err := getAllImportsForLocalBasicRepo(stageDir, s.NamedGraph(di.IRI()), s, alreadyLoaded); err != nil {
@@ -576,11 +585,7 @@ func (d *localBasicDataset) Repository() Repository {
 	return d.r
 }
 
-func (d *localBasicDataset) CheckoutCommit(ctx context.Context, commitID Hash, mode TriplexMode) (Stage, error) {
-	return nil, wrapError(ErrNotSupported)
-}
-
-func (d *localBasicDataset) CheckoutRevision(ctx context.Context, datasetRevision Hash, mode TriplexMode) (Stage, error) {
+func (d *localBasicDataset) CheckoutCommit(ctx context.Context, commitID Hash, mode TriplexMode, _ ...CheckoutOption) (Stage, error) {
 	return nil, wrapError(ErrNotSupported)
 }
 
@@ -601,16 +606,20 @@ func (d *localBasicDataset) CommitDetailsByBranch(
 func (d *localBasicDataset) CommitForRevision(
 	ctx context.Context,
 	datasetRevision Hash,
-) (Hash, error) {
-	return HashNil(), wrapError(ErrNotSupported)
+) ([]Hash, error) {
+	return nil, wrapError(ErrNotSupported)
 }
 
 func (d *localBasicDataset) Branches(ctx context.Context) (map[string]Hash, error) {
 	return nil, wrapError(ErrNotSupported)
 }
 
-func (d *localBasicDataset) LeafCommits(ctx context.Context) ([]Hash, error) {
+func (d *localBasicDataset) UnnamedCommitRefs(ctx context.Context) ([]Hash, error) {
 	return nil, nil
+}
+
+func (d *localBasicDataset) LeafCommits(ctx context.Context) ([]Hash, error) {
+	return d.UnnamedCommitRefs(ctx)
 }
 
 func (r *localBasicRepository) commitNewVersion(ctx context.Context, stage *stage, message string, branch string) (Hash, []uuid.UUID, error) {
@@ -696,12 +705,19 @@ func (r *localBasicRepository) Info(ctx context.Context, branchName string) (Rep
 		return RepositoryInfo{}, err
 	}
 
+	createdAt, updatedAt, err := repositoryTimestamps(r.db)
+	if err != nil {
+		return RepositoryInfo{}, err
+	}
+
 	// Return repository statistics
 	return RepositoryInfo{
 		URL: r.url.String(),
 		// AccessRight was fixed at open/create time and never changes
 		// during the lifetime of the repository instance.
 		AccessRight:                 r.accessRight,
+		CreatedAt:                   createdAt,
+		UpdatedAt:                   updatedAt,
 		MasterDBSize:                dbSize,
 		DerivedDBSize:               bleveSize,
 		DocumentDBSize:              DocumentDBSize,
@@ -756,6 +772,10 @@ func calculateBleveIndexSize(dir string) (int64, error) {
 	var size int64
 	err := filepath.Walk(blevePath, func(path string, info os.FileInfo, err error) error {
 		if err != nil {
+			// Bleve may remove obsolete segments while the index size is counted.
+			if path != blevePath && errors.Is(err, os.ErrNotExist) {
+				return nil
+			}
 			return err
 		}
 		if !info.IsDir() {
@@ -795,4 +815,8 @@ func (r *localBasicRepository) SyncFrom(ctx context.Context, from Repository, op
 	_ = defaultSyncOptions()
 	_ = options
 	return fmt.Errorf("SyncFrom is not supported for localBasicRepository - only LocalFullRepository and RemoteRepository support SyncFrom")
+}
+
+func (r *localBasicRepository) DocumentClassificationsSet(ctx context.Context, hash Hash, updates map[string]IRI) error {
+	return notSupported("DocumentClassificationsSet")
 }

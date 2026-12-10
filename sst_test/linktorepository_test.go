@@ -219,8 +219,24 @@ func testRdfReadRoundTrip(t *testing.T, repo sst.Repository, ctx context.Context
 	info := ng2.Info()
 	assert.Len(t, info.CheckedOutCommits, 1, "imported graph should inherit history")
 
+	// The re-imported content is identical to the inherited revision, so
+	// committing it is a no-op and must be rejected (#1487). The error is
+	// matched by message because the remote path wraps it in a gRPC status.
 	_, _, err = st2.Commit(ctx, "imported update", sst.DefaultBranch)
+	require.Error(t, err)
+	assert.Contains(t, err.Error(), sst.ErrNothingToCommit.Error())
+
+	// A real change on the imported stage still commits, with the inherited
+	// commit as parent.
+	ng2.CreateIRINode("node2", rep.SchematicPort)
+	commit2, _, err := st2.Commit(ctx, "imported real update", sst.DefaultBranch)
 	require.NoError(t, err)
+
+	details, err := repo.CommitDetails(ctx, []sst.Hash{commit2})
+	require.NoError(t, err)
+	require.Len(t, details, 1)
+	assert.Contains(t, details[0].ParentCommits[ngIRI], info.CheckedOutCommits[0],
+		"parent of the real update must be the inherited commit")
 }
 
 func Test_LinkToRepository_NewDataset(t *testing.T) {

@@ -5,6 +5,7 @@ package sst
 import (
 	"bufio"
 	"errors"
+	"fmt"
 	"io"
 	"sort"
 
@@ -52,6 +53,7 @@ type originToTranslated struct{ original, translated uint }
 
 // main single structure for the temporary storage of the content for base and diff files
 type graphDiffReadingContext struct {
+	nodeCount uint
 	// manage and track the offsets of nodes (IBNodes) across
 	// different graphs (base, imported, and referenced graphs)
 	// The first entry (graphOffsets[0]) is always 0, representing the base graph.
@@ -89,9 +91,12 @@ type graphDiffReadingContext struct {
 }
 
 // SstReadDiff reads a base sst binary and a binary diff on this and returns the resulting NamedGraph.
-// TBD: add a plusNotMinus parameter
-// func SstReadDiff(mode TriplexMode, rBase *bufio.Reader, rDiff *bufio.Reader, plusNotMinus bool) (NamedGraph, error)
+//
+// Deprecated: Use SstDiffRead. Pass polarity=true for forward application of a legacy Diff file.
 func SstReadDiff(mode TriplexMode, rBase *bufio.Reader, rDiff *bufio.Reader) (NamedGraph, error) {
+	if !isSupportedTriplexMode(mode) {
+		return nil, wrapError(fmt.Errorf("%w: %d", ErrUnsupportedTriplexMode, mode))
+	}
 	var graphID uuid.UUID
 	if rBase != nil {
 		err := readHeaderMagic(rBase)
@@ -111,7 +116,7 @@ func SstReadDiff(mode TriplexMode, rBase *bufio.Reader, rDiff *bufio.Reader) (Na
 		return nil, ErrMissingBaseFile
 	}
 
-	st := OpenStage(DefaultTriplexMode)
+	st := OpenStage(mode)
 	// create the NamedGraph for the base sst file
 	ng := st.CreateNamedGraph(IRI(graphID.URN()))
 
@@ -335,6 +340,14 @@ func diffReadDictionary(
 	if err != nil {
 		return err
 	}
+	gc.nodeCount = uint(graphOffsetTop)
+	// Translate the first unused index in each index space explicitly.
+	// Without these endpoints, trailing added/removed nodes can translate
+	// the Literal marker into an ordinary node or outside the target dictionary.
+	gc.virtualToDeltaTranslations = appendSstPlaceholderTranslation(gc.virtualToDeltaTranslations,
+		gc.pendingVirtualToDelta.original, gc.pendingDeltaToVirtual.original)
+	gc.deltaToVirtualTranslations = appendSstPlaceholderTranslation(gc.deltaToVirtualTranslations,
+		gc.pendingDeltaToVirtual.original, gc.nodeCount)
 	return nil
 }
 
@@ -490,7 +503,6 @@ func diffReadAddNodeTranslation(e diffEntry, gc *graphDiffReadingContext) {
 		} else {
 			gc.virtualToDeltaTranslations[len(gc.virtualToDeltaTranslations)-1] = vdn
 		}
-
 	}
 	dvn := gc.pendingDeltaToVirtual
 	dvc := originToTranslated{original: ^uint(0), translated: 0}
@@ -656,7 +668,6 @@ func diffReadIBNode(gc *graphDiffReadingContext, rBase *bufio.Reader, rDiff *buf
 		if chosenIBNode.IsIRINode() {
 			if chosenIBNode.Fragment() == "" {
 				GlobalLogger.Debug("diffReadIBNode start", zap.Int("readerSource", readerSource), zap.String("fragment", "NG Node"))
-
 			} else {
 				GlobalLogger.Debug("diffReadIBNode start", zap.Int("readerSource", readerSource), zap.String("fragment", chosenIBNode.Fragment()))
 			}
@@ -664,6 +675,7 @@ func diffReadIBNode(gc *graphDiffReadingContext, rBase *bufio.Reader, rDiff *buf
 			GlobalLogger.Debug("diffReadIBNode start", zap.Int("readerSource", readerSource), zap.String("ID", chosenIBNode.ID().String()))
 		}
 	}
+	var collection sstCollectionReadState
 	t := make(originGrid, 0, len(gc.virtualToDeltaTranslations)+len(gc.deltaToVirtualTranslations))
 	nodeDeltaSpan := deltaNodeSpanT{}
 	_, err := nodeDeltaSpan.countDeltas(rBase, rDiff, identicalNodeCount, readerSource)
@@ -673,7 +685,7 @@ func diffReadIBNode(gc *graphDiffReadingContext, rBase *bufio.Reader, rDiff *buf
 	GlobalLogger.Debug("identicalTripleCount", zap.Uint("non-literal", *identicalNodeCount))
 	err = nodeDeltaSpan.readEntries(rBase, rDiff, identicalNodeCount, readerSource,
 		func(p int, r *bufio.Reader, f diffEntryWithFlags, pred uint) error {
-			removed := chosenIBNode == (nil) || f&diffEntryInheritRemoved == diffEntryInheritRemoved
+			removed := chosenIBNode == nil || f&diffEntryInheritRemoved == diffEntryInheritRemoved
 			GlobalLogger.Debug("removed", zap.Bool("removed", removed))
 			switch f.diffEntry() {
 			case diffEntrySame:
@@ -716,6 +728,13 @@ func diffReadIBNode(gc *graphDiffReadingContext, rBase *bufio.Reader, rDiff *buf
 					GlobalLogger.Debug("removed skip")
 					return nil
 				}
+				sourceCount := gc.pendingDeltaToVirtual.original
+				if r == rBase {
+					sourceCount = gc.pendingVirtualToDelta.original
+				}
+				if pred >= sourceCount || obj > sourceCount {
+					return wrapError(fmt.Errorf("%w: node index outside source dictionary", ErrInvalidDiff))
+				}
 
 				// p >=0 means that r == rDiff
 				if p >= 0 {
@@ -723,9 +742,16 @@ func diffReadIBNode(gc *graphDiffReadingContext, rBase *bufio.Reader, rDiff *buf
 					GlobalLogger.Debug("translation struct modified to", zap.Array("translation", t))
 				}
 				predIBNode := diffIndexToIBNode(pred, gc, t)
-				objIBNode := diffIndexToIBNode(obj, gc, t)
-
-				chosenIBNode.appendUniqueNodeTriple(predIBNode, objIBNode)
+				translatedObject := diffReadTranslateNode(obj, t)
+				literalSlot := obj == sourceCount && translatedObject == gc.nodeCount && predIBNode.Is(rdfFirst)
+				var object IBNode
+				if !literalSlot {
+					if translatedObject >= gc.nodeCount {
+						return wrapError(fmt.Errorf("%w: invalid Literal placeholder or object index", ErrInvalidDiff))
+					}
+					object = diffIndexToIBNode(obj, gc, t)
+				}
+				collection.node(chosenIBNode, predIBNode, object)
 
 				t = t[:0]
 			}
@@ -742,7 +768,7 @@ func diffReadIBNode(gc *graphDiffReadingContext, rBase *bufio.Reader, rDiff *buf
 	GlobalLogger.Debug("identicalTripleCount", zap.Uint("literal", *identicalNodeCount))
 	err = nodeDeltaSpan.readEntries(rBase, rDiff, identicalNodeCount, readerSource,
 		func(readerSource int, r *bufio.Reader, f diffEntryWithFlags, pred uint) error {
-			removed := chosenIBNode == (nil) || f&diffEntryInheritRemoved == diffEntryInheritRemoved
+			removed := chosenIBNode == nil || f&diffEntryInheritRemoved == diffEntryInheritRemoved
 			switch f.diffEntry() {
 			case diffEntrySame:
 				GlobalLogger.Debug("enter diffEntrySame")
@@ -762,18 +788,18 @@ func diffReadIBNode(gc *graphDiffReadingContext, rBase *bufio.Reader, rDiff *buf
 				return nil
 			case diffEntryRemoved:
 				GlobalLogger.Debug("enter diffEntryRemoved")
-				err := readLiteral(readerSource, r, true, nil, nil)
+				err := readLiteral(r, true, nil, nil)
 				return err
 			case diffEntryAdded:
 				GlobalLogger.Debug("enter diffEntryAdded")
-				err := readLiteral(readerSource, r, true, func(obj Literal) {
+				err := readLiteral(r, true, func(obj Literal) {
 					if removed {
 						return
 					}
 					if readerSource >= 0 {
 						t = append(t, gc.deltaToVirtualTranslations)
 					}
-					chosenIBNode.appendUniqueLiteralTriple(diffIndexToIBNode(pred, gc, t), obj)
+					collection.literal(chosenIBNode, diffIndexToIBNode(pred, gc, t), obj)
 
 					t = t[:0]
 				}, func(l LiteralCollection) {
@@ -783,7 +809,7 @@ func diffReadIBNode(gc *graphDiffReadingContext, rBase *bufio.Reader, rDiff *buf
 					if readerSource >= 0 {
 						t = append(t, gc.deltaToVirtualTranslations)
 					}
-					chosenIBNode.appendUniqueLiteralCollectionTriple(diffIndexToIBNode(pred, gc, t), l)
+					collection.literal(chosenIBNode, diffIndexToIBNode(pred, gc, t), l)
 
 					t = t[:0]
 				})
@@ -796,8 +822,8 @@ func diffReadIBNode(gc *graphDiffReadingContext, rBase *bufio.Reader, rDiff *buf
 	if err != nil {
 		return err
 	}
-	if chosenIBNode != nil {
-		chosenIBNode.extractCollectionMembers()
+	if err := collection.finish(chosenIBNode); err != nil {
+		return err
 	}
 
 	if chosenIBNode != nil {

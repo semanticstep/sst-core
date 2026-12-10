@@ -44,7 +44,7 @@ func (absoluteActivityOfSubstanceBI) AsKind_http_3A_2F_2Fontology_2Esemanticstep
 func (absoluteActivityOfSubstanceBI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                        {}
 func (absoluteActivityOfSubstanceBI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23AbsoluteActivityOfSubstanceB() {}
 func (absoluteActivityOfSubstanceBI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect()       {}
-func (absoluteActivityOfSubstanceBI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()                   {}
+func (absoluteActivityOfSubstanceBI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()               {}
 func (absoluteActivityOfSubstanceBI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects()       {}
 func (absoluteActivityOfSubstanceBI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()               {}
 func (absoluteActivityOfSubstanceBI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                           {}
@@ -56,7 +56,7 @@ var AbsoluteActivityOfSubstanceB = absoluteActivityOfSubstanceBI{sst.ElementInfo
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -84,7 +84,7 @@ func (absorbedDoseI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Q
 func (absorbedDoseI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                  {}
 func (absorbedDoseI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23AbsorbedDose()           {}
 func (absorbedDoseI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect() {}
-func (absorbedDoseI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()             {}
+func (absorbedDoseI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()         {}
 func (absorbedDoseI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects() {}
 func (absorbedDoseI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()         {}
 func (absorbedDoseI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                     {}
@@ -96,7 +96,7 @@ var AbsorbedDose = absorbedDoseI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -124,7 +124,7 @@ func (absorbedDoseRateI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci
 func (absorbedDoseRateI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                  {}
 func (absorbedDoseRateI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23AbsorbedDoseRate()       {}
 func (absorbedDoseRateI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect() {}
-func (absorbedDoseRateI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()             {}
+func (absorbedDoseRateI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()         {}
 func (absorbedDoseRateI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects() {}
 func (absorbedDoseRateI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()         {}
 func (absorbedDoseRateI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                     {}
@@ -136,7 +136,7 @@ var AbsorbedDoseRate = absorbedDoseRateI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -164,7 +164,7 @@ func (absorptanceI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Qu
 func (absorptanceI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                  {}
 func (absorptanceI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23Absorptance()            {}
 func (absorptanceI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect() {}
-func (absorptanceI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()             {}
+func (absorptanceI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()         {}
 func (absorptanceI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects() {}
 func (absorptanceI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()         {}
 func (absorptanceI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                     {}
@@ -176,7 +176,7 @@ var Absorptance = absorptanceI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -204,7 +204,7 @@ func (absorptionFactorForSoundPowerI) AsKind_http_3A_2F_2Fontology_2Esemanticste
 func (absorptionFactorForSoundPowerI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                         {}
 func (absorptionFactorForSoundPowerI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23AbsorptionFactorForSoundPower() {}
 func (absorptionFactorForSoundPowerI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect()        {}
-func (absorptionFactorForSoundPowerI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()                    {}
+func (absorptionFactorForSoundPowerI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()                {}
 func (absorptionFactorForSoundPowerI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects()        {}
 func (absorptionFactorForSoundPowerI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()                {}
 func (absorptionFactorForSoundPowerI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                            {}
@@ -216,7 +216,7 @@ var AbsorptionFactorForSoundPower = absorptionFactorForSoundPowerI{sst.ElementIn
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -244,7 +244,7 @@ func (accelerationI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Q
 func (accelerationI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                  {}
 func (accelerationI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23Acceleration()           {}
 func (accelerationI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect() {}
-func (accelerationI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()             {}
+func (accelerationI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()         {}
 func (accelerationI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects() {}
 func (accelerationI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()         {}
 func (accelerationI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                     {}
@@ -256,7 +256,7 @@ var Acceleration = accelerationI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -284,7 +284,7 @@ func (acousticImpedanceI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flc
 func (acousticImpedanceI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                  {}
 func (acousticImpedanceI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23AcousticImpedance()      {}
 func (acousticImpedanceI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect() {}
-func (acousticImpedanceI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()             {}
+func (acousticImpedanceI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()         {}
 func (acousticImpedanceI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects() {}
 func (acousticImpedanceI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()         {}
 func (acousticImpedanceI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                     {}
@@ -296,7 +296,7 @@ var AcousticImpedance = acousticImpedanceI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -326,7 +326,7 @@ var Actinium = actiniumI{sst.ElementInfo{
 	Element: sst.Element{Vocabulary: QAUVocabulary, Name: "Actinium"},
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: true,
 }}
 
@@ -353,7 +353,7 @@ func (actionI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Quantit
 func (actionI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                  {}
 func (actionI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23Action()                 {}
 func (actionI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect() {}
-func (actionI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()             {}
+func (actionI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()         {}
 func (actionI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects() {}
 func (actionI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()         {}
 func (actionI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                     {}
@@ -365,7 +365,7 @@ var Action = actionI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -393,7 +393,7 @@ func (activeEnergyI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Q
 func (activeEnergyI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                  {}
 func (activeEnergyI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23ActiveEnergy()           {}
 func (activeEnergyI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect() {}
-func (activeEnergyI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()             {}
+func (activeEnergyI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()         {}
 func (activeEnergyI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects() {}
 func (activeEnergyI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()         {}
 func (activeEnergyI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                     {}
@@ -405,7 +405,7 @@ var ActiveEnergy = activeEnergyI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -433,7 +433,7 @@ func (activePowerI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Qu
 func (activePowerI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                  {}
 func (activePowerI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23ActivePower()            {}
 func (activePowerI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect() {}
-func (activePowerI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()             {}
+func (activePowerI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()         {}
 func (activePowerI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects() {}
 func (activePowerI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()         {}
 func (activePowerI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                     {}
@@ -445,7 +445,7 @@ var ActivePower = activePowerI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -473,7 +473,7 @@ func (activityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Quant
 func (activityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                  {}
 func (activityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23Activity()               {}
 func (activityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect() {}
-func (activityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()             {}
+func (activityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()         {}
 func (activityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects() {}
 func (activityI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()         {}
 func (activityI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                     {}
@@ -485,7 +485,7 @@ var Activity = activityI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -513,7 +513,7 @@ func (activityCoefficientOfSoluteBI) AsKind_http_3A_2F_2Fontology_2Esemanticstep
 func (activityCoefficientOfSoluteBI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                        {}
 func (activityCoefficientOfSoluteBI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23ActivityCoefficientOfSoluteB() {}
 func (activityCoefficientOfSoluteBI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect()       {}
-func (activityCoefficientOfSoluteBI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()                   {}
+func (activityCoefficientOfSoluteBI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()               {}
 func (activityCoefficientOfSoluteBI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects()       {}
 func (activityCoefficientOfSoluteBI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()               {}
 func (activityCoefficientOfSoluteBI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                           {}
@@ -525,7 +525,7 @@ var ActivityCoefficientOfSoluteB = activityCoefficientOfSoluteBI{sst.ElementInfo
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -553,7 +553,7 @@ func (activityDensityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_
 func (activityDensityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                  {}
 func (activityDensityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23ActivityDensity()        {}
 func (activityDensityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect() {}
-func (activityDensityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()             {}
+func (activityDensityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()         {}
 func (activityDensityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects() {}
 func (activityDensityI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()         {}
 func (activityDensityI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                     {}
@@ -565,7 +565,7 @@ var ActivityDensity = activityDensityI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -593,7 +593,7 @@ func (activityFactorOfSubstanceBInALiquidOrASolidMixtureI) AsKind_http_3A_2F_2Fo
 func (activityFactorOfSubstanceBInALiquidOrASolidMixtureI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                                              {}
 func (activityFactorOfSubstanceBInALiquidOrASolidMixtureI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23ActivityFactorOfSubstanceBInALiquidOrASolidMixture() {}
 func (activityFactorOfSubstanceBInALiquidOrASolidMixtureI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect()                             {}
-func (activityFactorOfSubstanceBInALiquidOrASolidMixtureI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()                                         {}
+func (activityFactorOfSubstanceBInALiquidOrASolidMixtureI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()                                     {}
 func (activityFactorOfSubstanceBInALiquidOrASolidMixtureI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects()                             {}
 func (activityFactorOfSubstanceBInALiquidOrASolidMixtureI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()                                     {}
 func (activityFactorOfSubstanceBInALiquidOrASolidMixtureI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                                                 {}
@@ -605,7 +605,7 @@ var ActivityFactorOfSubstanceBInALiquidOrASolidMixture = activityFactorOfSubstan
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -633,7 +633,7 @@ func (activityFactorReferencedToHenrysLawI) AsKind_http_3A_2F_2Fontology_2Eseman
 func (activityFactorReferencedToHenrysLawI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                               {}
 func (activityFactorReferencedToHenrysLawI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23ActivityFactorReferencedToHenrysLaw() {}
 func (activityFactorReferencedToHenrysLawI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect()              {}
-func (activityFactorReferencedToHenrysLawI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()                          {}
+func (activityFactorReferencedToHenrysLawI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()                      {}
 func (activityFactorReferencedToHenrysLawI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects()              {}
 func (activityFactorReferencedToHenrysLawI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()                      {}
 func (activityFactorReferencedToHenrysLawI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                                  {}
@@ -645,7 +645,7 @@ var ActivityFactorReferencedToHenrysLaw = activityFactorReferencedToHenrysLawI{s
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -673,7 +673,7 @@ func (activityFactorReferencedToRaoultsLawI) AsKind_http_3A_2F_2Fontology_2Esema
 func (activityFactorReferencedToRaoultsLawI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                                {}
 func (activityFactorReferencedToRaoultsLawI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23ActivityFactorReferencedToRaoultsLaw() {}
 func (activityFactorReferencedToRaoultsLawI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect()               {}
-func (activityFactorReferencedToRaoultsLawI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()                           {}
+func (activityFactorReferencedToRaoultsLawI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()                       {}
 func (activityFactorReferencedToRaoultsLawI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects()               {}
 func (activityFactorReferencedToRaoultsLawI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()                       {}
 func (activityFactorReferencedToRaoultsLawI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                                   {}
@@ -685,7 +685,7 @@ var ActivityFactorReferencedToRaoultsLaw = activityFactorReferencedToRaoultsLawI
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -713,7 +713,7 @@ func (activityOfSoluteBI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flc
 func (activityOfSoluteBI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                  {}
 func (activityOfSoluteBI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23ActivityOfSoluteB()      {}
 func (activityOfSoluteBI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect() {}
-func (activityOfSoluteBI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()             {}
+func (activityOfSoluteBI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()         {}
 func (activityOfSoluteBI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects() {}
 func (activityOfSoluteBI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()         {}
 func (activityOfSoluteBI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                     {}
@@ -725,7 +725,7 @@ var ActivityOfSoluteB = activityOfSoluteBI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -753,7 +753,7 @@ func (activityOfSolventAI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fl
 func (activityOfSolventAI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                  {}
 func (activityOfSolventAI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23ActivityOfSolventA()     {}
 func (activityOfSolventAI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect() {}
-func (activityOfSolventAI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()             {}
+func (activityOfSolventAI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()         {}
 func (activityOfSolventAI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects() {}
 func (activityOfSolventAI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()         {}
 func (activityOfSolventAI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                     {}
@@ -765,7 +765,7 @@ var ActivityOfSolventA = activityOfSolventAI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -793,7 +793,7 @@ func (admittanceI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Qua
 func (admittanceI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                  {}
 func (admittanceI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23Admittance()             {}
 func (admittanceI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect() {}
-func (admittanceI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()             {}
+func (admittanceI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()         {}
 func (admittanceI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects() {}
 func (admittanceI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()         {}
 func (admittanceI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                     {}
@@ -805,7 +805,7 @@ var Admittance = admittanceI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -833,7 +833,7 @@ func (affinityOfAChemicalReactionI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_
 func (affinityOfAChemicalReactionI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                       {}
 func (affinityOfAChemicalReactionI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23AffinityOfAChemicalReaction() {}
 func (affinityOfAChemicalReactionI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect()      {}
-func (affinityOfAChemicalReactionI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()                  {}
+func (affinityOfAChemicalReactionI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()              {}
 func (affinityOfAChemicalReactionI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects()      {}
 func (affinityOfAChemicalReactionI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()              {}
 func (affinityOfAChemicalReactionI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                          {}
@@ -845,7 +845,7 @@ var AffinityOfAChemicalReaction = affinityOfAChemicalReactionI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -873,7 +873,7 @@ func (alphaDisintegrationEnergyI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2E
 func (alphaDisintegrationEnergyI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                     {}
 func (alphaDisintegrationEnergyI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23AlphaDisintegrationEnergy() {}
 func (alphaDisintegrationEnergyI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect()    {}
-func (alphaDisintegrationEnergyI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()                {}
+func (alphaDisintegrationEnergyI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()            {}
 func (alphaDisintegrationEnergyI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects()    {}
 func (alphaDisintegrationEnergyI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()            {}
 func (alphaDisintegrationEnergyI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                        {}
@@ -885,7 +885,7 @@ var AlphaDisintegrationEnergy = alphaDisintegrationEnergyI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -915,7 +915,7 @@ var Aluminium = aluminiumI{sst.ElementInfo{
 	Element: sst.Element{Vocabulary: QAUVocabulary, Name: "Aluminium"},
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: true,
 }}
 
@@ -944,7 +944,7 @@ var Americium = americiumI{sst.ElementInfo{
 	Element: sst.Element{Vocabulary: QAUVocabulary, Name: "Americium"},
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: true,
 }}
 
@@ -971,7 +971,7 @@ func (amountOfSubstanceI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flc
 func (amountOfSubstanceI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                  {}
 func (amountOfSubstanceI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23AmountOfSubstance()      {}
 func (amountOfSubstanceI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect() {}
-func (amountOfSubstanceI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()             {}
+func (amountOfSubstanceI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()         {}
 func (amountOfSubstanceI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects() {}
 func (amountOfSubstanceI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()         {}
 func (amountOfSubstanceI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                     {}
@@ -983,7 +983,7 @@ var AmountOfSubstance = amountOfSubstanceI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -1011,7 +1011,7 @@ func (amountOfSubstanceConcentrationOfBI) AsKind_http_3A_2F_2Fontology_2Esemanti
 func (amountOfSubstanceConcentrationOfBI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                             {}
 func (amountOfSubstanceConcentrationOfBI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23AmountOfSubstanceConcentrationOfB() {}
 func (amountOfSubstanceConcentrationOfBI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect()            {}
-func (amountOfSubstanceConcentrationOfBI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()                        {}
+func (amountOfSubstanceConcentrationOfBI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()                    {}
 func (amountOfSubstanceConcentrationOfBI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects()            {}
 func (amountOfSubstanceConcentrationOfBI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()                    {}
 func (amountOfSubstanceConcentrationOfBI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                                {}
@@ -1023,7 +1023,7 @@ var AmountOfSubstanceConcentrationOfB = amountOfSubstanceConcentrationOfBI{sst.E
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -1051,7 +1051,7 @@ func (amountOfSubstanceFractionOfBI) AsKind_http_3A_2F_2Fontology_2Esemanticstep
 func (amountOfSubstanceFractionOfBI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                        {}
 func (amountOfSubstanceFractionOfBI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23AmountOfSubstanceFractionOfB() {}
 func (amountOfSubstanceFractionOfBI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect()       {}
-func (amountOfSubstanceFractionOfBI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()                   {}
+func (amountOfSubstanceFractionOfBI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()               {}
 func (amountOfSubstanceFractionOfBI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects()       {}
 func (amountOfSubstanceFractionOfBI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()               {}
 func (amountOfSubstanceFractionOfBI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                           {}
@@ -1063,7 +1063,7 @@ var AmountOfSubstanceFractionOfB = amountOfSubstanceFractionOfBI{sst.ElementInfo
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -1091,7 +1091,7 @@ func (angleI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Quantity
 func (angleI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                  {}
 func (angleI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23Angle()                  {}
 func (angleI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect() {}
-func (angleI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()             {}
+func (angleI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()         {}
 func (angleI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects() {}
 func (angleI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fsso_23LengthOrAngle()          {}
 func (angleI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()         {}
@@ -1104,7 +1104,7 @@ var Angle = angleI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -1132,7 +1132,7 @@ func (angleOfOpticalRotationI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet
 func (angleOfOpticalRotationI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                  {}
 func (angleOfOpticalRotationI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23AngleOfOpticalRotation() {}
 func (angleOfOpticalRotationI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect() {}
-func (angleOfOpticalRotationI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()             {}
+func (angleOfOpticalRotationI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()         {}
 func (angleOfOpticalRotationI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects() {}
 func (angleOfOpticalRotationI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()         {}
 func (angleOfOpticalRotationI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                     {}
@@ -1144,7 +1144,7 @@ var AngleOfOpticalRotation = angleOfOpticalRotationI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -1172,7 +1172,7 @@ func (angularAccelerationI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2F
 func (angularAccelerationI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                  {}
 func (angularAccelerationI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23AngularAcceleration()    {}
 func (angularAccelerationI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect() {}
-func (angularAccelerationI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()             {}
+func (angularAccelerationI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()         {}
 func (angularAccelerationI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects() {}
 func (angularAccelerationI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()         {}
 func (angularAccelerationI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                     {}
@@ -1184,7 +1184,7 @@ var AngularAcceleration = angularAccelerationI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -1212,7 +1212,7 @@ func (angularCrossSectionI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2F
 func (angularCrossSectionI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                  {}
 func (angularCrossSectionI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23AngularCrossSection()    {}
 func (angularCrossSectionI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect() {}
-func (angularCrossSectionI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()             {}
+func (angularCrossSectionI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()         {}
 func (angularCrossSectionI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects() {}
 func (angularCrossSectionI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()         {}
 func (angularCrossSectionI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                     {}
@@ -1224,7 +1224,7 @@ var AngularCrossSection = angularCrossSectionI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -1252,7 +1252,7 @@ func (angularFrequencyI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci
 func (angularFrequencyI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                  {}
 func (angularFrequencyI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23AngularFrequency()       {}
 func (angularFrequencyI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect() {}
-func (angularFrequencyI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()             {}
+func (angularFrequencyI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()         {}
 func (angularFrequencyI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects() {}
 func (angularFrequencyI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()         {}
 func (angularFrequencyI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                     {}
@@ -1264,7 +1264,7 @@ var AngularFrequency = angularFrequencyI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -1292,7 +1292,7 @@ func (angularImpulseI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_2
 func (angularImpulseI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                  {}
 func (angularImpulseI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23AngularImpulse()         {}
 func (angularImpulseI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect() {}
-func (angularImpulseI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()             {}
+func (angularImpulseI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()         {}
 func (angularImpulseI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects() {}
 func (angularImpulseI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()         {}
 func (angularImpulseI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                     {}
@@ -1304,7 +1304,7 @@ var AngularImpulse = angularImpulseI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -1332,7 +1332,7 @@ func (angularVelocityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_
 func (angularVelocityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                  {}
 func (angularVelocityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23AngularVelocity()        {}
 func (angularVelocityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect() {}
-func (angularVelocityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()             {}
+func (angularVelocityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()         {}
 func (angularVelocityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects() {}
 func (angularVelocityI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()         {}
 func (angularVelocityI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                     {}
@@ -1344,7 +1344,7 @@ var AngularVelocity = angularVelocityI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -1372,7 +1372,7 @@ func (angularWavenumberI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flc
 func (angularWavenumberI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                  {}
 func (angularWavenumberI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23AngularWavenumber()      {}
 func (angularWavenumberI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect() {}
-func (angularWavenumberI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()             {}
+func (angularWavenumberI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()         {}
 func (angularWavenumberI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects() {}
 func (angularWavenumberI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()         {}
 func (angularWavenumberI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                     {}
@@ -1384,7 +1384,7 @@ var AngularWavenumber = angularWavenumberI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -1414,7 +1414,7 @@ var Antimony = antimonyI{sst.ElementInfo{
 	Element: sst.Element{Vocabulary: QAUVocabulary, Name: "Antimony"},
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: true,
 }}
 
@@ -1441,7 +1441,7 @@ func (apparentPowerI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23
 func (apparentPowerI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                  {}
 func (apparentPowerI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23ApparentPower()          {}
 func (apparentPowerI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect() {}
-func (apparentPowerI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()             {}
+func (apparentPowerI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()         {}
 func (apparentPowerI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects() {}
 func (apparentPowerI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()         {}
 func (apparentPowerI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                     {}
@@ -1453,7 +1453,7 @@ var ApparentPower = apparentPowerI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -1481,7 +1481,7 @@ func (areaI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Quantity(
 func (areaI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                  {}
 func (areaI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23Area()                   {}
 func (areaI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect() {}
-func (areaI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()             {}
+func (areaI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()         {}
 func (areaI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects() {}
 func (areaI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()         {}
 func (areaI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                     {}
@@ -1493,7 +1493,7 @@ var Area = areaI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -1521,7 +1521,7 @@ func (areicHeatFlowRateI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flc
 func (areicHeatFlowRateI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                  {}
 func (areicHeatFlowRateI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23AreicHeatFlowRate()      {}
 func (areicHeatFlowRateI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect() {}
-func (areicHeatFlowRateI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()             {}
+func (areicHeatFlowRateI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()         {}
 func (areicHeatFlowRateI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects() {}
 func (areicHeatFlowRateI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()         {}
 func (areicHeatFlowRateI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                     {}
@@ -1533,7 +1533,7 @@ var AreicHeatFlowRate = areicHeatFlowRateI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -1563,7 +1563,7 @@ var Argon = argonI{sst.ElementInfo{
 	Element: sst.Element{Vocabulary: QAUVocabulary, Name: "Argon"},
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: true,
 }}
 
@@ -1592,7 +1592,7 @@ var Arsenic = arsenicI{sst.ElementInfo{
 	Element: sst.Element{Vocabulary: QAUVocabulary, Name: "Arsenic"},
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: true,
 }}
 
@@ -1621,7 +1621,7 @@ var Astatine = astatineI{sst.ElementInfo{
 	Element: sst.Element{Vocabulary: QAUVocabulary, Name: "Astatine"},
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: true,
 }}
 
@@ -1648,7 +1648,7 @@ func (atomicAttenuationCoefficientI) AsKind_http_3A_2F_2Fontology_2Esemanticstep
 func (atomicAttenuationCoefficientI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                        {}
 func (atomicAttenuationCoefficientI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23AtomicAttenuationCoefficient() {}
 func (atomicAttenuationCoefficientI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect()       {}
-func (atomicAttenuationCoefficientI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()                   {}
+func (atomicAttenuationCoefficientI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()               {}
 func (atomicAttenuationCoefficientI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects()       {}
 func (atomicAttenuationCoefficientI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()               {}
 func (atomicAttenuationCoefficientI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                           {}
@@ -1660,7 +1660,7 @@ var AtomicAttenuationCoefficient = atomicAttenuationCoefficientI{sst.ElementInfo
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -1688,7 +1688,7 @@ func (attenuationCoefficientI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet
 func (attenuationCoefficientI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                  {}
 func (attenuationCoefficientI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23AttenuationCoefficient() {}
 func (attenuationCoefficientI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect() {}
-func (attenuationCoefficientI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()             {}
+func (attenuationCoefficientI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()         {}
 func (attenuationCoefficientI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects() {}
 func (attenuationCoefficientI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()         {}
 func (attenuationCoefficientI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                     {}
@@ -1700,7 +1700,7 @@ var AttenuationCoefficient = attenuationCoefficientI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -1730,7 +1730,7 @@ var Atto = attoI{sst.ElementInfo{
 	Element: sst.Element{Vocabulary: QAUVocabulary, Name: "Atto"},
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: true,
 }}
 
@@ -1757,7 +1757,7 @@ func (averageEnergyLossPerElementaryChargeProducedI) AsKind_http_3A_2F_2Fontolog
 func (averageEnergyLossPerElementaryChargeProducedI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                                        {}
 func (averageEnergyLossPerElementaryChargeProducedI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23AverageEnergyLossPerElementaryChargeProduced() {}
 func (averageEnergyLossPerElementaryChargeProducedI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect()                       {}
-func (averageEnergyLossPerElementaryChargeProducedI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()                                   {}
+func (averageEnergyLossPerElementaryChargeProducedI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()                               {}
 func (averageEnergyLossPerElementaryChargeProducedI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects()                       {}
 func (averageEnergyLossPerElementaryChargeProducedI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()                               {}
 func (averageEnergyLossPerElementaryChargeProducedI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                                           {}
@@ -1769,7 +1769,7 @@ var AverageEnergyLossPerElementaryChargeProduced = averageEnergyLossPerElementar
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -1799,7 +1799,7 @@ var Barium = bariumI{sst.ElementInfo{
 	Element: sst.Element{Vocabulary: QAUVocabulary, Name: "Barium"},
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: true,
 }}
 
@@ -1826,7 +1826,7 @@ func (bendingMomentOfForceI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2
 func (bendingMomentOfForceI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                  {}
 func (bendingMomentOfForceI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23BendingMomentOfForce()   {}
 func (bendingMomentOfForceI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect() {}
-func (bendingMomentOfForceI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()             {}
+func (bendingMomentOfForceI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()         {}
 func (bendingMomentOfForceI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects() {}
 func (bendingMomentOfForceI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()         {}
 func (bendingMomentOfForceI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                     {}
@@ -1838,7 +1838,7 @@ var BendingMomentOfForce = bendingMomentOfForceI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -1868,7 +1868,7 @@ var Berkelium = berkeliumI{sst.ElementInfo{
 	Element: sst.Element{Vocabulary: QAUVocabulary, Name: "Berkelium"},
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: true,
 }}
 
@@ -1897,7 +1897,7 @@ var Beryllium = berylliumI{sst.ElementInfo{
 	Element: sst.Element{Vocabulary: QAUVocabulary, Name: "Beryllium"},
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: true,
 }}
 
@@ -1924,7 +1924,7 @@ func (betaDisintegrationEnergyI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2En
 func (betaDisintegrationEnergyI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                    {}
 func (betaDisintegrationEnergyI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23BetaDisintegrationEnergy() {}
 func (betaDisintegrationEnergyI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect()   {}
-func (betaDisintegrationEnergyI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()               {}
+func (betaDisintegrationEnergyI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()           {}
 func (betaDisintegrationEnergyI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects()   {}
 func (betaDisintegrationEnergyI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()           {}
 func (betaDisintegrationEnergyI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                       {}
@@ -1936,7 +1936,7 @@ var BetaDisintegrationEnergy = betaDisintegrationEnergyI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -1965,7 +1965,7 @@ var BinaryMultiplePrefix = binaryMultiplePrefixI{sst.ElementInfo{
 	Element: sst.Element{Vocabulary: QAUVocabulary, Name: "BinaryMultiplePrefix"},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -1994,7 +1994,7 @@ var Bismuth = bismuthI{sst.ElementInfo{
 	Element: sst.Element{Vocabulary: QAUVocabulary, Name: "Bismuth"},
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: true,
 }}
 
@@ -2021,7 +2021,7 @@ func (bohrMagnetonI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Q
 func (bohrMagnetonI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                  {}
 func (bohrMagnetonI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23BohrMagneton()           {}
 func (bohrMagnetonI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect() {}
-func (bohrMagnetonI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()             {}
+func (bohrMagnetonI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()         {}
 func (bohrMagnetonI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects() {}
 func (bohrMagnetonI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()         {}
 func (bohrMagnetonI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                     {}
@@ -2033,7 +2033,7 @@ var BohrMagneton = bohrMagnetonI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -2063,7 +2063,7 @@ var Bohrium = bohriumI{sst.ElementInfo{
 	Element: sst.Element{Vocabulary: QAUVocabulary, Name: "Bohrium"},
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: true,
 }}
 
@@ -2092,7 +2092,7 @@ var Boron = boronI{sst.ElementInfo{
 	Element: sst.Element{Vocabulary: QAUVocabulary, Name: "Boron"},
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: true,
 }}
 
@@ -2120,7 +2120,7 @@ func (breadthI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing(
 func (breadthI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23Breadth()                {}
 func (breadthI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23Length()                 {}
 func (breadthI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect() {}
-func (breadthI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()             {}
+func (breadthI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()         {}
 func (breadthI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects() {}
 func (breadthI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fsso_23LengthOrAngle()          {}
 func (breadthI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()         {}
@@ -2133,7 +2133,7 @@ var Breadth = breadthI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{Length},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}, Length.Element: {}},
 }}
@@ -2163,7 +2163,7 @@ var Bromine = bromineI{sst.ElementInfo{
 	Element: sst.Element{Vocabulary: QAUVocabulary, Name: "Bromine"},
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: true,
 }}
 
@@ -2190,7 +2190,7 @@ func (ciecolourmatchingFunctionsI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2
 func (ciecolourmatchingFunctionsI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                      {}
 func (ciecolourmatchingFunctionsI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23CIEColourmatchingFunctions() {}
 func (ciecolourmatchingFunctionsI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect()     {}
-func (ciecolourmatchingFunctionsI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()                 {}
+func (ciecolourmatchingFunctionsI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()             {}
 func (ciecolourmatchingFunctionsI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects()     {}
 func (ciecolourmatchingFunctionsI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()             {}
 func (ciecolourmatchingFunctionsI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                         {}
@@ -2202,7 +2202,7 @@ var CIEColourmatchingFunctions = ciecolourmatchingFunctionsI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -2232,7 +2232,7 @@ var Cadmium = cadmiumI{sst.ElementInfo{
 	Element: sst.Element{Vocabulary: QAUVocabulary, Name: "Cadmium"},
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: true,
 }}
 
@@ -2261,7 +2261,7 @@ var Caesium = caesiumI{sst.ElementInfo{
 	Element: sst.Element{Vocabulary: QAUVocabulary, Name: "Caesium"},
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: true,
 }}
 
@@ -2290,7 +2290,7 @@ var Calcium = calciumI{sst.ElementInfo{
 	Element: sst.Element{Vocabulary: QAUVocabulary, Name: "Calcium"},
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: true,
 }}
 
@@ -2319,7 +2319,7 @@ var Californium = californiumI{sst.ElementInfo{
 	Element: sst.Element{Vocabulary: QAUVocabulary, Name: "Californium"},
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: true,
 }}
 
@@ -2346,7 +2346,7 @@ func (canonicalPartitionFunctionI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2
 func (canonicalPartitionFunctionI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                      {}
 func (canonicalPartitionFunctionI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23CanonicalPartitionFunction() {}
 func (canonicalPartitionFunctionI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect()     {}
-func (canonicalPartitionFunctionI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()                 {}
+func (canonicalPartitionFunctionI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()             {}
 func (canonicalPartitionFunctionI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects()     {}
 func (canonicalPartitionFunctionI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()             {}
 func (canonicalPartitionFunctionI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                         {}
@@ -2358,7 +2358,7 @@ var CanonicalPartitionFunction = canonicalPartitionFunctionI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -2386,7 +2386,7 @@ func (capacitanceI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Qu
 func (capacitanceI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                  {}
 func (capacitanceI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23Capacitance()            {}
 func (capacitanceI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect() {}
-func (capacitanceI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()             {}
+func (capacitanceI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()         {}
 func (capacitanceI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects() {}
 func (capacitanceI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()         {}
 func (capacitanceI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                     {}
@@ -2398,7 +2398,7 @@ var Capacitance = capacitanceI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -2428,7 +2428,7 @@ var Carbon = carbonI{sst.ElementInfo{
 	Element: sst.Element{Vocabulary: QAUVocabulary, Name: "Carbon"},
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: true,
 }}
 
@@ -2456,7 +2456,7 @@ func (cartesianCoordinatesI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2
 func (cartesianCoordinatesI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23CartesianCoordinates()   {}
 func (cartesianCoordinatesI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23Length()                 {}
 func (cartesianCoordinatesI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect() {}
-func (cartesianCoordinatesI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()             {}
+func (cartesianCoordinatesI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()         {}
 func (cartesianCoordinatesI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects() {}
 func (cartesianCoordinatesI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fsso_23LengthOrAngle()          {}
 func (cartesianCoordinatesI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()         {}
@@ -2469,7 +2469,7 @@ var CartesianCoordinates = cartesianCoordinatesI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{Length},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}, Length.Element: {}},
 }}
@@ -2499,7 +2499,7 @@ var Centi = centiI{sst.ElementInfo{
 	Element: sst.Element{Vocabulary: QAUVocabulary, Name: "Centi"},
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: true,
 }}
 
@@ -2528,7 +2528,7 @@ var Cerium = ceriumI{sst.ElementInfo{
 	Element: sst.Element{Vocabulary: QAUVocabulary, Name: "Cerium"},
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: true,
 }}
 
@@ -2555,7 +2555,7 @@ func (characteristicImpedanceOfAMediumI) AsKind_http_3A_2F_2Fontology_2Esemantic
 func (characteristicImpedanceOfAMediumI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                            {}
 func (characteristicImpedanceOfAMediumI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23CharacteristicImpedanceOfAMedium() {}
 func (characteristicImpedanceOfAMediumI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect()           {}
-func (characteristicImpedanceOfAMediumI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()                       {}
+func (characteristicImpedanceOfAMediumI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()                   {}
 func (characteristicImpedanceOfAMediumI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects()           {}
 func (characteristicImpedanceOfAMediumI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()                   {}
 func (characteristicImpedanceOfAMediumI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                               {}
@@ -2567,7 +2567,7 @@ var CharacteristicImpedanceOfAMedium = characteristicImpedanceOfAMediumI{sst.Ele
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -2595,7 +2595,7 @@ func (chargeNumberI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Q
 func (chargeNumberI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                  {}
 func (chargeNumberI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23ChargeNumber()           {}
 func (chargeNumberI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect() {}
-func (chargeNumberI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()             {}
+func (chargeNumberI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()         {}
 func (chargeNumberI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects() {}
 func (chargeNumberI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()         {}
 func (chargeNumberI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                     {}
@@ -2607,7 +2607,7 @@ var ChargeNumber = chargeNumberI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -2635,7 +2635,7 @@ func (chargeNumberOfIonI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flc
 func (chargeNumberOfIonI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                  {}
 func (chargeNumberOfIonI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23ChargeNumberOfIon()      {}
 func (chargeNumberOfIonI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect() {}
-func (chargeNumberOfIonI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()             {}
+func (chargeNumberOfIonI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()         {}
 func (chargeNumberOfIonI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects() {}
 func (chargeNumberOfIonI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()         {}
 func (chargeNumberOfIonI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                     {}
@@ -2647,7 +2647,7 @@ var ChargeNumberOfIon = chargeNumberOfIonI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -2675,7 +2675,7 @@ func (chemicalPotentialOfSubstanceBI) AsKind_http_3A_2F_2Fontology_2Esemanticste
 func (chemicalPotentialOfSubstanceBI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                         {}
 func (chemicalPotentialOfSubstanceBI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23ChemicalPotentialOfSubstanceB() {}
 func (chemicalPotentialOfSubstanceBI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect()        {}
-func (chemicalPotentialOfSubstanceBI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()                    {}
+func (chemicalPotentialOfSubstanceBI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()                {}
 func (chemicalPotentialOfSubstanceBI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects()        {}
 func (chemicalPotentialOfSubstanceBI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()                {}
 func (chemicalPotentialOfSubstanceBI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                            {}
@@ -2687,7 +2687,7 @@ var ChemicalPotentialOfSubstanceB = chemicalPotentialOfSubstanceBI{sst.ElementIn
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -2717,7 +2717,7 @@ var Chlorine = chlorineI{sst.ElementInfo{
 	Element: sst.Element{Vocabulary: QAUVocabulary, Name: "Chlorine"},
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: true,
 }}
 
@@ -2744,7 +2744,7 @@ func (chromaticityCoordinatesI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Ene
 func (chromaticityCoordinatesI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                   {}
 func (chromaticityCoordinatesI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23ChromaticityCoordinates() {}
 func (chromaticityCoordinatesI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect()  {}
-func (chromaticityCoordinatesI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()              {}
+func (chromaticityCoordinatesI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()          {}
 func (chromaticityCoordinatesI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects()  {}
 func (chromaticityCoordinatesI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()          {}
 func (chromaticityCoordinatesI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                      {}
@@ -2756,7 +2756,7 @@ var ChromaticityCoordinates = chromaticityCoordinatesI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -2786,7 +2786,7 @@ var Chromium = chromiumI{sst.ElementInfo{
 	Element: sst.Element{Vocabulary: QAUVocabulary, Name: "Chromium"},
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: true,
 }}
 
@@ -2815,7 +2815,7 @@ var Cobalt = cobaltI{sst.ElementInfo{
 	Element: sst.Element{Vocabulary: QAUVocabulary, Name: "Cobalt"},
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: true,
 }}
 
@@ -2842,7 +2842,7 @@ func (coefficientOfHeatTransferI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2E
 func (coefficientOfHeatTransferI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                     {}
 func (coefficientOfHeatTransferI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23CoefficientOfHeatTransfer() {}
 func (coefficientOfHeatTransferI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect()    {}
-func (coefficientOfHeatTransferI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()                {}
+func (coefficientOfHeatTransferI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()            {}
 func (coefficientOfHeatTransferI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects()    {}
 func (coefficientOfHeatTransferI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()            {}
 func (coefficientOfHeatTransferI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                        {}
@@ -2854,7 +2854,7 @@ var CoefficientOfHeatTransfer = coefficientOfHeatTransferI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -2882,7 +2882,7 @@ func (coercivityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Qua
 func (coercivityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                  {}
 func (coercivityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23Coercivity()             {}
 func (coercivityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect() {}
-func (coercivityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()             {}
+func (coercivityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()         {}
 func (coercivityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects() {}
 func (coercivityI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()         {}
 func (coercivityI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                     {}
@@ -2894,7 +2894,7 @@ var Coercivity = coercivityI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -2922,7 +2922,7 @@ func (colourStimulusFunctionI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet
 func (colourStimulusFunctionI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                  {}
 func (colourStimulusFunctionI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23ColourStimulusFunction() {}
 func (colourStimulusFunctionI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect() {}
-func (colourStimulusFunctionI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()             {}
+func (colourStimulusFunctionI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()         {}
 func (colourStimulusFunctionI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects() {}
 func (colourStimulusFunctionI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()         {}
 func (colourStimulusFunctionI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                     {}
@@ -2934,7 +2934,7 @@ var ColourStimulusFunction = colourStimulusFunctionI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -2962,7 +2962,7 @@ func (colourTemperatureI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flc
 func (colourTemperatureI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                  {}
 func (colourTemperatureI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23ColourTemperature()      {}
 func (colourTemperatureI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect() {}
-func (colourTemperatureI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()             {}
+func (colourTemperatureI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()         {}
 func (colourTemperatureI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects() {}
 func (colourTemperatureI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()         {}
 func (colourTemperatureI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                     {}
@@ -2974,7 +2974,7 @@ var ColourTemperature = colourTemperatureI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -3002,7 +3002,7 @@ func (complexPowerI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Q
 func (complexPowerI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                  {}
 func (complexPowerI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23ComplexPower()           {}
 func (complexPowerI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect() {}
-func (complexPowerI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()             {}
+func (complexPowerI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()         {}
 func (complexPowerI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects() {}
 func (complexPowerI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()         {}
 func (complexPowerI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                     {}
@@ -3014,7 +3014,7 @@ var ComplexPower = complexPowerI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -3042,7 +3042,7 @@ func (compressibilityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_
 func (compressibilityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                  {}
 func (compressibilityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23Compressibility()        {}
 func (compressibilityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect() {}
-func (compressibilityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()             {}
+func (compressibilityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()         {}
 func (compressibilityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects() {}
 func (compressibilityI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()         {}
 func (compressibilityI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                     {}
@@ -3054,7 +3054,7 @@ var Compressibility = compressibilityI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -3082,7 +3082,7 @@ func (comptonWavelengthI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flc
 func (comptonWavelengthI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                  {}
 func (comptonWavelengthI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23ComptonWavelength()      {}
 func (comptonWavelengthI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect() {}
-func (comptonWavelengthI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()             {}
+func (comptonWavelengthI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()         {}
 func (comptonWavelengthI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects() {}
 func (comptonWavelengthI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()         {}
 func (comptonWavelengthI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                     {}
@@ -3094,7 +3094,7 @@ var ComptonWavelength = comptonWavelengthI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -3122,7 +3122,7 @@ func (conductanceI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Qu
 func (conductanceI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                  {}
 func (conductanceI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23Conductance()            {}
 func (conductanceI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect() {}
-func (conductanceI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()             {}
+func (conductanceI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()         {}
 func (conductanceI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects() {}
 func (conductanceI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()         {}
 func (conductanceI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                     {}
@@ -3134,7 +3134,7 @@ var Conductance = conductanceI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -3162,7 +3162,7 @@ func (conductanceForAlternatingCurrentI) AsKind_http_3A_2F_2Fontology_2Esemantic
 func (conductanceForAlternatingCurrentI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                            {}
 func (conductanceForAlternatingCurrentI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23ConductanceForAlternatingCurrent() {}
 func (conductanceForAlternatingCurrentI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect()           {}
-func (conductanceForAlternatingCurrentI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()                       {}
+func (conductanceForAlternatingCurrentI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()                   {}
 func (conductanceForAlternatingCurrentI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects()           {}
 func (conductanceForAlternatingCurrentI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()                   {}
 func (conductanceForAlternatingCurrentI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                               {}
@@ -3174,7 +3174,7 @@ var ConductanceForAlternatingCurrent = conductanceForAlternatingCurrentI{sst.Ele
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -3202,7 +3202,7 @@ func (conductivityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Q
 func (conductivityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                  {}
 func (conductivityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23Conductivity()           {}
 func (conductivityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect() {}
-func (conductivityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()             {}
+func (conductivityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()         {}
 func (conductivityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects() {}
 func (conductivityI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()         {}
 func (conductivityI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                     {}
@@ -3214,7 +3214,7 @@ var Conductivity = conductivityI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -3244,7 +3244,7 @@ var Copernicium = coperniciumI{sst.ElementInfo{
 	Element: sst.Element{Vocabulary: QAUVocabulary, Name: "Copernicium"},
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: true,
 }}
 
@@ -3273,7 +3273,7 @@ var Copper = copperI{sst.ElementInfo{
 	Element: sst.Element{Vocabulary: QAUVocabulary, Name: "Copper"},
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: true,
 }}
 
@@ -3305,7 +3305,7 @@ var CoulombMetre = coulombMetreI{sst.ElementInfo{
 	ASubPropertyOf:    lci.NumericQuantityValue,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -3337,7 +3337,7 @@ var CoulombPerSquareMetre = coulombPerSquareMetreI{sst.ElementInfo{
 	ASubPropertyOf:    lci.NumericQuantityValue,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -3372,7 +3372,7 @@ var CountQuantity = countQuantityI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{lci.Quantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}},
 }}
@@ -3400,7 +3400,7 @@ func (couplingFactorI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_2
 func (couplingFactorI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                  {}
 func (couplingFactorI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23CouplingFactor()         {}
 func (couplingFactorI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect() {}
-func (couplingFactorI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()             {}
+func (couplingFactorI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()         {}
 func (couplingFactorI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects() {}
 func (couplingFactorI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()         {}
 func (couplingFactorI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                     {}
@@ -3412,7 +3412,7 @@ var CouplingFactor = couplingFactorI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -3440,7 +3440,7 @@ func (crossSectionI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Q
 func (crossSectionI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                  {}
 func (crossSectionI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23CrossSection()           {}
 func (crossSectionI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect() {}
-func (crossSectionI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()             {}
+func (crossSectionI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()         {}
 func (crossSectionI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects() {}
 func (crossSectionI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()         {}
 func (crossSectionI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                     {}
@@ -3452,7 +3452,7 @@ var CrossSection = crossSectionI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -3480,7 +3480,7 @@ func (cubicExpansionCoefficientI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2E
 func (cubicExpansionCoefficientI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                     {}
 func (cubicExpansionCoefficientI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23CubicExpansionCoefficient() {}
 func (cubicExpansionCoefficientI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect()    {}
-func (cubicExpansionCoefficientI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()                {}
+func (cubicExpansionCoefficientI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()            {}
 func (cubicExpansionCoefficientI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects()    {}
 func (cubicExpansionCoefficientI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()            {}
 func (cubicExpansionCoefficientI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                        {}
@@ -3492,7 +3492,7 @@ var CubicExpansionCoefficient = cubicExpansionCoefficientI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -3522,7 +3522,7 @@ var Curium = curiumI{sst.ElementInfo{
 	Element: sst.Element{Vocabulary: QAUVocabulary, Name: "Curium"},
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: true,
 }}
 
@@ -3558,7 +3558,7 @@ var CurrencyQuantity = currencyQuantityI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{CountQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, CountQuantity.Element: {}},
 }}
@@ -3586,7 +3586,7 @@ func (currentLinkageI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_2
 func (currentLinkageI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                  {}
 func (currentLinkageI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23CurrentLinkage()         {}
 func (currentLinkageI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect() {}
-func (currentLinkageI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()             {}
+func (currentLinkageI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()         {}
 func (currentLinkageI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects() {}
 func (currentLinkageI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()         {}
 func (currentLinkageI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                     {}
@@ -3598,7 +3598,7 @@ var CurrentLinkage = currentLinkageI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -3626,7 +3626,7 @@ func (curvatureI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Quan
 func (curvatureI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                  {}
 func (curvatureI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23Curvature()              {}
 func (curvatureI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect() {}
-func (curvatureI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()             {}
+func (curvatureI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()         {}
 func (curvatureI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects() {}
 func (curvatureI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()         {}
 func (curvatureI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                     {}
@@ -3638,7 +3638,7 @@ var Curvature = curvatureI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -3666,7 +3666,7 @@ func (cyclotronAngularFrequencyI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2E
 func (cyclotronAngularFrequencyI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                     {}
 func (cyclotronAngularFrequencyI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23CyclotronAngularFrequency() {}
 func (cyclotronAngularFrequencyI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect()    {}
-func (cyclotronAngularFrequencyI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()                {}
+func (cyclotronAngularFrequencyI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()            {}
 func (cyclotronAngularFrequencyI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects()    {}
 func (cyclotronAngularFrequencyI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()            {}
 func (cyclotronAngularFrequencyI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                        {}
@@ -3678,7 +3678,7 @@ var CyclotronAngularFrequency = cyclotronAngularFrequencyI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -3706,7 +3706,7 @@ func (dampingCoefficientI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fl
 func (dampingCoefficientI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                  {}
 func (dampingCoefficientI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23DampingCoefficient()     {}
 func (dampingCoefficientI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect() {}
-func (dampingCoefficientI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()             {}
+func (dampingCoefficientI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()         {}
 func (dampingCoefficientI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects() {}
 func (dampingCoefficientI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()         {}
 func (dampingCoefficientI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                     {}
@@ -3718,7 +3718,7 @@ var DampingCoefficient = dampingCoefficientI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -3748,7 +3748,7 @@ var Darmstadtium = darmstadtiumI{sst.ElementInfo{
 	Element: sst.Element{Vocabulary: QAUVocabulary, Name: "Darmstadtium"},
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: true,
 }}
 
@@ -3777,7 +3777,7 @@ var Deca = decaI{sst.ElementInfo{
 	Element: sst.Element{Vocabulary: QAUVocabulary, Name: "Deca"},
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: true,
 }}
 
@@ -3806,7 +3806,7 @@ var Deci = deciI{sst.ElementInfo{
 	Element: sst.Element{Vocabulary: QAUVocabulary, Name: "Deci"},
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: true,
 }}
 
@@ -3838,7 +3838,7 @@ var Degree15CelciusCalorie = degree15CelciusCalorieI{sst.ElementInfo{
 	ASubPropertyOf:    lci.NumericQuantityValue,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -3865,7 +3865,7 @@ func (degreeOfDissociationI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2
 func (degreeOfDissociationI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                  {}
 func (degreeOfDissociationI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23DegreeOfDissociation()   {}
 func (degreeOfDissociationI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect() {}
-func (degreeOfDissociationI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()             {}
+func (degreeOfDissociationI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()         {}
 func (degreeOfDissociationI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects() {}
 func (degreeOfDissociationI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()         {}
 func (degreeOfDissociationI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                     {}
@@ -3877,7 +3877,7 @@ var DegreeOfDissociation = degreeOfDissociationI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -3905,7 +3905,7 @@ func (degreeOfLinearPolarizationI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2
 func (degreeOfLinearPolarizationI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                      {}
 func (degreeOfLinearPolarizationI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23DegreeOfLinearPolarization() {}
 func (degreeOfLinearPolarizationI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect()     {}
-func (degreeOfLinearPolarizationI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()                 {}
+func (degreeOfLinearPolarizationI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()             {}
 func (degreeOfLinearPolarizationI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects()     {}
 func (degreeOfLinearPolarizationI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()             {}
 func (degreeOfLinearPolarizationI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                         {}
@@ -3917,7 +3917,7 @@ var DegreeOfLinearPolarization = degreeOfLinearPolarizationI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -3945,7 +3945,7 @@ func (densityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Quanti
 func (densityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                  {}
 func (densityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23Density()                {}
 func (densityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect() {}
-func (densityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()             {}
+func (densityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()         {}
 func (densityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects() {}
 func (densityI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()         {}
 func (densityI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                     {}
@@ -3957,7 +3957,7 @@ var Density = densityI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -3985,7 +3985,7 @@ func (dewPointTemperatureI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2F
 func (dewPointTemperatureI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                  {}
 func (dewPointTemperatureI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23DewPointTemperature()    {}
 func (dewPointTemperatureI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect() {}
-func (dewPointTemperatureI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()             {}
+func (dewPointTemperatureI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()         {}
 func (dewPointTemperatureI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects() {}
 func (dewPointTemperatureI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()         {}
 func (dewPointTemperatureI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                     {}
@@ -3997,7 +3997,7 @@ var DewPointTemperature = dewPointTemperatureI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -4026,7 +4026,7 @@ func (diameterI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing
 func (diameterI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23Diameter()               {}
 func (diameterI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23Length()                 {}
 func (diameterI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect() {}
-func (diameterI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()             {}
+func (diameterI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()         {}
 func (diameterI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects() {}
 func (diameterI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fsso_23LengthOrAngle()          {}
 func (diameterI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()         {}
@@ -4039,7 +4039,7 @@ var Diameter = diameterI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{Length},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}, Length.Element: {}},
 }}
@@ -4067,7 +4067,7 @@ func (diffusionAreaI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23
 func (diffusionAreaI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                  {}
 func (diffusionAreaI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23DiffusionArea()          {}
 func (diffusionAreaI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect() {}
-func (diffusionAreaI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()             {}
+func (diffusionAreaI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()         {}
 func (diffusionAreaI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects() {}
 func (diffusionAreaI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()         {}
 func (diffusionAreaI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                     {}
@@ -4079,7 +4079,7 @@ var DiffusionArea = diffusionAreaI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -4107,7 +4107,7 @@ func (diffusionCoefficientI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2
 func (diffusionCoefficientI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                  {}
 func (diffusionCoefficientI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23DiffusionCoefficient()   {}
 func (diffusionCoefficientI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect() {}
-func (diffusionCoefficientI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()             {}
+func (diffusionCoefficientI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()         {}
 func (diffusionCoefficientI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects() {}
 func (diffusionCoefficientI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()         {}
 func (diffusionCoefficientI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                     {}
@@ -4119,7 +4119,7 @@ var DiffusionCoefficient = diffusionCoefficientI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -4147,7 +4147,7 @@ func (diffusionCoefficientForFluenceRateI) AsKind_http_3A_2F_2Fontology_2Esemant
 func (diffusionCoefficientForFluenceRateI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                              {}
 func (diffusionCoefficientForFluenceRateI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23DiffusionCoefficientForFluenceRate() {}
 func (diffusionCoefficientForFluenceRateI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect()             {}
-func (diffusionCoefficientForFluenceRateI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()                         {}
+func (diffusionCoefficientForFluenceRateI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()                     {}
 func (diffusionCoefficientForFluenceRateI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects()             {}
 func (diffusionCoefficientForFluenceRateI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()                     {}
 func (diffusionCoefficientForFluenceRateI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                                 {}
@@ -4159,7 +4159,7 @@ var DiffusionCoefficientForFluenceRate = diffusionCoefficientForFluenceRateI{sst
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -4187,7 +4187,7 @@ func (diffusionLengthI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_
 func (diffusionLengthI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                  {}
 func (diffusionLengthI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23DiffusionLength()        {}
 func (diffusionLengthI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect() {}
-func (diffusionLengthI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()             {}
+func (diffusionLengthI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()         {}
 func (diffusionLengthI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects() {}
 func (diffusionLengthI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()         {}
 func (diffusionLengthI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                     {}
@@ -4199,7 +4199,7 @@ var DiffusionLength = diffusionLengthI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -4228,7 +4228,7 @@ func (displacementI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23T
 func (displacementI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23Displacement()           {}
 func (displacementI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23Length()                 {}
 func (displacementI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect() {}
-func (displacementI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()             {}
+func (displacementI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()         {}
 func (displacementI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects() {}
 func (displacementI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fsso_23LengthOrAngle()          {}
 func (displacementI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()         {}
@@ -4241,7 +4241,7 @@ var Displacement = displacementI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{Length},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}, Length.Element: {}},
 }}
@@ -4269,7 +4269,7 @@ func (displacementCurrentI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2F
 func (displacementCurrentI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                  {}
 func (displacementCurrentI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23DisplacementCurrent()    {}
 func (displacementCurrentI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect() {}
-func (displacementCurrentI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()             {}
+func (displacementCurrentI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()         {}
 func (displacementCurrentI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects() {}
 func (displacementCurrentI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()         {}
 func (displacementCurrentI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                     {}
@@ -4281,7 +4281,7 @@ var DisplacementCurrent = displacementCurrentI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -4309,7 +4309,7 @@ func (displacementCurrentDensityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2
 func (displacementCurrentDensityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                      {}
 func (displacementCurrentDensityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23DisplacementCurrentDensity() {}
 func (displacementCurrentDensityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect()     {}
-func (displacementCurrentDensityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()                 {}
+func (displacementCurrentDensityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()             {}
 func (displacementCurrentDensityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects()     {}
 func (displacementCurrentDensityI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()             {}
 func (displacementCurrentDensityI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                         {}
@@ -4321,7 +4321,7 @@ var DisplacementCurrentDensity = displacementCurrentDensityI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -4349,7 +4349,7 @@ func (dissipationFactorForSoundPowerI) AsKind_http_3A_2F_2Fontology_2Esemanticst
 func (dissipationFactorForSoundPowerI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                          {}
 func (dissipationFactorForSoundPowerI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23DissipationFactorForSoundPower() {}
 func (dissipationFactorForSoundPowerI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect()         {}
-func (dissipationFactorForSoundPowerI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()                     {}
+func (dissipationFactorForSoundPowerI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()                 {}
 func (dissipationFactorForSoundPowerI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects()         {}
 func (dissipationFactorForSoundPowerI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()                 {}
 func (dissipationFactorForSoundPowerI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                             {}
@@ -4361,7 +4361,7 @@ var DissipationFactorForSoundPower = dissipationFactorForSoundPowerI{sst.Element
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -4390,7 +4390,7 @@ func (distanceI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing
 func (distanceI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23Distance()               {}
 func (distanceI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23Length()                 {}
 func (distanceI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect() {}
-func (distanceI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()             {}
+func (distanceI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()         {}
 func (distanceI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects() {}
 func (distanceI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fsso_23LengthOrAngle()          {}
 func (distanceI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()         {}
@@ -4403,7 +4403,7 @@ var Distance = distanceI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{Length},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}, Length.Element: {}},
 }}
@@ -4431,7 +4431,7 @@ func (doseEquivalentI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_2
 func (doseEquivalentI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                  {}
 func (doseEquivalentI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23DoseEquivalent()         {}
 func (doseEquivalentI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect() {}
-func (doseEquivalentI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()             {}
+func (doseEquivalentI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()         {}
 func (doseEquivalentI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects() {}
 func (doseEquivalentI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()         {}
 func (doseEquivalentI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                     {}
@@ -4443,7 +4443,7 @@ var DoseEquivalent = doseEquivalentI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -4473,7 +4473,7 @@ var Dubnium = dubniumI{sst.ElementInfo{
 	Element: sst.Element{Vocabulary: QAUVocabulary, Name: "Dubnium"},
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: true,
 }}
 
@@ -4500,7 +4500,7 @@ func (dynamicFrictionFactorI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_
 func (dynamicFrictionFactorI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                  {}
 func (dynamicFrictionFactorI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23DynamicFrictionFactor()  {}
 func (dynamicFrictionFactorI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect() {}
-func (dynamicFrictionFactorI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()             {}
+func (dynamicFrictionFactorI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()         {}
 func (dynamicFrictionFactorI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects() {}
 func (dynamicFrictionFactorI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()         {}
 func (dynamicFrictionFactorI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                     {}
@@ -4512,7 +4512,7 @@ var DynamicFrictionFactor = dynamicFrictionFactorI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -4540,7 +4540,7 @@ func (dynamicViscosityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci
 func (dynamicViscosityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                  {}
 func (dynamicViscosityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23DynamicViscosity()       {}
 func (dynamicViscosityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect() {}
-func (dynamicViscosityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()             {}
+func (dynamicViscosityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()         {}
 func (dynamicViscosityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects() {}
 func (dynamicViscosityI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()         {}
 func (dynamicViscosityI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                     {}
@@ -4552,7 +4552,7 @@ var DynamicViscosity = dynamicViscosityI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -4582,7 +4582,7 @@ var Dysprosium = dysprosiumI{sst.ElementInfo{
 	Element: sst.Element{Vocabulary: QAUVocabulary, Name: "Dysprosium"},
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: true,
 }}
 
@@ -4609,7 +4609,7 @@ func (efficiencyI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Qua
 func (efficiencyI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                  {}
 func (efficiencyI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23Efficiency()             {}
 func (efficiencyI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect() {}
-func (efficiencyI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()             {}
+func (efficiencyI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()         {}
 func (efficiencyI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects() {}
 func (efficiencyI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()         {}
 func (efficiencyI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                     {}
@@ -4621,7 +4621,7 @@ var Efficiency = efficiencyI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -4649,7 +4649,7 @@ func (einsteinTransitionProbabilityForInducedAbsorptionI) AsKind_http_3A_2F_2Fon
 func (einsteinTransitionProbabilityForInducedAbsorptionI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                                             {}
 func (einsteinTransitionProbabilityForInducedAbsorptionI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23EinsteinTransitionProbabilityForInducedAbsorption() {}
 func (einsteinTransitionProbabilityForInducedAbsorptionI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect()                            {}
-func (einsteinTransitionProbabilityForInducedAbsorptionI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()                                        {}
+func (einsteinTransitionProbabilityForInducedAbsorptionI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()                                    {}
 func (einsteinTransitionProbabilityForInducedAbsorptionI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects()                            {}
 func (einsteinTransitionProbabilityForInducedAbsorptionI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()                                    {}
 func (einsteinTransitionProbabilityForInducedAbsorptionI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                                                {}
@@ -4661,7 +4661,7 @@ var EinsteinTransitionProbabilityForInducedAbsorption = einsteinTransitionProbab
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -4689,7 +4689,7 @@ func (einsteinTransitionProbabilityForInducedEmissionI) AsKind_http_3A_2F_2Fonto
 func (einsteinTransitionProbabilityForInducedEmissionI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                                           {}
 func (einsteinTransitionProbabilityForInducedEmissionI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23EinsteinTransitionProbabilityForInducedEmission() {}
 func (einsteinTransitionProbabilityForInducedEmissionI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect()                          {}
-func (einsteinTransitionProbabilityForInducedEmissionI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()                                      {}
+func (einsteinTransitionProbabilityForInducedEmissionI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()                                  {}
 func (einsteinTransitionProbabilityForInducedEmissionI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects()                          {}
 func (einsteinTransitionProbabilityForInducedEmissionI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()                                  {}
 func (einsteinTransitionProbabilityForInducedEmissionI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                                              {}
@@ -4701,7 +4701,7 @@ var EinsteinTransitionProbabilityForInducedEmission = einsteinTransitionProbabil
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -4729,7 +4729,7 @@ func (einsteinTransitionProbabilityForSpontaneousEmissionI) AsKind_http_3A_2F_2F
 func (einsteinTransitionProbabilityForSpontaneousEmissionI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                                               {}
 func (einsteinTransitionProbabilityForSpontaneousEmissionI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23EinsteinTransitionProbabilityForSpontaneousEmission() {}
 func (einsteinTransitionProbabilityForSpontaneousEmissionI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect()                              {}
-func (einsteinTransitionProbabilityForSpontaneousEmissionI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()                                          {}
+func (einsteinTransitionProbabilityForSpontaneousEmissionI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()                                      {}
 func (einsteinTransitionProbabilityForSpontaneousEmissionI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects()                              {}
 func (einsteinTransitionProbabilityForSpontaneousEmissionI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()                                      {}
 func (einsteinTransitionProbabilityForSpontaneousEmissionI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                                                  {}
@@ -4741,7 +4741,7 @@ var EinsteinTransitionProbabilityForSpontaneousEmission = einsteinTransitionProb
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -4771,7 +4771,7 @@ var Einsteinium = einsteiniumI{sst.ElementInfo{
 	Element: sst.Element{Vocabulary: QAUVocabulary, Name: "Einsteinium"},
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: true,
 }}
 
@@ -4798,7 +4798,7 @@ func (elasticityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Qua
 func (elasticityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                  {}
 func (elasticityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23Elasticity()             {}
 func (elasticityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect() {}
-func (elasticityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()             {}
+func (elasticityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()         {}
 func (elasticityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects() {}
 func (elasticityI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()         {}
 func (elasticityI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                     {}
@@ -4810,7 +4810,7 @@ var Elasticity = elasticityI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -4838,7 +4838,7 @@ func (electricChargeI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_2
 func (electricChargeI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                  {}
 func (electricChargeI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23ElectricCharge()         {}
 func (electricChargeI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect() {}
-func (electricChargeI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()             {}
+func (electricChargeI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()         {}
 func (electricChargeI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects() {}
 func (electricChargeI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()         {}
 func (electricChargeI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                     {}
@@ -4850,7 +4850,7 @@ var ElectricCharge = electricChargeI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -4878,7 +4878,7 @@ func (electricChargeDensityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_
 func (electricChargeDensityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                  {}
 func (electricChargeDensityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23ElectricChargeDensity()  {}
 func (electricChargeDensityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect() {}
-func (electricChargeDensityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()             {}
+func (electricChargeDensityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()         {}
 func (electricChargeDensityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects() {}
 func (electricChargeDensityI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()         {}
 func (electricChargeDensityI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                     {}
@@ -4890,7 +4890,7 @@ var ElectricChargeDensity = electricChargeDensityI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -4918,7 +4918,7 @@ func (electricConstantI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci
 func (electricConstantI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                  {}
 func (electricConstantI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23ElectricConstant()       {}
 func (electricConstantI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect() {}
-func (electricConstantI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()             {}
+func (electricConstantI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()         {}
 func (electricConstantI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects() {}
 func (electricConstantI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()         {}
 func (electricConstantI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                     {}
@@ -4930,7 +4930,7 @@ var ElectricConstant = electricConstantI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -4958,7 +4958,7 @@ func (electricCurrentI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_
 func (electricCurrentI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                  {}
 func (electricCurrentI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23ElectricCurrent()        {}
 func (electricCurrentI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect() {}
-func (electricCurrentI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()             {}
+func (electricCurrentI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()         {}
 func (electricCurrentI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects() {}
 func (electricCurrentI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()         {}
 func (electricCurrentI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                     {}
@@ -4970,7 +4970,7 @@ var ElectricCurrent = electricCurrentI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -4998,7 +4998,7 @@ func (electricCurrentDensityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet
 func (electricCurrentDensityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                  {}
 func (electricCurrentDensityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23ElectricCurrentDensity() {}
 func (electricCurrentDensityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect() {}
-func (electricCurrentDensityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()             {}
+func (electricCurrentDensityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()         {}
 func (electricCurrentDensityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects() {}
 func (electricCurrentDensityI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()         {}
 func (electricCurrentDensityI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                     {}
@@ -5010,7 +5010,7 @@ var ElectricCurrentDensity = electricCurrentDensityI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -5038,7 +5038,7 @@ func (electricCurrentPhasorI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_
 func (electricCurrentPhasorI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                  {}
 func (electricCurrentPhasorI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23ElectricCurrentPhasor()  {}
 func (electricCurrentPhasorI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect() {}
-func (electricCurrentPhasorI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()             {}
+func (electricCurrentPhasorI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()         {}
 func (electricCurrentPhasorI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects() {}
 func (electricCurrentPhasorI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()         {}
 func (electricCurrentPhasorI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                     {}
@@ -5050,7 +5050,7 @@ var ElectricCurrentPhasor = electricCurrentPhasorI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -5078,7 +5078,7 @@ func (electricDipoleMomentI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2
 func (electricDipoleMomentI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                  {}
 func (electricDipoleMomentI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23ElectricDipoleMoment()   {}
 func (electricDipoleMomentI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect() {}
-func (electricDipoleMomentI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()             {}
+func (electricDipoleMomentI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()         {}
 func (electricDipoleMomentI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects() {}
 func (electricDipoleMomentI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()         {}
 func (electricDipoleMomentI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                     {}
@@ -5090,7 +5090,7 @@ var ElectricDipoleMoment = electricDipoleMomentI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -5118,7 +5118,7 @@ func (electricDipoleMomentOfAMoleculeI) AsKind_http_3A_2F_2Fontology_2Esemantics
 func (electricDipoleMomentOfAMoleculeI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                           {}
 func (electricDipoleMomentOfAMoleculeI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23ElectricDipoleMomentOfAMolecule() {}
 func (electricDipoleMomentOfAMoleculeI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect()          {}
-func (electricDipoleMomentOfAMoleculeI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()                      {}
+func (electricDipoleMomentOfAMoleculeI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()                  {}
 func (electricDipoleMomentOfAMoleculeI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects()          {}
 func (electricDipoleMomentOfAMoleculeI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()                  {}
 func (electricDipoleMomentOfAMoleculeI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                              {}
@@ -5130,7 +5130,7 @@ var ElectricDipoleMomentOfAMolecule = electricDipoleMomentOfAMoleculeI{sst.Eleme
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -5158,7 +5158,7 @@ func (electricFieldStrengthI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_
 func (electricFieldStrengthI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                  {}
 func (electricFieldStrengthI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23ElectricFieldStrength()  {}
 func (electricFieldStrengthI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect() {}
-func (electricFieldStrengthI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()             {}
+func (electricFieldStrengthI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()         {}
 func (electricFieldStrengthI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects() {}
 func (electricFieldStrengthI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()         {}
 func (electricFieldStrengthI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                     {}
@@ -5170,7 +5170,7 @@ var ElectricFieldStrength = electricFieldStrengthI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -5198,7 +5198,7 @@ func (electricFluxI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Q
 func (electricFluxI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                  {}
 func (electricFluxI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23ElectricFlux()           {}
 func (electricFluxI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect() {}
-func (electricFluxI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()             {}
+func (electricFluxI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()         {}
 func (electricFluxI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects() {}
 func (electricFluxI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()         {}
 func (electricFluxI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                     {}
@@ -5210,7 +5210,7 @@ var ElectricFlux = electricFluxI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -5238,7 +5238,7 @@ func (electricFluxDensityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2F
 func (electricFluxDensityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                  {}
 func (electricFluxDensityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23ElectricFluxDensity()    {}
 func (electricFluxDensityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect() {}
-func (electricFluxDensityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()             {}
+func (electricFluxDensityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()         {}
 func (electricFluxDensityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects() {}
 func (electricFluxDensityI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()         {}
 func (electricFluxDensityI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                     {}
@@ -5250,7 +5250,7 @@ var ElectricFluxDensity = electricFluxDensityI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -5278,7 +5278,7 @@ func (electricPolarizabilityOfAMoleculeI) AsKind_http_3A_2F_2Fontology_2Esemanti
 func (electricPolarizabilityOfAMoleculeI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                             {}
 func (electricPolarizabilityOfAMoleculeI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23ElectricPolarizabilityOfAMolecule() {}
 func (electricPolarizabilityOfAMoleculeI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect()            {}
-func (electricPolarizabilityOfAMoleculeI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()                        {}
+func (electricPolarizabilityOfAMoleculeI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()                    {}
 func (electricPolarizabilityOfAMoleculeI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects()            {}
 func (electricPolarizabilityOfAMoleculeI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()                    {}
 func (electricPolarizabilityOfAMoleculeI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                                {}
@@ -5290,7 +5290,7 @@ var ElectricPolarizabilityOfAMolecule = electricPolarizabilityOfAMoleculeI{sst.E
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -5318,7 +5318,7 @@ func (electricPolarizationI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2
 func (electricPolarizationI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                  {}
 func (electricPolarizationI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23ElectricPolarization()   {}
 func (electricPolarizationI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect() {}
-func (electricPolarizationI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()             {}
+func (electricPolarizationI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()         {}
 func (electricPolarizationI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects() {}
 func (electricPolarizationI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()         {}
 func (electricPolarizationI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                     {}
@@ -5330,7 +5330,7 @@ var ElectricPolarization = electricPolarizationI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -5358,7 +5358,7 @@ func (electricPotentialI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flc
 func (electricPotentialI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                  {}
 func (electricPotentialI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23ElectricPotential()      {}
 func (electricPotentialI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect() {}
-func (electricPotentialI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()             {}
+func (electricPotentialI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()         {}
 func (electricPotentialI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects() {}
 func (electricPotentialI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()         {}
 func (electricPotentialI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                     {}
@@ -5370,7 +5370,7 @@ var ElectricPotential = electricPotentialI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -5398,7 +5398,7 @@ func (electricPotentialDifferenceI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_
 func (electricPotentialDifferenceI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                       {}
 func (electricPotentialDifferenceI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23ElectricPotentialDifference() {}
 func (electricPotentialDifferenceI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect()      {}
-func (electricPotentialDifferenceI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()                  {}
+func (electricPotentialDifferenceI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()              {}
 func (electricPotentialDifferenceI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects()      {}
 func (electricPotentialDifferenceI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()              {}
 func (electricPotentialDifferenceI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                          {}
@@ -5410,7 +5410,7 @@ var ElectricPotentialDifference = electricPotentialDifferenceI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -5438,7 +5438,7 @@ func (electricSusceptibilityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet
 func (electricSusceptibilityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                  {}
 func (electricSusceptibilityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23ElectricSusceptibility() {}
 func (electricSusceptibilityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect() {}
-func (electricSusceptibilityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()             {}
+func (electricSusceptibilityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()         {}
 func (electricSusceptibilityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects() {}
 func (electricSusceptibilityI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()         {}
 func (electricSusceptibilityI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                     {}
@@ -5450,7 +5450,7 @@ var ElectricSusceptibility = electricSusceptibilityI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -5478,7 +5478,7 @@ func (electrolyticConductivityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2En
 func (electrolyticConductivityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                    {}
 func (electrolyticConductivityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23ElectrolyticConductivity() {}
 func (electrolyticConductivityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect()   {}
-func (electrolyticConductivityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()               {}
+func (electrolyticConductivityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()           {}
 func (electrolyticConductivityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects()   {}
 func (electrolyticConductivityI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()           {}
 func (electrolyticConductivityI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                       {}
@@ -5490,7 +5490,7 @@ var ElectrolyticConductivity = electrolyticConductivityI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -5518,7 +5518,7 @@ func (electromagneticenergyDensityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep
 func (electromagneticenergyDensityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                        {}
 func (electromagneticenergyDensityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23ElectromagneticenergyDensity() {}
 func (electromagneticenergyDensityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect()       {}
-func (electromagneticenergyDensityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()                   {}
+func (electromagneticenergyDensityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()               {}
 func (electromagneticenergyDensityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects()       {}
 func (electromagneticenergyDensityI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()               {}
 func (electromagneticenergyDensityI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                           {}
@@ -5530,7 +5530,7 @@ var ElectromagneticenergyDensity = electromagneticenergyDensityI{sst.ElementInfo
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -5558,7 +5558,7 @@ func (electronRadiusI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_2
 func (electronRadiusI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                  {}
 func (electronRadiusI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23ElectronRadius()         {}
 func (electronRadiusI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect() {}
-func (electronRadiusI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()             {}
+func (electronRadiusI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()         {}
 func (electronRadiusI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects() {}
 func (electronRadiusI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()         {}
 func (electronRadiusI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                     {}
@@ -5570,7 +5570,7 @@ var ElectronRadius = electronRadiusI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -5598,7 +5598,7 @@ func (elementaryChargeI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci
 func (elementaryChargeI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                  {}
 func (elementaryChargeI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23ElementaryCharge()       {}
 func (elementaryChargeI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect() {}
-func (elementaryChargeI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()             {}
+func (elementaryChargeI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()         {}
 func (elementaryChargeI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects() {}
 func (elementaryChargeI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()         {}
 func (elementaryChargeI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                     {}
@@ -5610,7 +5610,7 @@ var ElementaryCharge = elementaryChargeI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -5638,7 +5638,7 @@ func (emissivityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Qua
 func (emissivityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                  {}
 func (emissivityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23Emissivity()             {}
 func (emissivityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect() {}
-func (emissivityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()             {}
+func (emissivityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()         {}
 func (emissivityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects() {}
 func (emissivityI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()         {}
 func (emissivityI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                     {}
@@ -5650,7 +5650,7 @@ var Emissivity = emissivityI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -5678,7 +5678,7 @@ func (energyI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Quantit
 func (energyI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                  {}
 func (energyI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23Energy()                 {}
 func (energyI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect() {}
-func (energyI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()             {}
+func (energyI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()         {}
 func (energyI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects() {}
 func (energyI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()         {}
 func (energyI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                     {}
@@ -5690,7 +5690,7 @@ var Energy = energyI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -5718,7 +5718,7 @@ func (energyFluenceI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23
 func (energyFluenceI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                  {}
 func (energyFluenceI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23EnergyFluence()          {}
 func (energyFluenceI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect() {}
-func (energyFluenceI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()             {}
+func (energyFluenceI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()         {}
 func (energyFluenceI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects() {}
 func (energyFluenceI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()         {}
 func (energyFluenceI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                     {}
@@ -5730,7 +5730,7 @@ var EnergyFluence = energyFluenceI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -5758,7 +5758,7 @@ func (energyFluenceRateI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flc
 func (energyFluenceRateI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                  {}
 func (energyFluenceRateI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23EnergyFluenceRate()      {}
 func (energyFluenceRateI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect() {}
-func (energyFluenceRateI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()             {}
+func (energyFluenceRateI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()         {}
 func (energyFluenceRateI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects() {}
 func (energyFluenceRateI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()         {}
 func (energyFluenceRateI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                     {}
@@ -5770,7 +5770,7 @@ var EnergyFluenceRate = energyFluenceRateI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -5798,7 +5798,7 @@ func (energyImpartedI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_2
 func (energyImpartedI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                  {}
 func (energyImpartedI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23EnergyImparted()         {}
 func (energyImpartedI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect() {}
-func (energyImpartedI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()             {}
+func (energyImpartedI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()         {}
 func (energyImpartedI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects() {}
 func (energyImpartedI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()         {}
 func (energyImpartedI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                     {}
@@ -5810,7 +5810,7 @@ var EnergyImparted = energyImpartedI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -5838,7 +5838,7 @@ func (enthalpyI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Quant
 func (enthalpyI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                  {}
 func (enthalpyI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23Enthalpy()               {}
 func (enthalpyI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect() {}
-func (enthalpyI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()             {}
+func (enthalpyI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()         {}
 func (enthalpyI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects() {}
 func (enthalpyI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()         {}
 func (enthalpyI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                     {}
@@ -5850,7 +5850,7 @@ var Enthalpy = enthalpyI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -5878,7 +5878,7 @@ func (entropyI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Quanti
 func (entropyI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                  {}
 func (entropyI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23Entropy()                {}
 func (entropyI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect() {}
-func (entropyI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()             {}
+func (entropyI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()         {}
 func (entropyI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects() {}
 func (entropyI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()         {}
 func (entropyI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                     {}
@@ -5890,7 +5890,7 @@ var Entropy = entropyI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -5918,7 +5918,7 @@ func (equivalentAbsorptionAreaOfASurfaceOrObjectI) AsKind_http_3A_2F_2Fontology_
 func (equivalentAbsorptionAreaOfASurfaceOrObjectI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                                      {}
 func (equivalentAbsorptionAreaOfASurfaceOrObjectI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23EquivalentAbsorptionAreaOfASurfaceOrObject() {}
 func (equivalentAbsorptionAreaOfASurfaceOrObjectI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect()                     {}
-func (equivalentAbsorptionAreaOfASurfaceOrObjectI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()                                 {}
+func (equivalentAbsorptionAreaOfASurfaceOrObjectI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()                             {}
 func (equivalentAbsorptionAreaOfASurfaceOrObjectI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects()                     {}
 func (equivalentAbsorptionAreaOfASurfaceOrObjectI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()                             {}
 func (equivalentAbsorptionAreaOfASurfaceOrObjectI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                                         {}
@@ -5930,7 +5930,7 @@ var EquivalentAbsorptionAreaOfASurfaceOrObject = equivalentAbsorptionAreaOfASurf
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -5960,7 +5960,7 @@ var Erbium = erbiumI{sst.ElementInfo{
 	Element: sst.Element{Vocabulary: QAUVocabulary, Name: "Erbium"},
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: true,
 }}
 
@@ -5989,7 +5989,7 @@ var Europium = europiumI{sst.ElementInfo{
 	Element: sst.Element{Vocabulary: QAUVocabulary, Name: "Europium"},
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: true,
 }}
 
@@ -6018,7 +6018,7 @@ var Exa = exaI{sst.ElementInfo{
 	Element: sst.Element{Vocabulary: QAUVocabulary, Name: "Exa"},
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: true,
 }}
 
@@ -6047,7 +6047,7 @@ var Exbi = exbiI{sst.ElementInfo{
 	Element: sst.Element{Vocabulary: QAUVocabulary, Name: "Exbi"},
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: true,
 }}
 
@@ -6074,7 +6074,7 @@ func (exposureI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Quant
 func (exposureI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                  {}
 func (exposureI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23Exposure()               {}
 func (exposureI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect() {}
-func (exposureI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()             {}
+func (exposureI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()         {}
 func (exposureI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects() {}
 func (exposureI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()         {}
 func (exposureI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                     {}
@@ -6086,7 +6086,7 @@ var Exposure = exposureI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -6114,7 +6114,7 @@ func (exposureRateI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Q
 func (exposureRateI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                  {}
 func (exposureRateI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23ExposureRate()           {}
 func (exposureRateI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect() {}
-func (exposureRateI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()             {}
+func (exposureRateI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()         {}
 func (exposureRateI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects() {}
 func (exposureRateI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()         {}
 func (exposureRateI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                     {}
@@ -6126,7 +6126,7 @@ var ExposureRate = exposureRateI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -6154,7 +6154,7 @@ func (extentOfReactionI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci
 func (extentOfReactionI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                  {}
 func (extentOfReactionI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23ExtentOfReaction()       {}
 func (extentOfReactionI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect() {}
-func (extentOfReactionI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()             {}
+func (extentOfReactionI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()         {}
 func (extentOfReactionI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects() {}
 func (extentOfReactionI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()         {}
 func (extentOfReactionI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                     {}
@@ -6166,7 +6166,7 @@ var ExtentOfReaction = extentOfReactionI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -6196,7 +6196,7 @@ var Femto = femtoI{sst.ElementInfo{
 	Element: sst.Element{Vocabulary: QAUVocabulary, Name: "Femto"},
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: true,
 }}
 
@@ -6225,7 +6225,7 @@ var Fermium = fermiumI{sst.ElementInfo{
 	Element: sst.Element{Vocabulary: QAUVocabulary, Name: "Fermium"},
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: true,
 }}
 
@@ -6254,7 +6254,7 @@ var Flerovium = fleroviumI{sst.ElementInfo{
 	Element: sst.Element{Vocabulary: QAUVocabulary, Name: "Flerovium"},
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: true,
 }}
 
@@ -6283,7 +6283,7 @@ var Fluorine = fluorineI{sst.ElementInfo{
 	Element: sst.Element{Vocabulary: QAUVocabulary, Name: "Fluorine"},
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: true,
 }}
 
@@ -6310,7 +6310,7 @@ func (forceI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Quantity
 func (forceI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                  {}
 func (forceI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23Force()                  {}
 func (forceI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect() {}
-func (forceI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()             {}
+func (forceI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()         {}
 func (forceI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects() {}
 func (forceI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()         {}
 func (forceI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                     {}
@@ -6322,7 +6322,7 @@ var Force = forceI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -6352,7 +6352,7 @@ var Francium = franciumI{sst.ElementInfo{
 	Element: sst.Element{Vocabulary: QAUVocabulary, Name: "Francium"},
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: true,
 }}
 
@@ -6379,7 +6379,7 @@ func (frequencyI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Quan
 func (frequencyI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                  {}
 func (frequencyI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23Frequency()              {}
 func (frequencyI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect() {}
-func (frequencyI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()             {}
+func (frequencyI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()         {}
 func (frequencyI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects() {}
 func (frequencyI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()         {}
 func (frequencyI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                     {}
@@ -6391,7 +6391,7 @@ var Frequency = frequencyI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -6419,7 +6419,7 @@ func (fugacityOfSubstanceBInAGaseousMixtureI) AsKind_http_3A_2F_2Fontology_2Esem
 func (fugacityOfSubstanceBInAGaseousMixtureI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                                 {}
 func (fugacityOfSubstanceBInAGaseousMixtureI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23FugacityOfSubstanceBInAGaseousMixture() {}
 func (fugacityOfSubstanceBInAGaseousMixtureI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect()                {}
-func (fugacityOfSubstanceBInAGaseousMixtureI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()                            {}
+func (fugacityOfSubstanceBInAGaseousMixtureI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()                        {}
 func (fugacityOfSubstanceBInAGaseousMixtureI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects()                {}
 func (fugacityOfSubstanceBInAGaseousMixtureI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()                        {}
 func (fugacityOfSubstanceBInAGaseousMixtureI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                                    {}
@@ -6431,7 +6431,7 @@ var FugacityOfSubstanceBInAGaseousMixture = fugacityOfSubstanceBInAGaseousMixtur
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -6461,7 +6461,7 @@ var GFactorOfNucleusOrNuclearParticle = gfactorOfNucleusOrNuclearParticleI{sst.E
 	ARange:            xsd.Int,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -6490,7 +6490,7 @@ var Gadolinium = gadoliniumI{sst.ElementInfo{
 	Element: sst.Element{Vocabulary: QAUVocabulary, Name: "Gadolinium"},
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: true,
 }}
 
@@ -6519,7 +6519,7 @@ var Gallium = galliumI{sst.ElementInfo{
 	Element: sst.Element{Vocabulary: QAUVocabulary, Name: "Gallium"},
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: true,
 }}
 
@@ -6546,7 +6546,7 @@ func (generalizedCoordinateI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_
 func (generalizedCoordinateI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                  {}
 func (generalizedCoordinateI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23GeneralizedCoordinate()  {}
 func (generalizedCoordinateI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect() {}
-func (generalizedCoordinateI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()             {}
+func (generalizedCoordinateI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()         {}
 func (generalizedCoordinateI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects() {}
 func (generalizedCoordinateI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()         {}
 func (generalizedCoordinateI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                     {}
@@ -6558,7 +6558,7 @@ var GeneralizedCoordinate = generalizedCoordinateI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -6586,7 +6586,7 @@ func (generalizedForceI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci
 func (generalizedForceI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                  {}
 func (generalizedForceI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23GeneralizedForce()       {}
 func (generalizedForceI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect() {}
-func (generalizedForceI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()             {}
+func (generalizedForceI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()         {}
 func (generalizedForceI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects() {}
 func (generalizedForceI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()         {}
 func (generalizedForceI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                     {}
@@ -6598,7 +6598,7 @@ var GeneralizedForce = generalizedForceI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -6626,7 +6626,7 @@ func (generalizedMomentumI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2F
 func (generalizedMomentumI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                  {}
 func (generalizedMomentumI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23GeneralizedMomentum()    {}
 func (generalizedMomentumI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect() {}
-func (generalizedMomentumI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()             {}
+func (generalizedMomentumI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()         {}
 func (generalizedMomentumI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects() {}
 func (generalizedMomentumI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()         {}
 func (generalizedMomentumI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                     {}
@@ -6638,7 +6638,7 @@ var GeneralizedMomentum = generalizedMomentumI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -6666,7 +6666,7 @@ func (generalizedVelocityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2F
 func (generalizedVelocityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                  {}
 func (generalizedVelocityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23GeneralizedVelocity()    {}
 func (generalizedVelocityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect() {}
-func (generalizedVelocityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()             {}
+func (generalizedVelocityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()         {}
 func (generalizedVelocityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects() {}
 func (generalizedVelocityI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()         {}
 func (generalizedVelocityI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                     {}
@@ -6678,7 +6678,7 @@ var GeneralizedVelocity = generalizedVelocityI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -6708,7 +6708,7 @@ var Germanium = germaniumI{sst.ElementInfo{
 	Element: sst.Element{Vocabulary: QAUVocabulary, Name: "Germanium"},
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: true,
 }}
 
@@ -6735,7 +6735,7 @@ func (gibbsEnergyI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Qu
 func (gibbsEnergyI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                  {}
 func (gibbsEnergyI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23GibbsEnergy()            {}
 func (gibbsEnergyI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect() {}
-func (gibbsEnergyI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()             {}
+func (gibbsEnergyI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()         {}
 func (gibbsEnergyI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects() {}
 func (gibbsEnergyI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()         {}
 func (gibbsEnergyI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                     {}
@@ -6747,7 +6747,7 @@ var GibbsEnergy = gibbsEnergyI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -6777,7 +6777,7 @@ var Gibi = gibiI{sst.ElementInfo{
 	Element: sst.Element{Vocabulary: QAUVocabulary, Name: "Gibi"},
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: true,
 }}
 
@@ -6806,7 +6806,7 @@ var Giga = gigaI{sst.ElementInfo{
 	Element: sst.Element{Vocabulary: QAUVocabulary, Name: "Giga"},
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: true,
 }}
 
@@ -6835,7 +6835,7 @@ var Gold = goldI{sst.ElementInfo{
 	Element: sst.Element{Vocabulary: QAUVocabulary, Name: "Gold"},
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: true,
 }}
 
@@ -6862,7 +6862,7 @@ func (grandCanonicalPartitionFunctionI) AsKind_http_3A_2F_2Fontology_2Esemantics
 func (grandCanonicalPartitionFunctionI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                           {}
 func (grandCanonicalPartitionFunctionI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23GrandCanonicalPartitionFunction() {}
 func (grandCanonicalPartitionFunctionI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect()          {}
-func (grandCanonicalPartitionFunctionI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()                      {}
+func (grandCanonicalPartitionFunctionI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()                  {}
 func (grandCanonicalPartitionFunctionI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects()          {}
 func (grandCanonicalPartitionFunctionI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()                  {}
 func (grandCanonicalPartitionFunctionI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                              {}
@@ -6874,7 +6874,7 @@ var GrandCanonicalPartitionFunction = grandCanonicalPartitionFunctionI{sst.Eleme
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -6902,7 +6902,7 @@ func (gravitationalConstantI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_
 func (gravitationalConstantI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                  {}
 func (gravitationalConstantI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23GravitationalConstant()  {}
 func (gravitationalConstantI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect() {}
-func (gravitationalConstantI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()             {}
+func (gravitationalConstantI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()         {}
 func (gravitationalConstantI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects() {}
 func (gravitationalConstantI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()         {}
 func (gravitationalConstantI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                     {}
@@ -6914,7 +6914,7 @@ var GravitationalConstant = gravitationalConstantI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -6942,7 +6942,7 @@ func (groupSpeedOfSoundI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flc
 func (groupSpeedOfSoundI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                  {}
 func (groupSpeedOfSoundI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23GroupSpeedOfSound()      {}
 func (groupSpeedOfSoundI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect() {}
-func (groupSpeedOfSoundI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()             {}
+func (groupSpeedOfSoundI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()         {}
 func (groupSpeedOfSoundI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects() {}
 func (groupSpeedOfSoundI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()         {}
 func (groupSpeedOfSoundI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                     {}
@@ -6954,7 +6954,7 @@ var GroupSpeedOfSound = groupSpeedOfSoundI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -6983,7 +6983,7 @@ func (groupVelocityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23
 func (groupVelocityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23GroupVelocity()          {}
 func (groupVelocityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23PhaseVelocity()          {}
 func (groupVelocityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect() {}
-func (groupVelocityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()             {}
+func (groupVelocityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()         {}
 func (groupVelocityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects() {}
 func (groupVelocityI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()         {}
 func (groupVelocityI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                     {}
@@ -6995,7 +6995,7 @@ var GroupVelocity = groupVelocityI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{PhaseVelocity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}, PhaseVelocity.Element: {}},
 }}
@@ -7023,7 +7023,7 @@ func (gyromagneticRatioI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flc
 func (gyromagneticRatioI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                  {}
 func (gyromagneticRatioI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23GyromagneticRatio()      {}
 func (gyromagneticRatioI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect() {}
-func (gyromagneticRatioI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()             {}
+func (gyromagneticRatioI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()         {}
 func (gyromagneticRatioI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects() {}
 func (gyromagneticRatioI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()         {}
 func (gyromagneticRatioI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                     {}
@@ -7035,7 +7035,7 @@ var GyromagneticRatio = gyromagneticRatioI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -7063,7 +7063,7 @@ func (gyromagneticRatioForElectronI) AsKind_http_3A_2F_2Fontology_2Esemanticstep
 func (gyromagneticRatioForElectronI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                        {}
 func (gyromagneticRatioForElectronI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23GyromagneticRatioForElectron() {}
 func (gyromagneticRatioForElectronI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect()       {}
-func (gyromagneticRatioForElectronI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()                   {}
+func (gyromagneticRatioForElectronI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()               {}
 func (gyromagneticRatioForElectronI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects()       {}
 func (gyromagneticRatioForElectronI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()               {}
 func (gyromagneticRatioForElectronI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                           {}
@@ -7075,7 +7075,7 @@ var GyromagneticRatioForElectron = gyromagneticRatioForElectronI{sst.ElementInfo
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -7105,7 +7105,7 @@ var Hafnium = hafniumI{sst.ElementInfo{
 	Element: sst.Element{Vocabulary: QAUVocabulary, Name: "Hafnium"},
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: true,
 }}
 
@@ -7132,7 +7132,7 @@ func (halfLifeI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Quant
 func (halfLifeI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                  {}
 func (halfLifeI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23HalfLife()               {}
 func (halfLifeI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect() {}
-func (halfLifeI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()             {}
+func (halfLifeI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()         {}
 func (halfLifeI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects() {}
 func (halfLifeI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()         {}
 func (halfLifeI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                     {}
@@ -7144,7 +7144,7 @@ var HalfLife = halfLifeI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -7172,7 +7172,7 @@ func (halfValueThicknessI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fl
 func (halfValueThicknessI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                  {}
 func (halfValueThicknessI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23HalfValueThickness()     {}
 func (halfValueThicknessI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect() {}
-func (halfValueThicknessI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()             {}
+func (halfValueThicknessI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()         {}
 func (halfValueThicknessI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects() {}
 func (halfValueThicknessI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()         {}
 func (halfValueThicknessI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                     {}
@@ -7184,7 +7184,7 @@ var HalfValueThickness = halfValueThicknessI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -7212,7 +7212,7 @@ func (hamiltonFunctionI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci
 func (hamiltonFunctionI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                  {}
 func (hamiltonFunctionI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23HamiltonFunction()       {}
 func (hamiltonFunctionI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect() {}
-func (hamiltonFunctionI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()             {}
+func (hamiltonFunctionI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()         {}
 func (hamiltonFunctionI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects() {}
 func (hamiltonFunctionI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()         {}
 func (hamiltonFunctionI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                     {}
@@ -7224,7 +7224,7 @@ var HamiltonFunction = hamiltonFunctionI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -7254,7 +7254,7 @@ var Hassium = hassiumI{sst.ElementInfo{
 	Element: sst.Element{Vocabulary: QAUVocabulary, Name: "Hassium"},
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: true,
 }}
 
@@ -7281,7 +7281,7 @@ func (heatI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Quantity(
 func (heatI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                  {}
 func (heatI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23Heat()                   {}
 func (heatI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect() {}
-func (heatI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()             {}
+func (heatI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()         {}
 func (heatI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects() {}
 func (heatI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()         {}
 func (heatI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                     {}
@@ -7293,7 +7293,7 @@ var Heat = heatI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -7321,7 +7321,7 @@ func (heatFlowRateI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Q
 func (heatFlowRateI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                  {}
 func (heatFlowRateI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23HeatFlowRate()           {}
 func (heatFlowRateI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect() {}
-func (heatFlowRateI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()             {}
+func (heatFlowRateI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()         {}
 func (heatFlowRateI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects() {}
 func (heatFlowRateI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()         {}
 func (heatFlowRateI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                     {}
@@ -7333,7 +7333,7 @@ var HeatFlowRate = heatFlowRateI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -7363,7 +7363,7 @@ var Hecto = hectoI{sst.ElementInfo{
 	Element: sst.Element{Vocabulary: QAUVocabulary, Name: "Hecto"},
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: true,
 }}
 
@@ -7391,7 +7391,7 @@ func (heightI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()
 func (heightI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23Height()                 {}
 func (heightI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23Length()                 {}
 func (heightI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect() {}
-func (heightI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()             {}
+func (heightI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()         {}
 func (heightI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects() {}
 func (heightI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fsso_23LengthOrAngle()          {}
 func (heightI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()         {}
@@ -7404,7 +7404,7 @@ var Height = heightI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{Length},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}, Length.Element: {}},
 }}
@@ -7434,7 +7434,7 @@ var Helium = heliumI{sst.ElementInfo{
 	Element: sst.Element{Vocabulary: QAUVocabulary, Name: "Helium"},
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: true,
 }}
 
@@ -7461,7 +7461,7 @@ func (helmholtzEnergyI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_
 func (helmholtzEnergyI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                  {}
 func (helmholtzEnergyI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23HelmholtzEnergy()        {}
 func (helmholtzEnergyI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect() {}
-func (helmholtzEnergyI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()             {}
+func (helmholtzEnergyI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()         {}
 func (helmholtzEnergyI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects() {}
 func (helmholtzEnergyI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()         {}
 func (helmholtzEnergyI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                     {}
@@ -7473,7 +7473,7 @@ var HelmholtzEnergy = helmholtzEnergyI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -7503,7 +7503,7 @@ var Holmium = holmiumI{sst.ElementInfo{
 	Element: sst.Element{Vocabulary: QAUVocabulary, Name: "Holmium"},
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: true,
 }}
 
@@ -7532,7 +7532,7 @@ var Hydrogen = hydrogenI{sst.ElementInfo{
 	Element: sst.Element{Vocabulary: QAUVocabulary, Name: "Hydrogen"},
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: true,
 }}
 
@@ -7561,7 +7561,7 @@ var HyperfineStructureQuantumNumber = hyperfineStructureQuantumNumberI{sst.Eleme
 	ARange:            xsd.Int,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -7593,7 +7593,7 @@ var ITCalorie = itcalorieI{sst.ElementInfo{
 	ASubPropertyOf:    lci.NumericQuantityValue,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -7620,7 +7620,7 @@ func (illuminanceI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Qu
 func (illuminanceI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                  {}
 func (illuminanceI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23Illuminance()            {}
 func (illuminanceI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect() {}
-func (illuminanceI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()             {}
+func (illuminanceI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()         {}
 func (illuminanceI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects() {}
 func (illuminanceI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()         {}
 func (illuminanceI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                     {}
@@ -7632,7 +7632,7 @@ var Illuminance = illuminanceI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -7660,7 +7660,7 @@ func (imageDistanceI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23
 func (imageDistanceI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                  {}
 func (imageDistanceI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23ImageDistance()          {}
 func (imageDistanceI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect() {}
-func (imageDistanceI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()             {}
+func (imageDistanceI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()         {}
 func (imageDistanceI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects() {}
 func (imageDistanceI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()         {}
 func (imageDistanceI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                     {}
@@ -7672,7 +7672,7 @@ var ImageDistance = imageDistanceI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -7700,7 +7700,7 @@ func (imageFocalDistanceI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fl
 func (imageFocalDistanceI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                  {}
 func (imageFocalDistanceI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23ImageFocalDistance()     {}
 func (imageFocalDistanceI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect() {}
-func (imageFocalDistanceI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()             {}
+func (imageFocalDistanceI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()         {}
 func (imageFocalDistanceI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects() {}
 func (imageFocalDistanceI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()         {}
 func (imageFocalDistanceI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                     {}
@@ -7712,7 +7712,7 @@ var ImageFocalDistance = imageFocalDistanceI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -7740,7 +7740,7 @@ func (impedanceI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Quan
 func (impedanceI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                  {}
 func (impedanceI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23Impedance()              {}
 func (impedanceI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect() {}
-func (impedanceI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()             {}
+func (impedanceI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()         {}
 func (impedanceI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects() {}
 func (impedanceI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()         {}
 func (impedanceI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                     {}
@@ -7752,7 +7752,7 @@ var Impedance = impedanceI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -7780,7 +7780,7 @@ func (impulseI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Quanti
 func (impulseI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                  {}
 func (impulseI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23Impulse()                {}
 func (impulseI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect() {}
-func (impulseI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()             {}
+func (impulseI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()         {}
 func (impulseI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects() {}
 func (impulseI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()         {}
 func (impulseI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                     {}
@@ -7792,7 +7792,7 @@ var Impulse = impulseI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -7822,7 +7822,7 @@ var Indium = indiumI{sst.ElementInfo{
 	Element: sst.Element{Vocabulary: QAUVocabulary, Name: "Indium"},
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: true,
 }}
 
@@ -7849,7 +7849,7 @@ func (inductanceI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Qua
 func (inductanceI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                  {}
 func (inductanceI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23Inductance()             {}
 func (inductanceI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect() {}
-func (inductanceI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()             {}
+func (inductanceI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()         {}
 func (inductanceI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects() {}
 func (inductanceI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()         {}
 func (inductanceI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                     {}
@@ -7861,7 +7861,7 @@ var Inductance = inductanceI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -7889,7 +7889,7 @@ func (internalEnergyI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_2
 func (internalEnergyI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                  {}
 func (internalEnergyI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23InternalEnergy()         {}
 func (internalEnergyI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect() {}
-func (internalEnergyI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()             {}
+func (internalEnergyI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()         {}
 func (internalEnergyI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects() {}
 func (internalEnergyI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()         {}
 func (internalEnergyI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                     {}
@@ -7901,7 +7901,7 @@ var InternalEnergy = internalEnergyI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -7931,7 +7931,7 @@ var Iodine = iodineI{sst.ElementInfo{
 	Element: sst.Element{Vocabulary: QAUVocabulary, Name: "Iodine"},
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: true,
 }}
 
@@ -7958,7 +7958,7 @@ func (ionNumberDensityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci
 func (ionNumberDensityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                  {}
 func (ionNumberDensityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23IonNumberDensity()       {}
 func (ionNumberDensityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect() {}
-func (ionNumberDensityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()             {}
+func (ionNumberDensityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()         {}
 func (ionNumberDensityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects() {}
 func (ionNumberDensityI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()         {}
 func (ionNumberDensityI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                     {}
@@ -7970,7 +7970,7 @@ var IonNumberDensity = ionNumberDensityI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -7998,7 +7998,7 @@ func (ionicStrengthI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23
 func (ionicStrengthI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                  {}
 func (ionicStrengthI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23IonicStrength()          {}
 func (ionicStrengthI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect() {}
-func (ionicStrengthI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()             {}
+func (ionicStrengthI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()         {}
 func (ionicStrengthI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects() {}
 func (ionicStrengthI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()         {}
 func (ionicStrengthI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                     {}
@@ -8010,7 +8010,7 @@ var IonicStrength = ionicStrengthI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -8040,7 +8040,7 @@ var Iridium = iridiumI{sst.ElementInfo{
 	Element: sst.Element{Vocabulary: QAUVocabulary, Name: "Iridium"},
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: true,
 }}
 
@@ -8069,7 +8069,7 @@ var Iron = ironI{sst.ElementInfo{
 	Element: sst.Element{Vocabulary: QAUVocabulary, Name: "Iron"},
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: true,
 }}
 
@@ -8096,7 +8096,7 @@ func (irradianceI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Qua
 func (irradianceI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                  {}
 func (irradianceI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23Irradiance()             {}
 func (irradianceI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect() {}
-func (irradianceI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()             {}
+func (irradianceI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()         {}
 func (irradianceI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects() {}
 func (irradianceI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()         {}
 func (irradianceI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                     {}
@@ -8108,7 +8108,7 @@ var Irradiance = irradianceI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -8136,7 +8136,7 @@ func (isentropicCompressibilityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2E
 func (isentropicCompressibilityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                     {}
 func (isentropicCompressibilityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23IsentropicCompressibility() {}
 func (isentropicCompressibilityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect()    {}
-func (isentropicCompressibilityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()                {}
+func (isentropicCompressibilityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()            {}
 func (isentropicCompressibilityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects()    {}
 func (isentropicCompressibilityI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()            {}
 func (isentropicCompressibilityI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                        {}
@@ -8148,7 +8148,7 @@ var IsentropicCompressibility = isentropicCompressibilityI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -8176,7 +8176,7 @@ func (isentropicExponentI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fl
 func (isentropicExponentI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                  {}
 func (isentropicExponentI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23IsentropicExponent()     {}
 func (isentropicExponentI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect() {}
-func (isentropicExponentI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()             {}
+func (isentropicExponentI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()         {}
 func (isentropicExponentI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects() {}
 func (isentropicExponentI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()         {}
 func (isentropicExponentI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                     {}
@@ -8188,7 +8188,7 @@ var IsentropicExponent = isentropicExponentI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -8216,7 +8216,7 @@ func (isothermalCompressibilityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2E
 func (isothermalCompressibilityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                     {}
 func (isothermalCompressibilityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23IsothermalCompressibility() {}
 func (isothermalCompressibilityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect()    {}
-func (isothermalCompressibilityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()                {}
+func (isothermalCompressibilityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()            {}
 func (isothermalCompressibilityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects()    {}
 func (isothermalCompressibilityI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()            {}
 func (isothermalCompressibilityI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                        {}
@@ -8228,7 +8228,7 @@ var IsothermalCompressibility = isothermalCompressibilityI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -8256,7 +8256,7 @@ func (kermaI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Quantity
 func (kermaI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                  {}
 func (kermaI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23Kerma()                  {}
 func (kermaI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect() {}
-func (kermaI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()             {}
+func (kermaI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()         {}
 func (kermaI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects() {}
 func (kermaI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()         {}
 func (kermaI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                     {}
@@ -8268,7 +8268,7 @@ var Kerma = kermaI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -8296,7 +8296,7 @@ func (kermaRateI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Quan
 func (kermaRateI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                  {}
 func (kermaRateI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23KermaRate()              {}
 func (kermaRateI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect() {}
-func (kermaRateI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()             {}
+func (kermaRateI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()         {}
 func (kermaRateI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects() {}
 func (kermaRateI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()         {}
 func (kermaRateI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                     {}
@@ -8308,7 +8308,7 @@ var KermaRate = kermaRateI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -8338,7 +8338,7 @@ var Kibi = kibiI{sst.ElementInfo{
 	Element: sst.Element{Vocabulary: QAUVocabulary, Name: "Kibi"},
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: true,
 }}
 
@@ -8367,7 +8367,7 @@ var Kilo = kiloI{sst.ElementInfo{
 	Element: sst.Element{Vocabulary: QAUVocabulary, Name: "Kilo"},
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: true,
 }}
 
@@ -8399,7 +8399,7 @@ var KilogramMetrePerSecond = kilogramMetrePerSecondI{sst.ElementInfo{
 	ASubPropertyOf:    lci.NumericQuantityValue,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -8426,7 +8426,7 @@ func (kinematicViscosityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fl
 func (kinematicViscosityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                  {}
 func (kinematicViscosityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23KinematicViscosity()     {}
 func (kinematicViscosityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect() {}
-func (kinematicViscosityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()             {}
+func (kinematicViscosityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()         {}
 func (kinematicViscosityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects() {}
 func (kinematicViscosityI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()         {}
 func (kinematicViscosityI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                     {}
@@ -8438,7 +8438,7 @@ var KinematicViscosity = kinematicViscosityI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -8466,7 +8466,7 @@ func (kineticEnergyI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23
 func (kineticEnergyI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                  {}
 func (kineticEnergyI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23KineticEnergy()          {}
 func (kineticEnergyI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect() {}
-func (kineticEnergyI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()             {}
+func (kineticEnergyI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()         {}
 func (kineticEnergyI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects() {}
 func (kineticEnergyI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()         {}
 func (kineticEnergyI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                     {}
@@ -8478,7 +8478,7 @@ var KineticEnergy = kineticEnergyI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -8508,7 +8508,7 @@ var Krypton = kryptonI{sst.ElementInfo{
 	Element: sst.Element{Vocabulary: QAUVocabulary, Name: "Krypton"},
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: true,
 }}
 
@@ -8535,7 +8535,7 @@ func (lagrangeFunctionI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci
 func (lagrangeFunctionI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                  {}
 func (lagrangeFunctionI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23LagrangeFunction()       {}
 func (lagrangeFunctionI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect() {}
-func (lagrangeFunctionI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()             {}
+func (lagrangeFunctionI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()         {}
 func (lagrangeFunctionI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects() {}
 func (lagrangeFunctionI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()         {}
 func (lagrangeFunctionI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                     {}
@@ -8547,7 +8547,7 @@ var LagrangeFunction = lagrangeFunctionI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -8577,7 +8577,7 @@ var LandeFactorOfAtomOrElectron = landeFactorOfAtomOrElectronI{sst.ElementInfo{
 	ARange:            xsd.Int,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -8606,7 +8606,7 @@ var Lanthanum = lanthanumI{sst.ElementInfo{
 	Element: sst.Element{Vocabulary: QAUVocabulary, Name: "Lanthanum"},
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: true,
 }}
 
@@ -8633,7 +8633,7 @@ func (larmorAngularFrequencyI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet
 func (larmorAngularFrequencyI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                  {}
 func (larmorAngularFrequencyI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23LarmorAngularFrequency() {}
 func (larmorAngularFrequencyI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect() {}
-func (larmorAngularFrequencyI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()             {}
+func (larmorAngularFrequencyI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()         {}
 func (larmorAngularFrequencyI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects() {}
 func (larmorAngularFrequencyI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()         {}
 func (larmorAngularFrequencyI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                     {}
@@ -8645,7 +8645,7 @@ var LarmorAngularFrequency = larmorAngularFrequencyI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -8675,7 +8675,7 @@ var Lawrencium = lawrenciumI{sst.ElementInfo{
 	Element: sst.Element{Vocabulary: QAUVocabulary, Name: "Lawrencium"},
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: true,
 }}
 
@@ -8704,7 +8704,7 @@ var Lead = leadI{sst.ElementInfo{
 	Element: sst.Element{Vocabulary: QAUVocabulary, Name: "Lead"},
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: true,
 }}
 
@@ -8731,7 +8731,7 @@ func (leakageFactorI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23
 func (leakageFactorI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                  {}
 func (leakageFactorI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23LeakageFactor()          {}
 func (leakageFactorI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect() {}
-func (leakageFactorI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()             {}
+func (leakageFactorI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()         {}
 func (leakageFactorI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects() {}
 func (leakageFactorI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()         {}
 func (leakageFactorI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                     {}
@@ -8743,7 +8743,7 @@ var LeakageFactor = leakageFactorI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -8771,7 +8771,7 @@ func (lengthI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Quantit
 func (lengthI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                  {}
 func (lengthI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23Length()                 {}
 func (lengthI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect() {}
-func (lengthI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()             {}
+func (lengthI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()         {}
 func (lengthI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects() {}
 func (lengthI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fsso_23LengthOrAngle()          {}
 func (lengthI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()         {}
@@ -8784,7 +8784,7 @@ var Length = lengthI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -8813,7 +8813,7 @@ func (lengthOfPathI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23T
 func (lengthOfPathI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23Length()                 {}
 func (lengthOfPathI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23LengthOfPath()           {}
 func (lengthOfPathI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect() {}
-func (lengthOfPathI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()             {}
+func (lengthOfPathI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()         {}
 func (lengthOfPathI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects() {}
 func (lengthOfPathI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fsso_23LengthOrAngle()          {}
 func (lengthOfPathI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()         {}
@@ -8826,7 +8826,7 @@ var LengthOfPath = lengthOfPathI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{Length},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}, Length.Element: {}},
 }}
@@ -8854,7 +8854,7 @@ func (lensPowerI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Quan
 func (lensPowerI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                  {}
 func (lensPowerI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23LensPower()              {}
 func (lensPowerI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect() {}
-func (lensPowerI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()             {}
+func (lensPowerI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()         {}
 func (lensPowerI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects() {}
 func (lensPowerI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()         {}
 func (lensPowerI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                     {}
@@ -8866,7 +8866,7 @@ var LensPower = lensPowerI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -8894,7 +8894,7 @@ func (levelOfAFieldQuantityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_
 func (levelOfAFieldQuantityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                  {}
 func (levelOfAFieldQuantityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23LevelOfAFieldQuantity()  {}
 func (levelOfAFieldQuantityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect() {}
-func (levelOfAFieldQuantityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()             {}
+func (levelOfAFieldQuantityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()         {}
 func (levelOfAFieldQuantityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects() {}
 func (levelOfAFieldQuantityI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()         {}
 func (levelOfAFieldQuantityI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                     {}
@@ -8906,7 +8906,7 @@ var LevelOfAFieldQuantity = levelOfAFieldQuantityI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -8934,7 +8934,7 @@ func (levelOfAPowerQuantityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_
 func (levelOfAPowerQuantityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                  {}
 func (levelOfAPowerQuantityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23LevelOfAPowerQuantity()  {}
 func (levelOfAPowerQuantityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect() {}
-func (levelOfAPowerQuantityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()             {}
+func (levelOfAPowerQuantityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()         {}
 func (levelOfAPowerQuantityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects() {}
 func (levelOfAPowerQuantityI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()         {}
 func (levelOfAPowerQuantityI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                     {}
@@ -8946,7 +8946,7 @@ var LevelOfAPowerQuantity = levelOfAPowerQuantityI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -8974,7 +8974,7 @@ func (levelWidthI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Qua
 func (levelWidthI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                  {}
 func (levelWidthI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23LevelWidth()             {}
 func (levelWidthI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect() {}
-func (levelWidthI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()             {}
+func (levelWidthI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()         {}
 func (levelWidthI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects() {}
 func (levelWidthI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()         {}
 func (levelWidthI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                     {}
@@ -8986,7 +8986,7 @@ var LevelWidth = levelWidthI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -9014,7 +9014,7 @@ func (linearAbsorptionCoefficientI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_
 func (linearAbsorptionCoefficientI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                       {}
 func (linearAbsorptionCoefficientI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23LinearAbsorptionCoefficient() {}
 func (linearAbsorptionCoefficientI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect()      {}
-func (linearAbsorptionCoefficientI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()                  {}
+func (linearAbsorptionCoefficientI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()              {}
 func (linearAbsorptionCoefficientI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects()      {}
 func (linearAbsorptionCoefficientI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()              {}
 func (linearAbsorptionCoefficientI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                          {}
@@ -9026,7 +9026,7 @@ var LinearAbsorptionCoefficient = linearAbsorptionCoefficientI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -9054,7 +9054,7 @@ func (linearAttenuationCoefficientI) AsKind_http_3A_2F_2Fontology_2Esemanticstep
 func (linearAttenuationCoefficientI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                        {}
 func (linearAttenuationCoefficientI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23LinearAttenuationCoefficient() {}
 func (linearAttenuationCoefficientI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect()       {}
-func (linearAttenuationCoefficientI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()                   {}
+func (linearAttenuationCoefficientI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()               {}
 func (linearAttenuationCoefficientI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects()       {}
 func (linearAttenuationCoefficientI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()               {}
 func (linearAttenuationCoefficientI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                           {}
@@ -9066,7 +9066,7 @@ var LinearAttenuationCoefficient = linearAttenuationCoefficientI{sst.ElementInfo
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -9094,7 +9094,7 @@ func (linearDensityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23
 func (linearDensityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                  {}
 func (linearDensityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23LinearDensity()          {}
 func (linearDensityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect() {}
-func (linearDensityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()             {}
+func (linearDensityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()         {}
 func (linearDensityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects() {}
 func (linearDensityI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()         {}
 func (linearDensityI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                     {}
@@ -9106,7 +9106,7 @@ var LinearDensity = linearDensityI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -9134,7 +9134,7 @@ func (linearDensityOfElectricChargeI) AsKind_http_3A_2F_2Fontology_2Esemanticste
 func (linearDensityOfElectricChargeI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                         {}
 func (linearDensityOfElectricChargeI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23LinearDensityOfElectricCharge() {}
 func (linearDensityOfElectricChargeI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect()        {}
-func (linearDensityOfElectricChargeI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()                    {}
+func (linearDensityOfElectricChargeI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()                {}
 func (linearDensityOfElectricChargeI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects()        {}
 func (linearDensityOfElectricChargeI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()                {}
 func (linearDensityOfElectricChargeI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                            {}
@@ -9146,7 +9146,7 @@ var LinearDensityOfElectricCharge = linearDensityOfElectricChargeI{sst.ElementIn
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -9174,7 +9174,7 @@ func (linearElectricCurrentDensityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep
 func (linearElectricCurrentDensityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                        {}
 func (linearElectricCurrentDensityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23LinearElectricCurrentDensity() {}
 func (linearElectricCurrentDensityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect()       {}
-func (linearElectricCurrentDensityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()                   {}
+func (linearElectricCurrentDensityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()               {}
 func (linearElectricCurrentDensityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects()       {}
 func (linearElectricCurrentDensityI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()               {}
 func (linearElectricCurrentDensityI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                           {}
@@ -9186,7 +9186,7 @@ var LinearElectricCurrentDensity = linearElectricCurrentDensityI{sst.ElementInfo
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -9214,7 +9214,7 @@ func (linearEnergyTransferI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2
 func (linearEnergyTransferI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                  {}
 func (linearEnergyTransferI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23LinearEnergyTransfer()   {}
 func (linearEnergyTransferI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect() {}
-func (linearEnergyTransferI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()             {}
+func (linearEnergyTransferI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()         {}
 func (linearEnergyTransferI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects() {}
 func (linearEnergyTransferI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()         {}
 func (linearEnergyTransferI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                     {}
@@ -9226,7 +9226,7 @@ var LinearEnergyTransfer = linearEnergyTransferI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -9254,7 +9254,7 @@ func (linearExpansionCoefficientI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2
 func (linearExpansionCoefficientI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                      {}
 func (linearExpansionCoefficientI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23LinearExpansionCoefficient() {}
 func (linearExpansionCoefficientI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect()     {}
-func (linearExpansionCoefficientI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()                 {}
+func (linearExpansionCoefficientI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()             {}
 func (linearExpansionCoefficientI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects()     {}
 func (linearExpansionCoefficientI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()             {}
 func (linearExpansionCoefficientI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                         {}
@@ -9266,7 +9266,7 @@ var LinearExpansionCoefficient = linearExpansionCoefficientI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -9294,7 +9294,7 @@ func (linearIonizationI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci
 func (linearIonizationI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                  {}
 func (linearIonizationI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23LinearIonization()       {}
 func (linearIonizationI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect() {}
-func (linearIonizationI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()             {}
+func (linearIonizationI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()         {}
 func (linearIonizationI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects() {}
 func (linearIonizationI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()         {}
 func (linearIonizationI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                     {}
@@ -9306,7 +9306,7 @@ var LinearIonization = linearIonizationI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -9334,7 +9334,7 @@ func (linearStrainI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Q
 func (linearStrainI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                  {}
 func (linearStrainI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23LinearStrain()           {}
 func (linearStrainI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect() {}
-func (linearStrainI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()             {}
+func (linearStrainI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()         {}
 func (linearStrainI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects() {}
 func (linearStrainI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()         {}
 func (linearStrainI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                     {}
@@ -9346,7 +9346,7 @@ var LinearStrain = linearStrainI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -9374,7 +9374,7 @@ func (linkedFluxI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Qua
 func (linkedFluxI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                  {}
 func (linkedFluxI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23LinkedFlux()             {}
 func (linkedFluxI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect() {}
-func (linkedFluxI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()             {}
+func (linkedFluxI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()         {}
 func (linkedFluxI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects() {}
 func (linkedFluxI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()         {}
 func (linkedFluxI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                     {}
@@ -9386,7 +9386,7 @@ var LinkedFlux = linkedFluxI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -9418,7 +9418,7 @@ var ListOfPhysicalQuantities = listOfPhysicalQuantitiesI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{rdf.List},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -9447,7 +9447,7 @@ var Lithium = lithiumI{sst.ElementInfo{
 	Element: sst.Element{Vocabulary: QAUVocabulary, Name: "Lithium"},
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: true,
 }}
 
@@ -9476,7 +9476,7 @@ var Livermorium = livermoriumI{sst.ElementInfo{
 	Element: sst.Element{Vocabulary: QAUVocabulary, Name: "Livermorium"},
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: true,
 }}
 
@@ -9503,7 +9503,7 @@ func (logarithmicDecrementI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2
 func (logarithmicDecrementI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                  {}
 func (logarithmicDecrementI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23LogarithmicDecrement()   {}
 func (logarithmicDecrementI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect() {}
-func (logarithmicDecrementI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()             {}
+func (logarithmicDecrementI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()         {}
 func (logarithmicDecrementI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects() {}
 func (logarithmicDecrementI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()         {}
 func (logarithmicDecrementI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                     {}
@@ -9515,7 +9515,7 @@ var LogarithmicDecrement = logarithmicDecrementI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -9543,7 +9543,7 @@ func (logarithmicFrequencyIntervalI) AsKind_http_3A_2F_2Fontology_2Esemanticstep
 func (logarithmicFrequencyIntervalI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                        {}
 func (logarithmicFrequencyIntervalI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23LogarithmicFrequencyInterval() {}
 func (logarithmicFrequencyIntervalI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect()       {}
-func (logarithmicFrequencyIntervalI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()                   {}
+func (logarithmicFrequencyIntervalI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()               {}
 func (logarithmicFrequencyIntervalI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects()       {}
 func (logarithmicFrequencyIntervalI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()               {}
 func (logarithmicFrequencyIntervalI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                           {}
@@ -9555,7 +9555,7 @@ var LogarithmicFrequencyInterval = logarithmicFrequencyIntervalI{sst.ElementInfo
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -9583,7 +9583,7 @@ func (lossAngleI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Quan
 func (lossAngleI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                  {}
 func (lossAngleI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23LossAngle()              {}
 func (lossAngleI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect() {}
-func (lossAngleI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()             {}
+func (lossAngleI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()         {}
 func (lossAngleI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects() {}
 func (lossAngleI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()         {}
 func (lossAngleI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                     {}
@@ -9595,7 +9595,7 @@ var LossAngle = lossAngleI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -9623,7 +9623,7 @@ func (lossFactorI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Qua
 func (lossFactorI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                  {}
 func (lossFactorI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23LossFactor()             {}
 func (lossFactorI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect() {}
-func (lossFactorI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()             {}
+func (lossFactorI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()         {}
 func (lossFactorI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects() {}
 func (lossFactorI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()         {}
 func (lossFactorI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                     {}
@@ -9635,7 +9635,7 @@ var LossFactor = lossFactorI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -9663,7 +9663,7 @@ func (luminanceI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Quan
 func (luminanceI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                  {}
 func (luminanceI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23Luminance()              {}
 func (luminanceI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect() {}
-func (luminanceI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()             {}
+func (luminanceI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()         {}
 func (luminanceI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects() {}
 func (luminanceI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()         {}
 func (luminanceI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                     {}
@@ -9675,7 +9675,7 @@ var Luminance = luminanceI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -9703,7 +9703,7 @@ func (luminanceFactorI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_
 func (luminanceFactorI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                  {}
 func (luminanceFactorI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23LuminanceFactor()        {}
 func (luminanceFactorI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect() {}
-func (luminanceFactorI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()             {}
+func (luminanceFactorI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()         {}
 func (luminanceFactorI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects() {}
 func (luminanceFactorI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()         {}
 func (luminanceFactorI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                     {}
@@ -9715,7 +9715,7 @@ var LuminanceFactor = luminanceFactorI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -9743,7 +9743,7 @@ func (luminousAbsorptanceI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2F
 func (luminousAbsorptanceI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                  {}
 func (luminousAbsorptanceI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23LuminousAbsorptance()    {}
 func (luminousAbsorptanceI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect() {}
-func (luminousAbsorptanceI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()             {}
+func (luminousAbsorptanceI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()         {}
 func (luminousAbsorptanceI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects() {}
 func (luminousAbsorptanceI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()         {}
 func (luminousAbsorptanceI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                     {}
@@ -9755,7 +9755,7 @@ var LuminousAbsorptance = luminousAbsorptanceI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -9783,7 +9783,7 @@ func (luminousEfficacyOfASourceI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2E
 func (luminousEfficacyOfASourceI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                     {}
 func (luminousEfficacyOfASourceI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23LuminousEfficacyOfASource() {}
 func (luminousEfficacyOfASourceI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect()    {}
-func (luminousEfficacyOfASourceI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()                {}
+func (luminousEfficacyOfASourceI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()            {}
 func (luminousEfficacyOfASourceI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects()    {}
 func (luminousEfficacyOfASourceI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()            {}
 func (luminousEfficacyOfASourceI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                        {}
@@ -9795,7 +9795,7 @@ var LuminousEfficacyOfASource = luminousEfficacyOfASourceI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -9823,7 +9823,7 @@ func (luminousEfficacyOfRadiationI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_
 func (luminousEfficacyOfRadiationI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                       {}
 func (luminousEfficacyOfRadiationI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23LuminousEfficacyOfRadiation() {}
 func (luminousEfficacyOfRadiationI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect()      {}
-func (luminousEfficacyOfRadiationI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()                  {}
+func (luminousEfficacyOfRadiationI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()              {}
 func (luminousEfficacyOfRadiationI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects()      {}
 func (luminousEfficacyOfRadiationI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()              {}
 func (luminousEfficacyOfRadiationI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                          {}
@@ -9835,7 +9835,7 @@ var LuminousEfficacyOfRadiation = luminousEfficacyOfRadiationI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -9863,7 +9863,7 @@ func (luminousEfficiencyI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fl
 func (luminousEfficiencyI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                  {}
 func (luminousEfficiencyI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23LuminousEfficiency()     {}
 func (luminousEfficiencyI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect() {}
-func (luminousEfficiencyI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()             {}
+func (luminousEfficiencyI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()         {}
 func (luminousEfficiencyI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects() {}
 func (luminousEfficiencyI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()         {}
 func (luminousEfficiencyI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                     {}
@@ -9875,7 +9875,7 @@ var LuminousEfficiency = luminousEfficiencyI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -9903,7 +9903,7 @@ func (luminousEnergyI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_2
 func (luminousEnergyI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                  {}
 func (luminousEnergyI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23LuminousEnergy()         {}
 func (luminousEnergyI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect() {}
-func (luminousEnergyI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()             {}
+func (luminousEnergyI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()         {}
 func (luminousEnergyI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects() {}
 func (luminousEnergyI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()         {}
 func (luminousEnergyI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                     {}
@@ -9915,7 +9915,7 @@ var LuminousEnergy = luminousEnergyI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -9943,7 +9943,7 @@ func (luminousExitanceI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci
 func (luminousExitanceI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                  {}
 func (luminousExitanceI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23LuminousExitance()       {}
 func (luminousExitanceI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect() {}
-func (luminousExitanceI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()             {}
+func (luminousExitanceI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()         {}
 func (luminousExitanceI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects() {}
 func (luminousExitanceI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()         {}
 func (luminousExitanceI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                     {}
@@ -9955,7 +9955,7 @@ var LuminousExitance = luminousExitanceI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -9983,7 +9983,7 @@ func (luminousExposureI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci
 func (luminousExposureI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                  {}
 func (luminousExposureI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23LuminousExposure()       {}
 func (luminousExposureI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect() {}
-func (luminousExposureI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()             {}
+func (luminousExposureI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()         {}
 func (luminousExposureI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects() {}
 func (luminousExposureI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()         {}
 func (luminousExposureI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                     {}
@@ -9995,7 +9995,7 @@ var LuminousExposure = luminousExposureI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -10023,7 +10023,7 @@ func (luminousFluxI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Q
 func (luminousFluxI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                  {}
 func (luminousFluxI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23LuminousFlux()           {}
 func (luminousFluxI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect() {}
-func (luminousFluxI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()             {}
+func (luminousFluxI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()         {}
 func (luminousFluxI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects() {}
 func (luminousFluxI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()         {}
 func (luminousFluxI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                     {}
@@ -10035,7 +10035,7 @@ var LuminousFlux = luminousFluxI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -10063,7 +10063,7 @@ func (luminousIntensityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flc
 func (luminousIntensityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                  {}
 func (luminousIntensityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23LuminousIntensity()      {}
 func (luminousIntensityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect() {}
-func (luminousIntensityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()             {}
+func (luminousIntensityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()         {}
 func (luminousIntensityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects() {}
 func (luminousIntensityI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()         {}
 func (luminousIntensityI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                     {}
@@ -10075,7 +10075,7 @@ var LuminousIntensity = luminousIntensityI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -10103,7 +10103,7 @@ func (luminousReflectanceI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2F
 func (luminousReflectanceI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                  {}
 func (luminousReflectanceI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23LuminousReflectance()    {}
 func (luminousReflectanceI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect() {}
-func (luminousReflectanceI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()             {}
+func (luminousReflectanceI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()         {}
 func (luminousReflectanceI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects() {}
 func (luminousReflectanceI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()         {}
 func (luminousReflectanceI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                     {}
@@ -10115,7 +10115,7 @@ var LuminousReflectance = luminousReflectanceI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -10143,7 +10143,7 @@ func (luminousSphericalExposureI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2E
 func (luminousSphericalExposureI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                     {}
 func (luminousSphericalExposureI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23LuminousSphericalExposure() {}
 func (luminousSphericalExposureI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect()    {}
-func (luminousSphericalExposureI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()                {}
+func (luminousSphericalExposureI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()            {}
 func (luminousSphericalExposureI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects()    {}
 func (luminousSphericalExposureI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()            {}
 func (luminousSphericalExposureI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                        {}
@@ -10155,7 +10155,7 @@ var LuminousSphericalExposure = luminousSphericalExposureI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -10183,7 +10183,7 @@ func (luminousTransmittanceI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_
 func (luminousTransmittanceI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                  {}
 func (luminousTransmittanceI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23LuminousTransmittance()  {}
 func (luminousTransmittanceI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect() {}
-func (luminousTransmittanceI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()             {}
+func (luminousTransmittanceI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()         {}
 func (luminousTransmittanceI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects() {}
 func (luminousTransmittanceI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()         {}
 func (luminousTransmittanceI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                     {}
@@ -10195,7 +10195,7 @@ var LuminousTransmittance = luminousTransmittanceI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -10225,7 +10225,7 @@ var Lutetium = lutetiumI{sst.ElementInfo{
 	Element: sst.Element{Vocabulary: QAUVocabulary, Name: "Lutetium"},
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: true,
 }}
 
@@ -10254,7 +10254,7 @@ var Magnesium = magnesiumI{sst.ElementInfo{
 	Element: sst.Element{Vocabulary: QAUVocabulary, Name: "Magnesium"},
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: true,
 }}
 
@@ -10281,7 +10281,7 @@ func (magneticConstantI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci
 func (magneticConstantI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                  {}
 func (magneticConstantI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23MagneticConstant()       {}
 func (magneticConstantI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect() {}
-func (magneticConstantI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()             {}
+func (magneticConstantI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()         {}
 func (magneticConstantI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects() {}
 func (magneticConstantI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()         {}
 func (magneticConstantI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                     {}
@@ -10293,7 +10293,7 @@ var MagneticConstant = magneticConstantI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -10321,7 +10321,7 @@ func (magneticDipoleMomentI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2
 func (magneticDipoleMomentI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                  {}
 func (magneticDipoleMomentI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23MagneticDipoleMoment()   {}
 func (magneticDipoleMomentI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect() {}
-func (magneticDipoleMomentI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()             {}
+func (magneticDipoleMomentI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()         {}
 func (magneticDipoleMomentI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects() {}
 func (magneticDipoleMomentI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()         {}
 func (magneticDipoleMomentI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                     {}
@@ -10333,7 +10333,7 @@ var MagneticDipoleMoment = magneticDipoleMomentI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -10361,7 +10361,7 @@ func (magneticDipoleMomentOfAMoleculeI) AsKind_http_3A_2F_2Fontology_2Esemantics
 func (magneticDipoleMomentOfAMoleculeI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                           {}
 func (magneticDipoleMomentOfAMoleculeI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23MagneticDipoleMomentOfAMolecule() {}
 func (magneticDipoleMomentOfAMoleculeI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect()          {}
-func (magneticDipoleMomentOfAMoleculeI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()                      {}
+func (magneticDipoleMomentOfAMoleculeI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()                  {}
 func (magneticDipoleMomentOfAMoleculeI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects()          {}
 func (magneticDipoleMomentOfAMoleculeI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()                  {}
 func (magneticDipoleMomentOfAMoleculeI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                              {}
@@ -10373,7 +10373,7 @@ var MagneticDipoleMomentOfAMolecule = magneticDipoleMomentOfAMoleculeI{sst.Eleme
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -10401,7 +10401,7 @@ func (magneticFieldStrengthI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_
 func (magneticFieldStrengthI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                  {}
 func (magneticFieldStrengthI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23MagneticFieldStrength()  {}
 func (magneticFieldStrengthI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect() {}
-func (magneticFieldStrengthI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()             {}
+func (magneticFieldStrengthI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()         {}
 func (magneticFieldStrengthI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects() {}
 func (magneticFieldStrengthI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()         {}
 func (magneticFieldStrengthI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                     {}
@@ -10413,7 +10413,7 @@ var MagneticFieldStrength = magneticFieldStrengthI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -10441,7 +10441,7 @@ func (magneticFluxI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Q
 func (magneticFluxI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                  {}
 func (magneticFluxI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23MagneticFlux()           {}
 func (magneticFluxI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect() {}
-func (magneticFluxI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()             {}
+func (magneticFluxI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()         {}
 func (magneticFluxI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects() {}
 func (magneticFluxI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()         {}
 func (magneticFluxI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                     {}
@@ -10453,7 +10453,7 @@ var MagneticFlux = magneticFluxI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -10481,7 +10481,7 @@ func (magneticFluxDensityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2F
 func (magneticFluxDensityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                  {}
 func (magneticFluxDensityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23MagneticFluxDensity()    {}
 func (magneticFluxDensityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect() {}
-func (magneticFluxDensityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()             {}
+func (magneticFluxDensityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()         {}
 func (magneticFluxDensityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects() {}
 func (magneticFluxDensityI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()         {}
 func (magneticFluxDensityI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                     {}
@@ -10493,7 +10493,7 @@ var MagneticFluxDensity = magneticFluxDensityI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -10521,7 +10521,7 @@ func (magneticMomentI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_2
 func (magneticMomentI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                  {}
 func (magneticMomentI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23MagneticMoment()         {}
 func (magneticMomentI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect() {}
-func (magneticMomentI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()             {}
+func (magneticMomentI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()         {}
 func (magneticMomentI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects() {}
 func (magneticMomentI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()         {}
 func (magneticMomentI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                     {}
@@ -10533,7 +10533,7 @@ var MagneticMoment = magneticMomentI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -10561,7 +10561,7 @@ func (magneticPolarizationI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2
 func (magneticPolarizationI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                  {}
 func (magneticPolarizationI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23MagneticPolarization()   {}
 func (magneticPolarizationI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect() {}
-func (magneticPolarizationI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()             {}
+func (magneticPolarizationI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()         {}
 func (magneticPolarizationI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects() {}
 func (magneticPolarizationI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()         {}
 func (magneticPolarizationI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                     {}
@@ -10573,7 +10573,7 @@ var MagneticPolarization = magneticPolarizationI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -10603,7 +10603,7 @@ var MagneticQuantumNumber = magneticQuantumNumberI{sst.ElementInfo{
 	ARange:            xsd.Int,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -10630,7 +10630,7 @@ func (magneticSusceptibilityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet
 func (magneticSusceptibilityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                  {}
 func (magneticSusceptibilityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23MagneticSusceptibility() {}
 func (magneticSusceptibilityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect() {}
-func (magneticSusceptibilityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()             {}
+func (magneticSusceptibilityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()         {}
 func (magneticSusceptibilityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects() {}
 func (magneticSusceptibilityI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()         {}
 func (magneticSusceptibilityI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                     {}
@@ -10642,7 +10642,7 @@ var MagneticSusceptibility = magneticSusceptibilityI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -10670,7 +10670,7 @@ func (magneticTensionI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_
 func (magneticTensionI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                  {}
 func (magneticTensionI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23MagneticTension()        {}
 func (magneticTensionI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect() {}
-func (magneticTensionI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()             {}
+func (magneticTensionI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()         {}
 func (magneticTensionI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects() {}
 func (magneticTensionI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()         {}
 func (magneticTensionI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                     {}
@@ -10682,7 +10682,7 @@ var MagneticTension = magneticTensionI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -10710,7 +10710,7 @@ func (magneticVectorPotentialI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Ene
 func (magneticVectorPotentialI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                   {}
 func (magneticVectorPotentialI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23MagneticVectorPotential() {}
 func (magneticVectorPotentialI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect()  {}
-func (magneticVectorPotentialI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()              {}
+func (magneticVectorPotentialI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()          {}
 func (magneticVectorPotentialI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects()  {}
 func (magneticVectorPotentialI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()          {}
 func (magneticVectorPotentialI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                      {}
@@ -10722,7 +10722,7 @@ var MagneticVectorPotential = magneticVectorPotentialI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -10750,7 +10750,7 @@ func (magnetizationI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23
 func (magnetizationI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                  {}
 func (magnetizationI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23Magnetization()          {}
 func (magnetizationI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect() {}
-func (magnetizationI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()             {}
+func (magnetizationI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()         {}
 func (magnetizationI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects() {}
 func (magnetizationI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()         {}
 func (magnetizationI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                     {}
@@ -10762,7 +10762,7 @@ var Magnetization = magnetizationI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -10790,7 +10790,7 @@ func (magnetomotiveForceI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fl
 func (magnetomotiveForceI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                  {}
 func (magnetomotiveForceI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23MagnetomotiveForce()     {}
 func (magnetomotiveForceI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect() {}
-func (magnetomotiveForceI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()             {}
+func (magnetomotiveForceI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()         {}
 func (magnetomotiveForceI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects() {}
 func (magnetomotiveForceI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()         {}
 func (magnetomotiveForceI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                     {}
@@ -10802,7 +10802,7 @@ var MagnetomotiveForce = magnetomotiveForceI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -10832,7 +10832,7 @@ var Manganese = manganeseI{sst.ElementInfo{
 	Element: sst.Element{Vocabulary: QAUVocabulary, Name: "Manganese"},
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: true,
 }}
 
@@ -10859,7 +10859,7 @@ func (massI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Quantity(
 func (massI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                  {}
 func (massI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23Mass()                   {}
 func (massI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect() {}
-func (massI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()             {}
+func (massI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()         {}
 func (massI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects() {}
 func (massI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()         {}
 func (massI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                     {}
@@ -10871,7 +10871,7 @@ var Mass = massI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -10899,7 +10899,7 @@ func (massAbsorptionCoefficientI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2E
 func (massAbsorptionCoefficientI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                     {}
 func (massAbsorptionCoefficientI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23MassAbsorptionCoefficient() {}
 func (massAbsorptionCoefficientI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect()    {}
-func (massAbsorptionCoefficientI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()                {}
+func (massAbsorptionCoefficientI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()            {}
 func (massAbsorptionCoefficientI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects()    {}
 func (massAbsorptionCoefficientI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()            {}
 func (massAbsorptionCoefficientI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                        {}
@@ -10911,7 +10911,7 @@ var MassAbsorptionCoefficient = massAbsorptionCoefficientI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -10939,7 +10939,7 @@ func (massAttenuationCoefficientI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2
 func (massAttenuationCoefficientI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                      {}
 func (massAttenuationCoefficientI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23MassAttenuationCoefficient() {}
 func (massAttenuationCoefficientI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect()     {}
-func (massAttenuationCoefficientI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()                 {}
+func (massAttenuationCoefficientI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()             {}
 func (massAttenuationCoefficientI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects()     {}
 func (massAttenuationCoefficientI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()             {}
 func (massAttenuationCoefficientI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                         {}
@@ -10951,7 +10951,7 @@ var MassAttenuationCoefficient = massAttenuationCoefficientI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -10979,7 +10979,7 @@ func (massConcentrationOfSubstanceBI) AsKind_http_3A_2F_2Fontology_2Esemanticste
 func (massConcentrationOfSubstanceBI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                         {}
 func (massConcentrationOfSubstanceBI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23MassConcentrationOfSubstanceB() {}
 func (massConcentrationOfSubstanceBI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect()        {}
-func (massConcentrationOfSubstanceBI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()                    {}
+func (massConcentrationOfSubstanceBI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()                {}
 func (massConcentrationOfSubstanceBI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects()        {}
 func (massConcentrationOfSubstanceBI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()                {}
 func (massConcentrationOfSubstanceBI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                            {}
@@ -10991,7 +10991,7 @@ var MassConcentrationOfSubstanceB = massConcentrationOfSubstanceBI{sst.ElementIn
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -11019,7 +11019,7 @@ func (massConcentrationOfWaterI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2En
 func (massConcentrationOfWaterI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                    {}
 func (massConcentrationOfWaterI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23MassConcentrationOfWater() {}
 func (massConcentrationOfWaterI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect()   {}
-func (massConcentrationOfWaterI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()               {}
+func (massConcentrationOfWaterI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()           {}
 func (massConcentrationOfWaterI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects()   {}
 func (massConcentrationOfWaterI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()           {}
 func (massConcentrationOfWaterI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                       {}
@@ -11031,7 +11031,7 @@ var MassConcentrationOfWater = massConcentrationOfWaterI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -11059,7 +11059,7 @@ func (massConcentrationOfWaterVapourI) AsKind_http_3A_2F_2Fontology_2Esemanticst
 func (massConcentrationOfWaterVapourI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                          {}
 func (massConcentrationOfWaterVapourI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23MassConcentrationOfWaterVapour() {}
 func (massConcentrationOfWaterVapourI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect()         {}
-func (massConcentrationOfWaterVapourI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()                     {}
+func (massConcentrationOfWaterVapourI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()                 {}
 func (massConcentrationOfWaterVapourI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects()         {}
 func (massConcentrationOfWaterVapourI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()                 {}
 func (massConcentrationOfWaterVapourI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                             {}
@@ -11071,7 +11071,7 @@ var MassConcentrationOfWaterVapour = massConcentrationOfWaterVapourI{sst.Element
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -11099,7 +11099,7 @@ func (massDefectI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Qua
 func (massDefectI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                  {}
 func (massDefectI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23MassDefect()             {}
 func (massDefectI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect() {}
-func (massDefectI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()             {}
+func (massDefectI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()         {}
 func (massDefectI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects() {}
 func (massDefectI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()         {}
 func (massDefectI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                     {}
@@ -11111,7 +11111,7 @@ var MassDefect = massDefectI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -11139,7 +11139,7 @@ func (massDensityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Qu
 func (massDensityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                  {}
 func (massDensityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23MassDensity()            {}
 func (massDensityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect() {}
-func (massDensityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()             {}
+func (massDensityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()         {}
 func (massDensityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects() {}
 func (massDensityI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()         {}
 func (massDensityI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                     {}
@@ -11151,7 +11151,7 @@ var MassDensity = massDensityI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -11179,7 +11179,7 @@ func (massEnergyTransferCoefficientI) AsKind_http_3A_2F_2Fontology_2Esemanticste
 func (massEnergyTransferCoefficientI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                         {}
 func (massEnergyTransferCoefficientI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23MassEnergyTransferCoefficient() {}
 func (massEnergyTransferCoefficientI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect()        {}
-func (massEnergyTransferCoefficientI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()                    {}
+func (massEnergyTransferCoefficientI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()                {}
 func (massEnergyTransferCoefficientI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects()        {}
 func (massEnergyTransferCoefficientI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()                {}
 func (massEnergyTransferCoefficientI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                            {}
@@ -11191,7 +11191,7 @@ var MassEnergyTransferCoefficient = massEnergyTransferCoefficientI{sst.ElementIn
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -11219,7 +11219,7 @@ func (massExcessI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Qua
 func (massExcessI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                  {}
 func (massExcessI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23MassExcess()             {}
 func (massExcessI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect() {}
-func (massExcessI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()             {}
+func (massExcessI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()         {}
 func (massExcessI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects() {}
 func (massExcessI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()         {}
 func (massExcessI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                     {}
@@ -11231,7 +11231,7 @@ var MassExcess = massExcessI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -11259,7 +11259,7 @@ func (massFlowRateI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Q
 func (massFlowRateI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                  {}
 func (massFlowRateI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23MassFlowRate()           {}
 func (massFlowRateI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect() {}
-func (massFlowRateI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()             {}
+func (massFlowRateI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()         {}
 func (massFlowRateI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects() {}
 func (massFlowRateI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()         {}
 func (massFlowRateI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                     {}
@@ -11271,7 +11271,7 @@ var MassFlowRate = massFlowRateI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -11299,7 +11299,7 @@ func (massFractionOfDryMatterI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Ene
 func (massFractionOfDryMatterI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                   {}
 func (massFractionOfDryMatterI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23MassFractionOfDryMatter() {}
 func (massFractionOfDryMatterI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect()  {}
-func (massFractionOfDryMatterI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()              {}
+func (massFractionOfDryMatterI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()          {}
 func (massFractionOfDryMatterI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects()  {}
 func (massFractionOfDryMatterI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()          {}
 func (massFractionOfDryMatterI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                      {}
@@ -11311,7 +11311,7 @@ var MassFractionOfDryMatter = massFractionOfDryMatterI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -11339,7 +11339,7 @@ func (massFractionOfSubstanceBI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2En
 func (massFractionOfSubstanceBI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                    {}
 func (massFractionOfSubstanceBI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23MassFractionOfSubstanceB() {}
 func (massFractionOfSubstanceBI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect()   {}
-func (massFractionOfSubstanceBI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()               {}
+func (massFractionOfSubstanceBI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()           {}
 func (massFractionOfSubstanceBI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects()   {}
 func (massFractionOfSubstanceBI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()           {}
 func (massFractionOfSubstanceBI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                       {}
@@ -11351,7 +11351,7 @@ var MassFractionOfSubstanceB = massFractionOfSubstanceBI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -11379,7 +11379,7 @@ func (massFractionOfWaterI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2F
 func (massFractionOfWaterI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                  {}
 func (massFractionOfWaterI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23MassFractionOfWater()    {}
 func (massFractionOfWaterI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect() {}
-func (massFractionOfWaterI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()             {}
+func (massFractionOfWaterI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()         {}
 func (massFractionOfWaterI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects() {}
 func (massFractionOfWaterI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()         {}
 func (massFractionOfWaterI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                     {}
@@ -11391,7 +11391,7 @@ var MassFractionOfWater = massFractionOfWaterI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -11419,7 +11419,7 @@ func (massMomentOfInertiaI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2F
 func (massMomentOfInertiaI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                  {}
 func (massMomentOfInertiaI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23MassMomentOfInertia()    {}
 func (massMomentOfInertiaI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect() {}
-func (massMomentOfInertiaI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()             {}
+func (massMomentOfInertiaI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()         {}
 func (massMomentOfInertiaI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects() {}
 func (massMomentOfInertiaI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()         {}
 func (massMomentOfInertiaI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                     {}
@@ -11431,7 +11431,7 @@ var MassMomentOfInertia = massMomentOfInertiaI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -11459,7 +11459,7 @@ func (massRatioOfWaterToDryMatterI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_
 func (massRatioOfWaterToDryMatterI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                       {}
 func (massRatioOfWaterToDryMatterI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23MassRatioOfWaterToDryMatter() {}
 func (massRatioOfWaterToDryMatterI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect()      {}
-func (massRatioOfWaterToDryMatterI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()                  {}
+func (massRatioOfWaterToDryMatterI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()              {}
 func (massRatioOfWaterToDryMatterI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects()      {}
 func (massRatioOfWaterToDryMatterI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()              {}
 func (massRatioOfWaterToDryMatterI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                          {}
@@ -11471,7 +11471,7 @@ var MassRatioOfWaterToDryMatter = massRatioOfWaterToDryMatterI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -11499,7 +11499,7 @@ func (massRatioOfWaterVapourToDryGasI) AsKind_http_3A_2F_2Fontology_2Esemanticst
 func (massRatioOfWaterVapourToDryGasI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                          {}
 func (massRatioOfWaterVapourToDryGasI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23MassRatioOfWaterVapourToDryGas() {}
 func (massRatioOfWaterVapourToDryGasI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect()         {}
-func (massRatioOfWaterVapourToDryGasI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()                     {}
+func (massRatioOfWaterVapourToDryGasI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()                 {}
 func (massRatioOfWaterVapourToDryGasI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects()         {}
 func (massRatioOfWaterVapourToDryGasI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()                 {}
 func (massRatioOfWaterVapourToDryGasI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                             {}
@@ -11511,7 +11511,7 @@ var MassRatioOfWaterVapourToDryGas = massRatioOfWaterVapourToDryGasI{sst.Element
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -11539,7 +11539,7 @@ func (massieuFunctionI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_
 func (massieuFunctionI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                  {}
 func (massieuFunctionI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23MassieuFunction()        {}
 func (massieuFunctionI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect() {}
-func (massieuFunctionI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()             {}
+func (massieuFunctionI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()         {}
 func (massieuFunctionI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects() {}
 func (massieuFunctionI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()         {}
 func (massieuFunctionI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                     {}
@@ -11551,7 +11551,7 @@ var MassieuFunction = massieuFunctionI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -11579,7 +11579,7 @@ func (maximumBetaParticleEnergyI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2E
 func (maximumBetaParticleEnergyI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                     {}
 func (maximumBetaParticleEnergyI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23MaximumBetaParticleEnergy() {}
 func (maximumBetaParticleEnergyI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect()    {}
-func (maximumBetaParticleEnergyI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()                {}
+func (maximumBetaParticleEnergyI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()            {}
 func (maximumBetaParticleEnergyI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects()    {}
 func (maximumBetaParticleEnergyI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()            {}
 func (maximumBetaParticleEnergyI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                        {}
@@ -11591,7 +11591,7 @@ var MaximumBetaParticleEnergy = maximumBetaParticleEnergyI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -11619,7 +11619,7 @@ func (maximumSpectralLuminousEfficacyI) AsKind_http_3A_2F_2Fontology_2Esemantics
 func (maximumSpectralLuminousEfficacyI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                           {}
 func (maximumSpectralLuminousEfficacyI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23MaximumSpectralLuminousEfficacy() {}
 func (maximumSpectralLuminousEfficacyI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect()          {}
-func (maximumSpectralLuminousEfficacyI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()                      {}
+func (maximumSpectralLuminousEfficacyI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()                  {}
 func (maximumSpectralLuminousEfficacyI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects()          {}
 func (maximumSpectralLuminousEfficacyI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()                  {}
 func (maximumSpectralLuminousEfficacyI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                              {}
@@ -11631,7 +11631,7 @@ var MaximumSpectralLuminousEfficacy = maximumSpectralLuminousEfficacyI{sst.Eleme
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -11659,7 +11659,7 @@ func (meanEnergyImpartedI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fl
 func (meanEnergyImpartedI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                  {}
 func (meanEnergyImpartedI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23MeanEnergyImparted()     {}
 func (meanEnergyImpartedI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect() {}
-func (meanEnergyImpartedI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()             {}
+func (meanEnergyImpartedI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()         {}
 func (meanEnergyImpartedI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects() {}
 func (meanEnergyImpartedI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()         {}
 func (meanEnergyImpartedI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                     {}
@@ -11671,7 +11671,7 @@ var MeanEnergyImparted = meanEnergyImpartedI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -11699,7 +11699,7 @@ func (meanFreePathI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Q
 func (meanFreePathI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                  {}
 func (meanFreePathI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23MeanFreePath()           {}
 func (meanFreePathI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect() {}
-func (meanFreePathI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()             {}
+func (meanFreePathI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()         {}
 func (meanFreePathI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects() {}
 func (meanFreePathI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()         {}
 func (meanFreePathI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                     {}
@@ -11711,7 +11711,7 @@ var MeanFreePath = meanFreePathI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -11739,7 +11739,7 @@ func (meanLifetimeI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Q
 func (meanLifetimeI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                  {}
 func (meanLifetimeI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23MeanLifetime()           {}
 func (meanLifetimeI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect() {}
-func (meanLifetimeI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()             {}
+func (meanLifetimeI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()         {}
 func (meanLifetimeI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects() {}
 func (meanLifetimeI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()         {}
 func (meanLifetimeI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                     {}
@@ -11751,7 +11751,7 @@ var MeanLifetime = meanLifetimeI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -11779,7 +11779,7 @@ func (meanLinearRangeI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_
 func (meanLinearRangeI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                  {}
 func (meanLinearRangeI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23MeanLinearRange()        {}
 func (meanLinearRangeI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect() {}
-func (meanLinearRangeI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()             {}
+func (meanLinearRangeI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()         {}
 func (meanLinearRangeI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects() {}
 func (meanLinearRangeI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()         {}
 func (meanLinearRangeI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                     {}
@@ -11791,7 +11791,7 @@ var MeanLinearRange = meanLinearRangeI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -11819,7 +11819,7 @@ func (meanMassRangeI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23
 func (meanMassRangeI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                  {}
 func (meanMassRangeI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23MeanMassRange()          {}
 func (meanMassRangeI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect() {}
-func (meanMassRangeI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()             {}
+func (meanMassRangeI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()         {}
 func (meanMassRangeI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects() {}
 func (meanMassRangeI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()         {}
 func (meanMassRangeI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                     {}
@@ -11831,7 +11831,7 @@ var MeanMassRange = meanMassRangeI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -11861,7 +11861,7 @@ var Mebi = mebiI{sst.ElementInfo{
 	Element: sst.Element{Vocabulary: QAUVocabulary, Name: "Mebi"},
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: true,
 }}
 
@@ -11888,7 +11888,7 @@ func (mechanicalEnergyI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci
 func (mechanicalEnergyI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                  {}
 func (mechanicalEnergyI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23MechanicalEnergy()       {}
 func (mechanicalEnergyI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect() {}
-func (mechanicalEnergyI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()             {}
+func (mechanicalEnergyI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()         {}
 func (mechanicalEnergyI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects() {}
 func (mechanicalEnergyI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()         {}
 func (mechanicalEnergyI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                     {}
@@ -11900,7 +11900,7 @@ var MechanicalEnergy = mechanicalEnergyI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -11928,7 +11928,7 @@ func (mechanicalSurfaceImpedanceI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2
 func (mechanicalSurfaceImpedanceI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                      {}
 func (mechanicalSurfaceImpedanceI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23MechanicalSurfaceImpedance() {}
 func (mechanicalSurfaceImpedanceI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect()     {}
-func (mechanicalSurfaceImpedanceI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()                 {}
+func (mechanicalSurfaceImpedanceI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()             {}
 func (mechanicalSurfaceImpedanceI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects()     {}
 func (mechanicalSurfaceImpedanceI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()             {}
 func (mechanicalSurfaceImpedanceI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                         {}
@@ -11940,7 +11940,7 @@ var MechanicalSurfaceImpedance = mechanicalSurfaceImpedanceI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -11970,7 +11970,7 @@ var Mega = megaI{sst.ElementInfo{
 	Element: sst.Element{Vocabulary: QAUVocabulary, Name: "Mega"},
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: true,
 }}
 
@@ -11999,7 +11999,7 @@ var Meitnerium = meitneriumI{sst.ElementInfo{
 	Element: sst.Element{Vocabulary: QAUVocabulary, Name: "Meitnerium"},
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: true,
 }}
 
@@ -12028,7 +12028,7 @@ var Mendelevium = mendeleviumI{sst.ElementInfo{
 	Element: sst.Element{Vocabulary: QAUVocabulary, Name: "Mendelevium"},
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: true,
 }}
 
@@ -12057,7 +12057,7 @@ var Mercury = mercuryI{sst.ElementInfo{
 	Element: sst.Element{Vocabulary: QAUVocabulary, Name: "Mercury"},
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: true,
 }}
 
@@ -12086,7 +12086,7 @@ var Micro = microI{sst.ElementInfo{
 	Element: sst.Element{Vocabulary: QAUVocabulary, Name: "Micro"},
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: true,
 }}
 
@@ -12113,7 +12113,7 @@ func (microcanonicalPartitionFunctionI) AsKind_http_3A_2F_2Fontology_2Esemantics
 func (microcanonicalPartitionFunctionI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                           {}
 func (microcanonicalPartitionFunctionI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23MicrocanonicalPartitionFunction() {}
 func (microcanonicalPartitionFunctionI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect()          {}
-func (microcanonicalPartitionFunctionI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()                      {}
+func (microcanonicalPartitionFunctionI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()                  {}
 func (microcanonicalPartitionFunctionI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects()          {}
 func (microcanonicalPartitionFunctionI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()                  {}
 func (microcanonicalPartitionFunctionI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                              {}
@@ -12125,7 +12125,7 @@ var MicrocanonicalPartitionFunction = microcanonicalPartitionFunctionI{sst.Eleme
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -12153,7 +12153,7 @@ func (migrationAreaI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23
 func (migrationAreaI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                  {}
 func (migrationAreaI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23MigrationArea()          {}
 func (migrationAreaI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect() {}
-func (migrationAreaI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()             {}
+func (migrationAreaI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()         {}
 func (migrationAreaI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects() {}
 func (migrationAreaI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()         {}
 func (migrationAreaI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                     {}
@@ -12165,7 +12165,7 @@ var MigrationArea = migrationAreaI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -12193,7 +12193,7 @@ func (migrationLengthI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_
 func (migrationLengthI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                  {}
 func (migrationLengthI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23MigrationLength()        {}
 func (migrationLengthI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect() {}
-func (migrationLengthI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()             {}
+func (migrationLengthI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()         {}
 func (migrationLengthI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects() {}
 func (migrationLengthI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()         {}
 func (migrationLengthI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                     {}
@@ -12205,7 +12205,7 @@ var MigrationLength = migrationLengthI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -12235,7 +12235,7 @@ var Milli = milliI{sst.ElementInfo{
 	Element: sst.Element{Vocabulary: QAUVocabulary, Name: "Milli"},
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: true,
 }}
 
@@ -12262,7 +12262,7 @@ func (mobilityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Quant
 func (mobilityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                  {}
 func (mobilityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23Mobility()               {}
 func (mobilityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect() {}
-func (mobilityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()             {}
+func (mobilityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()         {}
 func (mobilityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects() {}
 func (mobilityI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()         {}
 func (mobilityI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                     {}
@@ -12274,7 +12274,7 @@ var Mobility = mobilityI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -12302,7 +12302,7 @@ func (modulusOfAdmittanceI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2F
 func (modulusOfAdmittanceI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                  {}
 func (modulusOfAdmittanceI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23ModulusOfAdmittance()    {}
 func (modulusOfAdmittanceI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect() {}
-func (modulusOfAdmittanceI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()             {}
+func (modulusOfAdmittanceI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()         {}
 func (modulusOfAdmittanceI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects() {}
 func (modulusOfAdmittanceI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()         {}
 func (modulusOfAdmittanceI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                     {}
@@ -12314,7 +12314,7 @@ var ModulusOfAdmittance = modulusOfAdmittanceI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -12342,7 +12342,7 @@ func (modulusOfCompressionI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2
 func (modulusOfCompressionI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                  {}
 func (modulusOfCompressionI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23ModulusOfCompression()   {}
 func (modulusOfCompressionI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect() {}
-func (modulusOfCompressionI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()             {}
+func (modulusOfCompressionI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()         {}
 func (modulusOfCompressionI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects() {}
 func (modulusOfCompressionI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()         {}
 func (modulusOfCompressionI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                     {}
@@ -12354,7 +12354,7 @@ var ModulusOfCompression = modulusOfCompressionI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -12382,7 +12382,7 @@ func (modulusOfImpedanceI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fl
 func (modulusOfImpedanceI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                  {}
 func (modulusOfImpedanceI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23ModulusOfImpedance()     {}
 func (modulusOfImpedanceI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect() {}
-func (modulusOfImpedanceI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()             {}
+func (modulusOfImpedanceI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()         {}
 func (modulusOfImpedanceI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects() {}
 func (modulusOfImpedanceI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()         {}
 func (modulusOfImpedanceI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                     {}
@@ -12394,7 +12394,7 @@ var ModulusOfImpedance = modulusOfImpedanceI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -12422,7 +12422,7 @@ func (modulusOfRigidityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flc
 func (modulusOfRigidityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                  {}
 func (modulusOfRigidityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23ModulusOfRigidity()      {}
 func (modulusOfRigidityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect() {}
-func (modulusOfRigidityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()             {}
+func (modulusOfRigidityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()         {}
 func (modulusOfRigidityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects() {}
 func (modulusOfRigidityI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()         {}
 func (modulusOfRigidityI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                     {}
@@ -12434,7 +12434,7 @@ var ModulusOfRigidity = modulusOfRigidityI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -12462,7 +12462,7 @@ func (molalityOfSoluteBI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flc
 func (molalityOfSoluteBI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                  {}
 func (molalityOfSoluteBI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23MolalityOfSoluteB()      {}
 func (molalityOfSoluteBI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect() {}
-func (molalityOfSoluteBI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()             {}
+func (molalityOfSoluteBI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()         {}
 func (molalityOfSoluteBI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects() {}
 func (molalityOfSoluteBI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()         {}
 func (molalityOfSoluteBI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                     {}
@@ -12474,7 +12474,7 @@ var MolalityOfSoluteB = molalityOfSoluteBI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -12502,7 +12502,7 @@ func (molarAbsorptionCoefficientI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2
 func (molarAbsorptionCoefficientI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                      {}
 func (molarAbsorptionCoefficientI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23MolarAbsorptionCoefficient() {}
 func (molarAbsorptionCoefficientI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect()     {}
-func (molarAbsorptionCoefficientI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()                 {}
+func (molarAbsorptionCoefficientI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()             {}
 func (molarAbsorptionCoefficientI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects()     {}
 func (molarAbsorptionCoefficientI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()             {}
 func (molarAbsorptionCoefficientI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                         {}
@@ -12514,7 +12514,7 @@ var MolarAbsorptionCoefficient = molarAbsorptionCoefficientI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -12542,7 +12542,7 @@ func (molarAttenuationCoefficientI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_
 func (molarAttenuationCoefficientI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                       {}
 func (molarAttenuationCoefficientI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23MolarAttenuationCoefficient() {}
 func (molarAttenuationCoefficientI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect()      {}
-func (molarAttenuationCoefficientI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()                  {}
+func (molarAttenuationCoefficientI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()              {}
 func (molarAttenuationCoefficientI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects()      {}
 func (molarAttenuationCoefficientI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()              {}
 func (molarAttenuationCoefficientI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                          {}
@@ -12554,7 +12554,7 @@ var MolarAttenuationCoefficient = molarAttenuationCoefficientI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -12582,7 +12582,7 @@ func (molarConductivityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flc
 func (molarConductivityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                  {}
 func (molarConductivityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23MolarConductivity()      {}
 func (molarConductivityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect() {}
-func (molarConductivityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()             {}
+func (molarConductivityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()         {}
 func (molarConductivityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects() {}
 func (molarConductivityI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()         {}
 func (molarConductivityI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                     {}
@@ -12594,7 +12594,7 @@ var MolarConductivity = molarConductivityI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -12622,7 +12622,7 @@ func (molarEntropyI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Q
 func (molarEntropyI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                  {}
 func (molarEntropyI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23MolarEntropy()           {}
 func (molarEntropyI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect() {}
-func (molarEntropyI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()             {}
+func (molarEntropyI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()         {}
 func (molarEntropyI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects() {}
 func (molarEntropyI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()         {}
 func (molarEntropyI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                     {}
@@ -12634,7 +12634,7 @@ var MolarEntropy = molarEntropyI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -12662,7 +12662,7 @@ func (molarHeatCapacityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flc
 func (molarHeatCapacityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                  {}
 func (molarHeatCapacityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23MolarHeatCapacity()      {}
 func (molarHeatCapacityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect() {}
-func (molarHeatCapacityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()             {}
+func (molarHeatCapacityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()         {}
 func (molarHeatCapacityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects() {}
 func (molarHeatCapacityI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()         {}
 func (molarHeatCapacityI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                     {}
@@ -12674,7 +12674,7 @@ var MolarHeatCapacity = molarHeatCapacityI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -12702,7 +12702,7 @@ func (molarInternalEnergyI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2F
 func (molarInternalEnergyI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                  {}
 func (molarInternalEnergyI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23MolarInternalEnergy()    {}
 func (molarInternalEnergyI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect() {}
-func (molarInternalEnergyI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()             {}
+func (molarInternalEnergyI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()         {}
 func (molarInternalEnergyI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects() {}
 func (molarInternalEnergyI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()         {}
 func (molarInternalEnergyI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                     {}
@@ -12714,7 +12714,7 @@ var MolarInternalEnergy = molarInternalEnergyI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -12742,7 +12742,7 @@ func (molarMassI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Quan
 func (molarMassI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                  {}
 func (molarMassI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23MolarMass()              {}
 func (molarMassI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect() {}
-func (molarMassI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()             {}
+func (molarMassI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()         {}
 func (molarMassI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects() {}
 func (molarMassI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()         {}
 func (molarMassI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                     {}
@@ -12754,7 +12754,7 @@ var MolarMass = molarMassI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -12782,7 +12782,7 @@ func (molarOpticalRotatoryPowerI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2E
 func (molarOpticalRotatoryPowerI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                     {}
 func (molarOpticalRotatoryPowerI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23MolarOpticalRotatoryPower() {}
 func (molarOpticalRotatoryPowerI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect()    {}
-func (molarOpticalRotatoryPowerI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()                {}
+func (molarOpticalRotatoryPowerI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()            {}
 func (molarOpticalRotatoryPowerI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects()    {}
 func (molarOpticalRotatoryPowerI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()            {}
 func (molarOpticalRotatoryPowerI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                        {}
@@ -12794,7 +12794,7 @@ var MolarOpticalRotatoryPower = molarOpticalRotatoryPowerI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -12822,7 +12822,7 @@ func (molarVolumeI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Qu
 func (molarVolumeI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                  {}
 func (molarVolumeI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23MolarVolume()            {}
 func (molarVolumeI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect() {}
-func (molarVolumeI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()             {}
+func (molarVolumeI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()         {}
 func (molarVolumeI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects() {}
 func (molarVolumeI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()         {}
 func (molarVolumeI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                     {}
@@ -12834,7 +12834,7 @@ var MolarVolume = molarVolumeI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -12862,7 +12862,7 @@ func (molecularConcentrationOfSubstanceBI) AsKind_http_3A_2F_2Fontology_2Esemant
 func (molecularConcentrationOfSubstanceBI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                              {}
 func (molecularConcentrationOfSubstanceBI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23MolecularConcentrationOfSubstanceB() {}
 func (molecularConcentrationOfSubstanceBI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect()             {}
-func (molecularConcentrationOfSubstanceBI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()                         {}
+func (molecularConcentrationOfSubstanceBI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()                     {}
 func (molecularConcentrationOfSubstanceBI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects()             {}
 func (molecularConcentrationOfSubstanceBI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()                     {}
 func (molecularConcentrationOfSubstanceBI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                                 {}
@@ -12874,7 +12874,7 @@ var MolecularConcentrationOfSubstanceB = molecularConcentrationOfSubstanceBI{sst
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -12902,7 +12902,7 @@ func (molecularPartitionFunctionI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2
 func (molecularPartitionFunctionI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                      {}
 func (molecularPartitionFunctionI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23MolecularPartitionFunction() {}
 func (molecularPartitionFunctionI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect()     {}
-func (molecularPartitionFunctionI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()                 {}
+func (molecularPartitionFunctionI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()             {}
 func (molecularPartitionFunctionI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects()     {}
 func (molecularPartitionFunctionI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()             {}
 func (molecularPartitionFunctionI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                         {}
@@ -12914,7 +12914,7 @@ var MolecularPartitionFunction = molecularPartitionFunctionI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -12944,7 +12944,7 @@ var Molybdenum = molybdenumI{sst.ElementInfo{
 	Element: sst.Element{Vocabulary: QAUVocabulary, Name: "Molybdenum"},
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: true,
 }}
 
@@ -12971,7 +12971,7 @@ func (momentOfForceI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23
 func (momentOfForceI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                  {}
 func (momentOfForceI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23MomentOfForce()          {}
 func (momentOfForceI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect() {}
-func (momentOfForceI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()             {}
+func (momentOfForceI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()         {}
 func (momentOfForceI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects() {}
 func (momentOfForceI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()         {}
 func (momentOfForceI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                     {}
@@ -12983,7 +12983,7 @@ var MomentOfForce = momentOfForceI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -13011,7 +13011,7 @@ func (momentOfMomentumI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci
 func (momentOfMomentumI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                  {}
 func (momentOfMomentumI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23MomentOfMomentum()       {}
 func (momentOfMomentumI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect() {}
-func (momentOfMomentumI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()             {}
+func (momentOfMomentumI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()         {}
 func (momentOfMomentumI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects() {}
 func (momentOfMomentumI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()         {}
 func (momentOfMomentumI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                     {}
@@ -13023,7 +13023,7 @@ var MomentOfMomentum = momentOfMomentumI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -13051,7 +13051,7 @@ func (momentumI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Quant
 func (momentumI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                  {}
 func (momentumI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23Momentum()               {}
 func (momentumI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect() {}
-func (momentumI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()             {}
+func (momentumI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()         {}
 func (momentumI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects() {}
 func (momentumI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()         {}
 func (momentumI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                     {}
@@ -13063,7 +13063,7 @@ var Momentum = momentumI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -13093,7 +13093,7 @@ var Moscovium = moscoviumI{sst.ElementInfo{
 	Element: sst.Element{Vocabulary: QAUVocabulary, Name: "Moscovium"},
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: true,
 }}
 
@@ -13120,7 +13120,7 @@ func (mutualInductanceI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci
 func (mutualInductanceI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                  {}
 func (mutualInductanceI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23MutualInductance()       {}
 func (mutualInductanceI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect() {}
-func (mutualInductanceI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()             {}
+func (mutualInductanceI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()         {}
 func (mutualInductanceI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects() {}
 func (mutualInductanceI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()         {}
 func (mutualInductanceI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                     {}
@@ -13132,7 +13132,7 @@ var MutualInductance = mutualInductanceI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -13162,7 +13162,7 @@ var Nano = nanoI{sst.ElementInfo{
 	Element: sst.Element{Vocabulary: QAUVocabulary, Name: "Nano"},
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: true,
 }}
 
@@ -13189,7 +13189,7 @@ func (napierianAbsorbanceI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2F
 func (napierianAbsorbanceI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                  {}
 func (napierianAbsorbanceI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23NapierianAbsorbance()    {}
 func (napierianAbsorbanceI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect() {}
-func (napierianAbsorbanceI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()             {}
+func (napierianAbsorbanceI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()         {}
 func (napierianAbsorbanceI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects() {}
 func (napierianAbsorbanceI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()         {}
 func (napierianAbsorbanceI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                     {}
@@ -13201,7 +13201,7 @@ var NapierianAbsorbance = napierianAbsorbanceI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -13231,7 +13231,7 @@ var Neodymium = neodymiumI{sst.ElementInfo{
 	Element: sst.Element{Vocabulary: QAUVocabulary, Name: "Neodymium"},
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: true,
 }}
 
@@ -13260,7 +13260,7 @@ var Neon = neonI{sst.ElementInfo{
 	Element: sst.Element{Vocabulary: QAUVocabulary, Name: "Neon"},
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: true,
 }}
 
@@ -13289,7 +13289,7 @@ var Neptunium = neptuniumI{sst.ElementInfo{
 	Element: sst.Element{Vocabulary: QAUVocabulary, Name: "Neptunium"},
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: true,
 }}
 
@@ -13321,7 +13321,7 @@ var NewtonMetreSquaredPerKilogramSquared = newtonMetreSquaredPerKilogramSquaredI
 	ASubPropertyOf:    lci.NumericQuantityValue,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -13353,7 +13353,7 @@ var NewtonPerMetre = newtonPerMetreI{sst.ElementInfo{
 	ASubPropertyOf:    lci.NumericQuantityValue,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -13385,7 +13385,7 @@ var NewtonSecond = newtonSecondI{sst.ElementInfo{
 	ASubPropertyOf:    lci.NumericQuantityValue,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -13414,7 +13414,7 @@ var Nickel = nickelI{sst.ElementInfo{
 	Element: sst.Element{Vocabulary: QAUVocabulary, Name: "Nickel"},
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: true,
 }}
 
@@ -13443,7 +13443,7 @@ var Nihonium = nihoniumI{sst.ElementInfo{
 	Element: sst.Element{Vocabulary: QAUVocabulary, Name: "Nihonium"},
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: true,
 }}
 
@@ -13472,7 +13472,7 @@ var Niobium = niobiumI{sst.ElementInfo{
 	Element: sst.Element{Vocabulary: QAUVocabulary, Name: "Niobium"},
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: true,
 }}
 
@@ -13501,7 +13501,7 @@ var Nitrogen = nitrogenI{sst.ElementInfo{
 	Element: sst.Element{Vocabulary: QAUVocabulary, Name: "Nitrogen"},
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: true,
 }}
 
@@ -13530,7 +13530,7 @@ var Nobelium = nobeliumI{sst.ElementInfo{
 	Element: sst.Element{Vocabulary: QAUVocabulary, Name: "Nobelium"},
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: true,
 }}
 
@@ -13557,7 +13557,7 @@ func (nonActivePowerI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_2
 func (nonActivePowerI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                  {}
 func (nonActivePowerI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23NonActivePower()         {}
 func (nonActivePowerI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect() {}
-func (nonActivePowerI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()             {}
+func (nonActivePowerI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()         {}
 func (nonActivePowerI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects() {}
 func (nonActivePowerI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()         {}
 func (nonActivePowerI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                     {}
@@ -13569,7 +13569,7 @@ var NonActivePower = nonActivePowerI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -13597,7 +13597,7 @@ func (normalStressI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Q
 func (normalStressI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                  {}
 func (normalStressI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23NormalStress()           {}
 func (normalStressI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect() {}
-func (normalStressI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()             {}
+func (normalStressI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()         {}
 func (normalStressI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects() {}
 func (normalStressI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()         {}
 func (normalStressI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                     {}
@@ -13609,7 +13609,7 @@ var NormalStress = normalStressI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -13637,7 +13637,7 @@ func (nuclearMagnetonI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_
 func (nuclearMagnetonI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                  {}
 func (nuclearMagnetonI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23NuclearMagneton()        {}
 func (nuclearMagnetonI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect() {}
-func (nuclearMagnetonI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()             {}
+func (nuclearMagnetonI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()         {}
 func (nuclearMagnetonI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects() {}
 func (nuclearMagnetonI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()         {}
 func (nuclearMagnetonI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                     {}
@@ -13649,7 +13649,7 @@ var NuclearMagneton = nuclearMagnetonI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -13677,7 +13677,7 @@ func (nuclearPrecessionAngularFrequencyI) AsKind_http_3A_2F_2Fontology_2Esemanti
 func (nuclearPrecessionAngularFrequencyI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                             {}
 func (nuclearPrecessionAngularFrequencyI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23NuclearPrecessionAngularFrequency() {}
 func (nuclearPrecessionAngularFrequencyI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect()            {}
-func (nuclearPrecessionAngularFrequencyI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()                        {}
+func (nuclearPrecessionAngularFrequencyI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()                    {}
 func (nuclearPrecessionAngularFrequencyI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects()            {}
 func (nuclearPrecessionAngularFrequencyI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()                    {}
 func (nuclearPrecessionAngularFrequencyI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                                {}
@@ -13689,7 +13689,7 @@ var NuclearPrecessionAngularFrequency = nuclearPrecessionAngularFrequencyI{sst.E
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -13717,7 +13717,7 @@ func (nuclearQuadrupoleMomentI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Ene
 func (nuclearQuadrupoleMomentI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                   {}
 func (nuclearQuadrupoleMomentI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23NuclearQuadrupoleMoment() {}
 func (nuclearQuadrupoleMomentI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect()  {}
-func (nuclearQuadrupoleMomentI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()              {}
+func (nuclearQuadrupoleMomentI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()          {}
 func (nuclearQuadrupoleMomentI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects()  {}
 func (nuclearQuadrupoleMomentI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()          {}
 func (nuclearQuadrupoleMomentI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                      {}
@@ -13729,7 +13729,7 @@ var NuclearQuadrupoleMoment = nuclearQuadrupoleMomentI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -13757,7 +13757,7 @@ func (nuclearRadiusI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23
 func (nuclearRadiusI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                  {}
 func (nuclearRadiusI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23NuclearRadius()          {}
 func (nuclearRadiusI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect() {}
-func (nuclearRadiusI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()             {}
+func (nuclearRadiusI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()         {}
 func (nuclearRadiusI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects() {}
 func (nuclearRadiusI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()         {}
 func (nuclearRadiusI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                     {}
@@ -13769,7 +13769,7 @@ var NuclearRadius = nuclearRadiusI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -13799,7 +13799,7 @@ var NuclearSpinQuantumNumber = nuclearSpinQuantumNumberI{sst.ElementInfo{
 	ARange:            xsd.Int,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -13826,7 +13826,7 @@ func (numberOfParticlesI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flc
 func (numberOfParticlesI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                  {}
 func (numberOfParticlesI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23NumberOfParticles()      {}
 func (numberOfParticlesI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect() {}
-func (numberOfParticlesI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()             {}
+func (numberOfParticlesI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()         {}
 func (numberOfParticlesI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects() {}
 func (numberOfParticlesI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()         {}
 func (numberOfParticlesI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                     {}
@@ -13838,7 +13838,7 @@ var NumberOfParticles = numberOfParticlesI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -13866,7 +13866,7 @@ func (numberOfTurnsInAWindingI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Ene
 func (numberOfTurnsInAWindingI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                   {}
 func (numberOfTurnsInAWindingI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23NumberOfTurnsInAWinding() {}
 func (numberOfTurnsInAWindingI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect()  {}
-func (numberOfTurnsInAWindingI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()              {}
+func (numberOfTurnsInAWindingI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()          {}
 func (numberOfTurnsInAWindingI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects()  {}
 func (numberOfTurnsInAWindingI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()          {}
 func (numberOfTurnsInAWindingI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                      {}
@@ -13878,7 +13878,7 @@ var NumberOfTurnsInAWinding = numberOfTurnsInAWindingI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -13906,7 +13906,7 @@ func (objectDistanceI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_2
 func (objectDistanceI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                  {}
 func (objectDistanceI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23ObjectDistance()         {}
 func (objectDistanceI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect() {}
-func (objectDistanceI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()             {}
+func (objectDistanceI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()         {}
 func (objectDistanceI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects() {}
 func (objectDistanceI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()         {}
 func (objectDistanceI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                     {}
@@ -13918,7 +13918,7 @@ var ObjectDistance = objectDistanceI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -13946,7 +13946,7 @@ func (objectFocalDistanceI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2F
 func (objectFocalDistanceI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                  {}
 func (objectFocalDistanceI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23ObjectFocalDistance()    {}
 func (objectFocalDistanceI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect() {}
-func (objectFocalDistanceI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()             {}
+func (objectFocalDistanceI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()         {}
 func (objectFocalDistanceI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects() {}
 func (objectFocalDistanceI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()         {}
 func (objectFocalDistanceI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                     {}
@@ -13958,7 +13958,7 @@ var ObjectFocalDistance = objectFocalDistanceI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -13988,7 +13988,7 @@ var Oganesson = oganessonI{sst.ElementInfo{
 	Element: sst.Element{Vocabulary: QAUVocabulary, Name: "Oganesson"},
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: true,
 }}
 
@@ -14017,7 +14017,7 @@ var OrbitalAngularMomentumQuantumNumber = orbitalAngularMomentumQuantumNumberI{s
 	ARange:            xsd.Int,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -14046,7 +14046,7 @@ var Osmium = osmiumI{sst.ElementInfo{
 	Element: sst.Element{Vocabulary: QAUVocabulary, Name: "Osmium"},
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: true,
 }}
 
@@ -14073,7 +14073,7 @@ func (osmoticFactorOfSolventAI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Ene
 func (osmoticFactorOfSolventAI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                   {}
 func (osmoticFactorOfSolventAI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23OsmoticFactorOfSolventA() {}
 func (osmoticFactorOfSolventAI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect()  {}
-func (osmoticFactorOfSolventAI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()              {}
+func (osmoticFactorOfSolventAI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()          {}
 func (osmoticFactorOfSolventAI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects()  {}
 func (osmoticFactorOfSolventAI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()          {}
 func (osmoticFactorOfSolventAI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                      {}
@@ -14085,7 +14085,7 @@ var OsmoticFactorOfSolventA = osmoticFactorOfSolventAI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -14113,7 +14113,7 @@ func (osmoticPressureI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_
 func (osmoticPressureI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                  {}
 func (osmoticPressureI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23OsmoticPressure()        {}
 func (osmoticPressureI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect() {}
-func (osmoticPressureI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()             {}
+func (osmoticPressureI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()         {}
 func (osmoticPressureI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects() {}
 func (osmoticPressureI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()         {}
 func (osmoticPressureI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                     {}
@@ -14125,7 +14125,7 @@ var OsmoticPressure = osmoticPressureI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -14155,7 +14155,7 @@ var Oxygen = oxygenI{sst.ElementInfo{
 	Element: sst.Element{Vocabulary: QAUVocabulary, Name: "Oxygen"},
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: true,
 }}
 
@@ -14184,7 +14184,7 @@ var Palladium = palladiumI{sst.ElementInfo{
 	Element: sst.Element{Vocabulary: QAUVocabulary, Name: "Palladium"},
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: true,
 }}
 
@@ -14211,7 +14211,7 @@ func (partialPressureOfSubstanceBI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_
 func (partialPressureOfSubstanceBI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                       {}
 func (partialPressureOfSubstanceBI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23PartialPressureOfSubstanceB() {}
 func (partialPressureOfSubstanceBI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect()      {}
-func (partialPressureOfSubstanceBI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()                  {}
+func (partialPressureOfSubstanceBI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()              {}
 func (partialPressureOfSubstanceBI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects()      {}
 func (partialPressureOfSubstanceBI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()              {}
 func (partialPressureOfSubstanceBI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                          {}
@@ -14223,7 +14223,7 @@ var PartialPressureOfSubstanceB = partialPressureOfSubstanceBI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -14251,7 +14251,7 @@ func (particleCurrentI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_
 func (particleCurrentI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                  {}
 func (particleCurrentI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23ParticleCurrent()        {}
 func (particleCurrentI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect() {}
-func (particleCurrentI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()             {}
+func (particleCurrentI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()         {}
 func (particleCurrentI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects() {}
 func (particleCurrentI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()         {}
 func (particleCurrentI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                     {}
@@ -14263,7 +14263,7 @@ var ParticleCurrent = particleCurrentI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -14291,7 +14291,7 @@ func (particleFluenceI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_
 func (particleFluenceI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                  {}
 func (particleFluenceI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23ParticleFluence()        {}
 func (particleFluenceI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect() {}
-func (particleFluenceI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()             {}
+func (particleFluenceI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()         {}
 func (particleFluenceI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects() {}
 func (particleFluenceI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()         {}
 func (particleFluenceI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                     {}
@@ -14303,7 +14303,7 @@ var ParticleFluence = particleFluenceI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -14331,7 +14331,7 @@ func (particleFluenceRateI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2F
 func (particleFluenceRateI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                  {}
 func (particleFluenceRateI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23ParticleFluenceRate()    {}
 func (particleFluenceRateI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect() {}
-func (particleFluenceRateI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()             {}
+func (particleFluenceRateI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()         {}
 func (particleFluenceRateI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects() {}
 func (particleFluenceRateI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()         {}
 func (particleFluenceRateI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                     {}
@@ -14343,7 +14343,7 @@ var ParticleFluenceRate = particleFluenceRateI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -14371,7 +14371,7 @@ func (particleNumberDensityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_
 func (particleNumberDensityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                  {}
 func (particleNumberDensityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23ParticleNumberDensity()  {}
 func (particleNumberDensityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect() {}
-func (particleNumberDensityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()             {}
+func (particleNumberDensityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()         {}
 func (particleNumberDensityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects() {}
 func (particleNumberDensityI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()         {}
 func (particleNumberDensityI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                     {}
@@ -14383,7 +14383,7 @@ var ParticleNumberDensity = particleNumberDensityI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -14411,7 +14411,7 @@ func (particleSourceDensityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_
 func (particleSourceDensityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                  {}
 func (particleSourceDensityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23ParticleSourceDensity()  {}
 func (particleSourceDensityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect() {}
-func (particleSourceDensityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()             {}
+func (particleSourceDensityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()         {}
 func (particleSourceDensityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects() {}
 func (particleSourceDensityI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()         {}
 func (particleSourceDensityI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                     {}
@@ -14423,7 +14423,7 @@ var ParticleSourceDensity = particleSourceDensityI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -14453,7 +14453,7 @@ var Pebi = pebiI{sst.ElementInfo{
 	Element: sst.Element{Vocabulary: QAUVocabulary, Name: "Pebi"},
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: true,
 }}
 
@@ -14480,7 +14480,7 @@ func (periodDurationI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_2
 func (periodDurationI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                  {}
 func (periodDurationI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23PeriodDuration()         {}
 func (periodDurationI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect() {}
-func (periodDurationI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()             {}
+func (periodDurationI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()         {}
 func (periodDurationI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects() {}
 func (periodDurationI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()         {}
 func (periodDurationI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                     {}
@@ -14492,7 +14492,7 @@ var PeriodDuration = periodDurationI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -14520,7 +14520,7 @@ func (permeabilityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Q
 func (permeabilityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                  {}
 func (permeabilityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23Permeability()           {}
 func (permeabilityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect() {}
-func (permeabilityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()             {}
+func (permeabilityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()         {}
 func (permeabilityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects() {}
 func (permeabilityI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()         {}
 func (permeabilityI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                     {}
@@ -14532,7 +14532,7 @@ var Permeability = permeabilityI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -14560,7 +14560,7 @@ func (permeanceI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Quan
 func (permeanceI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                  {}
 func (permeanceI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23Permeance()              {}
 func (permeanceI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect() {}
-func (permeanceI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()             {}
+func (permeanceI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()         {}
 func (permeanceI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects() {}
 func (permeanceI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()         {}
 func (permeanceI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                     {}
@@ -14572,7 +14572,7 @@ var Permeance = permeanceI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -14602,7 +14602,7 @@ var Peta = petaI{sst.ElementInfo{
 	Element: sst.Element{Vocabulary: QAUVocabulary, Name: "Peta"},
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: true,
 }}
 
@@ -14630,7 +14630,7 @@ func (phaseCoefficientI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci
 func (phaseCoefficientI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23AttenuationCoefficient() {}
 func (phaseCoefficientI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23PhaseCoefficient()       {}
 func (phaseCoefficientI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect() {}
-func (phaseCoefficientI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()             {}
+func (phaseCoefficientI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()         {}
 func (phaseCoefficientI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects() {}
 func (phaseCoefficientI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()         {}
 func (phaseCoefficientI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                     {}
@@ -14642,7 +14642,7 @@ var PhaseCoefficient = phaseCoefficientI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{AttenuationCoefficient},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}, AttenuationCoefficient.Element: {}},
 }}
@@ -14670,7 +14670,7 @@ func (phaseDifferenceI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_
 func (phaseDifferenceI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                  {}
 func (phaseDifferenceI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23PhaseDifference()        {}
 func (phaseDifferenceI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect() {}
-func (phaseDifferenceI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()             {}
+func (phaseDifferenceI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()         {}
 func (phaseDifferenceI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects() {}
 func (phaseDifferenceI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()         {}
 func (phaseDifferenceI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                     {}
@@ -14682,7 +14682,7 @@ var PhaseDifference = phaseDifferenceI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -14710,7 +14710,7 @@ func (phaseSpeedOfElectromagneticWavesI) AsKind_http_3A_2F_2Fontology_2Esemantic
 func (phaseSpeedOfElectromagneticWavesI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                            {}
 func (phaseSpeedOfElectromagneticWavesI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23PhaseSpeedOfElectromagneticWaves() {}
 func (phaseSpeedOfElectromagneticWavesI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect()           {}
-func (phaseSpeedOfElectromagneticWavesI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()                       {}
+func (phaseSpeedOfElectromagneticWavesI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()                   {}
 func (phaseSpeedOfElectromagneticWavesI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects()           {}
 func (phaseSpeedOfElectromagneticWavesI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()                   {}
 func (phaseSpeedOfElectromagneticWavesI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                               {}
@@ -14722,7 +14722,7 @@ var PhaseSpeedOfElectromagneticWaves = phaseSpeedOfElectromagneticWavesI{sst.Ele
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -14750,7 +14750,7 @@ func (phaseSpeedOfSoundI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flc
 func (phaseSpeedOfSoundI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                  {}
 func (phaseSpeedOfSoundI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23PhaseSpeedOfSound()      {}
 func (phaseSpeedOfSoundI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect() {}
-func (phaseSpeedOfSoundI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()             {}
+func (phaseSpeedOfSoundI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()         {}
 func (phaseSpeedOfSoundI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects() {}
 func (phaseSpeedOfSoundI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()         {}
 func (phaseSpeedOfSoundI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                     {}
@@ -14762,7 +14762,7 @@ var PhaseSpeedOfSound = phaseSpeedOfSoundI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -14790,7 +14790,7 @@ func (phaseVelocityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23
 func (phaseVelocityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                  {}
 func (phaseVelocityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23PhaseVelocity()          {}
 func (phaseVelocityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect() {}
-func (phaseVelocityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()             {}
+func (phaseVelocityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()         {}
 func (phaseVelocityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects() {}
 func (phaseVelocityI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()         {}
 func (phaseVelocityI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                     {}
@@ -14802,7 +14802,7 @@ var PhaseVelocity = phaseVelocityI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -14832,7 +14832,7 @@ var Phosphorus = phosphorusI{sst.ElementInfo{
 	Element: sst.Element{Vocabulary: QAUVocabulary, Name: "Phosphorus"},
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: true,
 }}
 
@@ -14859,7 +14859,7 @@ func (photonExitanceI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_2
 func (photonExitanceI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                  {}
 func (photonExitanceI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23PhotonExitance()         {}
 func (photonExitanceI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect() {}
-func (photonExitanceI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()             {}
+func (photonExitanceI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()         {}
 func (photonExitanceI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects() {}
 func (photonExitanceI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()         {}
 func (photonExitanceI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                     {}
@@ -14871,7 +14871,7 @@ var PhotonExitance = photonExitanceI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -14899,7 +14899,7 @@ func (photonExposureI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_2
 func (photonExposureI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                  {}
 func (photonExposureI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23PhotonExposure()         {}
 func (photonExposureI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect() {}
-func (photonExposureI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()             {}
+func (photonExposureI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()         {}
 func (photonExposureI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects() {}
 func (photonExposureI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()         {}
 func (photonExposureI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                     {}
@@ -14911,7 +14911,7 @@ var PhotonExposure = photonExposureI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -14939,7 +14939,7 @@ func (photonFluxI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Qua
 func (photonFluxI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                  {}
 func (photonFluxI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23PhotonFlux()             {}
 func (photonFluxI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect() {}
-func (photonFluxI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()             {}
+func (photonFluxI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()         {}
 func (photonFluxI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects() {}
 func (photonFluxI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()         {}
 func (photonFluxI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                     {}
@@ -14951,7 +14951,7 @@ var PhotonFlux = photonFluxI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -14979,7 +14979,7 @@ func (photonIntensityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_
 func (photonIntensityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                  {}
 func (photonIntensityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23PhotonIntensity()        {}
 func (photonIntensityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect() {}
-func (photonIntensityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()             {}
+func (photonIntensityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()         {}
 func (photonIntensityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects() {}
 func (photonIntensityI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()         {}
 func (photonIntensityI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                     {}
@@ -14991,7 +14991,7 @@ var PhotonIntensity = photonIntensityI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -15019,7 +15019,7 @@ func (photonIrradianceI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci
 func (photonIrradianceI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                  {}
 func (photonIrradianceI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23PhotonIrradiance()       {}
 func (photonIrradianceI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect() {}
-func (photonIrradianceI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()             {}
+func (photonIrradianceI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()         {}
 func (photonIrradianceI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects() {}
 func (photonIrradianceI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()         {}
 func (photonIrradianceI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                     {}
@@ -15031,7 +15031,7 @@ var PhotonIrradiance = photonIrradianceI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -15059,7 +15059,7 @@ func (photonLuminanceI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_
 func (photonLuminanceI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                  {}
 func (photonLuminanceI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23PhotonLuminance()        {}
 func (photonLuminanceI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect() {}
-func (photonLuminanceI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()             {}
+func (photonLuminanceI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()         {}
 func (photonLuminanceI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects() {}
 func (photonLuminanceI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()         {}
 func (photonLuminanceI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                     {}
@@ -15071,7 +15071,7 @@ var PhotonLuminance = photonLuminanceI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -15099,7 +15099,7 @@ func (photonNumberI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Q
 func (photonNumberI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                  {}
 func (photonNumberI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23PhotonNumber()           {}
 func (photonNumberI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect() {}
-func (photonNumberI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()             {}
+func (photonNumberI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()         {}
 func (photonNumberI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects() {}
 func (photonNumberI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()         {}
 func (photonNumberI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                     {}
@@ -15111,7 +15111,7 @@ var PhotonNumber = photonNumberI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -15141,7 +15141,7 @@ var Pico = picoI{sst.ElementInfo{
 	Element: sst.Element{Vocabulary: QAUVocabulary, Name: "Pico"},
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: true,
 }}
 
@@ -15168,7 +15168,7 @@ func (planckFunctionI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_2
 func (planckFunctionI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                  {}
 func (planckFunctionI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23PlanckFunction()         {}
 func (planckFunctionI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect() {}
-func (planckFunctionI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()             {}
+func (planckFunctionI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()         {}
 func (planckFunctionI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects() {}
 func (planckFunctionI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()         {}
 func (planckFunctionI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                     {}
@@ -15180,7 +15180,7 @@ var PlanckFunction = planckFunctionI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -15210,7 +15210,7 @@ var Platinum = platinumI{sst.ElementInfo{
 	Element: sst.Element{Vocabulary: QAUVocabulary, Name: "Platinum"},
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: true,
 }}
 
@@ -15239,7 +15239,7 @@ var Plutonium = plutoniumI{sst.ElementInfo{
 	Element: sst.Element{Vocabulary: QAUVocabulary, Name: "Plutonium"},
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: true,
 }}
 
@@ -15266,7 +15266,7 @@ func (poissonNumberI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23
 func (poissonNumberI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                  {}
 func (poissonNumberI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23PoissonNumber()          {}
 func (poissonNumberI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect() {}
-func (poissonNumberI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()             {}
+func (poissonNumberI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()         {}
 func (poissonNumberI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects() {}
 func (poissonNumberI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()         {}
 func (poissonNumberI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                     {}
@@ -15278,7 +15278,7 @@ var PoissonNumber = poissonNumberI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -15308,7 +15308,7 @@ var Polonium = poloniumI{sst.ElementInfo{
 	Element: sst.Element{Vocabulary: QAUVocabulary, Name: "Polonium"},
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: true,
 }}
 
@@ -15336,7 +15336,7 @@ func (positionVectorI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_2
 func (positionVectorI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23Length()                 {}
 func (positionVectorI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23PositionVector()         {}
 func (positionVectorI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect() {}
-func (positionVectorI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()             {}
+func (positionVectorI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()         {}
 func (positionVectorI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects() {}
 func (positionVectorI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fsso_23LengthOrAngle()          {}
 func (positionVectorI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()         {}
@@ -15349,7 +15349,7 @@ var PositionVector = positionVectorI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{Length},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}, Length.Element: {}},
 }}
@@ -15379,7 +15379,7 @@ var Potassium = potassiumI{sst.ElementInfo{
 	Element: sst.Element{Vocabulary: QAUVocabulary, Name: "Potassium"},
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: true,
 }}
 
@@ -15406,7 +15406,7 @@ func (potentialEnergyI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_
 func (potentialEnergyI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                  {}
 func (potentialEnergyI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23PotentialEnergy()        {}
 func (potentialEnergyI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect() {}
-func (potentialEnergyI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()             {}
+func (potentialEnergyI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()         {}
 func (potentialEnergyI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects() {}
 func (potentialEnergyI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()         {}
 func (potentialEnergyI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                     {}
@@ -15418,7 +15418,7 @@ var PotentialEnergy = potentialEnergyI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -15451,7 +15451,7 @@ var PoundPerCubicFoot = poundPerCubicFootI{sst.ElementInfo{
 	ASubPropertyOf:    lci.NumericQuantityValue,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -15478,7 +15478,7 @@ func (powerI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Quantity
 func (powerI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                  {}
 func (powerI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23Power()                  {}
 func (powerI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect() {}
-func (powerI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()             {}
+func (powerI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()         {}
 func (powerI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects() {}
 func (powerI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()         {}
 func (powerI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                     {}
@@ -15490,7 +15490,7 @@ var Power = powerI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -15518,7 +15518,7 @@ func (powerFactorI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Qu
 func (powerFactorI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                  {}
 func (powerFactorI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23PowerFactor()            {}
 func (powerFactorI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect() {}
-func (powerFactorI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()             {}
+func (powerFactorI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()         {}
 func (powerFactorI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects() {}
 func (powerFactorI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()         {}
 func (powerFactorI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                     {}
@@ -15530,7 +15530,7 @@ var PowerFactor = powerFactorI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -15558,7 +15558,7 @@ func (poyntingVectorI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_2
 func (poyntingVectorI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                  {}
 func (poyntingVectorI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23PoyntingVector()         {}
 func (poyntingVectorI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect() {}
-func (poyntingVectorI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()             {}
+func (poyntingVectorI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()         {}
 func (poyntingVectorI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects() {}
 func (poyntingVectorI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()         {}
 func (poyntingVectorI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                     {}
@@ -15570,7 +15570,7 @@ var PoyntingVector = poyntingVectorI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -15598,7 +15598,7 @@ func (ppermittivityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23
 func (ppermittivityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                  {}
 func (ppermittivityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23Ppermittivity()          {}
 func (ppermittivityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect() {}
-func (ppermittivityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()             {}
+func (ppermittivityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()         {}
 func (ppermittivityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects() {}
 func (ppermittivityI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()         {}
 func (ppermittivityI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                     {}
@@ -15610,7 +15610,7 @@ var Ppermittivity = ppermittivityI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -15640,7 +15640,7 @@ var Praseodymium = praseodymiumI{sst.ElementInfo{
 	Element: sst.Element{Vocabulary: QAUVocabulary, Name: "Praseodymium"},
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: true,
 }}
 
@@ -15667,7 +15667,7 @@ func (pressureI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Quant
 func (pressureI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                  {}
 func (pressureI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23Pressure()               {}
 func (pressureI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect() {}
-func (pressureI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()             {}
+func (pressureI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()         {}
 func (pressureI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects() {}
 func (pressureI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()         {}
 func (pressureI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                     {}
@@ -15679,7 +15679,7 @@ var Pressure = pressureI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -15707,7 +15707,7 @@ func (pressureCoefficientI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2F
 func (pressureCoefficientI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                  {}
 func (pressureCoefficientI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23PressureCoefficient()    {}
 func (pressureCoefficientI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect() {}
-func (pressureCoefficientI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()             {}
+func (pressureCoefficientI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()         {}
 func (pressureCoefficientI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects() {}
 func (pressureCoefficientI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()         {}
 func (pressureCoefficientI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                     {}
@@ -15719,7 +15719,7 @@ var PressureCoefficient = pressureCoefficientI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -15749,7 +15749,7 @@ var PrincipalQuantumNumber = principalQuantumNumberI{sst.ElementInfo{
 	ARange:            xsd.Int,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -15778,7 +15778,7 @@ var Promethium = promethiumI{sst.ElementInfo{
 	Element: sst.Element{Vocabulary: QAUVocabulary, Name: "Promethium"},
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: true,
 }}
 
@@ -15806,7 +15806,7 @@ func (propagationCoefficientI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet
 func (propagationCoefficientI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23AttenuationCoefficient() {}
 func (propagationCoefficientI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23PropagationCoefficient() {}
 func (propagationCoefficientI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect() {}
-func (propagationCoefficientI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()             {}
+func (propagationCoefficientI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()         {}
 func (propagationCoefficientI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects() {}
 func (propagationCoefficientI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()         {}
 func (propagationCoefficientI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                     {}
@@ -15818,7 +15818,7 @@ var PropagationCoefficient = propagationCoefficientI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{AttenuationCoefficient},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}, AttenuationCoefficient.Element: {}},
 }}
@@ -15848,7 +15848,7 @@ var Protactinium = protactiniumI{sst.ElementInfo{
 	Element: sst.Element{Vocabulary: QAUVocabulary, Name: "Protactinium"},
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: true,
 }}
 
@@ -15875,7 +15875,7 @@ func (qualityFactorI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23
 func (qualityFactorI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                  {}
 func (qualityFactorI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23QualityFactor()          {}
 func (qualityFactorI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect() {}
-func (qualityFactorI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()             {}
+func (qualityFactorI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()         {}
 func (qualityFactorI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects() {}
 func (qualityFactorI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()         {}
 func (qualityFactorI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                     {}
@@ -15887,7 +15887,7 @@ var QualityFactor = qualityFactorI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -15917,7 +15917,7 @@ var QuantumNumber = quantumNumberI{sst.ElementInfo{
 	ARange:            xsd.Int,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -15945,7 +15945,7 @@ func (radialDistanceI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_2
 func (radialDistanceI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23Length()                 {}
 func (radialDistanceI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23RadialDistance()         {}
 func (radialDistanceI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect() {}
-func (radialDistanceI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()             {}
+func (radialDistanceI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()         {}
 func (radialDistanceI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects() {}
 func (radialDistanceI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fsso_23LengthOrAngle()          {}
 func (radialDistanceI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()         {}
@@ -15958,7 +15958,7 @@ var RadialDistance = radialDistanceI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{Length},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}, Length.Element: {}},
 }}
@@ -15986,7 +15986,7 @@ func (radianceI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Quant
 func (radianceI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                  {}
 func (radianceI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23Radiance()               {}
 func (radianceI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect() {}
-func (radianceI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()             {}
+func (radianceI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()         {}
 func (radianceI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects() {}
 func (radianceI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()         {}
 func (radianceI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                     {}
@@ -15998,7 +15998,7 @@ var Radiance = radianceI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -16026,7 +16026,7 @@ func (radianceFactorI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_2
 func (radianceFactorI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                  {}
 func (radianceFactorI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23RadianceFactor()         {}
 func (radianceFactorI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect() {}
-func (radianceFactorI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()             {}
+func (radianceFactorI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()         {}
 func (radianceFactorI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects() {}
 func (radianceFactorI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()         {}
 func (radianceFactorI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                     {}
@@ -16038,7 +16038,7 @@ var RadianceFactor = radianceFactorI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -16066,7 +16066,7 @@ func (radiantEnergyI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23
 func (radiantEnergyI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                  {}
 func (radiantEnergyI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23RadiantEnergy()          {}
 func (radiantEnergyI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect() {}
-func (radiantEnergyI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()             {}
+func (radiantEnergyI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()         {}
 func (radiantEnergyI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects() {}
 func (radiantEnergyI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()         {}
 func (radiantEnergyI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                     {}
@@ -16078,7 +16078,7 @@ var RadiantEnergy = radiantEnergyI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -16106,7 +16106,7 @@ func (radiantEnergyDensityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2
 func (radiantEnergyDensityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                  {}
 func (radiantEnergyDensityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23RadiantEnergyDensity()   {}
 func (radiantEnergyDensityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect() {}
-func (radiantEnergyDensityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()             {}
+func (radiantEnergyDensityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()         {}
 func (radiantEnergyDensityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects() {}
 func (radiantEnergyDensityI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()         {}
 func (radiantEnergyDensityI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                     {}
@@ -16118,7 +16118,7 @@ var RadiantEnergyDensity = radiantEnergyDensityI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -16146,7 +16146,7 @@ func (radiantExitanceI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_
 func (radiantExitanceI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                  {}
 func (radiantExitanceI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23RadiantExitance()        {}
 func (radiantExitanceI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect() {}
-func (radiantExitanceI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()             {}
+func (radiantExitanceI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()         {}
 func (radiantExitanceI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects() {}
 func (radiantExitanceI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()         {}
 func (radiantExitanceI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                     {}
@@ -16158,7 +16158,7 @@ var RadiantExitance = radiantExitanceI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -16186,7 +16186,7 @@ func (radiantExposureI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_
 func (radiantExposureI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                  {}
 func (radiantExposureI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23RadiantExposure()        {}
 func (radiantExposureI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect() {}
-func (radiantExposureI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()             {}
+func (radiantExposureI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()         {}
 func (radiantExposureI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects() {}
 func (radiantExposureI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()         {}
 func (radiantExposureI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                     {}
@@ -16198,7 +16198,7 @@ var RadiantExposure = radiantExposureI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -16226,7 +16226,7 @@ func (radiantFluxI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Qu
 func (radiantFluxI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                  {}
 func (radiantFluxI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23RadiantFlux()            {}
 func (radiantFluxI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect() {}
-func (radiantFluxI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()             {}
+func (radiantFluxI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()         {}
 func (radiantFluxI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects() {}
 func (radiantFluxI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()         {}
 func (radiantFluxI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                     {}
@@ -16238,7 +16238,7 @@ var RadiantFlux = radiantFluxI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -16266,7 +16266,7 @@ func (radiantIntensityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci
 func (radiantIntensityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                  {}
 func (radiantIntensityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23RadiantIntensity()       {}
 func (radiantIntensityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect() {}
-func (radiantIntensityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()             {}
+func (radiantIntensityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()         {}
 func (radiantIntensityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects() {}
 func (radiantIntensityI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()         {}
 func (radiantIntensityI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                     {}
@@ -16278,7 +16278,7 @@ var RadiantIntensity = radiantIntensityI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -16306,7 +16306,7 @@ func (radiantSphericalExposureI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2En
 func (radiantSphericalExposureI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                    {}
 func (radiantSphericalExposureI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23RadiantSphericalExposure() {}
 func (radiantSphericalExposureI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect()   {}
-func (radiantSphericalExposureI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()               {}
+func (radiantSphericalExposureI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()           {}
 func (radiantSphericalExposureI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects()   {}
 func (radiantSphericalExposureI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()           {}
 func (radiantSphericalExposureI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                       {}
@@ -16318,7 +16318,7 @@ var RadiantSphericalExposure = radiantSphericalExposureI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -16348,7 +16348,7 @@ var Radium = radiumI{sst.ElementInfo{
 	Element: sst.Element{Vocabulary: QAUVocabulary, Name: "Radium"},
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: true,
 }}
 
@@ -16376,7 +16376,7 @@ func (radiusI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()
 func (radiusI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23Length()                 {}
 func (radiusI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23Radius()                 {}
 func (radiusI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect() {}
-func (radiusI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()             {}
+func (radiusI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()         {}
 func (radiusI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects() {}
 func (radiusI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fsso_23LengthOrAngle()          {}
 func (radiusI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()         {}
@@ -16389,7 +16389,7 @@ var Radius = radiusI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{Length},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}, Length.Element: {}},
 }}
@@ -16418,7 +16418,7 @@ func (radiusOfCurvatureI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flc
 func (radiusOfCurvatureI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23Length()                 {}
 func (radiusOfCurvatureI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23RadiusOfCurvature()      {}
 func (radiusOfCurvatureI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect() {}
-func (radiusOfCurvatureI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()             {}
+func (radiusOfCurvatureI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()         {}
 func (radiusOfCurvatureI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects() {}
 func (radiusOfCurvatureI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fsso_23LengthOrAngle()          {}
 func (radiusOfCurvatureI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()         {}
@@ -16431,7 +16431,7 @@ var RadiusOfCurvature = radiusOfCurvatureI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{Length},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}, Length.Element: {}},
 }}
@@ -16461,7 +16461,7 @@ var Radon = radonI{sst.ElementInfo{
 	Element: sst.Element{Vocabulary: QAUVocabulary, Name: "Radon"},
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: true,
 }}
 
@@ -16488,7 +16488,7 @@ func (ratioOfTheSpecificHeatCapacitiesI) AsKind_http_3A_2F_2Fontology_2Esemantic
 func (ratioOfTheSpecificHeatCapacitiesI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                            {}
 func (ratioOfTheSpecificHeatCapacitiesI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23RatioOfTheSpecificHeatCapacities() {}
 func (ratioOfTheSpecificHeatCapacitiesI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect()           {}
-func (ratioOfTheSpecificHeatCapacitiesI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()                       {}
+func (ratioOfTheSpecificHeatCapacitiesI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()                   {}
 func (ratioOfTheSpecificHeatCapacitiesI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects()           {}
 func (ratioOfTheSpecificHeatCapacitiesI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()                   {}
 func (ratioOfTheSpecificHeatCapacitiesI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                               {}
@@ -16500,7 +16500,7 @@ var RatioOfTheSpecificHeatCapacities = ratioOfTheSpecificHeatCapacitiesI{sst.Ele
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -16528,7 +16528,7 @@ func (reactanceI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Quan
 func (reactanceI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                  {}
 func (reactanceI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23Reactance()              {}
 func (reactanceI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect() {}
-func (reactanceI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()             {}
+func (reactanceI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()         {}
 func (reactanceI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects() {}
 func (reactanceI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()         {}
 func (reactanceI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                     {}
@@ -16540,7 +16540,7 @@ var Reactance = reactanceI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -16568,7 +16568,7 @@ func (reactionEnergyI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_2
 func (reactionEnergyI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                  {}
 func (reactionEnergyI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23ReactionEnergy()         {}
 func (reactionEnergyI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect() {}
-func (reactionEnergyI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()             {}
+func (reactionEnergyI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()         {}
 func (reactionEnergyI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects() {}
 func (reactionEnergyI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()         {}
 func (reactionEnergyI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                     {}
@@ -16580,7 +16580,7 @@ var ReactionEnergy = reactionEnergyI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -16608,7 +16608,7 @@ func (reactivePowerI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23
 func (reactivePowerI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                  {}
 func (reactivePowerI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23ReactivePower()          {}
 func (reactivePowerI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect() {}
-func (reactivePowerI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()             {}
+func (reactivePowerI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()         {}
 func (reactivePowerI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects() {}
 func (reactivePowerI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()         {}
 func (reactivePowerI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                     {}
@@ -16620,7 +16620,7 @@ var ReactivePower = reactivePowerI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -16648,7 +16648,7 @@ func (reactorTimeConstantI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2F
 func (reactorTimeConstantI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                  {}
 func (reactorTimeConstantI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23ReactorTimeConstant()    {}
 func (reactorTimeConstantI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect() {}
-func (reactorTimeConstantI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()             {}
+func (reactorTimeConstantI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()         {}
 func (reactorTimeConstantI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects() {}
 func (reactorTimeConstantI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()         {}
 func (reactorTimeConstantI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                     {}
@@ -16660,7 +16660,7 @@ var ReactorTimeConstant = reactorTimeConstantI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -16688,7 +16688,7 @@ func (recombinationCoefficientI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2En
 func (recombinationCoefficientI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                    {}
 func (recombinationCoefficientI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23RecombinationCoefficient() {}
 func (recombinationCoefficientI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect()   {}
-func (recombinationCoefficientI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()               {}
+func (recombinationCoefficientI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()           {}
 func (recombinationCoefficientI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects()   {}
 func (recombinationCoefficientI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()           {}
 func (recombinationCoefficientI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                       {}
@@ -16700,7 +16700,7 @@ var RecombinationCoefficient = recombinationCoefficientI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -16728,7 +16728,7 @@ func (reflectanceI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Qu
 func (reflectanceI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                  {}
 func (reflectanceI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23Reflectance()            {}
 func (reflectanceI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect() {}
-func (reflectanceI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()             {}
+func (reflectanceI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()         {}
 func (reflectanceI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects() {}
 func (reflectanceI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()         {}
 func (reflectanceI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                     {}
@@ -16740,7 +16740,7 @@ var Reflectance = reflectanceI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -16768,7 +16768,7 @@ func (reflectanceFactorI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flc
 func (reflectanceFactorI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                  {}
 func (reflectanceFactorI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23ReflectanceFactor()      {}
 func (reflectanceFactorI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect() {}
-func (reflectanceFactorI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()             {}
+func (reflectanceFactorI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()         {}
 func (reflectanceFactorI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects() {}
 func (reflectanceFactorI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()         {}
 func (reflectanceFactorI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                     {}
@@ -16780,7 +16780,7 @@ var ReflectanceFactor = reflectanceFactorI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -16808,7 +16808,7 @@ func (reflectionFactorForSoundPowerI) AsKind_http_3A_2F_2Fontology_2Esemanticste
 func (reflectionFactorForSoundPowerI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                         {}
 func (reflectionFactorForSoundPowerI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23ReflectionFactorForSoundPower() {}
 func (reflectionFactorForSoundPowerI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect()        {}
-func (reflectionFactorForSoundPowerI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()                    {}
+func (reflectionFactorForSoundPowerI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()                {}
 func (reflectionFactorForSoundPowerI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects()        {}
 func (reflectionFactorForSoundPowerI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()                {}
 func (reflectionFactorForSoundPowerI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                            {}
@@ -16820,7 +16820,7 @@ var ReflectionFactorForSoundPower = reflectionFactorForSoundPowerI{sst.ElementIn
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -16848,7 +16848,7 @@ func (refractiveIndexI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_
 func (refractiveIndexI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                  {}
 func (refractiveIndexI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23RefractiveIndex()        {}
 func (refractiveIndexI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect() {}
-func (refractiveIndexI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()             {}
+func (refractiveIndexI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()         {}
 func (refractiveIndexI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects() {}
 func (refractiveIndexI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()         {}
 func (refractiveIndexI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                     {}
@@ -16860,7 +16860,7 @@ var RefractiveIndex = refractiveIndexI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -16888,7 +16888,7 @@ func (relativeAtomicMassI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fl
 func (relativeAtomicMassI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                  {}
 func (relativeAtomicMassI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23RelativeAtomicMass()     {}
 func (relativeAtomicMassI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect() {}
-func (relativeAtomicMassI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()             {}
+func (relativeAtomicMassI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()         {}
 func (relativeAtomicMassI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects() {}
 func (relativeAtomicMassI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()         {}
 func (relativeAtomicMassI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                     {}
@@ -16900,7 +16900,7 @@ var RelativeAtomicMass = relativeAtomicMassI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -16928,7 +16928,7 @@ func (relativeMassConcentrationOfVapourI) AsKind_http_3A_2F_2Fontology_2Esemanti
 func (relativeMassConcentrationOfVapourI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                             {}
 func (relativeMassConcentrationOfVapourI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23RelativeMassConcentrationOfVapour() {}
 func (relativeMassConcentrationOfVapourI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect()            {}
-func (relativeMassConcentrationOfVapourI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()                        {}
+func (relativeMassConcentrationOfVapourI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()                    {}
 func (relativeMassConcentrationOfVapourI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects()            {}
 func (relativeMassConcentrationOfVapourI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()                    {}
 func (relativeMassConcentrationOfVapourI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                                {}
@@ -16940,7 +16940,7 @@ var RelativeMassConcentrationOfVapour = relativeMassConcentrationOfVapourI{sst.E
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -16968,7 +16968,7 @@ func (relativeMassDensityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2F
 func (relativeMassDensityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                  {}
 func (relativeMassDensityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23RelativeMassDensity()    {}
 func (relativeMassDensityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect() {}
-func (relativeMassDensityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()             {}
+func (relativeMassDensityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()         {}
 func (relativeMassDensityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects() {}
 func (relativeMassDensityI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()         {}
 func (relativeMassDensityI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                     {}
@@ -16980,7 +16980,7 @@ var RelativeMassDensity = relativeMassDensityI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -17008,7 +17008,7 @@ func (relativeMassRatioOfVapourI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2E
 func (relativeMassRatioOfVapourI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                     {}
 func (relativeMassRatioOfVapourI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23RelativeMassRatioOfVapour() {}
 func (relativeMassRatioOfVapourI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect()    {}
-func (relativeMassRatioOfVapourI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()                {}
+func (relativeMassRatioOfVapourI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()            {}
 func (relativeMassRatioOfVapourI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects()    {}
 func (relativeMassRatioOfVapourI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()            {}
 func (relativeMassRatioOfVapourI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                        {}
@@ -17020,7 +17020,7 @@ var RelativeMassRatioOfVapour = relativeMassRatioOfVapourI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -17048,7 +17048,7 @@ func (relativeMolecularMassI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_
 func (relativeMolecularMassI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                  {}
 func (relativeMolecularMassI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23RelativeMolecularMass()  {}
 func (relativeMolecularMassI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect() {}
-func (relativeMolecularMassI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()             {}
+func (relativeMolecularMassI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()         {}
 func (relativeMolecularMassI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects() {}
 func (relativeMolecularMassI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()         {}
 func (relativeMolecularMassI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                     {}
@@ -17060,7 +17060,7 @@ var RelativeMolecularMass = relativeMolecularMassI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -17088,7 +17088,7 @@ func (relativePartialPressureI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Ene
 func (relativePartialPressureI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                   {}
 func (relativePartialPressureI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23RelativePartialPressure() {}
 func (relativePartialPressureI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect()  {}
-func (relativePartialPressureI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()              {}
+func (relativePartialPressureI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()          {}
 func (relativePartialPressureI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects()  {}
 func (relativePartialPressureI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()          {}
 func (relativePartialPressureI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                      {}
@@ -17100,7 +17100,7 @@ var RelativePartialPressure = relativePartialPressureI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -17128,7 +17128,7 @@ func (relativePermittivityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2
 func (relativePermittivityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                  {}
 func (relativePermittivityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23RelativePermittivity()   {}
 func (relativePermittivityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect() {}
-func (relativePermittivityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()             {}
+func (relativePermittivityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()         {}
 func (relativePermittivityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects() {}
 func (relativePermittivityI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()         {}
 func (relativePermittivityI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                     {}
@@ -17140,7 +17140,7 @@ var RelativePermittivity = relativePermittivityI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -17168,7 +17168,7 @@ func (relativePressureCoefficientI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_
 func (relativePressureCoefficientI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                       {}
 func (relativePressureCoefficientI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23RelativePressureCoefficient() {}
 func (relativePressureCoefficientI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect()      {}
-func (relativePressureCoefficientI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()                  {}
+func (relativePressureCoefficientI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()              {}
 func (relativePressureCoefficientI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects()      {}
 func (relativePressureCoefficientI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()              {}
 func (relativePressureCoefficientI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                          {}
@@ -17180,7 +17180,7 @@ var RelativePressureCoefficient = relativePressureCoefficientI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -17208,7 +17208,7 @@ func (reluctanceI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Qua
 func (reluctanceI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                  {}
 func (reluctanceI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23Reluctance()             {}
 func (reluctanceI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect() {}
-func (reluctanceI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()             {}
+func (reluctanceI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()         {}
 func (reluctanceI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects() {}
 func (reluctanceI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()         {}
 func (reluctanceI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                     {}
@@ -17220,7 +17220,7 @@ var Reluctance = reluctanceI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -17248,7 +17248,7 @@ func (resistanceI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Qua
 func (resistanceI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                  {}
 func (resistanceI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23Resistance()             {}
 func (resistanceI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect() {}
-func (resistanceI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()             {}
+func (resistanceI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()         {}
 func (resistanceI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects() {}
 func (resistanceI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()         {}
 func (resistanceI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                     {}
@@ -17260,7 +17260,7 @@ var Resistance = resistanceI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -17288,7 +17288,7 @@ func (resistanceToAlternatingCurrentI) AsKind_http_3A_2F_2Fontology_2Esemanticst
 func (resistanceToAlternatingCurrentI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                          {}
 func (resistanceToAlternatingCurrentI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23ResistanceToAlternatingCurrent() {}
 func (resistanceToAlternatingCurrentI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect()         {}
-func (resistanceToAlternatingCurrentI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()                     {}
+func (resistanceToAlternatingCurrentI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()                 {}
 func (resistanceToAlternatingCurrentI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects()         {}
 func (resistanceToAlternatingCurrentI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()                 {}
 func (resistanceToAlternatingCurrentI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                             {}
@@ -17300,7 +17300,7 @@ var ResistanceToAlternatingCurrent = resistanceToAlternatingCurrentI{sst.Element
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -17328,7 +17328,7 @@ func (resistivityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Qu
 func (resistivityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                  {}
 func (resistivityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23Resistivity()            {}
 func (resistivityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect() {}
-func (resistivityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()             {}
+func (resistivityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()         {}
 func (resistivityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects() {}
 func (resistivityI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()         {}
 func (resistivityI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                     {}
@@ -17340,7 +17340,7 @@ var Resistivity = resistivityI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -17368,7 +17368,7 @@ func (resonanceEnergyI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_
 func (resonanceEnergyI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                  {}
 func (resonanceEnergyI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23ResonanceEnergy()        {}
 func (resonanceEnergyI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect() {}
-func (resonanceEnergyI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()             {}
+func (resonanceEnergyI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()         {}
 func (resonanceEnergyI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects() {}
 func (resonanceEnergyI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()         {}
 func (resonanceEnergyI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                     {}
@@ -17380,7 +17380,7 @@ var ResonanceEnergy = resonanceEnergyI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -17408,7 +17408,7 @@ func (restEnergyI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Qua
 func (restEnergyI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                  {}
 func (restEnergyI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23RestEnergy()             {}
 func (restEnergyI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect() {}
-func (restEnergyI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()             {}
+func (restEnergyI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()         {}
 func (restEnergyI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects() {}
 func (restEnergyI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()         {}
 func (restEnergyI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                     {}
@@ -17420,7 +17420,7 @@ var RestEnergy = restEnergyI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -17448,7 +17448,7 @@ func (restMassI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Quant
 func (restMassI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                  {}
 func (restMassI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23RestMass()               {}
 func (restMassI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect() {}
-func (restMassI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()             {}
+func (restMassI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()         {}
 func (restMassI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects() {}
 func (restMassI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()         {}
 func (restMassI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                     {}
@@ -17460,7 +17460,7 @@ var RestMass = restMassI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -17488,7 +17488,7 @@ func (reverberationTimeI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flc
 func (reverberationTimeI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                  {}
 func (reverberationTimeI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23ReverberationTime()      {}
 func (reverberationTimeI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect() {}
-func (reverberationTimeI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()             {}
+func (reverberationTimeI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()         {}
 func (reverberationTimeI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects() {}
 func (reverberationTimeI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()         {}
 func (reverberationTimeI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                     {}
@@ -17500,7 +17500,7 @@ var ReverberationTime = reverberationTimeI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -17530,7 +17530,7 @@ var Rhenium = rheniumI{sst.ElementInfo{
 	Element: sst.Element{Vocabulary: QAUVocabulary, Name: "Rhenium"},
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: true,
 }}
 
@@ -17559,7 +17559,7 @@ var Rhodium = rhodiumI{sst.ElementInfo{
 	Element: sst.Element{Vocabulary: QAUVocabulary, Name: "Rhodium"},
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: true,
 }}
 
@@ -17588,7 +17588,7 @@ var Roentgenium = roentgeniumI{sst.ElementInfo{
 	Element: sst.Element{Vocabulary: QAUVocabulary, Name: "Roentgenium"},
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: true,
 }}
 
@@ -17615,7 +17615,7 @@ func (rotationI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Quant
 func (rotationI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                  {}
 func (rotationI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23Rotation()               {}
 func (rotationI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect() {}
-func (rotationI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()             {}
+func (rotationI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()         {}
 func (rotationI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects() {}
 func (rotationI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()         {}
 func (rotationI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                     {}
@@ -17627,7 +17627,7 @@ var Rotation = rotationI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -17656,7 +17656,7 @@ func (rotationalFrequencyI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2F
 func (rotationalFrequencyI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23Frequency()              {}
 func (rotationalFrequencyI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23RotationalFrequency()    {}
 func (rotationalFrequencyI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect() {}
-func (rotationalFrequencyI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()             {}
+func (rotationalFrequencyI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()         {}
 func (rotationalFrequencyI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects() {}
 func (rotationalFrequencyI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()         {}
 func (rotationalFrequencyI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                     {}
@@ -17668,7 +17668,7 @@ var RotationalFrequency = rotationalFrequencyI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{Frequency},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}, Frequency.Element: {}},
 }}
@@ -17698,7 +17698,7 @@ var Rubidium = rubidiumI{sst.ElementInfo{
 	Element: sst.Element{Vocabulary: QAUVocabulary, Name: "Rubidium"},
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: true,
 }}
 
@@ -17727,7 +17727,7 @@ var Ruthenium = rutheniumI{sst.ElementInfo{
 	Element: sst.Element{Vocabulary: QAUVocabulary, Name: "Ruthenium"},
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: true,
 }}
 
@@ -17756,7 +17756,7 @@ var Rutherfordium = rutherfordiumI{sst.ElementInfo{
 	Element: sst.Element{Vocabulary: QAUVocabulary, Name: "Rutherfordium"},
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: true,
 }}
 
@@ -17785,7 +17785,7 @@ var Samarium = samariumI{sst.ElementInfo{
 	Element: sst.Element{Vocabulary: QAUVocabulary, Name: "Samarium"},
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: true,
 }}
 
@@ -17812,7 +17812,7 @@ func (scalarMagneticPotentialI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Ene
 func (scalarMagneticPotentialI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                   {}
 func (scalarMagneticPotentialI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23ScalarMagneticPotential() {}
 func (scalarMagneticPotentialI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect()  {}
-func (scalarMagneticPotentialI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()              {}
+func (scalarMagneticPotentialI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()          {}
 func (scalarMagneticPotentialI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects()  {}
 func (scalarMagneticPotentialI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()          {}
 func (scalarMagneticPotentialI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                      {}
@@ -17824,7 +17824,7 @@ var ScalarMagneticPotential = scalarMagneticPotentialI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -17854,7 +17854,7 @@ var Scandium = scandiumI{sst.ElementInfo{
 	Element: sst.Element{Vocabulary: QAUVocabulary, Name: "Scandium"},
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: true,
 }}
 
@@ -17883,7 +17883,7 @@ var Seaborgium = seaborgiumI{sst.ElementInfo{
 	Element: sst.Element{Vocabulary: QAUVocabulary, Name: "Seaborgium"},
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: true,
 }}
 
@@ -17910,7 +17910,7 @@ func (secondAxialMomentOfAreaI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Ene
 func (secondAxialMomentOfAreaI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                   {}
 func (secondAxialMomentOfAreaI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23SecondAxialMomentOfArea() {}
 func (secondAxialMomentOfAreaI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect()  {}
-func (secondAxialMomentOfAreaI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()              {}
+func (secondAxialMomentOfAreaI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()          {}
 func (secondAxialMomentOfAreaI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects()  {}
 func (secondAxialMomentOfAreaI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()          {}
 func (secondAxialMomentOfAreaI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                      {}
@@ -17922,7 +17922,7 @@ var SecondAxialMomentOfArea = secondAxialMomentOfAreaI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -17950,7 +17950,7 @@ func (secondPolarMomentOfAreaI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Ene
 func (secondPolarMomentOfAreaI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                   {}
 func (secondPolarMomentOfAreaI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23SecondPolarMomentOfArea() {}
 func (secondPolarMomentOfAreaI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect()  {}
-func (secondPolarMomentOfAreaI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()              {}
+func (secondPolarMomentOfAreaI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()          {}
 func (secondPolarMomentOfAreaI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects()  {}
 func (secondPolarMomentOfAreaI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()          {}
 func (secondPolarMomentOfAreaI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                      {}
@@ -17962,7 +17962,7 @@ var SecondPolarMomentOfArea = secondPolarMomentOfAreaI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -17990,7 +17990,7 @@ func (sectionModulusI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_2
 func (sectionModulusI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                  {}
 func (sectionModulusI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23SectionModulus()         {}
 func (sectionModulusI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect() {}
-func (sectionModulusI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()             {}
+func (sectionModulusI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()         {}
 func (sectionModulusI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects() {}
 func (sectionModulusI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()         {}
 func (sectionModulusI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                     {}
@@ -18002,7 +18002,7 @@ var SectionModulus = sectionModulusI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -18032,7 +18032,7 @@ var Selenium = seleniumI{sst.ElementInfo{
 	Element: sst.Element{Vocabulary: QAUVocabulary, Name: "Selenium"},
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: true,
 }}
 
@@ -18059,7 +18059,7 @@ func (shearStrainI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Qu
 func (shearStrainI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                  {}
 func (shearStrainI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23ShearStrain()            {}
 func (shearStrainI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect() {}
-func (shearStrainI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()             {}
+func (shearStrainI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()         {}
 func (shearStrainI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects() {}
 func (shearStrainI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()         {}
 func (shearStrainI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                     {}
@@ -18071,7 +18071,7 @@ var ShearStrain = shearStrainI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -18099,7 +18099,7 @@ func (shearStressI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Qu
 func (shearStressI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                  {}
 func (shearStressI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23ShearStress()            {}
 func (shearStressI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect() {}
-func (shearStressI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()             {}
+func (shearStressI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()         {}
 func (shearStressI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects() {}
 func (shearStressI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()         {}
 func (shearStressI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                     {}
@@ -18111,7 +18111,7 @@ var ShearStress = shearStressI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -18140,7 +18140,7 @@ var SiPrefix = siPrefixI{sst.ElementInfo{
 	Element: sst.Element{Vocabulary: QAUVocabulary, Name: "SiPrefix"},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -18169,7 +18169,7 @@ var Silicon = siliconI{sst.ElementInfo{
 	Element: sst.Element{Vocabulary: QAUVocabulary, Name: "Silicon"},
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: true,
 }}
 
@@ -18198,7 +18198,7 @@ var Silver = silverI{sst.ElementInfo{
 	Element: sst.Element{Vocabulary: QAUVocabulary, Name: "Silver"},
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: true,
 }}
 
@@ -18225,7 +18225,7 @@ func (slowingDownAreaI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_
 func (slowingDownAreaI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                  {}
 func (slowingDownAreaI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23SlowingDownArea()        {}
 func (slowingDownAreaI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect() {}
-func (slowingDownAreaI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()             {}
+func (slowingDownAreaI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()         {}
 func (slowingDownAreaI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects() {}
 func (slowingDownAreaI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()         {}
 func (slowingDownAreaI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                     {}
@@ -18237,7 +18237,7 @@ var SlowingDownArea = slowingDownAreaI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -18265,7 +18265,7 @@ func (slowingDownDensityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fl
 func (slowingDownDensityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                  {}
 func (slowingDownDensityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23SlowingDownDensity()     {}
 func (slowingDownDensityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect() {}
-func (slowingDownDensityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()             {}
+func (slowingDownDensityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()         {}
 func (slowingDownDensityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects() {}
 func (slowingDownDensityI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()         {}
 func (slowingDownDensityI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                     {}
@@ -18277,7 +18277,7 @@ var SlowingDownDensity = slowingDownDensityI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -18305,7 +18305,7 @@ func (slowingDownLengthI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flc
 func (slowingDownLengthI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                  {}
 func (slowingDownLengthI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23SlowingDownLength()      {}
 func (slowingDownLengthI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect() {}
-func (slowingDownLengthI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()             {}
+func (slowingDownLengthI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()         {}
 func (slowingDownLengthI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects() {}
 func (slowingDownLengthI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()         {}
 func (slowingDownLengthI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                     {}
@@ -18317,7 +18317,7 @@ var SlowingDownLength = slowingDownLengthI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -18347,7 +18347,7 @@ var Sodium = sodiumI{sst.ElementInfo{
 	Element: sst.Element{Vocabulary: QAUVocabulary, Name: "Sodium"},
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: true,
 }}
 
@@ -18374,7 +18374,7 @@ func (solidAngleI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Qua
 func (solidAngleI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                  {}
 func (solidAngleI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23SolidAngle()             {}
 func (solidAngleI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect() {}
-func (solidAngleI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()             {}
+func (solidAngleI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()         {}
 func (solidAngleI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects() {}
 func (solidAngleI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()         {}
 func (solidAngleI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                     {}
@@ -18386,7 +18386,7 @@ var SolidAngle = solidAngleI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -18414,7 +18414,7 @@ func (soundEnergyDensityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fl
 func (soundEnergyDensityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                  {}
 func (soundEnergyDensityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23SoundEnergyDensity()     {}
 func (soundEnergyDensityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect() {}
-func (soundEnergyDensityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()             {}
+func (soundEnergyDensityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()         {}
 func (soundEnergyDensityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects() {}
 func (soundEnergyDensityI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()         {}
 func (soundEnergyDensityI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                     {}
@@ -18426,7 +18426,7 @@ var SoundEnergyDensity = soundEnergyDensityI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -18454,7 +18454,7 @@ func (soundExposureI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23
 func (soundExposureI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                  {}
 func (soundExposureI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23SoundExposure()          {}
 func (soundExposureI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect() {}
-func (soundExposureI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()             {}
+func (soundExposureI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()         {}
 func (soundExposureI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects() {}
 func (soundExposureI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()         {}
 func (soundExposureI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                     {}
@@ -18466,7 +18466,7 @@ var SoundExposure = soundExposureI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -18494,7 +18494,7 @@ func (soundExposureLevelI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fl
 func (soundExposureLevelI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                  {}
 func (soundExposureLevelI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23SoundExposureLevel()     {}
 func (soundExposureLevelI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect() {}
-func (soundExposureLevelI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()             {}
+func (soundExposureLevelI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()         {}
 func (soundExposureLevelI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects() {}
 func (soundExposureLevelI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()         {}
 func (soundExposureLevelI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                     {}
@@ -18506,7 +18506,7 @@ var SoundExposureLevel = soundExposureLevelI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -18534,7 +18534,7 @@ func (soundIntensityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_2
 func (soundIntensityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                  {}
 func (soundIntensityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23SoundIntensity()         {}
 func (soundIntensityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect() {}
-func (soundIntensityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()             {}
+func (soundIntensityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()         {}
 func (soundIntensityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects() {}
 func (soundIntensityI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()         {}
 func (soundIntensityI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                     {}
@@ -18546,7 +18546,7 @@ var SoundIntensity = soundIntensityI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -18574,7 +18574,7 @@ func (soundParticleAccelerationI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2E
 func (soundParticleAccelerationI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                     {}
 func (soundParticleAccelerationI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23SoundParticleAcceleration() {}
 func (soundParticleAccelerationI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect()    {}
-func (soundParticleAccelerationI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()                {}
+func (soundParticleAccelerationI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()            {}
 func (soundParticleAccelerationI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects()    {}
 func (soundParticleAccelerationI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()            {}
 func (soundParticleAccelerationI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                        {}
@@ -18586,7 +18586,7 @@ var SoundParticleAcceleration = soundParticleAccelerationI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -18614,7 +18614,7 @@ func (soundParticleDisplacementI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2E
 func (soundParticleDisplacementI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                     {}
 func (soundParticleDisplacementI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23SoundParticleDisplacement() {}
 func (soundParticleDisplacementI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect()    {}
-func (soundParticleDisplacementI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()                {}
+func (soundParticleDisplacementI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()            {}
 func (soundParticleDisplacementI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects()    {}
 func (soundParticleDisplacementI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()            {}
 func (soundParticleDisplacementI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                        {}
@@ -18626,7 +18626,7 @@ var SoundParticleDisplacement = soundParticleDisplacementI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -18654,7 +18654,7 @@ func (soundParticleVelocityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_
 func (soundParticleVelocityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                  {}
 func (soundParticleVelocityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23SoundParticleVelocity()  {}
 func (soundParticleVelocityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect() {}
-func (soundParticleVelocityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()             {}
+func (soundParticleVelocityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()         {}
 func (soundParticleVelocityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects() {}
 func (soundParticleVelocityI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()         {}
 func (soundParticleVelocityI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                     {}
@@ -18666,7 +18666,7 @@ var SoundParticleVelocity = soundParticleVelocityI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -18694,7 +18694,7 @@ func (soundPowerI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Qua
 func (soundPowerI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                  {}
 func (soundPowerI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23SoundPower()             {}
 func (soundPowerI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect() {}
-func (soundPowerI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()             {}
+func (soundPowerI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()         {}
 func (soundPowerI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects() {}
 func (soundPowerI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()         {}
 func (soundPowerI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                     {}
@@ -18706,7 +18706,7 @@ var SoundPower = soundPowerI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -18734,7 +18734,7 @@ func (soundPowerLevelI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_
 func (soundPowerLevelI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                  {}
 func (soundPowerLevelI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23SoundPowerLevel()        {}
 func (soundPowerLevelI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect() {}
-func (soundPowerLevelI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()             {}
+func (soundPowerLevelI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()         {}
 func (soundPowerLevelI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects() {}
 func (soundPowerLevelI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()         {}
 func (soundPowerLevelI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                     {}
@@ -18746,7 +18746,7 @@ var SoundPowerLevel = soundPowerLevelI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -18774,7 +18774,7 @@ func (soundPressureI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23
 func (soundPressureI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                  {}
 func (soundPressureI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23SoundPressure()          {}
 func (soundPressureI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect() {}
-func (soundPressureI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()             {}
+func (soundPressureI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()         {}
 func (soundPressureI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects() {}
 func (soundPressureI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()         {}
 func (soundPressureI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                     {}
@@ -18786,7 +18786,7 @@ var SoundPressure = soundPressureI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -18814,7 +18814,7 @@ func (soundPressureLevelI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fl
 func (soundPressureLevelI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                  {}
 func (soundPressureLevelI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23SoundPressureLevel()     {}
 func (soundPressureLevelI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect() {}
-func (soundPressureLevelI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()             {}
+func (soundPressureLevelI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()         {}
 func (soundPressureLevelI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects() {}
 func (soundPressureLevelI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()         {}
 func (soundPressureLevelI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                     {}
@@ -18826,7 +18826,7 @@ var SoundPressureLevel = soundPressureLevelI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -18854,7 +18854,7 @@ func (soundReductionIndexI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2F
 func (soundReductionIndexI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                  {}
 func (soundReductionIndexI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23SoundReductionIndex()    {}
 func (soundReductionIndexI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect() {}
-func (soundReductionIndexI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()             {}
+func (soundReductionIndexI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()         {}
 func (soundReductionIndexI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects() {}
 func (soundReductionIndexI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()         {}
 func (soundReductionIndexI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                     {}
@@ -18866,7 +18866,7 @@ var SoundReductionIndex = soundReductionIndexI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -18894,7 +18894,7 @@ func (soundVolumeVelocityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2F
 func (soundVolumeVelocityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                  {}
 func (soundVolumeVelocityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23SoundVolumeVelocity()    {}
 func (soundVolumeVelocityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect() {}
-func (soundVolumeVelocityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()             {}
+func (soundVolumeVelocityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()         {}
 func (soundVolumeVelocityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects() {}
 func (soundVolumeVelocityI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()         {}
 func (soundVolumeVelocityI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                     {}
@@ -18906,7 +18906,7 @@ var SoundVolumeVelocity = soundVolumeVelocityI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -18934,7 +18934,7 @@ func (sourceVoltageI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23
 func (sourceVoltageI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                  {}
 func (sourceVoltageI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23SourceVoltage()          {}
 func (sourceVoltageI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect() {}
-func (sourceVoltageI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()             {}
+func (sourceVoltageI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()         {}
 func (sourceVoltageI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects() {}
 func (sourceVoltageI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()         {}
 func (sourceVoltageI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                     {}
@@ -18946,7 +18946,7 @@ var SourceVoltage = sourceVoltageI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -18974,7 +18974,7 @@ func (specificEnergyI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_2
 func (specificEnergyI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                  {}
 func (specificEnergyI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23SpecificEnergy()         {}
 func (specificEnergyI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect() {}
-func (specificEnergyI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()             {}
+func (specificEnergyI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()         {}
 func (specificEnergyI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects() {}
 func (specificEnergyI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()         {}
 func (specificEnergyI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                     {}
@@ -18986,7 +18986,7 @@ var SpecificEnergy = specificEnergyI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -19014,7 +19014,7 @@ func (specificEnergyImpartedI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet
 func (specificEnergyImpartedI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                  {}
 func (specificEnergyImpartedI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23SpecificEnergyImparted() {}
 func (specificEnergyImpartedI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect() {}
-func (specificEnergyImpartedI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()             {}
+func (specificEnergyImpartedI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()         {}
 func (specificEnergyImpartedI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects() {}
 func (specificEnergyImpartedI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()         {}
 func (specificEnergyImpartedI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                     {}
@@ -19026,7 +19026,7 @@ var SpecificEnergyImparted = specificEnergyImpartedI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -19054,7 +19054,7 @@ func (specificEnthalpyI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci
 func (specificEnthalpyI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                  {}
 func (specificEnthalpyI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23SpecificEnthalpy()       {}
 func (specificEnthalpyI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect() {}
-func (specificEnthalpyI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()             {}
+func (specificEnthalpyI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()         {}
 func (specificEnthalpyI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects() {}
 func (specificEnthalpyI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()         {}
 func (specificEnthalpyI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                     {}
@@ -19066,7 +19066,7 @@ var SpecificEnthalpy = specificEnthalpyI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -19094,7 +19094,7 @@ func (specificEntropyI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_
 func (specificEntropyI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                  {}
 func (specificEntropyI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23SpecificEntropy()        {}
 func (specificEntropyI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect() {}
-func (specificEntropyI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()             {}
+func (specificEntropyI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()         {}
 func (specificEntropyI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects() {}
 func (specificEntropyI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()         {}
 func (specificEntropyI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                     {}
@@ -19106,7 +19106,7 @@ var SpecificEntropy = specificEntropyI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -19134,7 +19134,7 @@ func (specificGibbsEnergyI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2F
 func (specificGibbsEnergyI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                  {}
 func (specificGibbsEnergyI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23SpecificGibbsEnergy()    {}
 func (specificGibbsEnergyI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect() {}
-func (specificGibbsEnergyI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()             {}
+func (specificGibbsEnergyI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()         {}
 func (specificGibbsEnergyI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects() {}
 func (specificGibbsEnergyI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()         {}
 func (specificGibbsEnergyI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                     {}
@@ -19146,7 +19146,7 @@ var SpecificGibbsEnergy = specificGibbsEnergyI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -19174,7 +19174,7 @@ func (specificHeatCapacityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2
 func (specificHeatCapacityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                  {}
 func (specificHeatCapacityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23SpecificHeatCapacity()   {}
 func (specificHeatCapacityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect() {}
-func (specificHeatCapacityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()             {}
+func (specificHeatCapacityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()         {}
 func (specificHeatCapacityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects() {}
 func (specificHeatCapacityI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()         {}
 func (specificHeatCapacityI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                     {}
@@ -19186,7 +19186,7 @@ var SpecificHeatCapacity = specificHeatCapacityI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -19214,7 +19214,7 @@ func (specificHeatCapacityAtConstantPressureI) AsKind_http_3A_2F_2Fontology_2Ese
 func (specificHeatCapacityAtConstantPressureI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                                  {}
 func (specificHeatCapacityAtConstantPressureI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23SpecificHeatCapacityAtConstantPressure() {}
 func (specificHeatCapacityAtConstantPressureI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect()                 {}
-func (specificHeatCapacityAtConstantPressureI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()                             {}
+func (specificHeatCapacityAtConstantPressureI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()                         {}
 func (specificHeatCapacityAtConstantPressureI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects()                 {}
 func (specificHeatCapacityAtConstantPressureI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()                         {}
 func (specificHeatCapacityAtConstantPressureI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                                     {}
@@ -19226,7 +19226,7 @@ var SpecificHeatCapacityAtConstantPressure = specificHeatCapacityAtConstantPress
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -19254,7 +19254,7 @@ func (specificHeatCapacityAtConstantVolumeI) AsKind_http_3A_2F_2Fontology_2Esema
 func (specificHeatCapacityAtConstantVolumeI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                                {}
 func (specificHeatCapacityAtConstantVolumeI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23SpecificHeatCapacityAtConstantVolume() {}
 func (specificHeatCapacityAtConstantVolumeI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect()               {}
-func (specificHeatCapacityAtConstantVolumeI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()                           {}
+func (specificHeatCapacityAtConstantVolumeI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()                       {}
 func (specificHeatCapacityAtConstantVolumeI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects()               {}
 func (specificHeatCapacityAtConstantVolumeI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()                       {}
 func (specificHeatCapacityAtConstantVolumeI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                                   {}
@@ -19266,7 +19266,7 @@ var SpecificHeatCapacityAtConstantVolume = specificHeatCapacityAtConstantVolumeI
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -19294,7 +19294,7 @@ func (specificHeatCapacityAtSaturationI) AsKind_http_3A_2F_2Fontology_2Esemantic
 func (specificHeatCapacityAtSaturationI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                            {}
 func (specificHeatCapacityAtSaturationI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23SpecificHeatCapacityAtSaturation() {}
 func (specificHeatCapacityAtSaturationI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect()           {}
-func (specificHeatCapacityAtSaturationI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()                       {}
+func (specificHeatCapacityAtSaturationI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()                   {}
 func (specificHeatCapacityAtSaturationI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects()           {}
 func (specificHeatCapacityAtSaturationI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()                   {}
 func (specificHeatCapacityAtSaturationI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                               {}
@@ -19306,7 +19306,7 @@ var SpecificHeatCapacityAtSaturation = specificHeatCapacityAtSaturationI{sst.Ele
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -19334,7 +19334,7 @@ func (specificHelmholtzEnergyI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Ene
 func (specificHelmholtzEnergyI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                   {}
 func (specificHelmholtzEnergyI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23SpecificHelmholtzEnergy() {}
 func (specificHelmholtzEnergyI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect()  {}
-func (specificHelmholtzEnergyI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()              {}
+func (specificHelmholtzEnergyI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()          {}
 func (specificHelmholtzEnergyI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects()  {}
 func (specificHelmholtzEnergyI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()          {}
 func (specificHelmholtzEnergyI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                      {}
@@ -19346,7 +19346,7 @@ var SpecificHelmholtzEnergy = specificHelmholtzEnergyI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -19374,7 +19374,7 @@ func (specificInternalEnergyI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet
 func (specificInternalEnergyI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                  {}
 func (specificInternalEnergyI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23SpecificInternalEnergy() {}
 func (specificInternalEnergyI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect() {}
-func (specificInternalEnergyI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()             {}
+func (specificInternalEnergyI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()         {}
 func (specificInternalEnergyI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects() {}
 func (specificInternalEnergyI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()         {}
 func (specificInternalEnergyI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                     {}
@@ -19386,7 +19386,7 @@ var SpecificInternalEnergy = specificInternalEnergyI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -19414,7 +19414,7 @@ func (specificMassActivityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2
 func (specificMassActivityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                  {}
 func (specificMassActivityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23SpecificMassActivity()   {}
 func (specificMassActivityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect() {}
-func (specificMassActivityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()             {}
+func (specificMassActivityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()         {}
 func (specificMassActivityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects() {}
 func (specificMassActivityI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()         {}
 func (specificMassActivityI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                     {}
@@ -19426,7 +19426,7 @@ var SpecificMassActivity = specificMassActivityI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -19454,7 +19454,7 @@ func (specificOpticalRotatoryPowerI) AsKind_http_3A_2F_2Fontology_2Esemanticstep
 func (specificOpticalRotatoryPowerI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                        {}
 func (specificOpticalRotatoryPowerI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23SpecificOpticalRotatoryPower() {}
 func (specificOpticalRotatoryPowerI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect()       {}
-func (specificOpticalRotatoryPowerI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()                   {}
+func (specificOpticalRotatoryPowerI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()               {}
 func (specificOpticalRotatoryPowerI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects()       {}
 func (specificOpticalRotatoryPowerI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()               {}
 func (specificOpticalRotatoryPowerI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                           {}
@@ -19466,7 +19466,7 @@ var SpecificOpticalRotatoryPower = specificOpticalRotatoryPowerI{sst.ElementInfo
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -19494,7 +19494,7 @@ func (specificVolumeI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_2
 func (specificVolumeI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                  {}
 func (specificVolumeI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23SpecificVolume()         {}
 func (specificVolumeI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect() {}
-func (specificVolumeI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()             {}
+func (specificVolumeI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()         {}
 func (specificVolumeI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects() {}
 func (specificVolumeI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()         {}
 func (specificVolumeI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                     {}
@@ -19506,7 +19506,7 @@ var SpecificVolume = specificVolumeI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -19534,7 +19534,7 @@ func (spectralAngularCrossSectionI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_
 func (spectralAngularCrossSectionI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                       {}
 func (spectralAngularCrossSectionI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23SpectralAngularCrossSection() {}
 func (spectralAngularCrossSectionI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect()      {}
-func (spectralAngularCrossSectionI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()                  {}
+func (spectralAngularCrossSectionI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()              {}
 func (spectralAngularCrossSectionI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects()      {}
 func (spectralAngularCrossSectionI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()              {}
 func (spectralAngularCrossSectionI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                          {}
@@ -19546,7 +19546,7 @@ var SpectralAngularCrossSection = spectralAngularCrossSectionI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -19574,7 +19574,7 @@ func (spectralCrossSectionI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2
 func (spectralCrossSectionI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                  {}
 func (spectralCrossSectionI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23SpectralCrossSection()   {}
 func (spectralCrossSectionI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect() {}
-func (spectralCrossSectionI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()             {}
+func (spectralCrossSectionI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()         {}
 func (spectralCrossSectionI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects() {}
 func (spectralCrossSectionI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()         {}
 func (spectralCrossSectionI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                     {}
@@ -19586,7 +19586,7 @@ var SpectralCrossSection = spectralCrossSectionI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -19614,7 +19614,7 @@ func (spectralEmissivityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fl
 func (spectralEmissivityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                  {}
 func (spectralEmissivityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23SpectralEmissivity()     {}
 func (spectralEmissivityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect() {}
-func (spectralEmissivityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()             {}
+func (spectralEmissivityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()         {}
 func (spectralEmissivityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects() {}
 func (spectralEmissivityI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()         {}
 func (spectralEmissivityI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                     {}
@@ -19626,7 +19626,7 @@ var SpectralEmissivity = spectralEmissivityI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -19654,7 +19654,7 @@ func (spectralLuminousEfficacyI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2En
 func (spectralLuminousEfficacyI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                    {}
 func (spectralLuminousEfficacyI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23SpectralLuminousEfficacy() {}
 func (spectralLuminousEfficacyI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect()   {}
-func (spectralLuminousEfficacyI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()               {}
+func (spectralLuminousEfficacyI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()           {}
 func (spectralLuminousEfficacyI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects()   {}
 func (spectralLuminousEfficacyI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()           {}
 func (spectralLuminousEfficacyI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                       {}
@@ -19666,7 +19666,7 @@ var SpectralLuminousEfficacy = spectralLuminousEfficacyI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -19694,7 +19694,7 @@ func (spectralLuminousEfficiencyI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2
 func (spectralLuminousEfficiencyI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                      {}
 func (spectralLuminousEfficiencyI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23SpectralLuminousEfficiency() {}
 func (spectralLuminousEfficiencyI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect()     {}
-func (spectralLuminousEfficiencyI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()                 {}
+func (spectralLuminousEfficiencyI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()             {}
 func (spectralLuminousEfficiencyI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects()     {}
 func (spectralLuminousEfficiencyI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()             {}
 func (spectralLuminousEfficiencyI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                         {}
@@ -19706,7 +19706,7 @@ var SpectralLuminousEfficiency = spectralLuminousEfficiencyI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -19734,7 +19734,7 @@ func (spectralRadiantEnergyDensityInTermsOfWavelengthI) AsKind_http_3A_2F_2Fonto
 func (spectralRadiantEnergyDensityInTermsOfWavelengthI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                                           {}
 func (spectralRadiantEnergyDensityInTermsOfWavelengthI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23SpectralRadiantEnergyDensityInTermsOfWavelength() {}
 func (spectralRadiantEnergyDensityInTermsOfWavelengthI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect()                          {}
-func (spectralRadiantEnergyDensityInTermsOfWavelengthI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()                                      {}
+func (spectralRadiantEnergyDensityInTermsOfWavelengthI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()                                  {}
 func (spectralRadiantEnergyDensityInTermsOfWavelengthI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects()                          {}
 func (spectralRadiantEnergyDensityInTermsOfWavelengthI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()                                  {}
 func (spectralRadiantEnergyDensityInTermsOfWavelengthI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                                              {}
@@ -19746,7 +19746,7 @@ var SpectralRadiantEnergyDensityInTermsOfWavelength = spectralRadiantEnergyDensi
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -19774,7 +19774,7 @@ func (spectralRadiantEnergyDensityInTermsOfWavenumberI) AsKind_http_3A_2F_2Fonto
 func (spectralRadiantEnergyDensityInTermsOfWavenumberI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                                           {}
 func (spectralRadiantEnergyDensityInTermsOfWavenumberI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23SpectralRadiantEnergyDensityInTermsOfWavenumber() {}
 func (spectralRadiantEnergyDensityInTermsOfWavenumberI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect()                          {}
-func (spectralRadiantEnergyDensityInTermsOfWavenumberI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()                                      {}
+func (spectralRadiantEnergyDensityInTermsOfWavenumberI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()                                  {}
 func (spectralRadiantEnergyDensityInTermsOfWavenumberI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects()                          {}
 func (spectralRadiantEnergyDensityInTermsOfWavenumberI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()                                  {}
 func (spectralRadiantEnergyDensityInTermsOfWavenumberI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                                              {}
@@ -19786,7 +19786,7 @@ var SpectralRadiantEnergyDensityInTermsOfWavenumber = spectralRadiantEnergyDensi
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -19814,7 +19814,7 @@ func (speedOfLightI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Q
 func (speedOfLightI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                  {}
 func (speedOfLightI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23SpeedOfLight()           {}
 func (speedOfLightI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect() {}
-func (speedOfLightI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()             {}
+func (speedOfLightI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()         {}
 func (speedOfLightI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects() {}
 func (speedOfLightI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()         {}
 func (speedOfLightI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                     {}
@@ -19826,7 +19826,7 @@ var SpeedOfLight = speedOfLightI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -19854,7 +19854,7 @@ func (speedOfLightInVacuumI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2
 func (speedOfLightInVacuumI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                  {}
 func (speedOfLightInVacuumI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23SpeedOfLightInVacuum()   {}
 func (speedOfLightInVacuumI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect() {}
-func (speedOfLightInVacuumI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()             {}
+func (speedOfLightInVacuumI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()         {}
 func (speedOfLightInVacuumI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects() {}
 func (speedOfLightInVacuumI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()         {}
 func (speedOfLightInVacuumI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                     {}
@@ -19866,7 +19866,7 @@ var SpeedOfLightInVacuum = speedOfLightInVacuumI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -19895,7 +19895,7 @@ func (speedOfPropagationOfWavesI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2E
 func (speedOfPropagationOfWavesI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23SpeedOfPropagationOfWaves() {}
 func (speedOfPropagationOfWavesI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23Velocity()                  {}
 func (speedOfPropagationOfWavesI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect()    {}
-func (speedOfPropagationOfWavesI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()                {}
+func (speedOfPropagationOfWavesI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()            {}
 func (speedOfPropagationOfWavesI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects()    {}
 func (speedOfPropagationOfWavesI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()            {}
 func (speedOfPropagationOfWavesI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                        {}
@@ -19907,7 +19907,7 @@ var SpeedOfPropagationOfWaves = speedOfPropagationOfWavesI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{Velocity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}, Velocity.Element: {}},
 }}
@@ -19935,7 +19935,7 @@ func (sphericalIlluminanceI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2
 func (sphericalIlluminanceI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                  {}
 func (sphericalIlluminanceI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23SphericalIlluminance()   {}
 func (sphericalIlluminanceI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect() {}
-func (sphericalIlluminanceI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()             {}
+func (sphericalIlluminanceI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()         {}
 func (sphericalIlluminanceI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects() {}
 func (sphericalIlluminanceI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()         {}
 func (sphericalIlluminanceI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                     {}
@@ -19947,7 +19947,7 @@ var SphericalIlluminance = sphericalIlluminanceI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -19975,7 +19975,7 @@ func (sphericalIrradianceI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2F
 func (sphericalIrradianceI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                  {}
 func (sphericalIrradianceI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23SphericalIrradiance()    {}
 func (sphericalIrradianceI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect() {}
-func (sphericalIrradianceI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()             {}
+func (sphericalIrradianceI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()         {}
 func (sphericalIrradianceI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects() {}
 func (sphericalIrradianceI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()         {}
 func (sphericalIrradianceI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                     {}
@@ -19987,7 +19987,7 @@ var SphericalIrradiance = sphericalIrradianceI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -20015,7 +20015,7 @@ func (spinI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Quantity(
 func (spinI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                  {}
 func (spinI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23Spin()                   {}
 func (spinI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect() {}
-func (spinI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()             {}
+func (spinI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()         {}
 func (spinI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects() {}
 func (spinI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()         {}
 func (spinI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                     {}
@@ -20027,7 +20027,7 @@ var Spin = spinI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -20057,7 +20057,7 @@ var SpinQuantumNumber = spinQuantumNumberI{sst.ElementInfo{
 	ARange:            xsd.Int,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -20084,7 +20084,7 @@ func (standardAbsoluteActivityOfSoluteBI) AsKind_http_3A_2F_2Fontology_2Esemanti
 func (standardAbsoluteActivityOfSoluteBI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                             {}
 func (standardAbsoluteActivityOfSoluteBI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23StandardAbsoluteActivityOfSoluteB() {}
 func (standardAbsoluteActivityOfSoluteBI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect()            {}
-func (standardAbsoluteActivityOfSoluteBI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()                        {}
+func (standardAbsoluteActivityOfSoluteBI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()                    {}
 func (standardAbsoluteActivityOfSoluteBI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects()            {}
 func (standardAbsoluteActivityOfSoluteBI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()                    {}
 func (standardAbsoluteActivityOfSoluteBI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                                {}
@@ -20096,7 +20096,7 @@ var StandardAbsoluteActivityOfSoluteB = standardAbsoluteActivityOfSoluteBI{sst.E
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -20124,7 +20124,7 @@ func (standardAbsoluteActivityOfSolventAI) AsKind_http_3A_2F_2Fontology_2Esemant
 func (standardAbsoluteActivityOfSolventAI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                              {}
 func (standardAbsoluteActivityOfSolventAI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23StandardAbsoluteActivityOfSolventA() {}
 func (standardAbsoluteActivityOfSolventAI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect()             {}
-func (standardAbsoluteActivityOfSolventAI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()                         {}
+func (standardAbsoluteActivityOfSolventAI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()                     {}
 func (standardAbsoluteActivityOfSolventAI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects()             {}
 func (standardAbsoluteActivityOfSolventAI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()                     {}
 func (standardAbsoluteActivityOfSolventAI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                                 {}
@@ -20136,7 +20136,7 @@ var StandardAbsoluteActivityOfSolventA = standardAbsoluteActivityOfSolventAI{sst
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -20164,7 +20164,7 @@ func (standardAbsoluteActivityOfSubstanceBInALiquidOrASolidMixtureI) AsKind_http
 func (standardAbsoluteActivityOfSubstanceBInALiquidOrASolidMixtureI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                                                        {}
 func (standardAbsoluteActivityOfSubstanceBInALiquidOrASolidMixtureI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23StandardAbsoluteActivityOfSubstanceBInALiquidOrASolidMixture() {}
 func (standardAbsoluteActivityOfSubstanceBInALiquidOrASolidMixtureI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect()                                       {}
-func (standardAbsoluteActivityOfSubstanceBInALiquidOrASolidMixtureI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()                                                   {}
+func (standardAbsoluteActivityOfSubstanceBInALiquidOrASolidMixtureI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()                                               {}
 func (standardAbsoluteActivityOfSubstanceBInALiquidOrASolidMixtureI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects()                                       {}
 func (standardAbsoluteActivityOfSubstanceBInALiquidOrASolidMixtureI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()                                               {}
 func (standardAbsoluteActivityOfSubstanceBInALiquidOrASolidMixtureI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                                                           {}
@@ -20176,7 +20176,7 @@ var StandardAbsoluteActivityOfSubstanceBInALiquidOrASolidMixture = standardAbsol
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -20204,7 +20204,7 @@ func (standardChemicalPotentialOfSubstanceBI) AsKind_http_3A_2F_2Fontology_2Esem
 func (standardChemicalPotentialOfSubstanceBI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                                 {}
 func (standardChemicalPotentialOfSubstanceBI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23StandardChemicalPotentialOfSubstanceB() {}
 func (standardChemicalPotentialOfSubstanceBI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect()                {}
-func (standardChemicalPotentialOfSubstanceBI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()                            {}
+func (standardChemicalPotentialOfSubstanceBI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()                        {}
 func (standardChemicalPotentialOfSubstanceBI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects()                {}
 func (standardChemicalPotentialOfSubstanceBI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()                        {}
 func (standardChemicalPotentialOfSubstanceBI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                                    {}
@@ -20216,7 +20216,7 @@ var StandardChemicalPotentialOfSubstanceB = standardChemicalPotentialOfSubstance
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -20244,7 +20244,7 @@ func (standardChemicalPotentialOfSubstanceBInAPurePhaseOrAMixtureOrASolventI) As
 func (standardChemicalPotentialOfSubstanceBInAPurePhaseOrAMixtureOrASolventI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                                                                 {}
 func (standardChemicalPotentialOfSubstanceBInAPurePhaseOrAMixtureOrASolventI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23StandardChemicalPotentialOfSubstanceBInAPurePhaseOrAMixtureOrASolvent() {}
 func (standardChemicalPotentialOfSubstanceBInAPurePhaseOrAMixtureOrASolventI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect()                                                {}
-func (standardChemicalPotentialOfSubstanceBInAPurePhaseOrAMixtureOrASolventI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()                                                            {}
+func (standardChemicalPotentialOfSubstanceBInAPurePhaseOrAMixtureOrASolventI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()                                                        {}
 func (standardChemicalPotentialOfSubstanceBInAPurePhaseOrAMixtureOrASolventI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects()                                                {}
 func (standardChemicalPotentialOfSubstanceBInAPurePhaseOrAMixtureOrASolventI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()                                                        {}
 func (standardChemicalPotentialOfSubstanceBInAPurePhaseOrAMixtureOrASolventI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                                                                    {}
@@ -20256,7 +20256,7 @@ var StandardChemicalPotentialOfSubstanceBInAPurePhaseOrAMixtureOrASolvent = stan
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -20284,7 +20284,7 @@ func (standardChemicalPotentialOfSubstanceBInASolutionI) AsKind_http_3A_2F_2Font
 func (standardChemicalPotentialOfSubstanceBInASolutionI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                                            {}
 func (standardChemicalPotentialOfSubstanceBInASolutionI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23StandardChemicalPotentialOfSubstanceBInASolution() {}
 func (standardChemicalPotentialOfSubstanceBInASolutionI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect()                           {}
-func (standardChemicalPotentialOfSubstanceBInASolutionI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()                                       {}
+func (standardChemicalPotentialOfSubstanceBInASolutionI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()                                   {}
 func (standardChemicalPotentialOfSubstanceBInASolutionI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects()                           {}
 func (standardChemicalPotentialOfSubstanceBInASolutionI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()                                   {}
 func (standardChemicalPotentialOfSubstanceBInASolutionI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                                               {}
@@ -20296,7 +20296,7 @@ var StandardChemicalPotentialOfSubstanceBInASolution = standardChemicalPotential
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -20324,7 +20324,7 @@ func (staticFrictionFactorI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2
 func (staticFrictionFactorI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                  {}
 func (staticFrictionFactorI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23StaticFrictionFactor()   {}
 func (staticFrictionFactorI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect() {}
-func (staticFrictionFactorI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()             {}
+func (staticFrictionFactorI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()         {}
 func (staticFrictionFactorI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects() {}
 func (staticFrictionFactorI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()         {}
 func (staticFrictionFactorI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                     {}
@@ -20336,7 +20336,7 @@ var StaticFrictionFactor = staticFrictionFactorI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -20364,7 +20364,7 @@ func (staticPressureI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_2
 func (staticPressureI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                  {}
 func (staticPressureI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23StaticPressure()         {}
 func (staticPressureI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect() {}
-func (staticPressureI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()             {}
+func (staticPressureI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()         {}
 func (staticPressureI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects() {}
 func (staticPressureI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()         {}
 func (staticPressureI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                     {}
@@ -20376,7 +20376,7 @@ var StaticPressure = staticPressureI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -20404,7 +20404,7 @@ func (statisticalWeightI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flc
 func (statisticalWeightI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                  {}
 func (statisticalWeightI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23StatisticalWeight()      {}
 func (statisticalWeightI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect() {}
-func (statisticalWeightI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()             {}
+func (statisticalWeightI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()         {}
 func (statisticalWeightI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects() {}
 func (statisticalWeightI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()         {}
 func (statisticalWeightI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                     {}
@@ -20416,7 +20416,7 @@ var StatisticalWeight = statisticalWeightI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -20444,7 +20444,7 @@ func (stoichiometricNumberOfSubstanceBI) AsKind_http_3A_2F_2Fontology_2Esemantic
 func (stoichiometricNumberOfSubstanceBI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                            {}
 func (stoichiometricNumberOfSubstanceBI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23StoichiometricNumberOfSubstanceB() {}
 func (stoichiometricNumberOfSubstanceBI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect()           {}
-func (stoichiometricNumberOfSubstanceBI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()                       {}
+func (stoichiometricNumberOfSubstanceBI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()                   {}
 func (stoichiometricNumberOfSubstanceBI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects()           {}
 func (stoichiometricNumberOfSubstanceBI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()                   {}
 func (stoichiometricNumberOfSubstanceBI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                               {}
@@ -20456,7 +20456,7 @@ var StoichiometricNumberOfSubstanceB = stoichiometricNumberOfSubstanceBI{sst.Ele
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -20486,7 +20486,7 @@ var Strontium = strontiumI{sst.ElementInfo{
 	Element: sst.Element{Vocabulary: QAUVocabulary, Name: "Strontium"},
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: true,
 }}
 
@@ -20515,7 +20515,7 @@ var Sulfur = sulfurI{sst.ElementInfo{
 	Element: sst.Element{Vocabulary: QAUVocabulary, Name: "Sulfur"},
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: true,
 }}
 
@@ -20542,7 +20542,7 @@ func (surfaceActivityDensityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet
 func (surfaceActivityDensityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                  {}
 func (surfaceActivityDensityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23SurfaceActivityDensity() {}
 func (surfaceActivityDensityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect() {}
-func (surfaceActivityDensityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()             {}
+func (surfaceActivityDensityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()         {}
 func (surfaceActivityDensityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects() {}
 func (surfaceActivityDensityI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()         {}
 func (surfaceActivityDensityI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                     {}
@@ -20554,7 +20554,7 @@ var SurfaceActivityDensity = surfaceActivityDensityI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -20582,7 +20582,7 @@ func (surfaceCoefficientOfHeatTransferI) AsKind_http_3A_2F_2Fontology_2Esemantic
 func (surfaceCoefficientOfHeatTransferI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                            {}
 func (surfaceCoefficientOfHeatTransferI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23SurfaceCoefficientOfHeatTransfer() {}
 func (surfaceCoefficientOfHeatTransferI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect()           {}
-func (surfaceCoefficientOfHeatTransferI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()                       {}
+func (surfaceCoefficientOfHeatTransferI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()                   {}
 func (surfaceCoefficientOfHeatTransferI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects()           {}
 func (surfaceCoefficientOfHeatTransferI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()                   {}
 func (surfaceCoefficientOfHeatTransferI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                               {}
@@ -20594,7 +20594,7 @@ var SurfaceCoefficientOfHeatTransfer = surfaceCoefficientOfHeatTransferI{sst.Ele
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -20622,7 +20622,7 @@ func (surfaceDensityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_2
 func (surfaceDensityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                  {}
 func (surfaceDensityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23SurfaceDensity()         {}
 func (surfaceDensityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect() {}
-func (surfaceDensityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()             {}
+func (surfaceDensityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()         {}
 func (surfaceDensityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects() {}
 func (surfaceDensityI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()         {}
 func (surfaceDensityI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                     {}
@@ -20634,7 +20634,7 @@ var SurfaceDensity = surfaceDensityI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -20662,7 +20662,7 @@ func (surfaceDensityOfElectricChargeI) AsKind_http_3A_2F_2Fontology_2Esemanticst
 func (surfaceDensityOfElectricChargeI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                          {}
 func (surfaceDensityOfElectricChargeI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23SurfaceDensityOfElectricCharge() {}
 func (surfaceDensityOfElectricChargeI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect()         {}
-func (surfaceDensityOfElectricChargeI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()                     {}
+func (surfaceDensityOfElectricChargeI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()                 {}
 func (surfaceDensityOfElectricChargeI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects()         {}
 func (surfaceDensityOfElectricChargeI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()                 {}
 func (surfaceDensityOfElectricChargeI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                             {}
@@ -20674,7 +20674,7 @@ var SurfaceDensityOfElectricCharge = surfaceDensityOfElectricChargeI{sst.Element
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -20702,7 +20702,7 @@ func (surfaceTensionI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_2
 func (surfaceTensionI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                  {}
 func (surfaceTensionI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23SurfaceTension()         {}
 func (surfaceTensionI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect() {}
-func (surfaceTensionI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()             {}
+func (surfaceTensionI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()         {}
 func (surfaceTensionI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects() {}
 func (surfaceTensionI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()         {}
 func (surfaceTensionI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                     {}
@@ -20714,7 +20714,7 @@ var SurfaceTension = surfaceTensionI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -20742,7 +20742,7 @@ func (susceptanceI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Qu
 func (susceptanceI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                  {}
 func (susceptanceI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23Susceptance()            {}
 func (susceptanceI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect() {}
-func (susceptanceI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()             {}
+func (susceptanceI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()         {}
 func (susceptanceI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects() {}
 func (susceptanceI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()         {}
 func (susceptanceI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                     {}
@@ -20754,7 +20754,7 @@ var Susceptance = susceptanceI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -20784,7 +20784,7 @@ var Tantalum = tantalumI{sst.ElementInfo{
 	Element: sst.Element{Vocabulary: QAUVocabulary, Name: "Tantalum"},
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: true,
 }}
 
@@ -20813,7 +20813,7 @@ var Tebi = tebiI{sst.ElementInfo{
 	Element: sst.Element{Vocabulary: QAUVocabulary, Name: "Tebi"},
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: true,
 }}
 
@@ -20842,7 +20842,7 @@ var Technetium = technetiumI{sst.ElementInfo{
 	Element: sst.Element{Vocabulary: QAUVocabulary, Name: "Technetium"},
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: true,
 }}
 
@@ -20871,7 +20871,7 @@ var Tellurium = telluriumI{sst.ElementInfo{
 	Element: sst.Element{Vocabulary: QAUVocabulary, Name: "Tellurium"},
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: true,
 }}
 
@@ -20900,7 +20900,7 @@ var Tennessine = tennessineI{sst.ElementInfo{
 	Element: sst.Element{Vocabulary: QAUVocabulary, Name: "Tennessine"},
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: true,
 }}
 
@@ -20929,7 +20929,7 @@ var Tera = teraI{sst.ElementInfo{
 	Element: sst.Element{Vocabulary: QAUVocabulary, Name: "Tera"},
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: true,
 }}
 
@@ -20958,7 +20958,7 @@ var Terbium = terbiumI{sst.ElementInfo{
 	Element: sst.Element{Vocabulary: QAUVocabulary, Name: "Terbium"},
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: true,
 }}
 
@@ -20987,7 +20987,7 @@ var Thallium = thalliumI{sst.ElementInfo{
 	Element: sst.Element{Vocabulary: QAUVocabulary, Name: "Thallium"},
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: true,
 }}
 
@@ -21014,7 +21014,7 @@ func (thermalConductanceI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fl
 func (thermalConductanceI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                  {}
 func (thermalConductanceI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23ThermalConductance()     {}
 func (thermalConductanceI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect() {}
-func (thermalConductanceI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()             {}
+func (thermalConductanceI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()         {}
 func (thermalConductanceI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects() {}
 func (thermalConductanceI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()         {}
 func (thermalConductanceI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                     {}
@@ -21026,7 +21026,7 @@ var ThermalConductance = thermalConductanceI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -21054,7 +21054,7 @@ func (thermalConductivityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2F
 func (thermalConductivityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                  {}
 func (thermalConductivityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23ThermalConductivity()    {}
 func (thermalConductivityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect() {}
-func (thermalConductivityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()             {}
+func (thermalConductivityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()         {}
 func (thermalConductivityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects() {}
 func (thermalConductivityI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()         {}
 func (thermalConductivityI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                     {}
@@ -21066,7 +21066,7 @@ var ThermalConductivity = thermalConductivityI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -21094,7 +21094,7 @@ func (thermalDiffusionCoefficientI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_
 func (thermalDiffusionCoefficientI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                       {}
 func (thermalDiffusionCoefficientI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23ThermalDiffusionCoefficient() {}
 func (thermalDiffusionCoefficientI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect()      {}
-func (thermalDiffusionCoefficientI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()                  {}
+func (thermalDiffusionCoefficientI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()              {}
 func (thermalDiffusionCoefficientI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects()      {}
 func (thermalDiffusionCoefficientI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()              {}
 func (thermalDiffusionCoefficientI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                          {}
@@ -21106,7 +21106,7 @@ var ThermalDiffusionCoefficient = thermalDiffusionCoefficientI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -21134,7 +21134,7 @@ func (thermalDiffusionFactorI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet
 func (thermalDiffusionFactorI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                  {}
 func (thermalDiffusionFactorI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23ThermalDiffusionFactor() {}
 func (thermalDiffusionFactorI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect() {}
-func (thermalDiffusionFactorI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()             {}
+func (thermalDiffusionFactorI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()         {}
 func (thermalDiffusionFactorI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects() {}
 func (thermalDiffusionFactorI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()         {}
 func (thermalDiffusionFactorI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                     {}
@@ -21146,7 +21146,7 @@ var ThermalDiffusionFactor = thermalDiffusionFactorI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -21174,7 +21174,7 @@ func (thermalDiffusionRatioI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_
 func (thermalDiffusionRatioI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                  {}
 func (thermalDiffusionRatioI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23ThermalDiffusionRatio()  {}
 func (thermalDiffusionRatioI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect() {}
-func (thermalDiffusionRatioI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()             {}
+func (thermalDiffusionRatioI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()         {}
 func (thermalDiffusionRatioI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects() {}
 func (thermalDiffusionRatioI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()         {}
 func (thermalDiffusionRatioI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                     {}
@@ -21186,7 +21186,7 @@ var ThermalDiffusionRatio = thermalDiffusionRatioI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -21214,7 +21214,7 @@ func (thermalDiffusivityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fl
 func (thermalDiffusivityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                  {}
 func (thermalDiffusivityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23ThermalDiffusivity()     {}
 func (thermalDiffusivityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect() {}
-func (thermalDiffusivityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()             {}
+func (thermalDiffusivityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()         {}
 func (thermalDiffusivityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects() {}
 func (thermalDiffusivityI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()         {}
 func (thermalDiffusivityI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                     {}
@@ -21226,7 +21226,7 @@ var ThermalDiffusivity = thermalDiffusivityI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -21254,7 +21254,7 @@ func (thermalInsulanceI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci
 func (thermalInsulanceI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                  {}
 func (thermalInsulanceI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23ThermalInsulance()       {}
 func (thermalInsulanceI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect() {}
-func (thermalInsulanceI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()             {}
+func (thermalInsulanceI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()         {}
 func (thermalInsulanceI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects() {}
 func (thermalInsulanceI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()         {}
 func (thermalInsulanceI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                     {}
@@ -21266,7 +21266,7 @@ var ThermalInsulance = thermalInsulanceI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -21294,7 +21294,7 @@ func (thermalResistanceI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flc
 func (thermalResistanceI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                  {}
 func (thermalResistanceI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23ThermalResistance()      {}
 func (thermalResistanceI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect() {}
-func (thermalResistanceI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()             {}
+func (thermalResistanceI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()         {}
 func (thermalResistanceI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects() {}
 func (thermalResistanceI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()         {}
 func (thermalResistanceI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                     {}
@@ -21306,7 +21306,7 @@ var ThermalResistance = thermalResistanceI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -21334,7 +21334,7 @@ func (thermodynamicTemperatureI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2En
 func (thermodynamicTemperatureI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                    {}
 func (thermodynamicTemperatureI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23ThermodynamicTemperature() {}
 func (thermodynamicTemperatureI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect()   {}
-func (thermodynamicTemperatureI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()               {}
+func (thermodynamicTemperatureI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()           {}
 func (thermodynamicTemperatureI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects()   {}
 func (thermodynamicTemperatureI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()           {}
 func (thermodynamicTemperatureI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                       {}
@@ -21346,7 +21346,7 @@ var ThermodynamicTemperature = thermodynamicTemperatureI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -21375,7 +21375,7 @@ func (thicknessI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thin
 func (thicknessI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23Length()                 {}
 func (thicknessI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23Thickness()              {}
 func (thicknessI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect() {}
-func (thicknessI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()             {}
+func (thicknessI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()         {}
 func (thicknessI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects() {}
 func (thicknessI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fsso_23LengthOrAngle()          {}
 func (thicknessI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()         {}
@@ -21388,7 +21388,7 @@ var Thickness = thicknessI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{Length},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}, Length.Element: {}},
 }}
@@ -21418,7 +21418,7 @@ var Thorium = thoriumI{sst.ElementInfo{
 	Element: sst.Element{Vocabulary: QAUVocabulary, Name: "Thorium"},
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: true,
 }}
 
@@ -21447,7 +21447,7 @@ var Thulium = thuliumI{sst.ElementInfo{
 	Element: sst.Element{Vocabulary: QAUVocabulary, Name: "Thulium"},
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: true,
 }}
 
@@ -21474,7 +21474,7 @@ func (timeI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Quantity(
 func (timeI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                  {}
 func (timeI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23Time()                   {}
 func (timeI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect() {}
-func (timeI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()             {}
+func (timeI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()         {}
 func (timeI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects() {}
 func (timeI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()         {}
 func (timeI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                     {}
@@ -21486,7 +21486,7 @@ var Time = timeI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -21514,7 +21514,7 @@ func (timeAveragedSoundIntensityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2
 func (timeAveragedSoundIntensityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                      {}
 func (timeAveragedSoundIntensityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23TimeAveragedSoundIntensity() {}
 func (timeAveragedSoundIntensityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect()     {}
-func (timeAveragedSoundIntensityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()                 {}
+func (timeAveragedSoundIntensityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()             {}
 func (timeAveragedSoundIntensityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects()     {}
 func (timeAveragedSoundIntensityI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()             {}
 func (timeAveragedSoundIntensityI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                         {}
@@ -21526,7 +21526,7 @@ var TimeAveragedSoundIntensity = timeAveragedSoundIntensityI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -21554,7 +21554,7 @@ func (timeConstantI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Q
 func (timeConstantI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                  {}
 func (timeConstantI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23TimeConstant()           {}
 func (timeConstantI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect() {}
-func (timeConstantI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()             {}
+func (timeConstantI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()         {}
 func (timeConstantI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects() {}
 func (timeConstantI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()         {}
 func (timeConstantI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                     {}
@@ -21566,7 +21566,7 @@ var TimeConstant = timeConstantI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -21596,7 +21596,7 @@ var Tin = tinI{sst.ElementInfo{
 	Element: sst.Element{Vocabulary: QAUVocabulary, Name: "Tin"},
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: true,
 }}
 
@@ -21625,7 +21625,7 @@ var Titanium = titaniumI{sst.ElementInfo{
 	Element: sst.Element{Vocabulary: QAUVocabulary, Name: "Titanium"},
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: true,
 }}
 
@@ -21652,7 +21652,7 @@ func (torqueI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Quantit
 func (torqueI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                  {}
 func (torqueI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23Torque()                 {}
 func (torqueI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect() {}
-func (torqueI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()             {}
+func (torqueI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()         {}
 func (torqueI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects() {}
 func (torqueI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()         {}
 func (torqueI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                     {}
@@ -21664,7 +21664,7 @@ var Torque = torqueI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -21692,7 +21692,7 @@ func (totalAngularMomentumI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2
 func (totalAngularMomentumI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                  {}
 func (totalAngularMomentumI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23TotalAngularMomentum()   {}
 func (totalAngularMomentumI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect() {}
-func (totalAngularMomentumI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()             {}
+func (totalAngularMomentumI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()         {}
 func (totalAngularMomentumI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects() {}
 func (totalAngularMomentumI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()         {}
 func (totalAngularMomentumI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                     {}
@@ -21704,7 +21704,7 @@ var TotalAngularMomentum = totalAngularMomentumI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -21734,7 +21734,7 @@ var TotalAngularMomentumQuantumNumber = totalAngularMomentumQuantumNumberI{sst.E
 	ARange:            xsd.Int,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -21761,7 +21761,7 @@ func (totalAtomicStoppingPowerI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2En
 func (totalAtomicStoppingPowerI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                    {}
 func (totalAtomicStoppingPowerI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23TotalAtomicStoppingPower() {}
 func (totalAtomicStoppingPowerI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect()   {}
-func (totalAtomicStoppingPowerI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()               {}
+func (totalAtomicStoppingPowerI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()           {}
 func (totalAtomicStoppingPowerI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects()   {}
 func (totalAtomicStoppingPowerI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()           {}
 func (totalAtomicStoppingPowerI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                       {}
@@ -21773,7 +21773,7 @@ var TotalAtomicStoppingPower = totalAtomicStoppingPowerI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -21801,7 +21801,7 @@ func (totalCrossSectionI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flc
 func (totalCrossSectionI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                  {}
 func (totalCrossSectionI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23TotalCrossSection()      {}
 func (totalCrossSectionI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect() {}
-func (totalCrossSectionI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()             {}
+func (totalCrossSectionI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()         {}
 func (totalCrossSectionI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects() {}
 func (totalCrossSectionI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()         {}
 func (totalCrossSectionI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                     {}
@@ -21813,7 +21813,7 @@ var TotalCrossSection = totalCrossSectionI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -21841,7 +21841,7 @@ func (totalCurrentI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Q
 func (totalCurrentI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                  {}
 func (totalCurrentI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23TotalCurrent()           {}
 func (totalCurrentI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect() {}
-func (totalCurrentI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()             {}
+func (totalCurrentI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()         {}
 func (totalCurrentI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects() {}
 func (totalCurrentI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()         {}
 func (totalCurrentI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                     {}
@@ -21853,7 +21853,7 @@ var TotalCurrent = totalCurrentI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -21881,7 +21881,7 @@ func (totalCurrentDensityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2F
 func (totalCurrentDensityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                  {}
 func (totalCurrentDensityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23TotalCurrentDensity()    {}
 func (totalCurrentDensityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect() {}
-func (totalCurrentDensityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()             {}
+func (totalCurrentDensityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()         {}
 func (totalCurrentDensityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects() {}
 func (totalCurrentDensityI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()         {}
 func (totalCurrentDensityI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                     {}
@@ -21893,7 +21893,7 @@ var TotalCurrentDensity = totalCurrentDensityI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -21921,7 +21921,7 @@ func (totalIonizationI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_
 func (totalIonizationI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                  {}
 func (totalIonizationI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23TotalIonization()        {}
 func (totalIonizationI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect() {}
-func (totalIonizationI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()             {}
+func (totalIonizationI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()         {}
 func (totalIonizationI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects() {}
 func (totalIonizationI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()         {}
 func (totalIonizationI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                     {}
@@ -21933,7 +21933,7 @@ var TotalIonization = totalIonizationI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -21961,7 +21961,7 @@ func (totalLinearStoppingPowerI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2En
 func (totalLinearStoppingPowerI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                    {}
 func (totalLinearStoppingPowerI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23TotalLinearStoppingPower() {}
 func (totalLinearStoppingPowerI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect()   {}
-func (totalLinearStoppingPowerI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()               {}
+func (totalLinearStoppingPowerI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()           {}
 func (totalLinearStoppingPowerI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects()   {}
 func (totalLinearStoppingPowerI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()           {}
 func (totalLinearStoppingPowerI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                       {}
@@ -21973,7 +21973,7 @@ var TotalLinearStoppingPower = totalLinearStoppingPowerI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -22001,7 +22001,7 @@ func (totalMassStoppingPowerI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet
 func (totalMassStoppingPowerI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                  {}
 func (totalMassStoppingPowerI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23TotalMassStoppingPower() {}
 func (totalMassStoppingPowerI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect() {}
-func (totalMassStoppingPowerI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()             {}
+func (totalMassStoppingPowerI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()         {}
 func (totalMassStoppingPowerI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects() {}
 func (totalMassStoppingPowerI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()         {}
 func (totalMassStoppingPowerI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                     {}
@@ -22013,7 +22013,7 @@ var TotalMassStoppingPower = totalMassStoppingPowerI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -22041,7 +22041,7 @@ func (transmissionFactorForSoundPowerI) AsKind_http_3A_2F_2Fontology_2Esemantics
 func (transmissionFactorForSoundPowerI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                           {}
 func (transmissionFactorForSoundPowerI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23TransmissionFactorForSoundPower() {}
 func (transmissionFactorForSoundPowerI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect()          {}
-func (transmissionFactorForSoundPowerI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()                      {}
+func (transmissionFactorForSoundPowerI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()                  {}
 func (transmissionFactorForSoundPowerI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects()          {}
 func (transmissionFactorForSoundPowerI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()                  {}
 func (transmissionFactorForSoundPowerI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                              {}
@@ -22053,7 +22053,7 @@ var TransmissionFactorForSoundPower = transmissionFactorForSoundPowerI{sst.Eleme
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -22081,7 +22081,7 @@ func (transmittanceI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23
 func (transmittanceI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                  {}
 func (transmittanceI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23Transmittance()          {}
 func (transmittanceI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect() {}
-func (transmittanceI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()             {}
+func (transmittanceI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()         {}
 func (transmittanceI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects() {}
 func (transmittanceI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()         {}
 func (transmittanceI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                     {}
@@ -22093,7 +22093,7 @@ var Transmittance = transmittanceI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -22121,7 +22121,7 @@ func (transmittanceDensityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2
 func (transmittanceDensityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                  {}
 func (transmittanceDensityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23TransmittanceDensity()   {}
 func (transmittanceDensityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect() {}
-func (transmittanceDensityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()             {}
+func (transmittanceDensityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()         {}
 func (transmittanceDensityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects() {}
 func (transmittanceDensityI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()         {}
 func (transmittanceDensityI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                     {}
@@ -22133,7 +22133,7 @@ var TransmittanceDensity = transmittanceDensityI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -22161,7 +22161,7 @@ func (transportNumberOfTheIonBI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2En
 func (transportNumberOfTheIonBI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                    {}
 func (transportNumberOfTheIonBI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23TransportNumberOfTheIonB() {}
 func (transportNumberOfTheIonBI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect()   {}
-func (transportNumberOfTheIonBI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()               {}
+func (transportNumberOfTheIonBI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()           {}
 func (transportNumberOfTheIonBI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects()   {}
 func (transportNumberOfTheIonBI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()           {}
 func (transportNumberOfTheIonBI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                       {}
@@ -22173,7 +22173,7 @@ var TransportNumberOfTheIonB = transportNumberOfTheIonBI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -22201,7 +22201,7 @@ func (tristimulusValuesI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flc
 func (tristimulusValuesI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                  {}
 func (tristimulusValuesI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23TristimulusValues()      {}
 func (tristimulusValuesI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect() {}
-func (tristimulusValuesI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()             {}
+func (tristimulusValuesI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()         {}
 func (tristimulusValuesI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects() {}
 func (tristimulusValuesI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()         {}
 func (tristimulusValuesI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                     {}
@@ -22213,7 +22213,7 @@ var TristimulusValues = tristimulusValuesI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -22243,7 +22243,7 @@ var Tungsten = tungstenI{sst.ElementInfo{
 	Element: sst.Element{Vocabulary: QAUVocabulary, Name: "Tungsten"},
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: true,
 }}
 
@@ -22272,7 +22272,7 @@ var Uranium = uraniumI{sst.ElementInfo{
 	Element: sst.Element{Vocabulary: QAUVocabulary, Name: "Uranium"},
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: true,
 }}
 
@@ -22301,7 +22301,7 @@ var Vanadium = vanadiumI{sst.ElementInfo{
 	Element: sst.Element{Vocabulary: QAUVocabulary, Name: "Vanadium"},
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: true,
 }}
 
@@ -22328,7 +22328,7 @@ func (velocityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Quant
 func (velocityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                  {}
 func (velocityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23Velocity()               {}
 func (velocityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect() {}
-func (velocityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()             {}
+func (velocityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()         {}
 func (velocityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects() {}
 func (velocityI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()         {}
 func (velocityI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                     {}
@@ -22340,7 +22340,7 @@ var Velocity = velocityI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -22373,7 +22373,7 @@ var VoltAmpere = voltAmpereI{sst.ElementInfo{
 	ASubPropertyOf:    lci.NumericQuantityValue,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -22400,7 +22400,7 @@ func (voltageI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Quanti
 func (voltageI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                  {}
 func (voltageI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23Voltage()                {}
 func (voltageI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect() {}
-func (voltageI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()             {}
+func (voltageI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()         {}
 func (voltageI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects() {}
 func (voltageI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()         {}
 func (voltageI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                     {}
@@ -22412,7 +22412,7 @@ var Voltage = voltageI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -22440,7 +22440,7 @@ func (voltagePhasorI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23
 func (voltagePhasorI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                  {}
 func (voltagePhasorI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23VoltagePhasor()          {}
 func (voltagePhasorI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect() {}
-func (voltagePhasorI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()             {}
+func (voltagePhasorI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()         {}
 func (voltagePhasorI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects() {}
 func (voltagePhasorI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()         {}
 func (voltagePhasorI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                     {}
@@ -22452,7 +22452,7 @@ var VoltagePhasor = voltagePhasorI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -22480,7 +22480,7 @@ func (volumeI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Quantit
 func (volumeI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                  {}
 func (volumeI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23Volume()                 {}
 func (volumeI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect() {}
-func (volumeI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()             {}
+func (volumeI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()         {}
 func (volumeI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects() {}
 func (volumeI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()         {}
 func (volumeI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                     {}
@@ -22492,7 +22492,7 @@ var Volume = volumeI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -22520,7 +22520,7 @@ func (volumeFlowRateI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_2
 func (volumeFlowRateI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                  {}
 func (volumeFlowRateI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23VolumeFlowRate()         {}
 func (volumeFlowRateI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect() {}
-func (volumeFlowRateI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()             {}
+func (volumeFlowRateI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()         {}
 func (volumeFlowRateI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects() {}
 func (volumeFlowRateI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()         {}
 func (volumeFlowRateI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                     {}
@@ -22532,7 +22532,7 @@ var VolumeFlowRate = volumeFlowRateI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -22560,7 +22560,7 @@ func (volumeFractionOfSubstanceBI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2
 func (volumeFractionOfSubstanceBI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                      {}
 func (volumeFractionOfSubstanceBI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23VolumeFractionOfSubstanceB() {}
 func (volumeFractionOfSubstanceBI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect()     {}
-func (volumeFractionOfSubstanceBI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()                 {}
+func (volumeFractionOfSubstanceBI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()             {}
 func (volumeFractionOfSubstanceBI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects()     {}
 func (volumeFractionOfSubstanceBI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()             {}
 func (volumeFractionOfSubstanceBI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                         {}
@@ -22572,7 +22572,7 @@ var VolumeFractionOfSubstanceB = volumeFractionOfSubstanceBI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -22600,7 +22600,7 @@ func (volumeStrainI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Q
 func (volumeStrainI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                  {}
 func (volumeStrainI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23VolumeStrain()           {}
 func (volumeStrainI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect() {}
-func (volumeStrainI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()             {}
+func (volumeStrainI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()         {}
 func (volumeStrainI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects() {}
 func (volumeStrainI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()         {}
 func (volumeStrainI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                     {}
@@ -22612,7 +22612,7 @@ var VolumeStrain = volumeStrainI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -22640,7 +22640,7 @@ func (volumicCrossSectionI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2F
 func (volumicCrossSectionI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                  {}
 func (volumicCrossSectionI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23VolumicCrossSection()    {}
 func (volumicCrossSectionI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect() {}
-func (volumicCrossSectionI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()             {}
+func (volumicCrossSectionI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()         {}
 func (volumicCrossSectionI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects() {}
 func (volumicCrossSectionI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()         {}
 func (volumicCrossSectionI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                     {}
@@ -22652,7 +22652,7 @@ var VolumicCrossSection = volumicCrossSectionI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -22680,7 +22680,7 @@ func (volumicNumberOfMoleculesOrOtherElementaryEntitiesI) AsKind_http_3A_2F_2Fon
 func (volumicNumberOfMoleculesOrOtherElementaryEntitiesI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                                             {}
 func (volumicNumberOfMoleculesOrOtherElementaryEntitiesI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23VolumicNumberOfMoleculesOrOtherElementaryEntities() {}
 func (volumicNumberOfMoleculesOrOtherElementaryEntitiesI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect()                            {}
-func (volumicNumberOfMoleculesOrOtherElementaryEntitiesI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()                                        {}
+func (volumicNumberOfMoleculesOrOtherElementaryEntitiesI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()                                    {}
 func (volumicNumberOfMoleculesOrOtherElementaryEntitiesI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects()                            {}
 func (volumicNumberOfMoleculesOrOtherElementaryEntitiesI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()                                    {}
 func (volumicNumberOfMoleculesOrOtherElementaryEntitiesI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                                                {}
@@ -22692,7 +22692,7 @@ var VolumicNumberOfMoleculesOrOtherElementaryEntities = volumicNumberOfMolecules
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -22720,7 +22720,7 @@ func (volumicTotalCrossSectionI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2En
 func (volumicTotalCrossSectionI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                    {}
 func (volumicTotalCrossSectionI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23VolumicTotalCrossSection() {}
 func (volumicTotalCrossSectionI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect()   {}
-func (volumicTotalCrossSectionI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()               {}
+func (volumicTotalCrossSectionI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()           {}
 func (volumicTotalCrossSectionI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects()   {}
 func (volumicTotalCrossSectionI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()           {}
 func (volumicTotalCrossSectionI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                       {}
@@ -22732,7 +22732,7 @@ var VolumicTotalCrossSection = volumicTotalCrossSectionI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -22760,7 +22760,7 @@ func (wavelengthI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Qua
 func (wavelengthI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                  {}
 func (wavelengthI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23Wavelength()             {}
 func (wavelengthI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect() {}
-func (wavelengthI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()             {}
+func (wavelengthI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()         {}
 func (wavelengthI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects() {}
 func (wavelengthI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()         {}
 func (wavelengthI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                     {}
@@ -22772,7 +22772,7 @@ var Wavelength = wavelengthI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -22800,7 +22800,7 @@ func (wavelengthInVacuumI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fl
 func (wavelengthInVacuumI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                  {}
 func (wavelengthInVacuumI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23WavelengthInVacuum()     {}
 func (wavelengthInVacuumI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect() {}
-func (wavelengthInVacuumI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()             {}
+func (wavelengthInVacuumI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()         {}
 func (wavelengthInVacuumI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects() {}
 func (wavelengthInVacuumI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()         {}
 func (wavelengthInVacuumI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                     {}
@@ -22812,7 +22812,7 @@ var WavelengthInVacuum = wavelengthInVacuumI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -22840,7 +22840,7 @@ func (wavenumberI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Qua
 func (wavenumberI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                  {}
 func (wavenumberI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23Wavenumber()             {}
 func (wavenumberI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect() {}
-func (wavenumberI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()             {}
+func (wavenumberI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()         {}
 func (wavenumberI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects() {}
 func (wavenumberI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()         {}
 func (wavenumberI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                     {}
@@ -22852,7 +22852,7 @@ var Wavenumber = wavenumberI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -22880,7 +22880,7 @@ func (wavenumberInVacuumI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fl
 func (wavenumberInVacuumI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                  {}
 func (wavenumberInVacuumI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23WavenumberInVacuum()     {}
 func (wavenumberInVacuumI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect() {}
-func (wavenumberInVacuumI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()             {}
+func (wavenumberInVacuumI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()         {}
 func (wavenumberInVacuumI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects() {}
 func (wavenumberInVacuumI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()         {}
 func (wavenumberInVacuumI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                     {}
@@ -22892,7 +22892,7 @@ var WavenumberInVacuum = wavenumberInVacuumI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -22925,7 +22925,7 @@ var WeberPerMetre = weberPerMetreI{sst.ElementInfo{
 	ASubPropertyOf:    lci.NumericQuantityValue,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -22952,7 +22952,7 @@ func (weightI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Quantit
 func (weightI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                  {}
 func (weightI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23Weight()                 {}
 func (weightI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect() {}
-func (weightI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()             {}
+func (weightI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()         {}
 func (weightI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects() {}
 func (weightI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()         {}
 func (weightI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                     {}
@@ -22964,7 +22964,7 @@ var Weight = weightI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -22992,7 +22992,7 @@ func (workI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Quantity(
 func (workI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                  {}
 func (workI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23Work()                   {}
 func (workI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect() {}
-func (workI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()             {}
+func (workI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()         {}
 func (workI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects() {}
 func (workI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()         {}
 func (workI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                     {}
@@ -23004,7 +23004,7 @@ var Work = workI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -23034,7 +23034,7 @@ var Xenon = xenonI{sst.ElementInfo{
 	Element: sst.Element{Vocabulary: QAUVocabulary, Name: "Xenon"},
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: true,
 }}
 
@@ -23063,7 +23063,7 @@ var Yobi = yobiI{sst.ElementInfo{
 	Element: sst.Element{Vocabulary: QAUVocabulary, Name: "Yobi"},
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: true,
 }}
 
@@ -23092,7 +23092,7 @@ var Yocto = yoctoI{sst.ElementInfo{
 	Element: sst.Element{Vocabulary: QAUVocabulary, Name: "Yocto"},
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: true,
 }}
 
@@ -23121,7 +23121,7 @@ var Yotta = yottaI{sst.ElementInfo{
 	Element: sst.Element{Vocabulary: QAUVocabulary, Name: "Yotta"},
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: true,
 }}
 
@@ -23150,7 +23150,7 @@ var Ytterbium = ytterbiumI{sst.ElementInfo{
 	Element: sst.Element{Vocabulary: QAUVocabulary, Name: "Ytterbium"},
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: true,
 }}
 
@@ -23179,7 +23179,7 @@ var Yttrium = yttriumI{sst.ElementInfo{
 	Element: sst.Element{Vocabulary: QAUVocabulary, Name: "Yttrium"},
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: true,
 }}
 
@@ -23208,7 +23208,7 @@ var Zebi = zebiI{sst.ElementInfo{
 	Element: sst.Element{Vocabulary: QAUVocabulary, Name: "Zebi"},
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: true,
 }}
 
@@ -23237,7 +23237,7 @@ var Zepto = zeptoI{sst.ElementInfo{
 	Element: sst.Element{Vocabulary: QAUVocabulary, Name: "Zepto"},
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: true,
 }}
 
@@ -23266,7 +23266,7 @@ var Zetta = zettaI{sst.ElementInfo{
 	Element: sst.Element{Vocabulary: QAUVocabulary, Name: "Zetta"},
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: true,
 }}
 
@@ -23295,7 +23295,7 @@ var Zinc = zincI{sst.ElementInfo{
 	Element: sst.Element{Vocabulary: QAUVocabulary, Name: "Zinc"},
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: true,
 }}
 
@@ -23324,7 +23324,7 @@ var Zirconium = zirconiumI{sst.ElementInfo{
 	Element: sst.Element{Vocabulary: QAUVocabulary, Name: "Zirconium"},
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: true,
 }}
 
@@ -23356,7 +23356,7 @@ var AOne = aOneI{sst.ElementInfo{
 	ASubPropertyOf:    lci.NumericQuantityValue,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -23388,7 +23388,7 @@ var Acre = acreI{sst.ElementInfo{
 	ASubPropertyOf:    lci.NumericQuantityValue,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -23420,7 +23420,7 @@ var Ampere = ampereI{sst.ElementInfo{
 	ASubPropertyOf:    lci.NumericQuantityValue,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -23452,7 +23452,7 @@ var AmperePerMetre = amperePerMetreI{sst.ElementInfo{
 	ASubPropertyOf:    lci.NumericQuantityValue,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -23484,7 +23484,7 @@ var AmperePerSquareMetre = amperePerSquareMetreI{sst.ElementInfo{
 	ASubPropertyOf:    lci.NumericQuantityValue,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -23516,7 +23516,7 @@ var AmpereSquareMetre = ampereSquareMetreI{sst.ElementInfo{
 	ASubPropertyOf:    lci.NumericQuantityValue,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -23548,7 +23548,7 @@ var AngleDegree = angleDegreeI{sst.ElementInfo{
 	ASubPropertyOf:    lci.NumericQuantityValue,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -23580,7 +23580,7 @@ var AngleGon = angleGonI{sst.ElementInfo{
 	ASubPropertyOf:    lci.NumericQuantityValue,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -23612,7 +23612,7 @@ var AngleMinute = angleMinuteI{sst.ElementInfo{
 	ASubPropertyOf:    lci.NumericQuantityValue,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -23644,7 +23644,7 @@ var AngleSecond = angleSecondI{sst.ElementInfo{
 	ASubPropertyOf:    lci.NumericQuantityValue,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -23676,7 +23676,7 @@ var AstronomicalUnit = astronomicalUnitI{sst.ElementInfo{
 	ASubPropertyOf:    lci.NumericQuantityValue,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -23706,7 +23706,7 @@ var AtomicNumber = atomicNumberI{sst.ElementInfo{
 	ARange:            xsd.Int,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -23738,7 +23738,7 @@ var BarrelUsForPetroleum = barrelUsForPetroleumI{sst.ElementInfo{
 	ASubPropertyOf:    lci.NumericQuantityValue,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -23770,7 +23770,7 @@ var Becquerel = becquerelI{sst.ElementInfo{
 	ASubPropertyOf:    lci.NumericQuantityValue,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -23802,7 +23802,7 @@ var BecquerelPerCubicMetre = becquerelPerCubicMetreI{sst.ElementInfo{
 	ASubPropertyOf:    lci.NumericQuantityValue,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -23834,7 +23834,7 @@ var BecquerelPerKilogram = becquerelPerKilogramI{sst.ElementInfo{
 	ASubPropertyOf:    lci.NumericQuantityValue,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -23866,7 +23866,7 @@ var BecquerelPerSquareMetre = becquerelPerSquareMetreI{sst.ElementInfo{
 	ASubPropertyOf:    lci.NumericQuantityValue,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -23897,7 +23897,7 @@ var Bel = belI{sst.ElementInfo{
 	ASubPropertyOf:    lci.NumericQuantityValue,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -23929,7 +23929,7 @@ var BritishThermalUnit = britishThermalUnitI{sst.ElementInfo{
 	ASubPropertyOf:    lci.NumericQuantityValue,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -23961,7 +23961,7 @@ var BritishThermalUnitPerHour = britishThermalUnitPerHourI{sst.ElementInfo{
 	ASubPropertyOf:    lci.NumericQuantityValue,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -23993,7 +23993,7 @@ var BritishThermalUnitPerHourSquareFootDegreeRankine = britishThermalUnitPerHour
 	ASubPropertyOf:    lci.NumericQuantityValue,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -24025,7 +24025,7 @@ var BritishThermalUnitPerPound = britishThermalUnitPerPoundI{sst.ElementInfo{
 	ASubPropertyOf:    lci.NumericQuantityValue,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -24057,7 +24057,7 @@ var BritishThermalUnitPerPoundDegreeRankine = britishThermalUnitPerPoundDegreeRa
 	ASubPropertyOf:    lci.NumericQuantityValue,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -24089,7 +24089,7 @@ var BritishThermalUnitPerSecondFootDegreeRankine = britishThermalUnitPerSecondFo
 	ASubPropertyOf:    lci.NumericQuantityValue,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -24121,7 +24121,7 @@ var BritishThermalUnitPerSecondSquareFootDegreeRankine = britishThermalUnitPerSe
 	ASubPropertyOf:    lci.NumericQuantityValue,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -24153,7 +24153,7 @@ var BushelUk = bushelUkI{sst.ElementInfo{
 	ASubPropertyOf:    lci.NumericQuantityValue,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -24185,7 +24185,7 @@ var BushelUs = bushelUsI{sst.ElementInfo{
 	ASubPropertyOf:    lci.NumericQuantityValue,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -24217,7 +24217,7 @@ var ConventionalMillimetreOfMercury = conventionalMillimetreOfMercuryI{sst.Eleme
 	ASubPropertyOf:    lci.NumericQuantityValue,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -24249,7 +24249,7 @@ var ConventionalMillimetreOfWater = conventionalMillimetreOfWaterI{sst.ElementIn
 	ASubPropertyOf:    lci.NumericQuantityValue,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -24281,7 +24281,7 @@ var Coulomb = coulombI{sst.ElementInfo{
 	ASubPropertyOf:    lci.NumericQuantityValue,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -24313,7 +24313,7 @@ var CoulombPerCubicMetre = coulombPerCubicMetreI{sst.ElementInfo{
 	ASubPropertyOf:    lci.NumericQuantityValue,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -24345,7 +24345,7 @@ var CoulombPerMetre = coulombPerMetreI{sst.ElementInfo{
 	ASubPropertyOf:    lci.NumericQuantityValue,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -24377,7 +24377,7 @@ var CoulombPerMetreSquared = coulombPerMetreSquaredI{sst.ElementInfo{
 	ASubPropertyOf:    lci.NumericQuantityValue,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -24409,7 +24409,7 @@ var CubicFoot = cubicFootI{sst.ElementInfo{
 	ASubPropertyOf:    lci.NumericQuantityValue,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -24441,7 +24441,7 @@ var CubicInch = cubicInchI{sst.ElementInfo{
 	ASubPropertyOf:    lci.NumericQuantityValue,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -24473,7 +24473,7 @@ var CubicMetre = cubicMetreI{sst.ElementInfo{
 	ASubPropertyOf:    lci.NumericQuantityValue,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -24505,7 +24505,7 @@ var CubicMetrePerKilogram = cubicMetrePerKilogramI{sst.ElementInfo{
 	ASubPropertyOf:    lci.NumericQuantityValue,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -24537,7 +24537,7 @@ var CubicMetrePerSecond = cubicMetrePerSecondI{sst.ElementInfo{
 	ASubPropertyOf:    lci.NumericQuantityValue,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -24569,7 +24569,7 @@ var CubicMilliMetre = cubicMilliMetreI{sst.ElementInfo{
 	ASubPropertyOf:    lci.NumericQuantityValue,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -24601,7 +24601,7 @@ var CubicYard = cubicYardI{sst.ElementInfo{
 	ASubPropertyOf:    lci.NumericQuantityValue,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -24633,7 +24633,7 @@ var Day = dayI{sst.ElementInfo{
 	ASubPropertyOf:    lci.NumericQuantityValue,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -24665,7 +24665,7 @@ var DegreeCelsius = degreeCelsiusI{sst.ElementInfo{
 	ASubPropertyOf:    lci.NumericQuantityValue,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -24697,7 +24697,7 @@ var DegreeFahrenheit = degreeFahrenheitI{sst.ElementInfo{
 	ASubPropertyOf:    lci.NumericQuantityValue,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -24729,7 +24729,7 @@ var DegreeRankine = degreeRankineI{sst.ElementInfo{
 	ASubPropertyOf:    lci.NumericQuantityValue,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -24761,7 +24761,7 @@ var DryBarrelUs = dryBarrelUsI{sst.ElementInfo{
 	ASubPropertyOf:    lci.NumericQuantityValue,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -24793,7 +24793,7 @@ var DryPintUs = dryPintUsI{sst.ElementInfo{
 	ASubPropertyOf:    lci.NumericQuantityValue,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -24825,7 +24825,7 @@ var Dyne = dyneI{sst.ElementInfo{
 	ASubPropertyOf:    lci.NumericQuantityValue,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -24857,7 +24857,7 @@ var Electronvolt = electronvoltI{sst.ElementInfo{
 	ASubPropertyOf:    lci.NumericQuantityValue,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -24889,7 +24889,7 @@ var Erg = ergI{sst.ElementInfo{
 	ASubPropertyOf:    lci.NumericQuantityValue,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -24921,7 +24921,7 @@ var Farad = faradI{sst.ElementInfo{
 	ASubPropertyOf:    lci.NumericQuantityValue,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -24953,7 +24953,7 @@ var FaradPerMetre = faradPerMetreI{sst.ElementInfo{
 	ASubPropertyOf:    lci.NumericQuantityValue,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -24985,7 +24985,7 @@ var FluidOunceUk = fluidOunceUkI{sst.ElementInfo{
 	ASubPropertyOf:    lci.NumericQuantityValue,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -25017,7 +25017,7 @@ var FluidOunceUs = fluidOunceUsI{sst.ElementInfo{
 	ASubPropertyOf:    lci.NumericQuantityValue,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -25049,7 +25049,7 @@ var Foot = footI{sst.ElementInfo{
 	ASubPropertyOf:    lci.NumericQuantityValue,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -25077,7 +25077,7 @@ var FootPerSecond = footPerSecondI{sst.ElementInfo{
 	Element: sst.Element{Vocabulary: QAUVocabulary, Name: "footPerSecond"},
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -25109,7 +25109,7 @@ var FootPerSecondSquared = footPerSecondSquaredI{sst.ElementInfo{
 	ASubPropertyOf:    lci.NumericQuantityValue,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -25141,7 +25141,7 @@ var FootPoundForce = footPoundForceI{sst.ElementInfo{
 	ASubPropertyOf:    lci.NumericQuantityValue,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -25173,7 +25173,7 @@ var FootPoundForcePerSecond = footPoundForcePerSecondI{sst.ElementInfo{
 	ASubPropertyOf:    lci.NumericQuantityValue,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -25205,7 +25205,7 @@ var FootSquaredPerSecond = footSquaredPerSecondI{sst.ElementInfo{
 	ASubPropertyOf:    lci.NumericQuantityValue,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -25237,7 +25237,7 @@ var GallonUk = gallonUkI{sst.ElementInfo{
 	ASubPropertyOf:    lci.NumericQuantityValue,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -25269,7 +25269,7 @@ var GallonUs = gallonUsI{sst.ElementInfo{
 	ASubPropertyOf:    lci.NumericQuantityValue,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -25301,7 +25301,7 @@ var Gauss = gaussI{sst.ElementInfo{
 	ASubPropertyOf:    lci.NumericQuantityValue,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -25333,7 +25333,7 @@ var Grain = grainI{sst.ElementInfo{
 	ASubPropertyOf:    lci.NumericQuantityValue,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -25365,7 +25365,7 @@ var Gram = gramI{sst.ElementInfo{
 	ASubPropertyOf:    lci.NumericQuantityValue,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -25397,7 +25397,7 @@ var GramPer100Metre = gramPer100MetreI{sst.ElementInfo{
 	ASubPropertyOf:    lci.NumericQuantityValue,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -25429,7 +25429,7 @@ var GramPerMetre = gramPerMetreI{sst.ElementInfo{
 	ASubPropertyOf:    lci.NumericQuantityValue,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -25460,7 +25460,7 @@ var Gray = grayI{sst.ElementInfo{
 	ASubPropertyOf:    lci.NumericQuantityValue,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -25491,7 +25491,7 @@ var GrayPerSecond = grayPerSecondI{sst.ElementInfo{
 	ASubPropertyOf:    lci.NumericQuantityValue,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -25518,7 +25518,7 @@ func (heatCapacityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Q
 func (heatCapacityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                  {}
 func (heatCapacityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23heatCapacity()           {}
 func (heatCapacityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect() {}
-func (heatCapacityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()             {}
+func (heatCapacityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()         {}
 func (heatCapacityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects() {}
 func (heatCapacityI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()         {}
 func (heatCapacityI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                     {}
@@ -25530,7 +25530,7 @@ var HeatCapacity = heatCapacityI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -25562,7 +25562,7 @@ var Henry = henryI{sst.ElementInfo{
 	ASubPropertyOf:    lci.NumericQuantityValue,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -25594,7 +25594,7 @@ var HenryPerMetre = henryPerMetreI{sst.ElementInfo{
 	ASubPropertyOf:    lci.NumericQuantityValue,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -25626,7 +25626,7 @@ var HenryToThePowerMinusOne = henryToThePowerMinusOneI{sst.ElementInfo{
 	ASubPropertyOf:    lci.NumericQuantityValue,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -25658,7 +25658,7 @@ var Hertz = hertzI{sst.ElementInfo{
 	ASubPropertyOf:    lci.NumericQuantityValue,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -25690,7 +25690,7 @@ var Horsepower = horsepowerI{sst.ElementInfo{
 	ASubPropertyOf:    lci.NumericQuantityValue,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -25722,7 +25722,7 @@ var Hour = hourI{sst.ElementInfo{
 	ASubPropertyOf:    lci.NumericQuantityValue,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -25754,7 +25754,7 @@ var HundredweightUk = hundredweightUkI{sst.ElementInfo{
 	ASubPropertyOf:    lci.NumericQuantityValue,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -25786,7 +25786,7 @@ var HundredweightUs = hundredweightUsI{sst.ElementInfo{
 	ASubPropertyOf:    lci.NumericQuantityValue,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -25818,7 +25818,7 @@ var Inch = inchI{sst.ElementInfo{
 	ASubPropertyOf:    lci.NumericQuantityValue,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -25850,7 +25850,7 @@ var InchCubed = inchCubedI{sst.ElementInfo{
 	ASubPropertyOf:    lci.NumericQuantityValue,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -25882,7 +25882,7 @@ var InchToTheFourthPower = inchToTheFourthPowerI{sst.ElementInfo{
 	ASubPropertyOf:    lci.NumericQuantityValue,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -25914,7 +25914,7 @@ var Joule = jouleI{sst.ElementInfo{
 	ASubPropertyOf:    lci.NumericQuantityValue,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -25946,7 +25946,7 @@ var JoulePerCubicMetre = joulePerCubicMetreI{sst.ElementInfo{
 	ASubPropertyOf:    lci.NumericQuantityValue,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -25978,7 +25978,7 @@ var JoulePerKelvin = joulePerKelvinI{sst.ElementInfo{
 	ASubPropertyOf:    lci.NumericQuantityValue,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -26010,7 +26010,7 @@ var JoulePerKilogram = joulePerKilogramI{sst.ElementInfo{
 	ASubPropertyOf:    lci.NumericQuantityValue,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -26042,7 +26042,7 @@ var JoulePerKilogramKelvin = joulePerKilogramKelvinI{sst.ElementInfo{
 	ASubPropertyOf:    lci.NumericQuantityValue,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -26074,7 +26074,7 @@ var JouleSecond = jouleSecondI{sst.ElementInfo{
 	ASubPropertyOf:    lci.NumericQuantityValue,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -26106,7 +26106,7 @@ var Kelvin = kelvinI{sst.ElementInfo{
 	ASubPropertyOf:    lci.NumericQuantityValue,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -26138,7 +26138,7 @@ var KelvinPerWatt = kelvinPerWattI{sst.ElementInfo{
 	ASubPropertyOf:    lci.NumericQuantityValue,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -26170,7 +26170,7 @@ var KelvinToThePowerMinusOne = kelvinToThePowerMinusOneI{sst.ElementInfo{
 	ASubPropertyOf:    lci.NumericQuantityValue,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -26202,7 +26202,7 @@ var KiloMetre = kiloMetreI{sst.ElementInfo{
 	ASubPropertyOf:    lci.NumericQuantityValue,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -26234,7 +26234,7 @@ var KiloWattHour = kiloWattHourI{sst.ElementInfo{
 	ASubPropertyOf:    lci.NumericQuantityValue,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -26266,7 +26266,7 @@ var Kilogram = kilogramI{sst.ElementInfo{
 	ASubPropertyOf:    lci.NumericQuantityValue,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -26298,7 +26298,7 @@ var KilogramForce = kilogramForceI{sst.ElementInfo{
 	ASubPropertyOf:    lci.NumericQuantityValue,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -26330,7 +26330,7 @@ var KilogramForceMetre = kilogramForceMetreI{sst.ElementInfo{
 	ASubPropertyOf:    lci.NumericQuantityValue,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -26362,7 +26362,7 @@ var KilogramForcePerSquareMetre = kilogramForcePerSquareMetreI{sst.ElementInfo{
 	ASubPropertyOf:    lci.NumericQuantityValue,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -26394,7 +26394,7 @@ var KilogramMetreSquared = kilogramMetreSquaredI{sst.ElementInfo{
 	ASubPropertyOf:    lci.NumericQuantityValue,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -26426,7 +26426,7 @@ var KilogramMetreSquaredPerSecond = kilogramMetreSquaredPerSecondI{sst.ElementIn
 	ASubPropertyOf:    lci.NumericQuantityValue,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -26458,7 +26458,7 @@ var KilogramPerCubicMetre = kilogramPerCubicMetreI{sst.ElementInfo{
 	ASubPropertyOf:    lci.NumericQuantityValue,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -26490,7 +26490,7 @@ var KilogramPerLitre = kilogramPerLitreI{sst.ElementInfo{
 	ASubPropertyOf:    lci.NumericQuantityValue,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -26522,7 +26522,7 @@ var KilogramPerMetre = kilogramPerMetreI{sst.ElementInfo{
 	ASubPropertyOf:    lci.NumericQuantityValue,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -26554,7 +26554,7 @@ var KilogramPerSecond = kilogramPerSecondI{sst.ElementInfo{
 	ASubPropertyOf:    lci.NumericQuantityValue,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -26586,7 +26586,7 @@ var KilogramPerSquareMetre = kilogramPerSquareMetreI{sst.ElementInfo{
 	ASubPropertyOf:    lci.NumericQuantityValue,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -26614,7 +26614,7 @@ var KilometrePerHour = kilometrePerHourI{sst.ElementInfo{
 	Element: sst.Element{Vocabulary: QAUVocabulary, Name: "kilometrePerHour"},
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -26642,7 +26642,7 @@ var Knot = knotI{sst.ElementInfo{
 	Element: sst.Element{Vocabulary: QAUVocabulary, Name: "knot"},
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -26674,7 +26674,7 @@ var LbPer1000Foot = lbPer1000FootI{sst.ElementInfo{
 	ASubPropertyOf:    lci.NumericQuantityValue,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -26706,7 +26706,7 @@ var LbPer100Foot = lbPer100FootI{sst.ElementInfo{
 	ASubPropertyOf:    lci.NumericQuantityValue,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -26738,7 +26738,7 @@ var LbPerFoot = lbPerFootI{sst.ElementInfo{
 	ASubPropertyOf:    lci.NumericQuantityValue,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -26770,7 +26770,7 @@ var LightYear = lightYearI{sst.ElementInfo{
 	ASubPropertyOf:    lci.NumericQuantityValue,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -26802,7 +26802,7 @@ var LiquidPintUs = liquidPintUsI{sst.ElementInfo{
 	ASubPropertyOf:    lci.NumericQuantityValue,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -26834,7 +26834,7 @@ var Litre = litreI{sst.ElementInfo{
 	ASubPropertyOf:    lci.NumericQuantityValue,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -26865,7 +26865,7 @@ var Lux = luxI{sst.ElementInfo{
 	ASubPropertyOf:    lci.NumericQuantityValue,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -26897,7 +26897,7 @@ var Maxwell = maxwellI{sst.ElementInfo{
 	ASubPropertyOf:    lci.NumericQuantityValue,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -26929,7 +26929,7 @@ var Metre = metreI{sst.ElementInfo{
 	ASubPropertyOf:    lci.NumericQuantityValue,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -26961,7 +26961,7 @@ var MetreCubed = metreCubedI{sst.ElementInfo{
 	ASubPropertyOf:    lci.NumericQuantityValue,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -26993,7 +26993,7 @@ var MetrePerSecond = metrePerSecondI{sst.ElementInfo{
 	ASubPropertyOf:    lci.NumericQuantityValue,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -27025,7 +27025,7 @@ var MetrePerSecondSquared = metrePerSecondSquaredI{sst.ElementInfo{
 	ASubPropertyOf:    lci.NumericQuantityValue,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -27057,7 +27057,7 @@ var MetreSquaredPerSecond = metreSquaredPerSecondI{sst.ElementInfo{
 	ASubPropertyOf:    lci.NumericQuantityValue,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -27089,7 +27089,7 @@ var MetreToThePowerFour = metreToThePowerFourI{sst.ElementInfo{
 	ASubPropertyOf:    lci.NumericQuantityValue,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -27121,7 +27121,7 @@ var MetreToThePowerMinusOne = metreToThePowerMinusOneI{sst.ElementInfo{
 	ASubPropertyOf:    lci.NumericQuantityValue,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -27153,7 +27153,7 @@ var MetricCarat = metricCaratI{sst.ElementInfo{
 	ASubPropertyOf:    lci.NumericQuantityValue,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -27185,7 +27185,7 @@ var MicroMetre = microMetreI{sst.ElementInfo{
 	ASubPropertyOf:    lci.NumericQuantityValue,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -27217,7 +27217,7 @@ var Mile = mileI{sst.ElementInfo{
 	ASubPropertyOf:    lci.NumericQuantityValue,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -27245,7 +27245,7 @@ var MilePerHour = milePerHourI{sst.ElementInfo{
 	Element: sst.Element{Vocabulary: QAUVocabulary, Name: "milePerHour"},
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -27277,7 +27277,7 @@ var MilliInch = milliInchI{sst.ElementInfo{
 	ASubPropertyOf:    lci.NumericQuantityValue,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -27309,7 +27309,7 @@ var MilliLitre = milliLitreI{sst.ElementInfo{
 	ASubPropertyOf:    lci.NumericQuantityValue,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -27341,7 +27341,7 @@ var MilliMetre = milliMetreI{sst.ElementInfo{
 	ASubPropertyOf:    lci.NumericQuantityValue,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -27373,7 +27373,7 @@ var Minute = minuteI{sst.ElementInfo{
 	ASubPropertyOf:    lci.NumericQuantityValue,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -27405,7 +27405,7 @@ var Month = monthI{sst.ElementInfo{
 	ASubPropertyOf:    lci.NumericQuantityValue,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -27434,7 +27434,7 @@ var MultiplicityFactor = multiplicityFactorI{sst.ElementInfo{
 	ARange:            xsd.Double,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -27464,7 +27464,7 @@ var MultipliedlQuantities = multipliedlQuantitiesI{sst.ElementInfo{
 	ARange:            ListOfPhysicalQuantities,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, 
+	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -27496,7 +27496,7 @@ var NanoMetre = nanoMetreI{sst.ElementInfo{
 	ASubPropertyOf:    lci.NumericQuantityValue,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -27527,7 +27527,7 @@ var Neper = neperI{sst.ElementInfo{
 	ASubPropertyOf:    lci.NumericQuantityValue,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -27559,7 +27559,7 @@ var NeperPerSecond = neperPerSecondI{sst.ElementInfo{
 	ASubPropertyOf:    lci.NumericQuantityValue,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -27588,7 +27588,7 @@ var NeutronNumber = neutronNumberI{sst.ElementInfo{
 	ARange:            xsd.Int,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -27620,7 +27620,7 @@ var Newton = newtonI{sst.ElementInfo{
 	ASubPropertyOf:    lci.NumericQuantityValue,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -27652,7 +27652,7 @@ var NewtonMetre = newtonMetreI{sst.ElementInfo{
 	ASubPropertyOf:    lci.NumericQuantityValue,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -27684,7 +27684,7 @@ var NewtonMetreSecond = newtonMetreSecondI{sst.ElementInfo{
 	ASubPropertyOf:    lci.NumericQuantityValue,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -27713,7 +27713,7 @@ var NucleonNumber = nucleonNumberI{sst.ElementInfo{
 	ARange:            xsd.Int,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -27745,7 +27745,7 @@ var Oersted = oerstedI{sst.ElementInfo{
 	ASubPropertyOf:    lci.NumericQuantityValue,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -27777,7 +27777,7 @@ var Ohm = ohmI{sst.ElementInfo{
 	ASubPropertyOf:    lci.NumericQuantityValue,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -27809,7 +27809,7 @@ var OhmMetre = ohmMetreI{sst.ElementInfo{
 	ASubPropertyOf:    lci.NumericQuantityValue,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -27841,7 +27841,7 @@ var Ounce = ounceI{sst.ElementInfo{
 	ASubPropertyOf:    lci.NumericQuantityValue,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -27873,7 +27873,7 @@ var Parsec = parsecI{sst.ElementInfo{
 	ASubPropertyOf:    lci.NumericQuantityValue,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -27905,7 +27905,7 @@ var Pascal = pascalI{sst.ElementInfo{
 	ASubPropertyOf:    lci.NumericQuantityValue,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -27937,7 +27937,7 @@ var PascalPerKelvin = pascalPerKelvinI{sst.ElementInfo{
 	ASubPropertyOf:    lci.NumericQuantityValue,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -27969,7 +27969,7 @@ var PascalSecond = pascalSecondI{sst.ElementInfo{
 	ASubPropertyOf:    lci.NumericQuantityValue,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -28001,7 +28001,7 @@ var PascalToThePowerMinusOne = pascalToThePowerMinusOneI{sst.ElementInfo{
 	ASubPropertyOf:    lci.NumericQuantityValue,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -28033,7 +28033,7 @@ var PicoMetre = picoMetreI{sst.ElementInfo{
 	ASubPropertyOf:    lci.NumericQuantityValue,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -28065,7 +28065,7 @@ var PintUk = pintUkI{sst.ElementInfo{
 	ASubPropertyOf:    lci.NumericQuantityValue,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -28097,7 +28097,7 @@ var Poise = poiseI{sst.ElementInfo{
 	ASubPropertyOf:    lci.NumericQuantityValue,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -28129,7 +28129,7 @@ var Pound = poundI{sst.ElementInfo{
 	ASubPropertyOf:    lci.NumericQuantityValue,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -28161,7 +28161,7 @@ var PoundForce = poundForceI{sst.ElementInfo{
 	ASubPropertyOf:    lci.NumericQuantityValue,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -28193,7 +28193,7 @@ var PoundForcePerSquareInch = poundForcePerSquareInchI{sst.ElementInfo{
 	ASubPropertyOf:    lci.NumericQuantityValue,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -28225,7 +28225,7 @@ var Radian = radianI{sst.ElementInfo{
 	ASubPropertyOf:    lci.NumericQuantityValue,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -28257,7 +28257,7 @@ var RadianPerMetre = radianPerMetreI{sst.ElementInfo{
 	ASubPropertyOf:    lci.NumericQuantityValue,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -28289,7 +28289,7 @@ var RadianPerSecond = radianPerSecondI{sst.ElementInfo{
 	ASubPropertyOf:    lci.NumericQuantityValue,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -28321,7 +28321,7 @@ var RadianPerSecondSquared = radianPerSecondSquaredI{sst.ElementInfo{
 	ASubPropertyOf:    lci.NumericQuantityValue,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -28351,7 +28351,7 @@ var ReciprocalQuantity = reciprocalQuantityI{sst.ElementInfo{
 	ARange:            lci.PhysicalQuantity,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, 
+	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -28378,7 +28378,7 @@ func (relativePermeabilityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2
 func (relativePermeabilityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Flci_23Thing()                  {}
 func (relativePermeabilityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Fqau_23relativePermeability()   {}
 func (relativePermeabilityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23CharacterSpacingSelect() {}
-func (relativePermeabilityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelect()             {}
+func (relativePermeabilityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23SizeSelectNode()         {}
 func (relativePermeabilityI) AsKind_http_3A_2F_2Fontology_2Esemanticstep_2Enet_2Frep_23ValueQualifierSubjects() {}
 func (relativePermeabilityI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2000_2F01_2Frdf_2Dschema_23Resource()         {}
 func (relativePermeabilityI) AsKind_http_3A_2F_2Fwww_2Ew3_2Eorg_2F2002_2F07_2Fowl_23Thing()                     {}
@@ -28390,7 +28390,7 @@ var RelativePermeability = relativePermeabilityI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{lci.PhysicalQuantity},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{lci.ClassOfIndividual.Element: {}, lci.PhysicalQuantity.Element: {}},
 }}
@@ -28423,7 +28423,7 @@ var Second = secondI{sst.ElementInfo{
 	ASubPropertyOf:    lci.NumericQuantityValue,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -28455,7 +28455,7 @@ var SecondToThePowerMinusOne = secondToThePowerMinusOneI{sst.ElementInfo{
 	ASubPropertyOf:    lci.NumericQuantityValue,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -28487,7 +28487,7 @@ var Siemens = siemensI{sst.ElementInfo{
 	ASubPropertyOf:    lci.NumericQuantityValue,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -28519,7 +28519,7 @@ var SiemensPerMetre = siemensPerMetreI{sst.ElementInfo{
 	ASubPropertyOf:    lci.NumericQuantityValue,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -28551,7 +28551,7 @@ var Sievert = sievertI{sst.ElementInfo{
 	ASubPropertyOf:    lci.NumericQuantityValue,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -28583,7 +28583,7 @@ var SqaureMicroMetre = sqaureMicroMetreI{sst.ElementInfo{
 	ASubPropertyOf:    lci.NumericQuantityValue,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -28615,7 +28615,7 @@ var SquareFoot = squareFootI{sst.ElementInfo{
 	ASubPropertyOf:    lci.NumericQuantityValue,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -28647,7 +28647,7 @@ var SquareFootPerSecond = squareFootPerSecondI{sst.ElementInfo{
 	ASubPropertyOf:    lci.NumericQuantityValue,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -28679,7 +28679,7 @@ var SquareInch = squareInchI{sst.ElementInfo{
 	ASubPropertyOf:    lci.NumericQuantityValue,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -28711,7 +28711,7 @@ var SquareMetre = squareMetreI{sst.ElementInfo{
 	ASubPropertyOf:    lci.NumericQuantityValue,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -28743,7 +28743,7 @@ var SquareMetreKelvinPerWatt = squareMetreKelvinPerWattI{sst.ElementInfo{
 	ASubPropertyOf:    lci.NumericQuantityValue,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -28775,7 +28775,7 @@ var SquareMetrePerSecond = squareMetrePerSecondI{sst.ElementInfo{
 	ASubPropertyOf:    lci.NumericQuantityValue,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -28807,7 +28807,7 @@ var SquareMile = squareMileI{sst.ElementInfo{
 	ASubPropertyOf:    lci.NumericQuantityValue,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -28839,7 +28839,7 @@ var SquareMilliMetre = squareMilliMetreI{sst.ElementInfo{
 	ASubPropertyOf:    lci.NumericQuantityValue,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -28871,7 +28871,7 @@ var SquareYard = squareYardI{sst.ElementInfo{
 	ASubPropertyOf:    lci.NumericQuantityValue,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -28903,7 +28903,7 @@ var StandardAtmosphere = standardAtmosphereI{sst.ElementInfo{
 	ASubPropertyOf:    lci.NumericQuantityValue,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -28935,7 +28935,7 @@ var Steradian = steradianI{sst.ElementInfo{
 	ASubPropertyOf:    lci.NumericQuantityValue,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -28967,7 +28967,7 @@ var Stokes = stokesI{sst.ElementInfo{
 	ASubPropertyOf:    lci.NumericQuantityValue,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -29001,7 +29001,7 @@ var Symbol = symbolI{sst.ElementInfo{
 	ASubPropertyOf:    lci.IdentificationByLiteral,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -29033,7 +29033,7 @@ var TechnicalAtmosphere = technicalAtmosphereI{sst.ElementInfo{
 	ASubPropertyOf:    lci.NumericQuantityValue,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -29065,7 +29065,7 @@ var Tesla = teslaI{sst.ElementInfo{
 	ASubPropertyOf:    lci.NumericQuantityValue,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -29097,7 +29097,7 @@ var Tex = texI{sst.ElementInfo{
 	ASubPropertyOf:    lci.NumericQuantityValue,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -29129,7 +29129,7 @@ var ThermochemicalCalorie = thermochemicalCalorieI{sst.ElementInfo{
 	ASubPropertyOf:    lci.NumericQuantityValue,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -29161,7 +29161,7 @@ var TonUk = tonUkI{sst.ElementInfo{
 	ASubPropertyOf:    lci.NumericQuantityValue,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -29193,7 +29193,7 @@ var TonUs = tonUsI{sst.ElementInfo{
 	ASubPropertyOf:    lci.NumericQuantityValue,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -29225,7 +29225,7 @@ var Tonne = tonneI{sst.ElementInfo{
 	ASubPropertyOf:    lci.NumericQuantityValue,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -29257,7 +29257,7 @@ var TonnePerCubicMetre = tonnePerCubicMetreI{sst.ElementInfo{
 	ASubPropertyOf:    lci.NumericQuantityValue,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -29289,7 +29289,7 @@ var TroyOunce = troyOunceI{sst.ElementInfo{
 	ASubPropertyOf:    lci.NumericQuantityValue,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -29321,7 +29321,7 @@ var Var = varI{sst.ElementInfo{
 	ASubPropertyOf:    lci.NumericQuantityValue,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -29353,7 +29353,7 @@ var Volt = voltI{sst.ElementInfo{
 	ASubPropertyOf:    lci.NumericQuantityValue,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -29385,7 +29385,7 @@ var VoltPerMetre = voltPerMetreI{sst.ElementInfo{
 	ASubPropertyOf:    lci.NumericQuantityValue,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -29417,7 +29417,7 @@ var WWattPerKelvin = wWattPerKelvinI{sst.ElementInfo{
 	ASubPropertyOf:    lci.NumericQuantityValue,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -29449,7 +29449,7 @@ var Watt = wattI{sst.ElementInfo{
 	ASubPropertyOf:    lci.NumericQuantityValue,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -29481,7 +29481,7 @@ var WattHour = wattHourI{sst.ElementInfo{
 	ASubPropertyOf:    lci.NumericQuantityValue,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -29513,7 +29513,7 @@ var WattPerMetreKelvin = wattPerMetreKelvinI{sst.ElementInfo{
 	ASubPropertyOf:    lci.NumericQuantityValue,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -29545,7 +29545,7 @@ var WattPerSquareMetre = wattPerSquareMetreI{sst.ElementInfo{
 	ASubPropertyOf:    lci.NumericQuantityValue,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -29577,7 +29577,7 @@ var WattPerSquareMetreKelvin = wattPerSquareMetreKelvinI{sst.ElementInfo{
 	ASubPropertyOf:    lci.NumericQuantityValue,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -29609,7 +29609,7 @@ var Weber = weberI{sst.ElementInfo{
 	ASubPropertyOf:    lci.NumericQuantityValue,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -29641,7 +29641,7 @@ var WeberMetre = weberMetreI{sst.ElementInfo{
 	ASubPropertyOf:    lci.NumericQuantityValue,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -29673,7 +29673,7 @@ var Week = weekI{sst.ElementInfo{
 	ASubPropertyOf:    lci.NumericQuantityValue,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -29705,7 +29705,7 @@ var Yard = yardI{sst.ElementInfo{
 	ASubPropertyOf:    lci.NumericQuantityValue,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -29737,6 +29737,6 @@ var Year = yearI{sst.ElementInfo{
 	ASubPropertyOf:    lci.NumericQuantityValue,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}

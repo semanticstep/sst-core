@@ -11,9 +11,12 @@ import (
 	"time"
 
 	"github.com/semanticstep/sst-core/bboltproto"
+	"github.com/semanticstep/sst-core/sstauth"
 	"github.com/google/uuid"
 	"go.etcd.io/bbolt"
 	"go.uber.org/zap"
+	"google.golang.org/grpc/codes"
+	"google.golang.org/grpc/status"
 	"google.golang.org/protobuf/types/known/timestamppb"
 )
 
@@ -37,6 +40,10 @@ type datasetObjectSender struct {
 	recvResult       chan error
 	seenRevisions    map[seenEntry]struct{}
 	visitedPositions map[Hash]int
+	// maxInlineContent is the first non-zero max_inline_content_bytes on the stream; 0 sends all inline.
+	maxInlineContent uint64
+	// withoutImports is set by the first inquiry on the stream that sets without_imports.
+	withoutImports bool
 }
 
 type datasetObjectMessageSender interface {
@@ -79,14 +86,34 @@ func (s *datasetObjectSender) sendObjects(ctx context.Context, dss *datasetServi
 	if s.inqChan == nil {
 		s.inqChan = make(chan []*bboltproto.DatasetInquiry, 1)
 		go handleWithRecovery(ctx, s.recvResult, func(context.Context) error {
-			for {
+			defer close(s.inqChan)
+			var repoName string
+			for first := true; ; first = false {
 				inq, err := s.stream.Recv()
 				if err != nil {
-					close(s.inqChan)
 					if errors.Is(err, io.EOF) {
 						return nil
 					}
 					return err
+				}
+				// The sender reads s.db without locking, so it is set once, before the first inquiry is handed over.
+				if first {
+					if err := dss.checkStreamAccess(ctx, sstauth.RepoNameFromRequest(inq), "/sst.repository.DatasetService/FetchDatasets"); err != nil {
+						return err
+					}
+					repo, err := datasetServiceServerToRepository(dss, ctx, inq.RepoName)
+					if err != nil {
+						return err
+					}
+					full, ok := repo.(*localFullRepository)
+					if !ok {
+						return status.Errorf(codes.Internal, "Repository %q of type %T cannot serve FetchDatasets", inq.RepoName, repo)
+					}
+					s.db = full.db
+					repoName = inq.RepoName
+				} else if inq.RepoName != repoName {
+					return status.Errorf(codes.InvalidArgument,
+						"FetchDatasets stream for repository %q received an inquiry for %q", repoName, inq.RepoName)
 				}
 				select {
 				case s.inqChan <- []*bboltproto.DatasetInquiry{inq}:
@@ -94,12 +121,6 @@ func (s *datasetObjectSender) sendObjects(ctx context.Context, dss *datasetServi
 					s.inqChan <- append(inqList, inq)
 				default:
 				}
-
-				repo, err := datasetServiceServerToRepository(dss, ctx, inq.RepoName)
-				if err != nil {
-					return err
-				}
-				s.db = repo.(*localFullRepository).db
 			}
 		})
 	}
@@ -162,6 +183,15 @@ func (s *datasetObjectSender) sendObjectsInternal(_ context.Context, preSender p
 		} else {
 			return nil
 		}
+		// Latched: a revision deferred once is marked seen and never resent inline.
+		switch limit := inq.GetMaxInlineContentBytes(); {
+		case s.maxInlineContent == 0:
+			s.maxInlineContent = limit
+		case limit != 0 && limit != s.maxInlineContent:
+			return status.Errorf(codes.InvalidArgument,
+				"max_inline_content_bytes %d on a stream already limited to %d", limit, s.maxInlineContent)
+		}
+		s.withoutImports = s.withoutImports || inq.GetWithoutImports()
 		var wanted bool
 		switch msg := inq.Inq.(type) {
 		case *bboltproto.DatasetInquiry_HasCommitIdWithParents:
@@ -184,13 +214,6 @@ func (s *datasetObjectSender) sendObjectsInternal(_ context.Context, preSender p
 		case *bboltproto.DatasetInquiry_WantDatasetNoCommitParents:
 			dsReq := msg.WantDatasetNoCommitParents
 			err := s.sendDatasetCommitNoParents(dsReq)
-			if err != nil {
-				return err
-			}
-			wanted = true
-		case *bboltproto.DatasetInquiry_WantDatasetRevision:
-			dsRevHash := BytesToHash(msg.WantDatasetRevision)
-			err := s.sendDatasetRevisionNoCommit(dsRevHash)
 			if err != nil {
 				return err
 			}
@@ -237,7 +260,7 @@ func (s *datasetObjectSender) sendDatasetCommitWithParents(
 		case *bboltproto.RefName_Leaf:
 			leaf := refName.Leaf
 			ref = make([]byte, len(leaf)+1)
-			ref[0] = byte(refLeafPrefix)
+			ref[0] = byte(refUnnamedCommitPrefix)
 			copy(ref[1:], leaf)
 			isFirstDefaultBranch = func() bool { return false }
 		}
@@ -275,7 +298,7 @@ func (s *datasetObjectSender) sendDatasetCommitWithParents(
 			commits := tx.Bucket(keyCommits)
 			dsRevisions := tx.Bucket(keyDatasetRevisions)
 			ngRevisions := tx.Bucket(keyNamedGraphRevisions)
-			err := sendCommit(commits, dsRevisions, ngRevisions, s.stream, s.seenRevisions, commitID, nil)
+			err := sendCommit(commits, dsRevisions, ngRevisions, s.stream, s.seenRevisions, commitID, nil, contentLimit{maxInline: s.maxInlineContent})
 			if err == ErrCommitNotFound { //nolint:errorlint // ErrCommitNotFound is never wrapped in sendCommit
 				continue // Commit may not be available if repository was synced with not parents
 			}
@@ -354,8 +377,8 @@ func (s *datasetObjectSender) sendDatasetCommitNoParents(
 				commits := tx.Bucket(keyCommits)
 				dsRevisions := tx.Bucket(keyDatasetRevisions)
 				ngRevisions := tx.Bucket(keyNamedGraphRevisions)
-				s.seenRevisions[seenEntry{hash: commitID, entryType: seenCommitWithNoParents}] = struct{}{}
-				err := sendCommit(commits, dsRevisions, ngRevisions, s.stream, s.seenRevisions, commitID, []uuid.UUID{dsID})
+				// Not marked seen: only this Dataset's closure is sent, not the whole Commit.
+				err := sendCommit(commits, dsRevisions, ngRevisions, s.stream, s.seenRevisions, commitID, []uuid.UUID{dsID}, s.contentLimit())
 				if err != nil {
 					return err
 				}
@@ -364,6 +387,9 @@ func (s *datasetObjectSender) sendDatasetCommitNoParents(
 			if err != nil {
 				return
 			}
+		}
+		if err = s.sendImportedCommitContexts(commitID); err != nil {
+			return
 		}
 	}
 	err = s.stream.Send(&bboltproto.DatasetObject{
@@ -374,28 +400,39 @@ func (s *datasetObjectSender) sendDatasetCommitNoParents(
 	return
 }
 
-func (s *datasetObjectSender) sendDatasetRevisionNoCommit(dsHash Hash) (err error) {
-	if dsHash.IsNil() {
-		return nil
-	}
-	err = s.db.View(func(tx *bbolt.Tx) error {
-		dsRevisions := tx.Bucket(keyDatasetRevisions)
-		ngRevisions := tx.Bucket(keyNamedGraphRevisions)
-		if dsRevisions == nil {
-			return ErrDatasetRevisionNotFound
+func (s *datasetObjectSender) sendImportedCommitContexts(commitID Hash) error {
+	return s.db.View(func(tx *bbolt.Tx) error {
+		commits := tx.Bucket(keyCommits)
+		if commits == nil {
+			return ErrCommitNotFound
 		}
-		_, err := sendDatasetRevision(nil, dsRevisions, ngRevisions, s.stream, s.seenRevisions, HashNil(), dsHash, nil)
-		return err
+		commitBucket := commits.Bucket(commitID[:])
+		if commitBucket == nil {
+			return ErrCommitNotFound
+		}
+		return commitBucket.ForEach(func(k, v []byte) error {
+			if len(k) != len(uuid.UUID{})+1 || k[0] != commitImportedNGPrefix || len(v)%len(Hash{}) != 0 {
+				return nil
+			}
+			commitHashes := decodeCommitHashes(v)
+			encodedHashes := make([][]byte, 0, len(commitHashes))
+			for _, hash := range commitHashes {
+				hashCopy := make([]byte, len(hash))
+				copy(hashCopy, hash[:])
+				encodedHashes = append(encodedHashes, hashCopy)
+			}
+			ngID := make([]byte, len(uuid.UUID{}))
+			copy(ngID, k[1:])
+			return s.stream.Send(&bboltproto.DatasetObject{
+				Obj: &bboltproto.DatasetObject_ImportedNamedGraphCommitContext{
+					ImportedNamedGraphCommitContext: &bboltproto.ImportedNamedGraphCommitContext{
+						NamedGraphUuid: ngID,
+						CommitHashes:   encodedHashes,
+					},
+				},
+			})
+		})
 	})
-	if err != nil {
-		return err
-	}
-	err = s.stream.Send(&bboltproto.DatasetObject{
-		Obj: &bboltproto.DatasetObject_WantedDatasetRevision{
-			WantedDatasetRevision: dsHash[:],
-		},
-	})
-	return err
 }
 
 func hasEntries(b *bbolt.Bucket) bool {
@@ -607,6 +644,7 @@ func sendCommit(
 	seenRevisions map[seenEntry]struct{},
 	commitID Hash,
 	dsIDPath []uuid.UUID,
+	limit contentLimit,
 ) error {
 	if commits == nil {
 		return ErrCommitNotFound
@@ -618,11 +656,10 @@ func sendCommit(
 	}
 	commitC := commit.Cursor()
 	datasets, err := fillCommitDatasetsByCommitID(commitC, func(dsID []byte, dsHash Hash) error {
-		dsIDPath := dsIDPath
 		if len(dsIDPath) > 0 && !bytes.Equal(dsID, dsIDPath[0][:]) {
-			dsIDPath = nil
+			return nil // a checkout needs only the wanted Dataset's import closure
 		}
-		_, err := sendDatasetRevision(commits, dsRevisions, ngRevisions, sender, seenRevisions, commitID, dsHash, dsIDPath)
+		_, err := sendDatasetRevision(commits, dsRevisions, ngRevisions, sender, seenRevisions, commitID, dsHash, dsIDPath, limit)
 		return err
 	})
 	if err != nil {
@@ -663,6 +700,7 @@ func sendDatasetRevision(
 	commitID Hash,
 	dsHash Hash,
 	dsIDPath []uuid.UUID,
+	limit contentLimit,
 ) ([]uuid.UUID, error) {
 	e := seenEntry{hash: dsHash, entryType: seenDatasetRevision}
 	if _, found := seenRevisions[e]; found {
@@ -683,7 +721,7 @@ func sendDatasetRevision(
 			if len(k) == 1 {
 				// send DSR default NamedGraphRevision and content
 				defaultNamedGraphHash = v
-				err := sendNamedGraphRevision(ngRevisions, sender, seenRevisions, BytesToHash(v))
+				err := sendNamedGraphRevision(ngRevisions, sender, seenRevisions, BytesToHash(v), limit)
 				if err != nil {
 					return dsIDPath, err
 				}
@@ -703,7 +741,7 @@ func sendDatasetRevision(
 			var err error
 			// recursively send DSR of the imported dataset
 			dsIDPath, err = sendDatasetRevision(
-				commits, dsRevisions, ngRevisions, sender, seenRevisions, commitID, BytesToHash(v), dsIDPath,
+				commits, dsRevisions, ngRevisions, sender, seenRevisions, commitID, BytesToHash(v), dsIDPath, limit.ofImports(),
 			)
 			if len(dsIDPath) > 0 {
 				dsIDPath = dsIDPath[:len(dsIDPath)-1]
@@ -711,25 +749,6 @@ func sendDatasetRevision(
 			if err != nil {
 				return dsIDPath, err
 			}
-		} else if k[0] == '\x02' { // send map, key: DSR value: CommitHash
-			// if len(k) > 0 {
-			// 	err := sendNamedGraphRevision(ngRevisions, sender, seenRevisions, BytesToHash(v))
-			// 	if err != nil {
-			// 		return dsIDPath, err
-			// 	}
-			err := sender.Send(&bboltproto.DatasetObject{
-				Obj: &bboltproto.DatasetObject_DatasetRevisionCommitHash{
-					DatasetRevisionCommitHash: &bboltproto.DatasetRevisionToCommitHash{
-						DatasetRevision: dsHash[:],
-						CommitHash:      v[:],
-					},
-				},
-			})
-			if err != nil {
-				return dsIDPath, err
-			}
-			continue
-			// }
 		}
 	}
 	seenRevisions[e] = struct{}{}
@@ -759,11 +778,32 @@ func sendDatasetRevision(
 	})
 }
 
+// contentLimit says which NamedGraphRevisions a stream sends without their content.
+type contentLimit struct {
+	maxInline uint64 // 0: no limit
+	// withoutImports defers the contents of imported Datasets, which ofImports marks.
+	withoutImports, imported bool
+}
+
+func (s *datasetObjectSender) contentLimit() contentLimit {
+	return contentLimit{maxInline: s.maxInlineContent, withoutImports: s.withoutImports}
+}
+
+func (l contentLimit) ofImports() contentLimit {
+	l.imported = true
+	return l
+}
+
+func (l contentLimit) defers(size int) bool {
+	return l.withoutImports && l.imported || l.maxInline > 0 && uint64(size) > l.maxInline
+}
+
 func sendNamedGraphRevision(
 	ngRevisions *bbolt.Bucket,
 	sender datasetObjectMessageSender,
 	seenRevisions map[seenEntry]struct{},
 	ngHash Hash,
+	limit contentLimit,
 ) error {
 	e := seenEntry{hash: ngHash, entryType: seenNamedGraphRevision}
 	if _, found := seenRevisions[e]; found {
@@ -780,13 +820,12 @@ func sendNamedGraphRevision(
 	}
 	seenRevisions[e] = struct{}{}
 	GlobalLogger.Debug("sendNamedGraphRevision", zap.String("ngHash", ngHash.String()))
+	revision := &bboltproto.NamedGraphRevision{Hash: ngHash[:], Content: ngContent}
+	if limit.defers(len(ngContent)) {
+		revision.Content, revision.ContentDeferred, revision.ContentSize = nil, true, uint64(len(ngContent))
+	}
 	return sender.Send(&bboltproto.DatasetObject{
-		Obj: &bboltproto.DatasetObject_NamedGraphRevision{
-			NamedGraphRevision: &bboltproto.NamedGraphRevision{
-				Hash:    ngHash[:],
-				Content: ngContent,
-			},
-		},
+		Obj: &bboltproto.DatasetObject_NamedGraphRevision{NamedGraphRevision: revision},
 	})
 }
 

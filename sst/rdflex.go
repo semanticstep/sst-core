@@ -404,13 +404,7 @@ func lexAny(l *lexer) stateFn {
 	case '"':
 		l.backup()
 		return lexLiteral
-	case '+', '-':
-		if !isDigit(l.peek()) {
-			return l.errorf("bad literal: illegal number syntax: (%q not followed by number)", r)
-		}
-		l.backup()
-		return lexNumber
-	case '0', '1', '2', '3', '4', '5', '6', '7', '8', '9':
+	case '+', '-', '0', '1', '2', '3', '4', '5', '6', '7', '8', '9':
 		l.backup()
 		return lexNumber
 	case ' ', '\t':
@@ -453,7 +447,7 @@ func lexAny(l *lexer) stateFn {
 		return lexAny
 	case '.':
 		if isDigit(l.peek()) {
-			l.pos -= 2 // can only backup once with l.backup()
+			l.pos-- // Rewind the ASCII point after peeking at the first digit.
 			return lexNumber
 		}
 		l.ignore()
@@ -750,74 +744,45 @@ done:
 }
 
 func lexNumber(l *lexer) stateFn {
-	// integer: [+-]?[0-9]+
-	// decimal: [+-]?[0-9]*\.[0-9]+
-	// double: (([+-]?[0-9]+\.[0-9]+)|
-	//          ([+-]?\.[0-9]+)|
-	//          ([+-]?[0-9]))
-	//         (e|E)[+-]?[0-9]+
-	gotDot := false
-	gotE := false
-	r := l.next()
-	switch r {
-	case '+', '-':
-	case '.':
-		// cannot be an integer
-		gotDot = true
-	default:
-		// a digit
-	outer:
-		for {
-			r = l.next()
-			switch {
-			case isDigit(r):
-				continue
-			case r == '.':
-				if gotDot {
-					// done lexing number, next one can be end-of-statement dot.
-					l.backup()
-					break outer
-				}
-				p := l.peek()
-				if !isDigit(p) && p != 'E' && p != 'e' {
-					// integer followed by end-of-statement dot
-					l.pos-- // backup() may already be called
-					break outer
-				}
-				gotDot = true
-			case r == 'e', r == 'E':
-				if gotE {
-					return l.errorf("bad literal: illegal number syntax")
-				}
-				gotE = true
-				p := l.peek()
-				if p == '+' || p == '-' {
-					l.next()
-				} else {
-					if !isDigit(p) {
-						return l.errorf("bad literal: illegal number syntax: missing exponent")
-					}
-				}
-			default:
-				if r == ' ' || r == ',' || r == ';' || r == eof || r == ')' || r == ']' || r == '\n' {
-					l.backup()
-					break outer
-				}
-				l.errorf("bad literal: illegal number syntax (number followed by %q)", r)
-			}
-		}
-
-		switch {
-		case gotE:
-			l.emit(tokenLiteralDouble)
-		case gotDot:
-			l.emit(tokenLiteralDecimal)
-		default:
-			l.emit(tokenLiteralInteger)
-		}
-
+	// Turtle INTEGER, DECIMAL, and DOUBLE share a sign and mantissa.
+	const digits = "0123456789"
+	first := l.peek()
+	if first == '+' || first == '-' {
+		l.next()
 	}
-
+	hasInteger := l.acceptRunMin([]byte(digits), 1)
+	typ := tokenLiteralInteger
+	if l.peek() == '.' {
+		point := l.pos
+		l.next()
+		switch {
+		case l.acceptRunMin([]byte(digits), 1):
+			typ = tokenLiteralDecimal
+		case hasInteger && (l.peek() == 'e' || l.peek() == 'E'):
+			// DOUBLE permits an empty fractional part before the exponent.
+		default:
+			l.pos = point
+		}
+	}
+	if !hasInteger && typ != tokenLiteralDecimal {
+		return l.errorf("bad literal: illegal number syntax: (%q not followed by number)", first)
+	}
+	if p := l.peek(); p == 'e' || p == 'E' {
+		l.next()
+		if p = l.peek(); p == '+' || p == '-' {
+			l.next()
+		}
+		if !l.acceptRunMin([]byte(digits), 1) {
+			return l.errorf("bad literal: illegal number syntax: missing exponent")
+		}
+		typ = tokenLiteralDouble
+	}
+	switch r := l.peek(); r {
+	case eof, ' ', '\t', '\r', '\n', '#', '.', ',', ';', ')', ']', '}', '(', '[', '<', '"', '\'':
+		l.emit(typ)
+	default:
+		return l.errorf("bad literal: illegal number syntax (number followed by %q)", r)
+	}
 	return lexAny
 }
 

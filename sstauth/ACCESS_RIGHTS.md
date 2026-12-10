@@ -79,7 +79,9 @@ themselves.
    - SuperRepository management methods (`RepoManagerService`) expect the super
      `ClientID`.
    - Other methods with `PerRepoAuth = true` expect
-     `<superClientID>#<repoName>`.
+     `<superClientID>#<repoName>` by default. With
+     internal SuperAdmin inheritance enabled, a token containing the super audience
+     and the super client's `SuperAdmin` role also grants `Admin` on the Entry.
    - Single Repository servers (`PerRepoAuth = false`) expect the server's
      `ClientID`.
 
@@ -94,7 +96,11 @@ themselves.
    message, the interceptor cannot verify the exact per-repository audience and
    roles before the stream starts. The handler therefore calls
    `sstauth.CheckRepoAccess` after reading the first message to enforce the
-   per-repository audience and required roles.
+   per-repository audience and required roles. For those methods, the
+   interceptor does not also require the super client's role, so a token
+   carrying both audiences is judged by its per-repository roles, as a unary
+   RPC is. The same optional SuperAdmin inheritance applies to these handler
+   checks after the target Repository is known.
 
 8. **Execute or reject.** If all checks pass, the handler runs; otherwise the
    server returns `Unauthenticated` (token missing or invalid) or
@@ -118,14 +124,20 @@ resolve `RepoName`, build the exact expected audience (for example
 invoked.
 
 **Streaming RPCs** keep the connection open for multiple messages. SST uses them
-for operations such as `bleveproto.IndexService/Search` and
-`bboltproto.DatasetService/SyncFrom`. When `StreamRBACInterceptor` runs, no
+for operations such as `bleveproto.IndexService/Search`,
+`bboltproto.DatasetService/SyncFrom` / `SyncFromChunked` / `SyncTo`, `FetchDatasets`,
+`DownloadNamedGraphRevision` and `bboltproto.CommitService/CreateCommitStream`.
+A `FetchDatasets` stream serves the one repository its first inquiry names; an
+inquiry naming another is rejected with `InvalidArgument`. When `StreamRBACInterceptor` runs, no
 message has been received yet, so the interceptor cannot know which repository
 the stream targets. It therefore only verifies that the token is valid and that
 its `aud` belongs to this server (super client or any per-repository client).
 The handler then reads the first message, extracts the repo name, and calls
 `sstauth.CheckRepoAccess` to perform the same audience and role validation that
-`UnaryRBACInterceptor` does for unary calls.
+`UnaryRBACInterceptor` does for unary calls. Like a unary call, such a stream
+normally needs the per-Repository audience. A token carrying only the super
+client's audience is refused unless SuperAdmin inheritance is explicitly enabled
+and the token has that super client's `SuperAdmin` role.
 
 ## Authorization models
 
@@ -154,7 +166,7 @@ Example token audience:
 sub-Repository has its own audience.
 
 - `RepoManagerService` methods always use the super client ID audience.
-- All other methods use a per-Repository client ID:
+- By default, all other methods use a per-Repository client ID:
   `<superClientID>#<repoName>`.
 - Unary RPCs resolve the target repo name from the request's `RepoName` field
   and validate both audience and roles before invoking the handler.
@@ -169,6 +181,34 @@ Example token for Repository `repoA`:
 ```json
 { "aud": ["grpc://super.example.com#repoA"] }
 ```
+
+### Internal SuperAdmin inheritance
+
+The unexported `superAdminInheritsRepoAdmin` setting in
+[`sst/superlocalrepository.go`](../sst/superlocalrepository.go) defaults to
+`false` and is private to the `sst` package. This setting is not a public configuration field,
+command-line flag, environment variable, or remote request option.
+
+Change this internal setting to `true`, rebuild, and restart the server to
+grant the super client's `SuperAdmin` role effective `Admin` access to every
+current and future Repository Entry, including `default`.
+
+The signed token must contain the configured super client ID in `aud` and
+`SuperAdmin` (also recognized as `super_admin` or `super-admin`) under
+`resource_access.<superClientID>.roles`. Per-Entry audiences and role mappings
+are then unnecessary for that account. This applies consistently to reads,
+writes, streaming search/sync/Commit operations, integrity checks, and all
+Repository upgrade management methods. `Repository.Info` reports the inherited
+`admin` mode; an explicit higher role on an authorized Entry remains effective.
+
+The inheritance does not promote super-client `Admin`, a sibling Entry's
+`SuperAdmin`, or another SuperRepository's `SuperAdmin`. All other callers keep
+their per-Repository audience and role checks. Authentication and signature
+verification remain required. The option has no effect on a single Repository
+server or servers without real OIDC authorization. Servers capture the setting
+when they are constructed; changing it does not modify a running server's
+policy. Builds retaining the default `false` preserve independent authorization
+for each Repository.
 
 ## Keycloak configuration for SST servers
 
@@ -285,8 +325,10 @@ the required mode is allowed.
 | `PushDatasets` | `ReadWrite` |
 | `DocumentSet` | `ReadWrite` |
 | `SyncFrom` | `ReadWrite` |
+| `SyncFromChunked` | `ReadWrite` |
 | `RemoveBranch` | `ReadWrite` |
 | `DocumentDelete` | `ReadWrite` |
+| `DocumentClassificationsSet` | `ReadWrite` |
 
 ### `RefService`
 
@@ -304,6 +346,7 @@ the required mode is allowed.
 | `CompareCommits` | `ReadOnly` |
 | `GetCommitDetailsBatch` | `ReadOnly` |
 | `CreateCommit` | `ReadWrite` |
+| `CreateCommitStream` | `ReadWrite` |
 
 ### `ssquery.IndexService`
 
@@ -352,8 +395,11 @@ server.
 
 - `AccessModeForClientID(claims, clientID)` — returns the access mode for a
   specific Keycloak client.
-- `CheckRepoAccess(ctx, repoURL, fullMethod, methodRoles, superClientID, useSuperClient)` —
-  validates audience and roles inside streaming handlers.
+- `RepositoryAccessMode(claims, audience, superClientID, clientID, inheritSuperAdmin)` —
+  resolves a target's effective mode from verified claims, including optional inheritance.
+- `CheckRepoAccess(ctx, repoURL, fullMethod, methodRoles, superClientID, useSuperClient, inheritSuperAdmin...)` —
+  validates audience and roles inside streaming handlers; inheritance is disabled
+  when the optional argument is omitted.
 - `RepoNameFromRequest(req)` — extracts `RepoName` from a gRPC request, defaulting
   to `"default"`.
 - `HasAccess(userMode, requiredMode)` — compares two ordered access modes.

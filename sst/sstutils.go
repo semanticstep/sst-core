@@ -3,14 +3,25 @@
 package sst
 
 import (
+	"bufio"
 	"bytes"
-	"fmt"
+	"crypto/rand"
 	"sort"
 	"strings"
+	"sync"
 
 	"github.com/google/uuid"
 	"go.uber.org/zap"
 )
+
+// nodeIDSources buffer crypto/rand so a new node's UUID rarely costs a system call; uuid.EnableRandPool would be process-wide.
+var nodeIDSources = sync.Pool{New: func() any { return bufio.NewReaderSize(rand.Reader, 4096) }}
+
+func newNodeID() uuid.UUID {
+	source := nodeIDSources.Get().(*bufio.Reader)
+	defer nodeIDSources.Put(source)
+	return uuid.Must(uuid.NewRandomFromReader(source))
+}
 
 func (g *namedGraph) allocateTriplexes(count int) {
 	if g == nil {
@@ -75,6 +86,7 @@ func (g *namedGraph) createAllocatedNode(
 	// triplexStart = end ?
 	s.triplexStart = triplexOffset(triplexStart)
 	s.triplexEnd = s.triplexStart
+	s.readTriplexLimit = triplexOffset(triplexStart + allocatedTriplexCnt)
 	return s, triplexStart + allocatedTriplexCnt
 }
 
@@ -105,6 +117,13 @@ func (t *ibNode) Swap(i, j int) {
 	swapTriplexes((*ibNode)(t), i, j)
 }
 
+func (g *namedGraph) SortTriples() {
+	_ = g.ForAllIBNodes(func(n IBNode) error {
+		n.(*ibNode).sortAndCountTriplesForSSTWrite(nil)
+		return nil
+	})
+}
+
 type ibNodeWriteIncs struct {
 	incImportedRefCount, incExternalRefCount func(t IBNode)
 }
@@ -126,23 +145,23 @@ func (t *ibNode) sortAndCountTriples(incImportedRefCount, incExternalRefCount fu
 		switch k := t.triplexKindAt(i); k {
 		case subjectTriplexKind:
 			incRefCount(txp, owningGraph, ci)
-			if txp.Is(rdfFirst) {
+			if txp.isVocabularyElement(rdfFirst) {
 				c.termCollectionMemberCount++
 			}
 			switch resourceTypeRecursive(tx.t) {
 			case resourceTypeIBNode:
-				if !txp.Is(rdfFirst) {
+				if !txp.isVocabularyElement(rdfFirst) {
 					c.nonTermCollectionIBNodeTripleCount++
 				}
 				incRefCount(tx.t.asIBNode(), owningGraph, ci)
 			case resourceTypeLiteral:
-				if txp.Is(rdfFirst) {
+				if txp.isVocabularyElement(rdfFirst) {
 					c.termCollectionLiteralMemberCount++
 				} else {
 					c.nonTermCollectionLiteralTripleCount++
 				}
 			case resourceTypeLiteralCollection:
-				if txp.Is(rdfFirst) {
+				if txp.isVocabularyElement(rdfFirst) {
 					c.termCollectionLiteralMemberCount++
 				} else {
 					c.nonTermCollectionLiteralCollectionCount++
@@ -165,6 +184,7 @@ func (t *ibNode) sortAndCountTriples(incImportedRefCount, incExternalRefCount fu
 	return
 }
 
+// A nil gc skips the reference counts.
 func (t *ibNode) sortAndCountTriplesForSSTWrite(gc *graphWritingContext) (c ibNodeWriteCounts) {
 	if t.triplexEnd-t.triplexStart == 0 {
 		return
@@ -179,33 +199,11 @@ func (t *ibNode) sortAndCountTriplesForSSTWrite(gc *graphWritingContext) (c ibNo
 		}
 		switch k := t.triplexKindAt(i); k {
 		case subjectTriplexKind:
-			incRefCountForSSTWrite(txp, owningGraph, gc)
-			if txp.Is(rdfFirst) {
-				c.termCollectionMemberCount++ // if sub is TermCollection, this will record the number of its members
-			}
-			// determined by the object type
-			switch resourceTypeRecursive(tx.t) {
-			// if object is type of IBNode
-			case resourceTypeIBNode:
-				if !txp.Is(rdfFirst) {
-					c.nonTermCollectionIBNodeTripleCount++ // if sub is not a TermCollection, this will record the number of its predicates
-				}
-				incRefCountForSSTWrite(tx.t.asIBNode(), owningGraph, gc)
-
-			// if object if type of Literal
-			case resourceTypeLiteral:
-				if txp.Is(rdfFirst) {
-					c.termCollectionLiteralMemberCount++ // if sub is TermCollection, this will record the number of its literal members
-				} else {
-					c.nonTermCollectionLiteralTripleCount++ // if sub is not a TermCollection, this will record the number of its literal members
-				}
-
-			// if object is type of LiteralCollection
-			case resourceTypeLiteralCollection:
-				if txp.Is(rdfFirst) {
-					c.termCollectionLiteralMemberCount++ // if sub is TermCollection, this will record the number of its literal members
-				} else {
-					c.nonTermCollectionLiteralCollectionCount++ // if sub is not TermCollection, this will record the number of its literal collection members
+			countSubjectTriplex(&c, tx)
+			if gc != nil {
+				incRefCountForSSTWrite(txp, owningGraph, gc)
+				if resourceTypeRecursive(tx.t) == resourceTypeIBNode {
+					incRefCountForSSTWrite(tx.t.asIBNode(), owningGraph, gc)
 				}
 			}
 		case objectTriplexKind:
@@ -223,6 +221,31 @@ func (t *ibNode) sortAndCountTriplesForSSTWrite(gc *graphWritingContext) (c ibNo
 		triplexComparator(triplexes),
 	)
 	return
+}
+
+func countSubjectTriplex(c *ibNodeWriteCounts, tx triplex) {
+	member := tx.p.isVocabularyElement(rdfFirst)
+	if member {
+		c.termCollectionMemberCount++
+	}
+	switch resourceTypeRecursive(tx.t) {
+	case resourceTypeIBNode:
+		if !member {
+			c.nonTermCollectionIBNodeTripleCount++
+		}
+	case resourceTypeLiteral:
+		if member {
+			c.termCollectionLiteralMemberCount++
+		} else {
+			c.nonTermCollectionLiteralTripleCount++
+		}
+	case resourceTypeLiteralCollection:
+		if member {
+			c.termCollectionLiteralMemberCount++
+		} else {
+			c.nonTermCollectionLiteralCollectionCount++
+		}
+	}
 }
 
 func incRefCountForSSTWrite(t *ibNode, owningGraph *namedGraph, gc *graphWritingContext) {
@@ -250,16 +273,6 @@ func incRefCountForSSTWrite(t *ibNode, owningGraph *namedGraph, gc *graphWriting
 			referencedGraphContext = writingNodeContext{nodeCountIndexMap: map[IBNode]countAndIndex{}}
 			gc.referencedGraphNodeContexts[baseURI] = referencedGraphContext
 		}
-
-		for ib := range referencedGraphContext.nodeCountIndexMap {
-			if ib.IsUuidFragment() {
-
-			} else {
-				if ib.Fragment() == t.Fragment() && t != ib {
-					panic("in one NamedGraph, there are different IBNodes have same fragment")
-				}
-			}
-		}
 		referencedGraphContext.nodeCountIndexMap[t] = countAndIndex{count: referencedGraphContext.nodeCountIndexMap[t].count + 1}
 
 		found = false
@@ -273,7 +286,6 @@ func incRefCountForSSTWrite(t *ibNode, owningGraph *namedGraph, gc *graphWriting
 			gc.sortedReferencedGraphs = append(gc.sortedReferencedGraphs, referencedGraph)
 		}
 	}
-
 }
 
 func incExtraCountForSSTWrite(t *ibNode, owningGraph *namedGraph, c *ibNodeWriteCounts) {
@@ -320,11 +332,11 @@ func triplexComparator(triplexes []triplex) func(i int, j int) bool {
 		// p2 o2
 		// if p1 is rdf:first, p2 is also rdf:first, return false
 		// if p1 is rdf:first, p2 is not rdf:first, return true
-		if h1.p.Is(rdfFirst) {
-			return !h2.p.Is(rdfFirst)
+		if h1.p.isVocabularyElement(rdfFirst) {
+			return !h2.p.isVocabularyElement(rdfFirst)
 		}
 		// if p1 is not rdf:first, p2 is rdf:first, return false
-		if h2.p.Is(rdfFirst) {
+		if h2.p.isVocabularyElement(rdfFirst) {
 			return false
 		}
 
@@ -385,7 +397,23 @@ func compareLiterals(l1Interface, l2Interface Literal) int {
 	case typeCmp > 0:
 		return 1
 	}
-	return strings.Compare(l1.value, l2.value)
+	return compareStoredLiteralValues(l1.typeOf, l1.value, l2.value)
+}
+
+// Retain the previous language-value ordering without its ambiguous boundary.
+// Existing non-colliding values keep their order, avoiding unrelated SST Hash changes.
+func compareStoredLiteralValues(datatype *ibNode, a, b string) int {
+	if datatype == &literalTypeLangString.ibNode {
+		left, right := decodeLangString(a), decodeLangString(b)
+		if order := strings.Compare(left.Val+left.LangTag, right.Val+right.LangTag); order != 0 {
+			return order
+		}
+		if order := strings.Compare(left.Val, right.Val); order != 0 {
+			return order
+		}
+		return strings.Compare(left.LangTag, right.LangTag)
+	}
+	return strings.Compare(a, b)
 }
 
 func compareLiteralCollections(c1, c2 *literalCollection) int {
@@ -397,7 +425,7 @@ func compareLiteralCollections(c1, c2 *literalCollection) int {
 	}
 	if len(c1.members) <= len(c2.members) {
 		for i, m := range c1.members {
-			if m < c2.members[i] {
+			if compareStoredLiteralValues(c1.dataType, m, c2.members[i]) < 0 {
 				return -1
 			}
 		}
@@ -407,7 +435,7 @@ func compareLiteralCollections(c1, c2 *literalCollection) int {
 		return 1
 	}
 	for i, m := range c2.members {
-		if c1.members[i] < m {
+		if compareStoredLiteralValues(c1.dataType, c1.members[i], m) < 0 {
 			return -1
 		}
 	}
@@ -445,7 +473,18 @@ func lessIBNodeThan(gc *graphWritingContext, ib1, ib2 IBNode) bool {
 			if gc == nil {
 				return bytes.Compare(ib1.id[:], ib2.id[:]) < 0
 			} else {
-				return gc.blankNodeSubPred[ib1.ID()] < gc.blankNodeSubPred[ib2.ID()]
+				i, j := gc.blankNodeReadOrder[ib1.ID()], gc.blankNodeReadOrder[ib2.ID()]
+				if i != 0 && j != 0 {
+					return i < j
+				}
+				a, b := gc.blankNodeSubPred[ib1.ID()], gc.blankNodeSubPred[ib2.ID()]
+				if a != b {
+					return a < b
+				}
+				if (i != 0) != (j != 0) {
+					return i != 0
+				}
+				return bytes.Compare(ib1.id[:], ib2.id[:]) < 0
 			}
 		}
 	}
@@ -534,33 +573,6 @@ func compareIBNodeUuid(ib1 *ibNodeUuid, ib2 *ibNode) int {
 	}
 }
 
-func (t *ibNode) forMemberNodeRange(fromTriples, toTriple int, c func(p IBNode, o IBNode) error) error {
-	rangeEnd := int(t.triplexStart) + toTriple
-	if rangeEnd > int(t.triplexEnd) {
-		panic("invalid range")
-	}
-	triplexes := t.ng.triplexStorage[int(t.triplexStart)+fromTriples : rangeEnd]
-	if len(triplexes) != 0 && t.typeOf != &termCollectionResourceType.ibNode {
-		GlobalLogger.Debug("iriOrID", zap.String("value", t.iriOrID()))
-		panic("TermCollection expected")
-	}
-	for _, tx := range triplexes {
-		switch resourceTypeRecursive(tx.t) {
-		case resourceTypeIBNode:
-			err := c(tx.p, tx.t.asIBNode())
-			if err != nil {
-				return err
-			}
-		case resourceTypeLiteral, resourceTypeLiteralCollection:
-			err := c(tx.p, tx.p)
-			if err != nil {
-				return err
-			}
-		}
-	}
-	return nil
-}
-
 func (t *ibNode) forPropNodeRange(fromTriple, toTriple int, writeIBNodePO func(p IBNode, o IBNode) error) error {
 	rangeEnd := int(t.triplexStart) + toTriple
 	if rangeEnd > int(t.triplexEnd) {
@@ -574,36 +586,6 @@ func (t *ibNode) forPropNodeRange(fromTriple, toTriple int, writeIBNodePO func(p
 		err := writeIBNodePO(tx.p, tx.t.asIBNode())
 		if err != nil {
 			return err
-		}
-	}
-	return nil
-}
-
-func (t *ibNode) forMemberLiteralRange(fromTriple, toTriple, expectCnt int, c func(predicate IBNode, object Term) error) error {
-	if expectCnt == 0 {
-		return nil
-	}
-	if t.typeOf != &termCollectionResourceType.ibNode {
-		panic("TermCollection expected")
-	}
-	rangeEnd := int(t.triplexStart) + toTriple
-	if rangeEnd > int(t.triplexEnd) {
-		panic("invalid range")
-	}
-	triplexes := t.ng.triplexStorage[int(t.triplexStart)+fromTriple : rangeEnd]
-	var actualCnt int
-	for _, tx := range triplexes {
-		switch resourceTypeRecursive(tx.t) {
-		case resourceTypeLiteral, resourceTypeLiteralCollection:
-			err := c(tx.p, triplexToObject(tx))
-			if err != nil {
-				return err
-			}
-			actualCnt++
-			if actualCnt == expectCnt {
-				return nil
-			}
-		case resourceTypeIBNode:
 		}
 	}
 	return nil
@@ -646,56 +628,20 @@ func (t *ibNode) forPropLiteralCollectionRange(fromTriple, toTriple int, c func(
 }
 
 func (t *ibNode) appendUniqueNodeTriple(p IBNode, o IBNode) {
-	var subjectString string
-	switch t := t.ibNodeType().(type) {
-	case *ibNodeString:
-		subjectString = t.IRI().String()
-	case *ibNodeUuid:
-		subjectString = t.asUuidIBNode().id.String()
-	}
-
-	var objectString string
-	switch o := o.ibNodeType().(type) {
-	case *ibNodeString:
-		objectString = o.IRI().String()
-	case *ibNodeUuid:
-		objectString = o.asUuidIBNode().id.String()
-	}
-
-	GlobalLogger.Debug("appendUniqueNodeTriple", zap.String("sub", subjectString), zap.String("pred", p.iriOrID()), zap.String("obj", objectString))
-
 	if p.Is(rdfFirst) {
 		t.typeOf = &termCollectionResourceType.ibNode
-		if o.Is(rdfFirst) {
-			appendTriplex(t, triplex{p: p.(*ibNode), t: nil}, subjectTriplexKind)
-			return
-		}
 	}
 	appendTriplex(t, triplex{p: p.(*ibNode), t: &o.(*ibNode).typedResource}, subjectTriplexKind)
-	appendTriplex(o.(*ibNode), triplex{p: p.(*ibNode), t: &t.typedResource}, objectTriplexKind)
+	if t.areObjectTriplexesTracked() {
+		appendTriplex(o.(*ibNode), triplex{p: p.(*ibNode), t: &t.typedResource}, objectTriplexKind)
+	}
 	if p.arePredicateTriplexesTracked() {
 		appendTriplex(p.(*ibNode), triplex{p: t, t: &o.(*ibNode).typedResource}, predicateTriplexKind)
 	}
 }
 
 func (t *ibNode) appendUniqueLiteralTriple(p IBNode, o Literal) {
-	var subjectString string
-	switch t := t.ibNodeType().(type) {
-	case *ibNodeString:
-		subjectString = t.IRI().String()
-	case *ibNodeUuid:
-		subjectString = t.asUuidIBNode().id.String()
-	}
-
-	objectString := literalToString(o)
-
-	GlobalLogger.Debug("appendUniqueLiteralTriple", zap.String("sub", subjectString), zap.String("pred", p.IRI().String()), zap.String("obj", objectString))
-
 	literal := objectToLiteral(o)
-	if p.Is(rdfFirst) {
-		fillRdfFirstPlaceholder(t, &literal.typedResource)
-		return
-	}
 	appendTriplex(t, triplex{p: p.(*ibNode), t: &literal.typedResource}, subjectTriplexKind)
 	if p.arePredicateTriplexesTracked() {
 		appendTriplex(p.(*ibNode), triplex{p: t, t: &literal.typedResource}, predicateTriplexKind)
@@ -703,58 +649,10 @@ func (t *ibNode) appendUniqueLiteralTriple(p IBNode, o Literal) {
 }
 
 func (t *ibNode) appendUniqueLiteralCollectionTriple(p IBNode, c LiteralCollection) {
-	var subjectString string
-	switch t := t.ibNodeType().(type) {
-	case *ibNodeString:
-		subjectString = t.IRI().String()
-	case *ibNodeUuid:
-		subjectString = t.asUuidIBNode().id.String()
-	}
-
-	var objectString string
-	objectString += "( "
-	c.ForMembers(func(index int, li Literal) {
-		objectString += literalToString(li) + " "
-	})
-	objectString += ")"
-
-	GlobalLogger.Debug("appendUniqueLiteralTriple", zap.String("sub", subjectString), zap.String("pred", p.IRI().String()), zap.String("obj", objectString))
-
-	if p.Is(rdfFirst) {
-		fillRdfFirstPlaceholder(t, &c.(*literalCollection).typedResource)
-		return
-	}
 	appendTriplex(t, triplex{p: p.(*ibNode), t: &c.(*literalCollection).typedResource}, subjectTriplexKind)
 	if p.arePredicateTriplexesTracked() {
 		appendTriplex(p.(*ibNode), triplex{p: t, t: &c.(*literalCollection).typedResource}, predicateTriplexKind)
 	}
-}
-
-// fillRdfFirstPlaceholder searches for an rdf:first placeholder triplex (where tx.p is rdf:first
-// and tx.t is nil) in the given ibNode and fills it with obj. It panics if no placeholder is found.
-func fillRdfFirstPlaceholder(t *ibNode, obj *typedResource) {
-	triplexes := t.ng.triplexStorage[t.triplexStart:t.triplexEnd]
-	for i, tx := range triplexes {
-		if tx.p.Is(rdfFirst) && tx.t == nil {
-			rdfNg := t.ng.stage.referencedGraphByURI("http://www.w3.org/1999/02/22-rdf-syntax-ns")
-			rdfFirstNode := rdfNg.GetIRINodeByFragment("first")
-			if rdfFirstNode == nil {
-				rdfFirstNode = rdfNg.CreateIRINode("first")
-			}
-			var rdfFirstIBNode *ibNode
-			switch rf := rdfFirstNode.(type) {
-			case *ibNodeString:
-				rdfFirstIBNode = &rf.ibNode
-			case *ibNode:
-				rdfFirstIBNode = rf
-			default:
-				panic(fmt.Sprintf("unexpected rdfFirst type %T", rdfFirstNode))
-			}
-			triplexes[i] = triplex{p: rdfFirstIBNode, t: obj}
-			return
-		}
-	}
-	panic("rdf:first placeholder not found for term collection member")
 }
 
 type termCollectionSortByMembers ibNode
@@ -768,8 +666,8 @@ func (c *termCollectionSortByMembers) Len() int {
 func (c *termCollectionSortByMembers) Less(i, j int) bool {
 	hs := c.ng.triplexStorage
 	h1, h2 := hs[int(c.triplexStart)+i], hs[int(c.triplexStart)+j]
-	if h1.p.Is(rdfFirst) && (*ibNode)(c).triplexKindAt(i) == subjectTriplexKind {
-		return !h2.p.Is(rdfFirst) || (*ibNode)(c).triplexKindAt(j) != subjectTriplexKind
+	if h1.p.isVocabularyElement(rdfFirst) && (*ibNode)(c).triplexKindAt(i) == subjectTriplexKind {
+		return !h2.p.isVocabularyElement(rdfFirst) || (*ibNode)(c).triplexKindAt(j) != subjectTriplexKind
 	}
 	return false
 }

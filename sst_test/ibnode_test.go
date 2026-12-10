@@ -34,7 +34,6 @@ func Test_DictionaryElement(t *testing.T) {
 			fmt.Println(key, val.IRI())
 		}
 	})
-
 }
 
 func Test_TypeOf(t *testing.T) {
@@ -61,7 +60,7 @@ func Test_CreateEphemeralStage_Literals(t *testing.T) {
 		ib.AddStatement(rdfs.Label, sst.String("ABC Ltd."))
 		ib.AddStatement(rdfs.Label, sst.LangString{Val: "Hello", LangTag: "en"})
 		ib.AddStatement(rdfs.Label, sst.Double(3.14))
-		ib.AddStatement(rdfs.Label, sst.Integer(42))
+		ib.AddStatement(rdfs.Label, sst.IntegerOf(42))
 		ib.AddStatement(rdfs.Label, sst.Boolean(true))
 		ib.AddStatement(rdfs.Label, sst.Short(12))
 		ib.AddStatement(rdfs.Label, sst.TypedStringOf("2026-02-25T11:35:51Z", xsd.DateTime))
@@ -117,8 +116,8 @@ func literalCheck(t *testing.T, ng sst.NamedGraph) {
 				assert.Equal(t, float64(o), 3.14)
 				foundTypes["double"] = true
 			case sst.Integer:
-				fmt.Println(sub.IRI(), pred.IRI(), int64(o))
-				assert.Equal(t, int64(o), int64(42))
+				fmt.Println(sub.IRI(), pred.IRI(), o)
+				assert.Equal(t, sst.IntegerOf(42), o)
 				foundTypes["integer"] = true
 			case sst.Boolean:
 				fmt.Println(sub.IRI(), pred.IRI(), bool(o))
@@ -615,7 +614,7 @@ func Test_CreateEphemeralStage_IntegerLiteralCollection(t *testing.T) {
 
 		ng := st.CreateNamedGraph("")
 		ib := ng.CreateIRINode("main")
-		ib.AddStatement(rdfs.Label, sst.NewLiteralCollection(sst.Integer(42), sst.Integer(43)))
+		ib.AddStatement(rdfs.Label, sst.NewLiteralCollection(sst.IntegerOf(42), sst.IntegerOf(43)))
 
 		integerLiteralCollectionCheck(t, ng)
 		writeToFile(ng, testName)
@@ -642,12 +641,12 @@ func integerLiteralCollectionCheck(t *testing.T, ng sst.NamedGraph) {
 					fmt.Println(index, sub.IRI(), pred.IRI(), literal)
 					switch index {
 					case 0:
-						assert.Equal(t, int64(42), int64(literal.(sst.Integer)))
+						assert.Equal(t, sst.IntegerOf(42), literal)
 					case 1:
-						assert.Equal(t, int64(43), int64(literal.(sst.Integer)))
+						assert.Equal(t, sst.IntegerOf(43), literal)
 					}
-					assert.Equal(t, int64(o.Member(0).(sst.Integer)), int64(42))
-					assert.Equal(t, int64(o.Member(1).(sst.Integer)), int64(43))
+					assert.Equal(t, sst.IntegerOf(42), o.Member(0))
+					assert.Equal(t, sst.IntegerOf(43), o.Member(1))
 				})
 			}
 			return nil
@@ -715,7 +714,8 @@ func Test_Internet_addresses_RdfRead_test(t *testing.T) {
 	}{
 		{
 			name: "term_collection_three_members",
-			args: toArgs(fromTurtleContent(t,
+			args: toArgs(fromTurtleContent(
+				t,
 				`
 @prefix lci:    <http://ontology.semanticstep.net/lci#> .
 @prefix rdf:    <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
@@ -740,7 +740,6 @@ ex:uuid1 a lci:Organization;
   "generated": "2025-11-07T11:14:49.473987+08:00"
 }`,
 			graphAssertion: func(t *testing.T, graph sst.NamedGraph) {
-
 			},
 
 			errorAssertion: assert.NoError,
@@ -817,7 +816,7 @@ func Test_BlankNodeNoFragment(t *testing.T) {
 					}
 				}
 				if p.IRI().String() == "http://ontology.semanticstep.net/qau#milliMetre" {
-					if val, ok := o.(sst.Double); ok && float64(val) == 1170.686 {
+					if val, ok := o.(sst.Decimal); ok && string(val) == "1170.686" {
 						foundValue = true
 					}
 				}

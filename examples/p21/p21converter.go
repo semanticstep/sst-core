@@ -1,82 +1,155 @@
 // Copyright Semantic STEP Technology GmbH, Germany & DCT Co., Ltd. Tianjin, China
 
 // P21Converter is an example SST application that converts a STEP Part 21 file
-// to Turtle and can also write the raw parser graph before SST conversion.
+// to Turtle and writes a validation report beside the input.
 package main
 
 import (
 	"bufio"
-	"bytes"
+	"errors"
 	"flag"
 	"fmt"
+	"io/fs"
 	"log"
 	"os"
 	"path/filepath"
-	"runtime"
+	"strings"
 
 	"github.com/semanticstep/sst-core/sst"
 	"github.com/semanticstep/sst-core/step/p21"
+	"github.com/semanticstep/sst-core/tools/validate"
 	_ "github.com/semanticstep/sst-core/vocabularies/dict"
 )
 
 func main() {
-	inputPath := flag.String("in", "", "input STEP Part 21 file")
-	outputPath := flag.String("out", "", "converted Turtle output file")
-	rawOutputPath := flag.String("raw", "", "raw pre-conversion Turtle output file")
-	flag.Parse()
+	if err := run(os.Args[1:]); err != nil && !errors.Is(err, flag.ErrHelp) {
+		log.Fatal(err)
+	}
+}
 
-	if *inputPath == "" && flag.NArg() > 0 {
-		*inputPath = flag.Arg(0)
+func run(args []string) error {
+	flags := flag.NewFlagSet("p21", flag.ContinueOnError)
+	inputPath := flags.String("in", "", "input STEP Part 21 file")
+	outputPath := flags.String("out", "", "converted Turtle output file (default: beside input)")
+	reportPath := flags.String("report", "", "validation report file (default: <name>_error.txt beside input)")
+	batchDir := flags.String("batch-dir", "", "recursively convert STEP files; write outputs beside each input, replacing existing outputs")
+	counter := flags.Int("counter", 0, "batch output number, e.g. 2 writes <name>_2.ttl and <name>_error_2.txt without replacing existing files (0: unnumbered)")
+	if err := flags.Parse(args); err != nil {
+		return err
+	}
+	if *counter < 0 || (*counter > 0 && *batchDir == "") {
+		return errors.New("-counter must be non-negative and requires -batch-dir when nonzero")
+	}
+	if *batchDir != "" {
+		if *inputPath != "" || *outputPath != "" || *reportPath != "" || flags.NArg() > 0 {
+			return errors.New("-batch-dir cannot be combined with -in, -out, -report, or a positional input")
+		}
+		return convertBatch(*batchDir, *counter)
+	}
+	if *inputPath == "" && flags.NArg() == 1 {
+		*inputPath = flags.Arg(0)
+	} else if flags.NArg() > 0 {
+		return errors.New("provide one input file, either positionally or with -in")
 	}
 	if *inputPath == "" {
-		log.Fatal("missing input file; usage: go run ./examples/p21 -in input.stp [-out output.ttl] [-raw raw.ttl]")
+		return errors.New("missing input; use -in input.stp or -batch-dir directory")
 	}
 	if *outputPath == "" {
 		*outputPath = defaultOutputPath(*inputPath)
 	}
-	if *rawOutputPath == "" {
-		*rawOutputPath = defaultRawOutputPath(*inputPath)
+	if *reportPath == "" {
+		*reportPath = defaultReportPath(*inputPath)
 	}
 
-	data, err := os.ReadFile(*inputPath)
+	return convertFile(*inputPath, *outputPath, *reportPath)
+}
+
+func convertBatch(directory string, counter int) error {
+	info, err := os.Stat(directory)
 	if err != nil {
-		log.Fatal(err)
+		return err
 	}
-
-	rawGraph, err := p21.ParseRaw(bufio.NewReader(bytes.NewReader(data)), log.Default())
+	if !info.IsDir() {
+		return fmt.Errorf("batch input %q is not a directory", directory)
+	}
+	var failures []error
+	count := 0
+	err = filepath.WalkDir(directory, func(path string, entry fs.DirEntry, err error) error {
+		if err != nil {
+			return err
+		}
+		if !entry.Type().IsRegular() {
+			return nil
+		}
+		switch strings.ToLower(filepath.Ext(path)) {
+		case ".stp", ".step", ".p21":
+			count++
+			output, report := defaultOutputPath(path), defaultReportPath(path)
+			if counter > 0 {
+				base := filepath.Join(filepath.Dir(path), inputBaseName(path))
+				output = fmt.Sprintf("%s_%d.ttl", base, counter)
+				report = fmt.Sprintf("%s_error_%d.txt", base, counter)
+				// Check both before writing either so a previous pair stays intact.
+				for _, destination := range []string{output, report} {
+					_, err := os.Lstat(destination)
+					if err == nil {
+						failures = append(failures, fmt.Errorf("%s: output %q already exists; choose another -counter", path, destination))
+						return nil
+					}
+					if !errors.Is(err, fs.ErrNotExist) {
+						failures = append(failures, err)
+						return nil
+					}
+				}
+			}
+			if err := convertFile(path, output, report); err != nil {
+				failures = append(failures, fmt.Errorf("%s: %w", path, err))
+			}
+		}
+		return nil
+	})
 	if err != nil {
-		log.Fatal(err)
+		failures = append(failures, err)
+	} else if count == 0 {
+		failures = append(failures, fmt.Errorf("no STEP files found in %q", directory))
 	}
-	if err := writeTurtle(*rawOutputPath, rawGraph); err != nil {
-		log.Fatal(err)
-	}
+	return errors.Join(failures...)
+}
 
-	convertedGraph, err := p21.Parse(bufio.NewReader(bytes.NewReader(data)), log.Default())
+func convertFile(inputPath, outputPath, reportPath string) error {
+	input, err := os.Open(inputPath)
 	if err != nil {
-		log.Fatal(err)
+		return err
 	}
-	if err := writeTurtle(*outputPath, convertedGraph); err != nil {
-		log.Fatal(err)
+	defer input.Close()
+
+	reporter := log.New(os.Stderr, "\ninput: "+inputPath+"\n", 0)
+	convertedGraph, err := p21.Import(bufio.NewReader(input), reporter)
+	if err != nil {
+		return err
+	}
+	defer convertedGraph.Stage().Close()
+	if err := writeTurtle(outputPath, convertedGraph); err != nil {
+		return err
 	}
 
-	fmt.Printf("raw: %s\nconverted: %s\n", *rawOutputPath, *outputPath)
+	report, err := validate.Validate(convertedGraph.Stage())
+	if err != nil {
+		return err
+	}
+	if err := os.WriteFile(reportPath, []byte(report.FormatHumanReadable()), 0o644); err != nil {
+		return err
+	}
+	fmt.Printf("converted: %s\nvalidation: %s (passed: %t)\n", outputPath, reportPath, report.Passed)
+	return nil
 }
 
 func defaultOutputPath(inputPath string) string {
-	return filepath.Join(defaultOutputDirectory(), inputBaseName(inputPath)+".ttl")
+	return filepath.Join(filepath.Dir(inputPath), inputBaseName(inputPath)+".ttl")
 }
 
-func defaultRawOutputPath(inputPath string) string {
-	base := inputBaseName(inputPath)
-	return filepath.Join(defaultOutputDirectory(), "RAW-"+base+".ttl")
-}
-
-func defaultOutputDirectory() string {
-	_, file, _, ok := runtime.Caller(0)
-	if !ok {
-		return "."
-	}
-	return filepath.Dir(file)
+func defaultReportPath(inputPath string) string {
+	return filepath.Join(filepath.Dir(inputPath), inputBaseName(inputPath)+"_error.txt")
 }
 
 func inputBaseName(inputPath string) string {

@@ -8,9 +8,9 @@ package sst_test
 // VocabularyMap that includes lci, owl...
 
 import (
+	"bytes"
 	"context"
 	"fmt"
-	"log"
 	"os"
 	"path/filepath"
 	"testing"
@@ -22,6 +22,7 @@ import (
 	"github.com/semanticstep/sst-core/vocabularies/rep"
 	"github.com/google/uuid"
 	"github.com/stretchr/testify/assert"
+	"github.com/stretchr/testify/require"
 )
 
 func Test_ReadCollectionIntoLocalFullRepository(t *testing.T) {
@@ -29,9 +30,9 @@ func Test_ReadCollectionIntoLocalFullRepository(t *testing.T) {
 	ngIDB := uuid.MustParse("acc85dd8-4b61-4f90-934c-43ca645e73ae")
 	readTTLFilePath := filepath.Join("./testdata", "stageStorageCollection_test.ttl")
 	outputTTLFilePath := filepath.Join(dir, "stageStorageCollection_test_output.ttl")
+	var expectedSST bytes.Buffer
 
 	t.Run("write", func(t *testing.T) {
-
 		repo, err := sst.CreateLocalRepository(dir, "default@semanticstep.net", "default", true)
 		if err != nil {
 			panic(err)
@@ -41,6 +42,7 @@ func Test_ReadCollectionIntoLocalFullRepository(t *testing.T) {
 		st := repo.OpenStage(sst.DefaultTriplexMode)
 
 		tempNg := readTTLFile(readTTLFilePath)
+		require.NoError(t, tempNg.SstWrite(&expectedSST))
 		fromStage := tempNg.Stage()
 
 		_, err = st.MoveAndMerge(context.TODO(), fromStage)
@@ -81,10 +83,18 @@ func Test_ReadCollectionIntoLocalFullRepository(t *testing.T) {
 		defer f.Close()
 
 		err = ngB.RdfWrite(f, sst.RdfFormatTurtle)
-		assert.True(t, compare(t, readTTLFilePath, outputTTLFilePath))
-		if err != nil {
-			log.Panic(err)
-		}
+		require.NoError(t, err)
+		require.NoError(t, f.Close())
+		// Compare exact imported data, not Turtle spelling: the input's bare decimals
+		// use the existing Double conversion, whose export must declare xsd:double.
+		var persisted bytes.Buffer
+		require.NoError(t, ngB.SstWrite(&persisted))
+		require.Equal(t, expectedSST.Bytes(), persisted.Bytes())
+		loaded := readTTLFile(outputTTLFilePath)
+		defer loaded.Stage().Close()
+		var exported bytes.Buffer
+		require.NoError(t, loaded.SstWrite(&exported))
+		require.Equal(t, expectedSST.Bytes(), exported.Bytes())
 	})
 
 	t.Run("cleanup", func(t *testing.T) {
@@ -184,7 +194,6 @@ func Test_StorageCollection_UUIDNamedGraph(t *testing.T) {
 	ngIDC := uuid.MustParse("c1efcf54-3e8e-4cc7-a7d1-82a9f613a363")
 
 	t.Run("write", func(t *testing.T) {
-
 		repo, err := sst.CreateLocalRepository(dir, "default@semanticstep.net", "default", true)
 		if err != nil {
 			panic(err)
@@ -233,7 +242,6 @@ func Test_StorageCollection_UUIDNamedGraphAssert(t *testing.T) {
 	ngIDC := uuid.MustParse("c1efcf54-3e8e-4cc7-a7d1-82a9f613a363")
 
 	t.Run("write", func(t *testing.T) {
-
 		repo, err := sst.CreateLocalRepository(dir, "default@semanticstep.net", "default", true)
 		if err != nil {
 			panic(err)

@@ -106,10 +106,6 @@ The compiler builds **one global subsumption graph from all vocabularies** befor
 
 编译器在生成任何词汇文件之前，会**从所有 vocabulary 构建一个全局的包含图**。这能正确处理跨 vocabulary 的父类关系（例如 `eed:MasterPort ⊑ lci:Individual ⊑ lci:Thing ⊑ owl:Thing`）。随后计算传递闭包，并为每个命名类生成指向所有可达命名父类的 `AsKind_*` 方法。
 
-For the design decision behind the reasoner, see `docs/adr/004-owl-micro-reasoner.md`.
-
-关于推理器的设计决策，请参阅 `docs/adr/004-owl-micro-reasoner.md`。
-
 ---
 
 ## Runtime `IsKind` mechanism / 运行时 `IsKind` 机制
@@ -130,6 +126,4 @@ Because the compiler has already generated all relevant `AsKind_*` methods, meth
 
 ## See also / 另请参阅
 
-- `docs/adr/004-owl-micro-reasoner.md` — Design record for the OWL micro-reasoner. OWL 微型推理器设计记录。
-- `docs/ontology-glossary.md` — Glossary of RDF / RDFS / OWL / SSMETA terms. RDF / RDFS / OWL / SSMETA 术语表。
 - `sst/README.md` — SST data model and API concepts. SST 数据模型与 API 概念。

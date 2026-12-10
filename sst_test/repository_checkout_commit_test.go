@@ -85,6 +85,12 @@ func Test_LocalFullRepository_CheckoutCommit_Basic(t *testing.T) {
 		require.NotNil(t, ng)
 		mainNode := ng.GetIRINodeByFragment("mainNode")
 		require.NotNil(t, mainNode)
+
+		require.NotPanics(t, st.Close)
+		assert.False(t, st.IsValid())
+		assert.False(t, ng.IsValid())
+		assert.False(t, mainNode.IsValid())
+		require.NotPanics(t, st.Close)
 	})
 }
 
@@ -137,6 +143,15 @@ func Test_LocalFullRepository_CheckoutCommit_WithImports(t *testing.T) {
 		require.NotNil(t, ngImport)
 		require.NotNil(t, ngBase.GetIRINodeByFragment("baseNode"))
 		require.NotNil(t, ngImport.GetIRINodeByFragment("importNode"))
+
+		baseNode := ngBase.GetIRINodeByFragment("baseNode")
+		importNode := ngImport.GetIRINodeByFragment("importNode")
+		require.NotPanics(t, st.Close)
+		assert.False(t, st.IsValid())
+		assert.False(t, ngBase.IsValid())
+		assert.False(t, ngImport.IsValid())
+		assert.False(t, baseNode.IsValid())
+		assert.False(t, importNode.IsValid())
 	})
 }
 

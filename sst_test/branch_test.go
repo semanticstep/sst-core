@@ -24,6 +24,7 @@ import (
 	"github.com/semanticstep/sst-core/vocabularies/rep"
 	"github.com/google/uuid"
 	"github.com/stretchr/testify/assert"
+	"github.com/stretchr/testify/require"
 )
 
 func Test_LocalFullRepository_UUIDNamedGraph_RemoveBranch_CheckInfo(t *testing.T) {
@@ -609,4 +610,93 @@ func Test_LocalFullRepository_SetBranch(t *testing.T) {
 
 		ng.Dump()
 	})
+}
+
+// SetBranchCommit must accept an interior commit (a former branch tip that
+// has been superseded by a newer commit), equivalent to
+// `git branch <name> <old-commit>` (#1506).
+func Test_LocalFullRepository_SetBranchCommit_InteriorCommit(t *testing.T) {
+	dir := filepath.Join(t.TempDir(), t.Name())
+	ngIRI := sst.IRI(uuid.MustParse("c1efcf54-3e8e-4cc7-a7d1-82a9f613a3a1").URN())
+
+	repo, err := sst.CreateLocalRepository(dir, "default@semanticstep.net", "default", true)
+	require.NoError(t, err)
+	defer repo.Close()
+
+	ctx := context.TODO()
+
+	st := repo.OpenStage(sst.DefaultTriplexMode)
+	ng := st.CreateNamedGraph(ngIRI)
+	mainNode := ng.CreateIRINode("mainNode")
+	mainNode.AddStatement(rdf.Type, rep.SchematicPort)
+	commit1, _, err := st.Commit(ctx, "first commit", sst.DefaultBranch)
+	require.NoError(t, err)
+
+	// commit1 becomes an interior commit once master moves on.
+	mainNode.AddStatement(rdf.Bag, rep.Angle)
+	commit2, _, err := st.Commit(ctx, "second commit", sst.DefaultBranch)
+	require.NoError(t, err)
+	require.NotEqual(t, commit1, commit2)
+
+	ds, err := repo.Dataset(ctx, ngIRI)
+	require.NoError(t, err)
+
+	err = ds.SetBranchCommit(ctx, commit1, "feature")
+	require.NoError(t, err)
+
+	branches, err := ds.Branches(ctx)
+	require.NoError(t, err)
+	assert.Equal(t, commit1, branches["feature"])
+	assert.Equal(t, commit2, branches[sst.DefaultBranch])
+
+	// The branch is usable: details resolve through it.
+	cd, err := ds.CommitDetailsByBranch(ctx, "feature")
+	require.NoError(t, err)
+	assert.Equal(t, "first commit", cd.Message)
+
+}
+
+// SetBranchCommit must still reject commits that never touched the dataset
+// and hashes that are not commits at all (#1506).
+func Test_LocalFullRepository_SetBranchCommit_RejectsForeignAndUnknownCommit(t *testing.T) {
+	dir := filepath.Join(t.TempDir(), t.Name())
+	ngAIRI := sst.IRI(uuid.MustParse("c1efcf54-3e8e-4cc7-a7d1-82a9f613a3a2").URN())
+	ngBIRI := sst.IRI(uuid.MustParse("c1efcf54-3e8e-4cc7-a7d1-82a9f613a3a3").URN())
+
+	repo, err := sst.CreateLocalRepository(dir, "default@semanticstep.net", "default", true)
+	require.NoError(t, err)
+	defer repo.Close()
+
+	ctx := context.TODO()
+
+	st := repo.OpenStage(sst.DefaultTriplexMode)
+	ngA := st.CreateNamedGraph(ngAIRI)
+	ngA.CreateIRINode("mainA").AddStatement(rdf.Type, rep.SchematicPort)
+	commitA, _, err := st.Commit(ctx, "commit A", sst.DefaultBranch)
+	require.NoError(t, err)
+
+	// A separate commit touching only dataset B.
+	st2 := repo.OpenStage(sst.DefaultTriplexMode)
+	ngB := st2.CreateNamedGraph(ngBIRI)
+	ngB.CreateIRINode("mainB").AddStatement(rdf.Type, rep.SchematicPort)
+	commitB, _, err := st2.Commit(ctx, "commit B", sst.DefaultBranch)
+	require.NoError(t, err)
+
+	dsA, err := repo.Dataset(ctx, ngAIRI)
+	require.NoError(t, err)
+
+	// commitB exists but never touched dataset A.
+	err = dsA.SetBranchCommit(ctx, commitB, "foreign")
+	require.Error(t, err)
+	assert.Contains(t, err.Error(), "not found in dataset")
+
+	// A random hash is not a commit at all.
+	err = dsA.SetBranchCommit(ctx, sst.Hash{0x42}, "unknown")
+	require.Error(t, err)
+
+	// The dataset's own commit still works.
+	require.NoError(t, dsA.SetBranchCommit(ctx, commitA, "own"))
+	branches, err := dsA.Branches(ctx)
+	require.NoError(t, err)
+	assert.Equal(t, commitA, branches["own"])
 }

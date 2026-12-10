@@ -3,9 +3,7 @@
 package p21
 
 import (
-	"bufio"
 	"os"
-	"strings"
 	"testing"
 	"unicode"
 
@@ -17,7 +15,7 @@ import (
 
 func Test_lexer_Lex(t *testing.T) {
 	type args struct {
-		src  *bufio.Reader
+		src  []byte
 		lval *yySymType
 	}
 	tests := []struct {
@@ -28,7 +26,7 @@ func Test_lexer_Lex(t *testing.T) {
 		{
 			name: "string_only",
 			args: args{
-				src:  bufio.NewReader(strings.NewReader(`'a'`)),
+				src:  []byte(`'a'`),
 				lval: &yySymType{},
 			},
 			want: []int{STRING},
@@ -36,7 +34,7 @@ func Test_lexer_Lex(t *testing.T) {
 		{
 			name: "lhs_eq_resource",
 			args: args{
-				src:  bufio.NewReader(strings.NewReader(`#10=<http://example.com/definition>;`)),
+				src:  []byte(`#10=<http://example.com/definition>;`),
 				lval: &yySymType{},
 			},
 			want: []int{ENTITY_INSTANCE_NAME, '=', RESOURCE, ';'},
@@ -44,7 +42,7 @@ func Test_lexer_Lex(t *testing.T) {
 		{
 			name: "string_with_apostrophe",
 			args: args{
-				src:  bufio.NewReader(strings.NewReader(`' '''`)),
+				src:  []byte(`' '''`),
 				lval: &yySymType{},
 			},
 			want: []int{STRING},
@@ -52,24 +50,24 @@ func Test_lexer_Lex(t *testing.T) {
 		{
 			name: "string_with_utf8",
 			args: args{
-				src:  bufio.NewReader(strings.NewReader(`'.€.'`)),
+				src:  []byte(`'.€.'`),
 				lval: &yySymType{},
 			},
 			want: []int{STRING},
 		},
 		{
-			name: "string_with_nl",
+			name: "string_with_nl_and_tab",
 			args: args{
-				src: bufio.NewReader(strings.NewReader(`'a
-				'`)),
+				src: []byte(`'a
+				'`),
 				lval: &yySymType{},
 			},
-			want: []int{unicode.ReplacementChar, '\''},
+			want: []int{STRING},
 		},
 		{
 			name: "string_and_illegal_char",
 			args: args{
-				src:  bufio.NewReader(strings.NewReader("'a'\x00")),
+				src:  []byte("'a'\x00"),
 				lval: &yySymType{},
 			},
 			want: []int{STRING, unicode.ReplacementChar},
@@ -77,9 +75,9 @@ func Test_lexer_Lex(t *testing.T) {
 		{
 			name: "strings",
 			args: args{
-				src: bufio.NewReader(strings.NewReader(`
+				src: []byte(`
 				'a'
-				'b'`)),
+				'b'`),
 				lval: &yySymType{},
 			},
 			want: []int{STRING, STRING},
@@ -87,11 +85,11 @@ func Test_lexer_Lex(t *testing.T) {
 		{
 			name: "string_with_comment",
 			args: args{
-				src: bufio.NewReader(strings.NewReader(`/* '
+				src: []byte(`/* '
 				'b' */
 				'c'
 				/*'d'*/
-				`)),
+				`),
 				lval: &yySymType{},
 			},
 			want: []int{STRING},
@@ -99,7 +97,7 @@ func Test_lexer_Lex(t *testing.T) {
 		{
 			name: "string_eq_string",
 			args: args{
-				src:  bufio.NewReader(strings.NewReader(`'a'='b'`)),
+				src:  []byte(`'a'='b'`),
 				lval: &yySymType{},
 			},
 			want: []int{STRING, int('='), STRING},
@@ -107,8 +105,8 @@ func Test_lexer_Lex(t *testing.T) {
 		{
 			name: "unterminated_comment",
 			args: args{
-				src: bufio.NewReader(strings.NewReader(`/* '
-				`)),
+				src: []byte(`/* '
+				`),
 				lval: &yySymType{},
 			},
 			want: []int{unicode.ReplacementChar},
@@ -116,7 +114,7 @@ func Test_lexer_Lex(t *testing.T) {
 		{
 			name: "keyword_only",
 			args: args{
-				src:  bufio.NewReader(strings.NewReader(`DATA`)),
+				src:  []byte(`DATA`),
 				lval: &yySymType{},
 			},
 			want: []int{STANDARD_KEYWORD},
@@ -124,10 +122,10 @@ func Test_lexer_Lex(t *testing.T) {
 		{
 			name: "data_keyword",
 			args: args{
-				src: bufio.NewReader(strings.NewReader(`
+				src: []byte(`
 				ENDSEC;
 				DATA;
-				PART`)),
+				PART`),
 				lval: &yySymType{},
 			},
 			want: []int{ENDSEC, DATA, ';', STANDARD_KEYWORD},
@@ -135,11 +133,11 @@ func Test_lexer_Lex(t *testing.T) {
 		{
 			name: "tag_name",
 			args: args{
-				src: bufio.NewReader(strings.NewReader(`
+				src: []byte(`
 				ANCHOR;
 				<tool_tip_face>=#10 {TAG:#11};
 				ENDSEC;
-				`)),
+				`),
 				lval: &yySymType{},
 			},
 			want: []int{
@@ -150,12 +148,12 @@ func Test_lexer_Lex(t *testing.T) {
 		{
 			name: "signature_section",
 			args: args{
-				src: bufio.NewReader(strings.NewReader(`
+				src: []byte(`
 				END-ISO-10303-21;
  /*			*/	SIGNATURE
 dvgLYb3tnkuyGfQJoM7N6IIb
 				ENDSEC;
-				`)),
+				`),
 				lval: &yySymType{},
 			},
 			want: []int{ENDISO1030321, SIGNATURE, SIGNATURE_CONTENT, ENDSEC},
@@ -163,8 +161,8 @@ dvgLYb3tnkuyGfQJoM7N6IIb
 		{
 			name: "end_iso_no_nl",
 			args: args{
-				src: bufio.NewReader(strings.NewReader(`
-				END-ISO-10303-21;`)),
+				src: []byte(`
+				END-ISO-10303-21;`),
 				lval: &yySymType{},
 			},
 			want: []int{ENDISO1030321},
@@ -172,9 +170,9 @@ dvgLYb3tnkuyGfQJoM7N6IIb
 		{
 			name: "endesc_end_iso",
 			args: args{
-				src: bufio.NewReader(strings.NewReader(`
+				src: []byte(`
 				ENDSEC;
-				END-ISO-10303-21;`)),
+				END-ISO-10303-21;`),
 				lval: &yySymType{},
 			},
 			want: []int{ENDSEC, ENDISO1030321},
@@ -182,22 +180,35 @@ dvgLYb3tnkuyGfQJoM7N6IIb
 		{
 			name: "end_iso_nl",
 			args: args{
-				src: bufio.NewReader(strings.NewReader(`
-				END-ISO-10303-21;` + "\n")),
+				src: []byte(`
+				END-ISO-10303-21;` + "\n"),
 				lval: &yySymType{},
 			},
 			want: []int{ENDISO1030321},
 		},
 		{
+			name: "leading_zero_integer",
+			args: args{
+				src:  []byte(`019, 00042`),
+				lval: &yySymType{},
+			},
+			want: []int{INTEGER, ',', INTEGER},
+		},
+		{
+			name: "digits_joined_across_line_wrap",
+			args: args{
+				src:  []byte("12\r\n34, 5.6\r\n78"),
+				lval: &yySymType{},
+			},
+			want: []int{INTEGER, ',', REAL},
+		},
+		{
 			name: "AP214miniPart",
 			args: func() args {
-				f, err := os.Open("testdata/AP214miniPart.stp.header")
+				src, err := os.ReadFile("testdata/AP214miniPart.stp.header")
 				require.NoError(t, err)
-				t.Cleanup(func() {
-					require.NoError(t, f.Close())
-				})
 				return args{
-					src:  bufio.NewReader(f),
+					src:  src,
 					lval: &yySymType{},
 				}
 			}(),
@@ -211,7 +222,7 @@ dvgLYb3tnkuyGfQJoM7N6IIb
 	}
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
-			l := newLexer(tt.args.src, newTestSstData(t))
+			l := newLexer(tt.args.src, newTestRecordParser(t))
 			var got []int
 			for {
 				token := l.Lex(tt.args.lval)
@@ -225,9 +236,28 @@ dvgLYb3tnkuyGfQJoM7N6IIb
 	}
 }
 
-func newTestSstData(t testing.TB) *sstData {
+func Test_lexer_Lex_LeadingZeroIntegerParsesAsDecimal(t *testing.T) {
+	l := newLexer([]byte(`017`), newTestRecordParser(t))
+	lval := &yySymType{}
+
+	token := l.Lex(lval)
+
+	require.Equal(t, INTEGER, token)
+	assert.Equal(t, int64(17), l.rp.integerValue, "017 is decimal 17, not octal 17 (decimal 15)")
+}
+
+func TestLexerDecodesP21String(t *testing.T) {
+	input := `'FCF\\w\X2\2316\X0\\\w\X2\2300\X0\0.05\\wA\\wB'`
+	lexer := newLexer([]byte(input), newTestRecordParser(t))
+	lval := &yySymType{}
+
+	require.Equal(t, STRING, lexer.Lex(lval))
+	assert.Equal(t, `FCF\w⌖\w⌀0.05\wA\wB`, lexer.rp.stringValue)
+}
+
+func newTestRecordParser(t testing.TB) *recordParser {
 	stage := sst.OpenStage(sst.DefaultTriplexMode)
 	id, _ := uuid.NewRandom()
 	graph := stage.CreateNamedGraph(sst.IRI(id.URN()))
-	return newSSTData(graph)
+	return newRecordParser(newRawRecords(graph, 1<<20, 0))
 }

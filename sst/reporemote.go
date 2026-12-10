@@ -6,12 +6,15 @@ import (
 	"bufio"
 	"bytes"
 	"context"
+	"crypto/sha256"
 	"errors"
 	"fmt"
 	"io"
+	"maps"
 	"net/url"
 	"path/filepath"
 	"runtime"
+	"slices"
 	"sort"
 	"strings"
 	"sync"
@@ -28,6 +31,7 @@ import (
 	fs "github.com/relab/wrfs"
 	"go.etcd.io/bbolt"
 	"go.uber.org/zap"
+	"google.golang.org/genproto/googleapis/rpc/errdetails"
 	"google.golang.org/grpc"
 	"google.golang.org/grpc/codes"
 	"google.golang.org/grpc/credentials/oauth"
@@ -68,7 +72,7 @@ type dsIDCommitIDBrNameKey struct {
 
 var (
 	ErrRepoClosed   = errors.New("repo is closed")
-	ErrStageExpired = errors.New("stage lease expired (repo closing/closed)")
+	ErrStageExpired = errors.New("Stage is expired; Checkout again")
 	ErrRepoNotFound = errors.New("repository not found")
 )
 
@@ -78,19 +82,25 @@ const (
 	stateClosed state = iota
 	stateOpen
 	stateClosing
+	stateMaintenance
 )
 
 type stateControl struct {
-	state atomic.Int32   // stateClosed / stateOpen / stateClosing
-	wg    sync.WaitGroup // for waiting inflight stages close
+	mu     sync.Mutex
+	state  atomic.Int32   // stateClosed / stateOpen / stateClosing
+	wg     sync.WaitGroup // for waiting inflight stages close
+	active atomic.Int64   // maintenance can time out without leaving a Wait goroutine
 }
 
 type remoteRepository struct {
 	stateControl
-	url      *url.URL
-	cc       *grpc.ClientConn // connection
-	repoName string
-	sr       SuperRepository
+	url                           *url.URL
+	cc                            *grpc.ClientConn // connection
+	usesSuperRepositoryConnection bool
+	closeOnce                     sync.Once
+	closeErr                      error
+	repoName                      string
+	sr                            SuperRepository
 
 	dsClient       bboltproto.DatasetServiceClient // client
 	commitClient   bboltproto.CommitServiceClient  // client
@@ -108,20 +118,32 @@ func (r *remoteRepository) URL() string {
 
 // Unified gate to check if the repo is open and increment the waitGroup counter.
 func (r *stateControl) enter() error {
+	r.mu.Lock()
+	defer r.mu.Unlock()
+	if state(r.state.Load()) == stateMaintenance {
+		return ErrRepositoryMaintenance
+	}
 	if state(r.state.Load()) != stateOpen {
 		return ErrRepoClosed
 	}
 	r.wg.Add(1)
-	// Double check, avoiding the minimal race window of Repo.Close()
-	if state(r.state.Load()) != stateOpen {
-		r.wg.Done()
-		return ErrRepoClosed
-	}
+	r.active.Add(1)
 	return nil
 }
 
 // Decrement the waitGroup counter.
-func (r *stateControl) leave() { r.wg.Done() }
+func (r *stateControl) leave() { r.wg.Done(); r.active.Add(-1) }
+
+func (r *stateControl) beginClose() bool {
+	r.mu.Lock()
+	defer r.mu.Unlock()
+	s := state(r.state.Load())
+	if s != stateOpen && s != stateMaintenance {
+		return false
+	}
+	r.state.Store(int32(stateClosing))
+	return true
+}
 
 func (r *remoteRepository) OpenStage(mode TriplexMode) Stage {
 	if err := r.enter(); err != nil {
@@ -130,12 +152,7 @@ func (r *remoteRepository) OpenStage(mode TriplexMode) Stage {
 	}
 	defer r.leave()
 
-	return &stage{
-		repo:                     r,
-		localGraphs:              map[uuid.UUID]*namedGraph{},
-		referencedGraphs:         map[string]*namedGraph{},
-		assignedNamedGraphNumber: 1,
-	}
+	return newStage(r, mode)
 }
 
 type remoteIndex struct {
@@ -261,8 +278,16 @@ func (r *remoteRepository) RebuildBleveIndex() error {
 	return ErrNotSupported
 }
 
+// maxRemoteRecvMsgSize bounds a gRPC response a remote repository client accepts.
+// The gRPC default of 4 MiB is too small: a commit with many named graphs
+// carries more than that in its CommitDetails.
+const maxRemoteRecvMsgSize = 64 * 1024 * 1024
+
 // Use grpc.NewClient to create a new gRPC "channel" for the target URL provided. No I/O is performed.
 func dialRepository(targetURL string, opts []grpc.DialOption) (*remoteRepository, error) {
+	// DNS service configuration is unused; avoid blocking connections on TXT lookups.
+	opts = append(opts, grpc.WithDisableServiceConfig())
+	opts = append(opts, grpc.WithDefaultCallOptions(grpc.MaxCallRecvMsgSize(maxRemoteRecvMsgSize)))
 	cc, err := grpc.NewClient(targetURL, opts...)
 	if err != nil {
 		GlobalLogger.Error("", zap.Error(err))
@@ -636,7 +661,110 @@ func (r *remoteRepository) CommitDetails(ctx context.Context, ids []Hash) ([]*Co
 	return results, nil
 }
 
-func (r *remoteRepository) CheckoutCommit(ctx context.Context, commitID Hash, mode TriplexMode) (Stage, error) {
+func (d *remoteDataset) commitHistoryPageRemote(
+	ctx context.Context,
+	options DatasetHistoryOptions,
+) (DatasetHistoryPage, error) {
+	if err := d.r.enter(); err != nil {
+		return DatasetHistoryPage{}, err
+	}
+	defer d.r.leave()
+	var opts []grpc.CallOption
+	if p, ok := sstauth.AuthProviderFromContext(ctx).(sstauth.Provider); ok {
+		token, err := p.Oauth2Token()
+		if err != nil {
+			return DatasetHistoryPage{}, err
+		}
+		opts = append(opts, grpc.PerRPCCredentials(oauth.NewOauthAccess(token)))
+	}
+	req := &bboltproto.GetDatasetHistoryPageRequest{
+		DatasetUuid: d.id[:],
+		PageSize:    int32(options.PageSize),
+		Cursor:      options.Cursor,
+		RepoName:    d.r.repoName,
+	}
+	for _, start := range options.Starts {
+		req.StartCommits = append(req.StartCommits, append([]byte(nil), start[:]...))
+	}
+	response, err := bboltproto.NewCommitServiceClient(d.r.cc).GetDatasetHistoryPage(ctx, req, opts...)
+	if err != nil {
+		switch status.Code(err) {
+		case codes.NotFound:
+			return DatasetHistoryPage{}, wrapError(ErrCommitNotFound)
+		case codes.Canceled:
+			return DatasetHistoryPage{}, context.Canceled
+		default:
+			return DatasetHistoryPage{}, err
+		}
+	}
+	page := DatasetHistoryPage{
+		Entries:    make([]DatasetHistoryEntry, 0, len(response.Entries)),
+		NextCursor: response.NextCursor,
+	}
+	for _, entry := range response.Entries {
+		item := DatasetHistoryEntry{
+			Commit:                      BytesToHash(entry.Commit),
+			DatasetRevision:             BytesToHash(entry.DatasetRevision),
+			DefaultNamedGraphRevision:   BytesToHash(entry.DefaultNamedGraphRevision),
+			ImportedDatasetRevisions:    make(map[IRI]Hash, len(entry.ImportedDatasetRevisions)),
+			ImportedNamedGraphRevisions: make(map[IRI]Hash, len(entry.ImportedNamedGraphRevisions)),
+			Author:                      entry.Author,
+			AuthorDate:                  time.Unix(entry.Timestamp, 0).UTC(),
+			Message:                     entry.Message,
+		}
+		for importedIRI, revision := range entry.ImportedDatasetRevisions {
+			if len(revision) != len(Hash{}) {
+				continue
+			}
+			item.ImportedDatasetRevisions[IRI(importedIRI)] = BytesToHash(revision)
+		}
+		for importedIRI, revision := range entry.ImportedNamedGraphRevisions {
+			if len(revision) != len(Hash{}) {
+				continue
+			}
+			item.ImportedNamedGraphRevisions[IRI(importedIRI)] = BytesToHash(revision)
+		}
+		for _, parent := range entry.ParentCommits {
+			item.ParentCommits = append(item.ParentCommits, BytesToHash(parent))
+		}
+		page.Entries = append(page.Entries, item)
+	}
+	return page, nil
+}
+
+func commitDetailFromProto(d *bboltproto.CommitDetail) *CommitDetails {
+	dsRevs := make(map[IRI]Hash)
+	for key, value := range d.DatasetRevisions {
+		if len(value) == len(Hash{}) {
+			dsRevs[IRI(key)] = BytesToHash(value)
+		}
+	}
+	ngRevs := make(map[IRI]Hash)
+	for key, value := range d.NamedGraphRevisions {
+		if len(value) == len(Hash{}) {
+			ngRevs[IRI(key)] = BytesToHash(value)
+		}
+	}
+	parents := make(map[IRI][]Hash)
+	for key, values := range d.ParentCommits {
+		for _, value := range values.Hashes {
+			if len(value) == len(Hash{}) {
+				parents[IRI(key)] = append(parents[IRI(key)], BytesToHash(value))
+			}
+		}
+	}
+	return &CommitDetails{
+		Commit:              BytesToHash(d.CommitId),
+		Author:              d.Author,
+		Message:             d.Message,
+		AuthorDate:          time.Unix(d.Timestamp, 0).UTC(),
+		ParentCommits:       parents,
+		DatasetRevisions:    dsRevs,
+		NamedGraphRevisions: ngRevs,
+	}
+}
+
+func (r *remoteRepository) CheckoutCommit(ctx context.Context, commitID Hash, mode TriplexMode, _ ...CheckoutOption) (Stage, error) {
 	if err := r.enter(); err != nil {
 		return nil, err
 	}
@@ -653,20 +781,27 @@ func (r *remoteRepository) CheckoutCommit(ctx context.Context, commitID Hash, mo
 }
 
 func (r *remoteRepository) Close() error {
-	// mark stateClosing - CompareAndSwap will make sure only marked once
-	r.state.CompareAndSwap(int32(stateOpen), int32(stateClosing))
+	r.closeOnce.Do(func() {
+		// Mark stateClosing before waiting so that new operations are rejected.
+		r.beginClose()
 
-	// Wait for all operations that have been entered to exit
-	r.wg.Wait()
+		// Wait for all operations that have been entered to exit.
+		r.wg.Wait()
 
-	// Close the gRPC connection
-	if err := r.cc.Close(); err != nil {
-		return err
-	}
+		// Repository Entries obtained from a SuperRepository borrow its connection.
+		// Only independently opened remote Repositories close their connection here.
+		if !r.usesSuperRepositoryConnection {
+			if r.sr != nil {
+				r.closeErr = r.sr.Close()
+			} else if r.cc != nil {
+				r.closeErr = r.cc.Close()
+			}
+		}
 
-	r.state.Store(int32(stateClosed))
+		r.state.Store(int32(stateClosed))
+	})
 
-	return nil
+	return r.closeErr
 }
 
 type remoteDataset struct {
@@ -694,7 +829,7 @@ func (d *remoteDataset) FindCommonParentRevision(ctx context.Context, revision1,
 		opts = append(opts, grpc.PerRPCCredentials(oauth.NewOauthAccess(token)))
 	}
 
-	CommonParent, err := d.r.dsClient.FindCommonParentRevision(context.TODO(), &req, opts...)
+	CommonParent, err := d.r.dsClient.FindCommonParentRevision(ctx, &req, opts...)
 	if err != nil {
 		return HashNil(), err
 	}
@@ -702,9 +837,9 @@ func (d *remoteDataset) FindCommonParentRevision(ctx context.Context, revision1,
 	return Hash(CommonParent.CommonParentCommitRv), err
 }
 
-func (d *remoteDataset) CommitForRevision(ctx context.Context, datasetRevision Hash) (Hash, error) {
+func (d *remoteDataset) CommitForRevision(ctx context.Context, datasetRevision Hash) ([]Hash, error) {
 	if err := d.r.enter(); err != nil {
-		return HashNil(), err
+		return nil, err
 	}
 	defer d.r.leave()
 
@@ -715,20 +850,25 @@ func (d *remoteDataset) CommitForRevision(ctx context.Context, datasetRevision H
 	if p, ok := authProvider.(sstauth.Provider); ok {
 		token, err := p.Oauth2Token()
 		if err != nil {
-			return HashNil(), err
+			return nil, err
 		}
 		opts = append(opts, grpc.PerRPCCredentials(oauth.NewOauthAccess(token)))
 	}
 
-	resp, err := d.r.dsClient.GetCommitForDatasetRevision(context.TODO(), &req, opts...)
+	resp, err := d.r.dsClient.GetCommitForDatasetRevision(ctx, &req, opts...)
 	if err != nil {
 		if s, ok := status.FromError(err); ok && s.Code() == codes.NotFound {
-			return HashNil(), ErrDatasetRevisionNotFound
+			return nil, ErrDatasetRevisionNotFound
 		}
-		return HashNil(), err
+		return nil, err
 	}
-
-	return BytesToHash(resp.CommitHash), nil
+	commits := make([]Hash, 0, len(resp.CommitHashes))
+	for _, encoded := range resp.CommitHashes {
+		if len(encoded) == len(Hash{}) {
+			commits = append(commits, BytesToHash(encoded))
+		}
+	}
+	return commits, nil
 }
 
 func (d *remoteDataset) IRI() IRI {
@@ -758,7 +898,7 @@ func (d *remoteDataset) Branches(ctx context.Context) (map[string]Hash, error) {
 		opts = append(opts, grpc.PerRPCCredentials(oauth.NewOauthAccess(token)))
 	}
 
-	branchCommitHash, err := d.r.dsClient.GetBranches(context.TODO(), &req, opts...)
+	branchCommitHash, err := d.r.dsClient.GetBranches(ctx, &req, opts...)
 	if err != nil {
 		return branchCommitHashMap, err
 	}
@@ -775,7 +915,7 @@ func (d *remoteDataset) Branches(ctx context.Context) (map[string]Hash, error) {
 	return branchCommitHashMap, nil
 }
 
-func (d *remoteDataset) LeafCommits(ctx context.Context) ([]Hash, error) {
+func (d *remoteDataset) UnnamedCommitRefs(ctx context.Context) ([]Hash, error) {
 	if err := d.r.enter(); err != nil {
 		return nil, wrapError(err)
 	}
@@ -793,7 +933,7 @@ func (d *remoteDataset) LeafCommits(ctx context.Context) ([]Hash, error) {
 		opts = append(opts, grpc.PerRPCCredentials(oauth.NewOauthAccess(token)))
 	}
 
-	commitHashes, err := d.r.dsClient.GetLeafCommits(context.TODO(), &req, opts...)
+	commitHashes, err := d.r.dsClient.GetLeafCommits(ctx, &req, opts...)
 	if err != nil {
 		return nil, wrapError(err)
 	}
@@ -810,6 +950,10 @@ func (d *remoteDataset) LeafCommits(ctx context.Context) ([]Hash, error) {
 	}
 
 	return returnedCommitHashes, nil
+}
+
+func (d *remoteDataset) LeafCommits(ctx context.Context) ([]Hash, error) {
+	return d.UnnamedCommitRefs(ctx)
 }
 
 func (d *remoteDataset) SetBranchCommit(ctx context.Context, commit Hash, branch string) error {
@@ -830,7 +974,7 @@ func (d *remoteDataset) SetBranchCommit(ctx context.Context, commit Hash, branch
 		opts = append(opts, grpc.PerRPCCredentials(oauth.NewOauthAccess(token)))
 	}
 
-	_, err := d.r.dsClient.SetBranch(context.TODO(), &req, opts...)
+	_, err := d.r.dsClient.SetBranch(ctx, &req, opts...)
 	if err != nil {
 		st, ok := status.FromError(err)
 		if !ok {
@@ -847,14 +991,6 @@ func (d *remoteDataset) SetBranchCommit(ctx context.Context, commit Hash, branch
 	)
 
 	return nil
-}
-
-func (d *remoteDataset) SetBranchRevision(ctx context.Context, datasetRevision Hash, branch string) error {
-	commit, err := d.CommitForRevision(ctx, datasetRevision)
-	if err != nil {
-		return err
-	}
-	return d.SetBranchCommit(ctx, commit, branch)
 }
 
 func (d *remoteDataset) RemoveBranch(ctx context.Context, branch string) error {
@@ -875,7 +1011,7 @@ func (d *remoteDataset) RemoveBranch(ctx context.Context, branch string) error {
 		opts = append(opts, grpc.PerRPCCredentials(oauth.NewOauthAccess(token)))
 	}
 
-	_, err := d.r.dsClient.RemoveBranch(context.TODO(), &req, opts...)
+	_, err := d.r.dsClient.RemoveBranch(ctx, &req, opts...)
 	if err != nil {
 		st, ok := status.FromError(err)
 		if !ok {
@@ -904,32 +1040,37 @@ func (d *remoteDataset) ID() uuid.UUID {
 
 func (d *remoteDataset) AssertStage(Stage) {}
 
-func getAllImportsForRemoteRepository(ctx context.Context, stageDir fs.FS, ng NamedGraph, s Stage, alreadyLoaded map[uuid.UUID]struct{}) error {
+func getAllImportsForRemoteRepository(
+	ctx context.Context, stageDir fs.FS, ng NamedGraph, s *stage, alreadyLoaded map[uuid.UUID]struct{}, mode TriplexMode,
+) error {
 	for _, di := range ng.DirectImports() {
+		if _, found := alreadyLoaded[di.ID()]; found {
+			continue
+		}
+
 		GlobalLogger.Debug("", zap.String("imported NG ID", di.ID().String()), zap.String("for NG with ID", ng.ID().String()))
 		var dgFile fs.File
 		dgFile, err := stageDir.Open(di.ID().String())
 		if err != nil {
 			return wrapError(fmt.Errorf("failed to open import file for %s: %w", di.ID().String(), err))
 		}
-		defer dgFile.Close()
-
-		tempNg, err := SstRead(bufio.NewReader(dgFile), DefaultTriplexMode)
+		tempNg, err := SstRead(bufio.NewReader(dgFile), mode)
+		closeErr := dgFile.Close()
 		if err != nil {
 			return wrapError(fmt.Errorf("failed to read SST file for import %s: %w", di.ID().String(), err))
 		}
-
-		// merge temp info into main
-		if _, found := alreadyLoaded[di.ID()]; !found {
-			_, err = s.MoveAndMerge(ctx, tempNg.Stage())
-			if err != nil {
-				return wrapError(fmt.Errorf("failed to merge stage for import %s: %w", di.ID().String(), err))
-			}
-			alreadyLoaded[di.ID()] = struct{}{}
+		if closeErr != nil {
+			return wrapError(fmt.Errorf("failed to close SST file for import %s: %w", di.ID().String(), closeErr))
 		}
 
+		_, err = s.moveAndMerge(ctx, tempNg.Stage(), false)
+		if err != nil {
+			return wrapError(fmt.Errorf("failed to merge stage for import %s: %w", di.ID().String(), err))
+		}
+		alreadyLoaded[di.ID()] = struct{}{}
+
 		// run this recursively
-		if err := getAllImportsForRemoteRepository(ctx, stageDir, s.NamedGraph(di.IRI()), s, alreadyLoaded); err != nil {
+		if err := getAllImportsForRemoteRepository(ctx, stageDir, s.NamedGraph(di.IRI()), s, alreadyLoaded, mode); err != nil {
 			return err
 		}
 	}
@@ -946,7 +1087,8 @@ func (d *remoteDataset) Repository() Repository {
 	return d.r
 }
 
-func (d *remoteDataset) CheckoutCommit(ctx context.Context, commitID Hash, mode TriplexMode) (Stage, error) {
+func (d *remoteDataset) CheckoutCommit(ctx context.Context, commitID Hash, mode TriplexMode, checkoutOpts ...CheckoutOption) (Stage, error) {
+	co := newCheckoutOptions(checkoutOpts)
 	if err := d.r.enter(); err != nil {
 		GlobalLogger.Error("", zap.Error(err))
 		return nil, err
@@ -967,25 +1109,29 @@ func (d *remoteDataset) CheckoutCommit(ctx context.Context, commitID Hash, mode 
 	}
 
 	GlobalLogger.Debug("gRPC dsClient call FetchDatasets")
-	fetchStream, err := d.r.dsClient.FetchDatasets(ctx, opts...)
+	// recvStage stops reading at the wanted Dataset, so only cancelling releases the stream.
+	fetchCtx, cancelFetch := context.WithCancel(ctx)
+	defer cancelFetch()
+	fetchStream, err := d.r.dsClient.FetchDatasets(fetchCtx, opts...)
 	if err != nil {
 		return st, err
 	}
 	recvResult := make(chan error, 1)
 	r := remoteCheckoutState{
-		datasetRevisions:      map[Hash]*bboltproto.DatasetRevision{},
-		graphContents:         map[Hash][]byte{},
-		datasetToDefaultGraph: map[uuid.UUID]Hash{},
-		revisionToCommit:      map[Hash]Hash{},
-		datasetToRevision:     map[uuid.UUID]Hash{},
+		datasetRevisions:       map[Hash]*bboltproto.DatasetRevision{},
+		graphContents:          map[Hash][]byte{},
+		deferredGraphs:         map[Hash]uint64{},
+		datasetToDefaultGraph:  map[uuid.UUID]Hash{},
+		datasetToRevision:      map[uuid.UUID]Hash{},
+		importedCommitContexts: map[uuid.UUID][]Hash{},
 	}
 	wantCommitID := &bboltproto.RefName_Leaf{Leaf: commitID[:]}
 	go func() { recvResult <- r.recvStage(fetchStream, wantCommitID, nil) }()
-	err = remoteStageFetchSend(fetchStream, d, wantCommitID,
+	err = remoteStageFetchSend(fetchStream, d, wantCommitID, co.withoutImports,
 		func() (*grpc.PreparedMsg, bool) {
-			return d.r.reqCache.loadDatasetInquiryNoParentsByCommitMsg(d.id, commitID)
+			return d.r.reqCache.loadDatasetInquiryNoParentsByCommitMsg(d.id, commitID, co.withoutImports)
 		}, func(req *bboltproto.DatasetInquiry) (*grpc.PreparedMsg, error) {
-			return d.r.reqCache.storeDatasetInquiryNoParentsByCommitMsg(d.id, commitID, fetchStream, req)
+			return d.r.reqCache.storeDatasetInquiryNoParentsByCommitMsg(d.id, commitID, co.withoutImports, fetchStream, req)
 		})
 	recvErr := <-recvResult
 	if err != nil {
@@ -998,6 +1144,13 @@ func (d *remoteDataset) CheckoutCommit(ctx context.Context, commitID Hash, mode 
 	if err != nil {
 		return st, err
 	}
+	only := uuid.Nil
+	if co.withoutImports {
+		only = d.id
+	}
+	if err = r.downloadDeferredGraphs(ctx, d.r, opts, only); err != nil {
+		return st, err
+	}
 
 	stageFS := remoteRepoFsOf(r.graphContents, r.datasetToDefaultGraph)
 	dgFile, err := stageFS.Open(d.id.String())
@@ -1006,7 +1159,7 @@ func (d *remoteDataset) CheckoutCommit(ctx context.Context, commitID Hash, mode 
 	}
 	defer dgFile.Close()
 	// read current Dataset's main NG and referenced NG into stage
-	ng, err := SstRead(bufio.NewReader(dgFile), DefaultTriplexMode)
+	ng, err := SstRead(bufio.NewReader(dgFile), mode)
 	if err != nil {
 		return nil, wrapError(fmt.Errorf("failed to read SST file for dataset %s: %w", d.id.String(), err))
 	}
@@ -1014,20 +1167,50 @@ func (d *remoteDataset) CheckoutCommit(ctx context.Context, commitID Hash, mode 
 	st = ng.Stage().(*stage)
 	st.repo = d.r
 
-	alreadyLoaded := make(map[uuid.UUID]struct{})
-
-	if err = getAllImportsForRemoteRepository(ctx, stageFS, ng, st, alreadyLoaded); err != nil {
-		return nil, err
+	if !co.withoutImports {
+		alreadyLoaded := map[uuid.UUID]struct{}{ng.ID(): {}}
+		if err = getAllImportsForRemoteRepository(ctx, stageFS, ng, st, alreadyLoaded, mode); err != nil {
+			return nil, err
+		}
+		if err = rebuildAfterImports(st, alreadyLoaded); err != nil {
+			return nil, err
+		}
 	}
 
 	// Populate checkout info using dsIDToRevision for direct lookup
 	for _, ng := range st.localGraphs {
-		ng.checkedOutNGRevisions = []Hash{r.datasetToDefaultGraph[ng.id]}
+		// A successfully loaded graph is always registered in the checkout
+		// state (remoteRepoFS.Open gates on the same map); a miss means the
+		// checkout data is incomplete, never a valid "no revision" (#1498).
+		ngRev, ok := r.datasetToDefaultGraph[ng.id]
+		if !ok {
+			return st, wrapError(fmt.Errorf("named graph %s loaded but not registered in the checkout state", ng.id.String()))
+		}
+		ng.checkedOutNGRevisions = []Hash{ngRev}
 		if dsRevHash, ok := r.datasetToRevision[ng.id]; ok {
 			ng.checkedOutDSRevisions = []Hash{dsRevHash}
-			if commitHash, ok := r.revisionToCommit[dsRevHash]; ok {
-				ng.checkedOutCommits = []Hash{commitHash}
+		}
+	}
+	for id, contexts := range r.importedCommitContexts {
+		if importedNG := st.localGraphs[id]; importedNG != nil {
+			importedNG.checkedOutCommits = append([]Hash(nil), contexts...)
+		}
+	}
+	if r.targetCommit != nil {
+		for _, committedDataset := range r.targetCommit.Datasets {
+			id, err := uuid.FromBytes(committedDataset.DatasetUuid)
+			if err != nil {
+				return st, wrapError(fmt.Errorf("invalid Dataset UUID in checkout Commit: %w", err))
 			}
+			if importedNG := st.localGraphs[id]; importedNG != nil && id != d.id {
+				importedNG.checkedOutCommits = []Hash{commitID}
+			}
+		}
+	}
+	if defaultNG := st.localGraphs[d.id]; defaultNG != nil {
+		defaultNG.checkedOutCommits = []Hash{commitID}
+		if co.withoutImports {
+			st.addOmittedImports(defaultNG, r.directImportsOf(d.id), r.omittedImports(d.id, commitID))
 		}
 	}
 
@@ -1039,7 +1222,7 @@ func (d *remoteDataset) CheckoutCommit(ctx context.Context, commitID Hash, mode 
 	return st, nil
 }
 
-func (d *remoteDataset) CheckoutBranch(ctx context.Context, br string, mode TriplexMode) (Stage, error) {
+func (d *remoteDataset) CheckoutBranch(ctx context.Context, br string, mode TriplexMode, opts ...CheckoutOption) (Stage, error) {
 	if err := d.r.enter(); err != nil {
 		GlobalLogger.Error("", zap.Error(err))
 		return nil, err
@@ -1052,131 +1235,7 @@ func (d *remoteDataset) CheckoutBranch(ctx context.Context, br string, mode Trip
 		return nil, err
 	}
 
-	return d.CheckoutCommit(ctx, commitHash, DefaultTriplexMode)
-}
-
-func (d *remoteDataset) CheckoutRevision(ctx context.Context, datasetRevision Hash, mode TriplexMode) (Stage, error) {
-	if err := d.r.enter(); err != nil {
-		GlobalLogger.Error("", zap.Error(err))
-		return nil, err
-	}
-	defer d.r.leave()
-
-	var st *stage
-
-	var opts []grpc.CallOption
-	authProvider := sstauth.AuthProviderFromContext(ctx)
-	if p, ok := authProvider.(sstauth.Provider); ok {
-		token, err := p.Oauth2Token()
-		if err != nil {
-			GlobalLogger.Error("", zap.Error(err))
-			return nil, err
-		}
-		opts = append(opts, grpc.PerRPCCredentials(oauth.NewOauthAccess(token)))
-	}
-
-	GlobalLogger.Debug("gRPC dsClient call FetchDatasets for CheckoutRevision")
-	fetchStream, err := d.r.dsClient.FetchDatasets(ctx, opts...)
-	if err != nil {
-		return nil, err
-	}
-
-	// Send inquiry and close the client send side so the server knows no
-	// further inquiries are coming. Without this CloseSend the server keeps
-	// waiting for more messages and the stream deadlocks.
-	err = fetchStream.Send(&bboltproto.DatasetInquiry{
-		Inq: &bboltproto.DatasetInquiry_WantDatasetRevision{
-			WantDatasetRevision: datasetRevision[:],
-		},
-		RepoName: d.r.repoName,
-	})
-	if err != nil {
-		return nil, err
-	}
-	if err := fetchStream.CloseSend(); err != nil {
-		return nil, err
-	}
-
-	recvResult := make(chan error, 1)
-	r := remoteCheckoutState{
-		datasetRevisions:      map[Hash]*bboltproto.DatasetRevision{},
-		graphContents:         map[Hash][]byte{},
-		datasetToDefaultGraph: map[uuid.UUID]Hash{},
-		revisionToCommit:      map[Hash]Hash{},
-		datasetToRevision:     map[uuid.UUID]Hash{},
-	}
-	go func() { recvResult <- r.recvStageRevision(fetchStream, datasetRevision) }()
-
-	recvErr := <-recvResult
-	if recvErr != nil {
-		return nil, recvErr
-	}
-
-	if err = r.collectNamedGraphsForRevision(d.id, datasetRevision); err != nil {
-		return nil, err
-	}
-
-	// Build stageFS and load named graphs
-	stageFS := remoteRepoFsOf(r.graphContents, r.datasetToDefaultGraph)
-	dgFile, err := stageFS.Open(d.id.String())
-	if err != nil {
-		return nil, wrapError(fmt.Errorf("failed to open dataset file for %s: %w", d.id.String(), err))
-	}
-	defer dgFile.Close()
-	ng, err := SstRead(bufio.NewReader(dgFile), DefaultTriplexMode)
-	if err != nil {
-		return nil, wrapError(fmt.Errorf("failed to read SST file for dataset %s: %w", d.id.String(), err))
-	}
-
-	st = ng.Stage().(*stage)
-	st.repo = d.r
-
-	alreadyLoaded := make(map[uuid.UUID]struct{})
-	if err = getAllImportsForRemoteRepository(ctx, stageFS, ng, st, alreadyLoaded); err != nil {
-		return nil, err
-	}
-
-	// Populate checkout info
-	for _, ng := range st.localGraphs {
-		ng.checkedOutNGRevisions = []Hash{r.datasetToDefaultGraph[ng.id]}
-		// Get the dataset revision hash for this dataset ID
-		if dsRevHash, ok := r.datasetToRevision[ng.id]; ok {
-			ng.checkedOutDSRevisions = []Hash{dsRevHash}
-			if commitHash, ok := r.revisionToCommit[dsRevHash]; ok {
-				ng.checkedOutCommits = []Hash{commitHash}
-			}
-		}
-	}
-
-	for _, ng := range st.localGraphs {
-		ng.flags.modified = false
-	}
-
-	return st, nil
-}
-
-func (r *remoteCheckoutState) recvStageRevision(
-	fetchStream bboltproto.DatasetService_FetchDatasetsClient, wantDSRevision Hash,
-) error {
-	return r.recvStageWithHandler(fetchStream, func(recv *bboltproto.DatasetObject) (done bool) {
-		switch obj := recv.Obj.(type) {
-		case *bboltproto.DatasetObject_NamedGraphRevision:
-			ngHash := BytesToHash(obj.NamedGraphRevision.Hash)
-			r.graphContents[ngHash] = obj.NamedGraphRevision.Content
-		case *bboltproto.DatasetObject_DatasetRevision:
-			dsHash := BytesToHash(obj.DatasetRevision.Hash)
-			r.datasetRevisions[dsHash] = obj.DatasetRevision
-		case *bboltproto.DatasetObject_DatasetRevisionCommitHash:
-			ngBC := obj.DatasetRevisionCommitHash
-			bCommitID := BytesToHash(ngBC.CommitHash)
-			r.revisionToCommit[BytesToHash(ngBC.DatasetRevision)] = bCommitID
-		case *bboltproto.DatasetObject_WantedDatasetRevision:
-			if BytesToHash(obj.WantedDatasetRevision) == wantDSRevision {
-				return true
-			}
-		}
-		return false
-	})
+	return d.CheckoutCommit(ctx, commitHash, mode, opts...)
 }
 
 func (r *remoteCheckoutState) collectNamedGraphsForRevision(dsID uuid.UUID, rootDSHash Hash) error {
@@ -1196,7 +1255,10 @@ func (r *remoteCheckoutState) collectNamedGraphsFromRevision(dsID uuid.UUID, dsH
 		h := queue[0]
 		dsRev := r.datasetRevisions[h.hash]
 		if dsRev == nil {
-			continue
+			// The revision closure streamed by the server is incomplete:
+			// fail here with the precise cause instead of surfacing a
+			// misleading "named graph not found" at FS resolution (#1498).
+			return wrapError(fmt.Errorf("dataset revision %s for dataset %s not received from server", h.hash.String(), h.id.String()))
 		}
 		// Track the dataset ID to revision mapping
 		r.datasetToRevision[h.id] = h.hash
@@ -1313,14 +1375,12 @@ type remoteCheckoutState struct {
 	// Populated from DatasetObject_NamedGraphRevision messages.
 	graphContents map[Hash][]byte
 
+	// deferredGraphs maps each revision the server sent without content to its content size.
+	deferredGraphs map[Hash]uint64
+
 	// datasetToDefaultGraph maps dataset IDs to their default named graph hashes.
 	// Used to locate a dataset's main graph within graphContents.
 	datasetToDefaultGraph map[uuid.UUID]Hash
-
-	// revisionToCommit maps dataset revision hashes to their associated commit hashes.
-	// Populated from DatasetObject_DatasetRevisionCommitHash messages.
-	// Used to set checkedOutCommits on named graphs.
-	revisionToCommit map[Hash]Hash
 
 	// targetCommit is the base commit being checked out (for commit-based checkout).
 	// Populated from DatasetObject_Commit messages. May be nil for revision checkout.
@@ -1330,6 +1390,10 @@ type remoteCheckoutState struct {
 	// Built during collectNamedGraphsFromRevision by traversing the import tree.
 	// Used to set checkedOutDSRevisions on named graphs.
 	datasetToRevision map[uuid.UUID]Hash
+
+	// importedCommitContexts maps imported NamedGraph IDs to the Commit
+	// contexts stored in the explicitly requested checkout Commit.
+	importedCommitContexts map[uuid.UUID][]Hash
 }
 
 func (r *remoteRepository) commitNewVersion(ctx context.Context, st *stage, message string, branch string) (Hash, []uuid.UUID, error) {
@@ -1337,20 +1401,59 @@ func (r *remoteRepository) commitNewVersion(ctx context.Context, st *stage, mess
 		return emptyHash, nil, err
 	}
 	defer r.leave()
+	if message == "" {
+		return emptyHash, nil, ErrEmptyCommitMessage
+	}
 	GlobalLogger.Info("Committing to remote repository", zap.String("RepoName", r.repoName), zap.String("Branch", branch))
 
 	var baseCommitID Hash
 	ngRevisions := map[Hash][]byte{}
-
-	if len(st.NamedGraphs()) > 0 {
-		err := st.WriteSstFilesDirectory(remoteRepoFsOf(ngRevisions, nil))
-		if err != nil {
+	checkedOut := make(map[Hash]struct{}, len(st.localGraphs))
+	for _, ng := range st.localGraphs {
+		checkedOut[ng.lastCheckedOutNGRevision()] = struct{}{}
+	}
+	// Modified graphs are sent while they are written; the others first, to find those the server stores.
+	var namedGraphs, storedNamedGraphs [][]byte
+	var modified []*namedGraph
+	for _, ng := range st.localGraphs {
+		if ng.flags.modified {
+			modified = append(modified, ng)
+			continue
+		}
+		var content bytes.Buffer
+		if err := ng.SstWrite(&content); err != nil {
 			return baseCommitID, nil, err
 		}
+		hash := Hash(sha256.Sum256(content.Bytes()))
+		ngRevisions[hash] = content.Bytes()
+		if _, ok := checkedOut[hash]; ok {
+			storedNamedGraphs = append(storedNamedGraphs, hash[:])
+		} else {
+			namedGraphs = append(namedGraphs, content.Bytes())
+		}
 	}
-	namedGraphs := make([][]byte, 0, len(ngRevisions))
-	for _, content := range ngRevisions {
-		namedGraphs = append(namedGraphs, content)
+	// writeModified writes the modified graphs not written yet, sending them while send succeeds.
+	var modifiedContents [][]byte
+	writeModified := func(send func(*bboltproto.NamedGraphChunk) error) error {
+		var sendErr error
+		for len(modifiedContents) < len(modified) {
+			w := chunkingWriter{send: send}
+			bw := bufio.NewWriter(&w)
+			if err := modified[len(modifiedContents)].SstWrite(bw); err != nil {
+				return err
+			}
+			_ = bw.Flush()
+			err := w.Close()
+			if w.discarded {
+				return err
+			}
+			ngRevisions[sha256.Sum256(w.content)] = w.content
+			modifiedContents = append(modifiedContents, w.content)
+			if err != nil && sendErr == nil {
+				sendErr, send = err, nil
+			}
+		}
+		return sendErr
 	}
 
 	modifiedNGs := make([][]byte, 0)
@@ -1401,7 +1504,7 @@ func (r *remoteRepository) commitNewVersion(ctx context.Context, st *stage, mess
 			DatasetId: &bboltproto.RefName_DatasetUuid{DatasetUuid: uuid.Nil[:]},
 		},
 		BaseCommit:                   baseCommitIDBytes,
-		NamedGraphs:                  namedGraphs,
+		StoredNamedGraphs:            storedNamedGraphs,
 		ParentCommitOverrides:        parentCommitOverrides,
 		Message:                      message,
 		ModifiedNGs:                  modifiedNGs,
@@ -1436,14 +1539,49 @@ func (r *remoteRepository) commitNewVersion(ctx context.Context, st *stage, mess
 		opts = append(opts, grpc.PerRPCCredentials(oauth.NewOauthAccess(token)))
 	}
 
-	resp, err := r.commitClient.CreateCommit(ctx, &req, opts...)
+	resp, err := r.createCommitStream(ctx, &req, func(send func(*bboltproto.NamedGraphChunk) error) error {
+		if err := sendContents(namedGraphs)(send); err != nil {
+			return err
+		}
+		return writeModified(send)
+	}, opts)
+	if retriedCommitError(err) {
+		if writeErr := writeModified(nil); writeErr != nil {
+			return HashNil(), nil, writeErr
+		}
+	}
+	namedGraphs = append(namedGraphs, modifiedContents...)
+	if missing := notStoredNamedGraphRevisions(err); len(missing) > 0 {
+		req.StoredNamedGraphs = slices.DeleteFunc(req.StoredNamedGraphs, func(h []byte) bool {
+			_, isMissing := missing[BytesToHash(h)]
+			return isMissing
+		})
+		for h := range missing {
+			if content, ok := ngRevisions[h]; ok {
+				namedGraphs = append(namedGraphs, content)
+			}
+		}
+		resp, err = r.createCommitStream(ctx, &req, sendContents(namedGraphs), opts)
+	}
+	if status.Code(err) == codes.Unimplemented {
+		req.StoredNamedGraphs, req.NamedGraphs = nil, slices.Collect(maps.Values(ngRevisions))
+		resp, err = r.commitClient.CreateCommit(ctx, &req, opts...)
+	}
 	if err != nil {
 		if s, ok := status.FromError(err); ok {
 			switch s.Code() {
 			case codes.FailedPrecondition:
-				err = fmt.Errorf("%w: %s", ErrPreCommitConditionFailed, s.Message())
+				cause := ErrPreCommitConditionFailed
+				for _, detail := range s.Details() {
+					if info, ok := detail.(*errdetails.ErrorInfo); ok && info.Domain == "sst.repository" && info.Reason == "STAGE_EXPIRED" {
+						cause = ErrStageExpired
+					}
+				}
+				err = fmt.Errorf("%w: %s", cause, s.Message())
 			case codes.ResourceExhausted:
 				err = fmt.Errorf("%w: %s", ErrQuotaExceeded, s.Message())
+			case codes.Aborted:
+				err = fmt.Errorf("%w: %s", ErrBranchHasMoved, s.Message())
 			case codes.Unknown:
 				msg := s.Message()
 				// if msg == DatasetBranchHasDiverged.Error() {
@@ -1456,11 +1594,11 @@ func (r *remoteRepository) commitNewVersion(ctx context.Context, st *stage, mess
 				// 	err = ErrDatasetBranchWouldDiverge
 				// }
 			case codes.OK, codes.Canceled, codes.InvalidArgument, codes.DeadlineExceeded, codes.NotFound,
-				codes.AlreadyExists, codes.PermissionDenied, codes.Aborted, codes.OutOfRange,
+				codes.AlreadyExists, codes.PermissionDenied, codes.OutOfRange,
 				codes.Unimplemented, codes.Internal, codes.Unavailable, codes.DataLoss, codes.Unauthenticated:
 			}
 		}
-		return baseCommitID, nil, err
+		return HashNil(), nil, err
 	}
 
 	GlobalLogger.Debug("CreateCommit request Sent")
@@ -1491,6 +1629,131 @@ func (r *remoteRepository) commitNewVersion(ctx context.Context, st *stage, mess
 	return generatedCommitHash, modifiedDatasets, err
 }
 
+// remoteCommitChunkSize keeps each CreateCommitStream message well below gRPC's 4 MB default.
+const remoteCommitChunkSize = 1 << 20
+
+func (r *remoteRepository) createCommitStream(
+	ctx context.Context, req *bboltproto.CreateCommitRequest,
+	sendGraphs func(send func(*bboltproto.NamedGraphChunk) error) error, opts []grpc.CallOption,
+) (*bboltproto.CreateCommitResponse, error) {
+	// Cancelling a stream that failed part way keeps the server from waiting for its last chunk.
+	ctx, cancel := context.WithCancel(ctx)
+	defer cancel()
+	stream, err := r.commitClient.CreateCommitStream(ctx, opts...)
+	if err != nil {
+		return nil, err
+	}
+	send := func(part *bboltproto.CreateCommitPart) error {
+		err := stream.Send(part)
+		if errors.Is(err, io.EOF) {
+			// The server ended the call; its status comes with the response.
+			_, err = stream.CloseAndRecv()
+		}
+		return err
+	}
+	if err = send(&bboltproto.CreateCommitPart{Part: &bboltproto.CreateCommitPart_Request{Request: req}}); err != nil {
+		return nil, err
+	}
+	if err = sendGraphs(func(chunk *bboltproto.NamedGraphChunk) error {
+		return send(&bboltproto.CreateCommitPart{Part: &bboltproto.CreateCommitPart_NamedGraphChunk{NamedGraphChunk: chunk}})
+	}); err != nil {
+		return nil, err
+	}
+	return stream.CloseAndRecv()
+}
+
+func sendContents(contents [][]byte) func(send func(*bboltproto.NamedGraphChunk) error) error {
+	return func(send func(*bboltproto.NamedGraphChunk) error) error {
+		for _, content := range contents {
+			if _, err := sendChunks(send, content, uint64(len(content)), true); err != nil {
+				return err
+			}
+		}
+		return nil
+	}
+}
+
+// sendChunks sends content in remoteCommitChunkSize chunks, a short last one only when last, and returns the bytes sent.
+func sendChunks(send func(*bboltproto.NamedGraphChunk) error, content []byte, size uint64, last bool) (int, error) {
+	sent := 0
+	for {
+		n := min(remoteCommitChunkSize, len(content)-sent)
+		if !last && n < remoteCommitChunkSize {
+			return sent, nil
+		}
+		chunk := &bboltproto.NamedGraphChunk{Content: content[sent : sent+n], Last: last && sent+n == len(content), Size: size}
+		if err := send(chunk); err != nil {
+			return sent, err
+		}
+		sent, size = sent+n, 0
+		if chunk.Last {
+			return sent, nil
+		}
+	}
+}
+
+// retriedCommitError reports whether commitNewVersion retries after err, sending every graph's content.
+func retriedCommitError(err error) bool {
+	return status.Code(err) == codes.Unimplemented || len(notStoredNamedGraphRevisions(err)) > 0
+}
+
+// chunkingWriter keeps a NamedGraph's content as it is written, sending each complete chunk while send succeeds.
+type chunkingWriter struct {
+	send      func(*bboltproto.NamedGraphChunk) error
+	content   []byte
+	sent      int
+	err       error
+	discarded bool // No retry will need the content.
+}
+
+func (w *chunkingWriter) Write(p []byte) (int, error) {
+	if !w.discarded {
+		w.content = append(w.content, p...)
+	}
+	if w.send != nil {
+		n, err := sendChunks(w.send, w.content[w.sent:], 0, false)
+		w.sent += n
+		w.fail(err)
+	}
+	return len(p), nil
+}
+
+func (w *chunkingWriter) fail(err error) {
+	if err == nil {
+		return
+	}
+	w.err, w.send = err, nil
+	if !retriedCommitError(err) {
+		w.content, w.discarded = nil, true
+	}
+}
+
+// Close sends the last chunk, and reports the first send that failed.
+func (w *chunkingWriter) Close() error {
+	if w.send != nil {
+		_, err := sendChunks(w.send, w.content[w.sent:], 0, true)
+		w.fail(err)
+	}
+	return w.err
+}
+
+// notStoredNamedGraphRevisions lists the stored_named_graphs hashes a NotFound err names as missing.
+func notStoredNamedGraphRevisions(err error) map[Hash]struct{} {
+	s, ok := status.FromError(err)
+	if !ok || s.Code() != codes.NotFound {
+		return nil
+	}
+	missing := map[Hash]struct{}{}
+	for _, detail := range s.Details() {
+		if info, ok := detail.(*errdetails.ResourceInfo); ok && info.ResourceType == namedGraphRevisionResourceType {
+			if h, err := StringToHash(info.ResourceName); err == nil {
+				missing[h] = struct{}{}
+			}
+		}
+	}
+	return missing
+}
+
 type (
 	loadRemoteDatasetInqMsg   func() (*grpc.PreparedMsg, bool)
 	storedRemoteDatasetInqMsg func(req *bboltproto.DatasetInquiry) (*grpc.PreparedMsg, error)
@@ -1503,16 +1766,29 @@ func (r *remoteCheckoutState) recvStage(
 		switch obj := recv.Obj.(type) {
 		case *bboltproto.DatasetObject_NamedGraphRevision:
 			ngHash := BytesToHash(obj.NamedGraphRevision.Hash)
-			r.graphContents[ngHash] = obj.NamedGraphRevision.Content
+			if obj.NamedGraphRevision.ContentDeferred {
+				r.deferredGraphs[ngHash] = obj.NamedGraphRevision.ContentSize
+			} else {
+				r.graphContents[ngHash] = obj.NamedGraphRevision.Content
+			}
 		case *bboltproto.DatasetObject_DatasetRevision:
 			dsHash := BytesToHash(obj.DatasetRevision.Hash)
 			r.datasetRevisions[dsHash] = obj.DatasetRevision
 		case *bboltproto.DatasetObject_Commit:
 			r.targetCommit = obj.Commit
-		case *bboltproto.DatasetObject_DatasetRevisionCommitHash:
-			ngBC := obj.DatasetRevisionCommitHash
-			bCommitID := BytesToHash(ngBC.CommitHash)
-			r.revisionToCommit[BytesToHash(ngBC.DatasetRevision)] = bCommitID
+		case *bboltproto.DatasetObject_ImportedNamedGraphCommitContext:
+			context := obj.ImportedNamedGraphCommitContext
+			ngID, err := uuid.FromBytes(context.NamedGraphUuid)
+			if err != nil {
+				return false
+			}
+			commits := make([]Hash, 0, len(context.CommitHashes))
+			for _, encoded := range context.CommitHashes {
+				if len(encoded) == len(Hash{}) {
+					commits = append(commits, BytesToHash(encoded))
+				}
+			}
+			r.importedCommitContexts[ngID] = commits
 		case *bboltproto.DatasetObject_WantedDatasetNoCommitParents:
 			switch refName := wantRef.(type) {
 			case *bboltproto.RefName_Branch:
@@ -1559,6 +1835,7 @@ func remoteStageFetchSend(
 	f bboltproto.DatasetService_FetchDatasetsClient,
 	d *remoteDataset,
 	wantRef bboltproto.BareRefName,
+	withoutImports bool,
 	loadMsg loadRemoteDatasetInqMsg,
 	storeMsg storedRemoteDatasetInqMsg,
 ) (err error) {
@@ -1572,7 +1849,9 @@ func remoteStageFetchSend(
 					RefName:   wantRef,
 				},
 			},
-			RepoName: d.r.repoName,
+			RepoName:              d.r.repoName,
+			MaxInlineContentBytes: remoteMaxInlineContent,
+			WithoutImports:        withoutImports,
 		})
 		if err != nil {
 			return
@@ -1598,6 +1877,120 @@ func (r *remoteCheckoutState) collectNamedGraphs(dsID uuid.UUID) error {
 		return nil
 	}
 	return r.collectNamedGraphsFromRevision(dsID, dsHash)
+}
+
+const (
+	// remoteMaxInlineContent caps a graph sent inline in a fetch stream, below gRPC's 4 MiB default receive limit.
+	remoteMaxInlineContent  = 3 << 20
+	remoteParallelDownloads = 4
+	// remoteMaxDownloadPrealloc caps what a server-reported content size reserves before any chunk arrives.
+	remoteMaxDownloadPrealloc = 128 << 20
+)
+
+// downloadDeferredGraphs downloads the deferred contents of the checkout's NamedGraphs, or of
+// only's alone when it is not uuid.Nil.
+func (r *remoteCheckoutState) downloadDeferredGraphs(ctx context.Context, repo *remoteRepository, opts []grpc.CallOption, only uuid.UUID) error {
+	var wanted []Hash
+	for id, h := range r.datasetToDefaultGraph {
+		if only != uuid.Nil && id != only {
+			continue
+		}
+		if _, deferred := r.deferredGraphs[h]; !deferred {
+			continue
+		}
+		if _, have := r.graphContents[h]; !have && !slices.Contains(wanted, h) {
+			wanted = append(wanted, h)
+		}
+	}
+	contents := make([][]byte, len(wanted))
+	ctx, cancel := context.WithCancel(ctx)
+	defer cancel()
+	// Only the first failure is reported: it cancels the others, whose errors then say only that.
+	var firstErr error
+	var failOnce sync.Once
+	slots := make(chan struct{}, remoteParallelDownloads)
+	var wg sync.WaitGroup
+	for i, h := range wanted {
+		wg.Add(1)
+		slots <- struct{}{}
+		go func() {
+			defer func() { <-slots; wg.Done() }()
+			var err error
+			if contents[i], err = repo.downloadVerifiedRevision(ctx, h, r.deferredGraphs[h], opts); err != nil {
+				failOnce.Do(func() {
+					firstErr = fmt.Errorf("failed to download named graph revision %s: %w", h.String(), err)
+					cancel()
+				})
+			}
+		}()
+	}
+	wg.Wait()
+	if firstErr != nil {
+		return wrapError(firstErr)
+	}
+	for i, h := range wanted {
+		r.graphContents[h] = contents[i]
+	}
+	return nil
+}
+
+// directImportsOf returns the Datasets that dsID's checked-out DatasetRevision imports directly.
+func (r *remoteCheckoutState) directImportsOf(dsID uuid.UUID) []uuid.UUID {
+	dsRev := r.datasetRevisions[r.datasetToRevision[dsID]]
+	if dsRev == nil {
+		return nil
+	}
+	imports := make([]uuid.UUID, 0, len(dsRev.ImportedDatasets))
+	for _, imported := range dsRev.ImportedDatasets {
+		if id, err := uuid.FromBytes(imported.DatasetUuid); err == nil {
+			imports = append(imports, id)
+		}
+	}
+	return imports
+}
+
+// omittedImports returns what the checkout of root at commitID received of each import of root.
+func (r *remoteCheckoutState) omittedImports(root uuid.UUID, commitID Hash) map[uuid.UUID]omittedImport {
+	inCommit := map[uuid.UUID]bool{}
+	if r.targetCommit != nil {
+		for _, committed := range r.targetCommit.Datasets {
+			if id, err := uuid.FromBytes(committed.DatasetUuid); err == nil {
+				inCommit[id] = true
+			}
+		}
+	}
+	imports := make(map[uuid.UUID]omittedImport, len(r.datasetToDefaultGraph))
+	for id, ngRevision := range r.datasetToDefaultGraph {
+		if id == root || ngRevision.IsNil() {
+			continue
+		}
+		imported := omittedImport{
+			ngRevision: ngRevision,
+			dsRevision: r.datasetToRevision[id],
+			commits:    append([]Hash(nil), r.importedCommitContexts[id]...),
+			imports:    r.directImportsOf(id),
+		}
+		if inCommit[id] {
+			imported.commits = []Hash{commitID}
+		}
+		imports[id] = imported
+	}
+	return imports
+}
+
+// downloadVerifiedRevision downloads revision h and checks that its content hashes to h.
+func (r *remoteRepository) downloadVerifiedRevision(ctx context.Context, h Hash, size uint64, opts []grpc.CallOption) ([]byte, error) {
+	var content bytes.Buffer
+	if size <= remoteMaxDownloadPrealloc {
+		content.Grow(int(size))
+	}
+	if err := r.downloadNamedGraphRevision(ctx, h, &content, opts); err != nil {
+		return nil, err
+	}
+	if Hash(sha256.Sum256(content.Bytes())) != h {
+		return nil, fmt.Errorf("downloaded content of %d bytes does not hash to its revision", content.Len())
+	}
+	return content.Bytes(), nil
 }
 
 func implAsRemoteRepository(r Repository) (*remoteRepository, bool) {
@@ -1640,6 +2033,8 @@ func (r *remoteRepository) Info(ctx context.Context, branchName string) (Reposit
 	return RepositoryInfo{
 		URL:                         r.url.String(),
 		AccessRight:                 sstauth.ParseAccessMode(resp.AccessRight),
+		CreatedAt:                   resp.CreatedAt,
+		UpdatedAt:                   resp.UpdatedAt,
 		MasterDBSize:                resp.BboltSize,
 		DerivedDBSize:               resp.BleveSize,
 		DocumentDBSize:              resp.DocumentDbSize,
@@ -1832,7 +2227,7 @@ func (r *remoteRepository) Document(ctx context.Context, hash Hash, target io.Wr
 
 	for {
 		resp, err := stream.Recv()
-		if err == io.EOF {
+		if errors.Is(err, io.EOF) {
 			break
 		}
 		if err != nil {
@@ -1843,11 +2238,12 @@ func (r *remoteRepository) Document(ctx context.Context, hash Hash, target io.Wr
 		case *bboltproto.DocumentResponse_Info:
 			// Server-sent metadata (includes size).
 			docInfo = &DocumentInfo{
-				Hash:      hash,
-				MIMEType:  evt.Info.GetMimeType(),
-				Author:    evt.Info.GetAuthor(),
-				Timestamp: evt.Info.GetTimestamp().AsTime(),
-				Size:      evt.Info.GetSizeBytes(),
+				Hash:            hash,
+				MIMEType:        evt.Info.GetMimeType(),
+				Author:          evt.Info.GetAuthor(),
+				Timestamp:       evt.Info.GetTimestamp().AsTime(),
+				Size:            evt.Info.GetSizeBytes(),
+				Classifications: documentClassificationsFromProto(evt.Info.GetClassifications()),
 			}
 
 		case *bboltproto.DocumentResponse_Chunk:
@@ -1910,11 +2306,12 @@ func (r *remoteRepository) Documents(ctx context.Context) ([]DocumentInfo, error
 		}
 
 		result = append(result, DocumentInfo{
-			Hash:      h,
-			MIMEType:  doc.MimeType,
-			Author:    doc.Author,
-			Timestamp: doc.Timestamp.AsTime(),
-			Size:      doc.GetSizeBytes(),
+			Hash:            h,
+			MIMEType:        doc.MimeType,
+			Author:          doc.Author,
+			Timestamp:       doc.Timestamp.AsTime(),
+			Size:            doc.GetSizeBytes(),
+			Classifications: documentClassificationsFromProto(doc.GetClassifications()),
 		})
 	}
 
@@ -1934,9 +2331,49 @@ func (r *remoteRepository) ForDocuments(ctx context.Context, c func(d DocumentIn
 	return nil
 }
 
+func documentClassificationsToProto(values map[string]IRI) map[string]string {
+	if len(values) == 0 {
+		return nil
+	}
+	result := make(map[string]string, len(values))
+	for key, value := range values {
+		result[key] = string(value)
+	}
+	return result
+}
+
+func documentClassificationsFromProto(values map[string]string) map[string]IRI {
+	if len(values) == 0 {
+		return nil
+	}
+	result := make(map[string]IRI, len(values))
+	for key, value := range values {
+		result[key] = IRI(value)
+	}
+	return result
+}
+
+func (r *remoteRepository) DocumentClassificationsSet(ctx context.Context, hash Hash, updates map[string]IRI) error {
+	if err := r.enter(); err != nil {
+		return err
+	}
+	defer r.leave()
+	if err := validateDocumentClassifications(updates); err != nil {
+		return err
+	}
+	opts, err := perRPCCallOpts(ctx)
+	if err != nil {
+		return err
+	}
+	_, err = r.dsClient.DocumentClassificationsSet(ctx, &bboltproto.DocumentClassificationsSetRequest{
+		Hash: hash[:], RepoName: r.repoName, Updates: documentClassificationsToProto(updates),
+	}, opts...)
+	return err
+}
+
 func (r *remoteRepository) DocumentDelete(ctx context.Context, hash Hash) error {
 	if err := r.enter(); err != nil {
-		return nil
+		return err
 	}
 	defer r.leave()
 
@@ -1962,27 +2399,23 @@ func (r *remoteRepository) DocumentDelete(ctx context.Context, hash Hash) error 
 
 func (r *remoteRepository) ExtractSstFile(ctx context.Context, namedGraphRevision Hash, w io.Writer) error {
 	if err := r.enter(); err != nil {
-		return nil
+		return err
 	}
 	defer r.leave()
 
+	opts, err := perRPCCallOpts(ctx)
+	if err != nil {
+		return err
+	}
+	return r.downloadNamedGraphRevision(ctx, namedGraphRevision, w, opts)
+}
+
+func (r *remoteRepository) downloadNamedGraphRevision(ctx context.Context, namedGraphRevision Hash, w io.Writer, opts []grpc.CallOption) error {
 	req := &bboltproto.DownloadNamedGraphRevisionRequest{
 		Hash:     namedGraphRevision[:],
 		RepoName: r.repoName,
 	}
-
-	var opts []grpc.CallOption
-	if authProvider := sstauth.AuthProviderFromContext(ctx); authProvider != nil {
-		if p, ok := authProvider.(sstauth.Provider); ok {
-			token, err := p.Oauth2Token()
-			if err != nil {
-				return err
-			}
-			opts = append(opts, grpc.PerRPCCredentials(oauth.NewOauthAccess(token)))
-		}
-	}
-
-	stream, err := r.dsClient.DownloadNamedGraphRevision(context.Background(), req, opts...)
+	stream, err := r.dsClient.DownloadNamedGraphRevision(ctx, req, opts...)
 	if err != nil {
 		return fmt.Errorf("failed to start DownloadNamedGraphRevision: %w", err)
 	}
@@ -2037,16 +2470,8 @@ func (r *remoteRepository) syncFromLocal(ctx context.Context, fromLocal *localFu
 		return fmt.Errorf("failed to get oauth token: %w", err)
 	}
 
-	var datasetIDSet map[uuid.UUID]struct{}
-	if len(datasetIDs) > 0 {
-		datasetIDSet, err = collectAllImportedDatasets(ctx, fromLocal, datasetIDs, branchName)
-		if err != nil {
-			return fmt.Errorf("failed to collect imported datasets: %w", err)
-		}
-	}
-
 	GlobalLogger.Debug("gRPC dsClient call SyncFrom")
-	stream, err := r.dsClient.SyncFrom(ctx, targetGrpcOpts...)
+	stream, err := r.openSyncFrom(ctx, targetGrpcOpts)
 	if err != nil {
 		return fmt.Errorf("failed to initiate SyncFrom stream: %w", err)
 	}
@@ -2068,11 +2493,11 @@ func (r *remoteRepository) syncFromLocal(ctx context.Context, fromLocal *localFu
 			Metadata: metadata,
 		},
 	}); err != nil {
-		return fmt.Errorf("failed to send metadata: %w", err)
+		return fmt.Errorf("failed to send metadata: %w", syncFromStatus(stream, err))
 	}
 
-	if err := r.streamBucketData(ctx, fromLocal, stream, datasetIDSet, branchName); err != nil {
-		return fmt.Errorf("failed to stream bucket data: %w", err)
+	if err := r.streamBucketData(ctx, fromLocal, stream, datasetIDs, branchName); err != nil {
+		return fmt.Errorf("failed to stream bucket data: %w", syncFromStatus(stream, err))
 	}
 
 	resp, err := stream.CloseAndRecv()
@@ -2088,6 +2513,7 @@ func (r *remoteRepository) syncFromLocal(ctx context.Context, fromLocal *localFu
 		zap.Int32("commits", resp.CommitsSynced),
 		zap.Int32("documentInfo", resp.DocumentInfoSynced),
 	)
+	applySyncFromSummaryFromProto(opts.Summary, resp)
 
 	return nil
 }
@@ -2107,6 +2533,7 @@ func (r *remoteRepository) syncFromRemote(ctx context.Context, fromRemote *remot
 
 	syncToMetadata := &bboltproto.SyncToMetadata{
 		BranchName: branchName,
+		RepoName:   fromRemote.repoName,
 	}
 	if len(datasetIDs) > 0 {
 		syncToMetadata.DatasetIds = make([][]byte, len(datasetIDs))
@@ -2116,15 +2543,17 @@ func (r *remoteRepository) syncFromRemote(ctx context.Context, fromRemote *remot
 	}
 
 	GlobalLogger.Debug("gRPC dsClient call SyncTo")
+	syncToMetadata.AcceptsContinued = true
 	sourceStream, err := fromRemote.dsClient.SyncTo(ctx, &bboltproto.SyncToRequest{
 		Metadata: syncToMetadata,
 	}, grpcOpts...)
 	if err != nil {
 		return fmt.Errorf("failed to initiate SyncTo stream: %w", err)
 	}
+	sourceStream = syncToPieceJoiner{sourceStream}
 
 	GlobalLogger.Debug("gRPC dsClient call SyncFrom")
-	targetStream, err := r.dsClient.SyncFrom(ctx, grpcOpts...)
+	targetStream, err := r.openSyncFrom(ctx, grpcOpts)
 	if err != nil {
 		return fmt.Errorf("failed to initiate SyncFrom stream: %w", err)
 	}
@@ -2146,14 +2575,14 @@ func (r *remoteRepository) syncFromRemote(ctx context.Context, fromRemote *remot
 			Metadata: syncFromMetadata,
 		},
 	}); err != nil {
-		return fmt.Errorf("failed to send metadata: %w", err)
+		return fmt.Errorf("failed to send metadata: %w", syncFromStatus(targetStream, err))
 	}
 
 	documentHashesToSync := make(map[string]bool)
 
 	for {
 		resp, err := sourceStream.Recv()
-		if err == io.EOF {
+		if errors.Is(err, io.EOF) {
 			break
 		}
 		if err != nil {
@@ -2171,7 +2600,7 @@ func (r *remoteRepository) syncFromRemote(ctx context.Context, fromRemote *remot
 					BucketData: syncToBucketDataAsSyncFrom(bd),
 				},
 			}); err != nil {
-				return fmt.Errorf("failed to send bucket data to target: %w", err)
+				return fmt.Errorf("failed to send bucket data to target: %w", syncFromStatus(targetStream, err))
 			}
 		case *bboltproto.SyncToResponse_Complete:
 			GlobalLogger.Debug(
@@ -2198,12 +2627,23 @@ func (r *remoteRepository) syncFromRemote(ctx context.Context, fromRemote *remot
 		zap.Int32("commits", resp.CommitsSynced),
 		zap.Int32("documentInfo", resp.DocumentInfoSynced),
 	)
+	applySyncFromSummaryFromProto(opts.Summary, resp)
 
 	if err := syncDocumentFilesBetweenRemotes(ctx, fromRemote, r, documentHashesToSync); err != nil {
 		GlobalLogger.Warn("failed to sync some document files between remotes", zap.Error(err))
 	}
 
 	return nil
+}
+
+// syncFromStatus replaces the io.EOF of a send on a stream the server ended with the server's status.
+func syncFromStatus(stream bboltproto.DatasetService_SyncFromClient, err error) error {
+	if errors.Is(err, io.EOF) {
+		if _, serverErr := stream.CloseAndRecv(); serverErr != nil {
+			return serverErr
+		}
+	}
+	return err
 }
 
 func syncToBucketDataAsSyncFrom(bd *bboltproto.SyncToBucketData) *bboltproto.SyncFromBucketData {
@@ -2257,49 +2697,46 @@ func syncDocumentFilesBetweenRemotes(
 }
 
 // streamBucketData streams all bucket data from local repository to remote.
-// If datasetIDSet is not nil, only streams data related to the specified datasets.
-// If branchName is not empty, only streams data from the specified branch.
+// streamBucketData streams repository buckets from fromLocal into a SyncFrom stream.
+// When primaryIDs is non-empty, emits objects in DFS order (imports before refs).
+// When primaryIDs is empty, streams the whole repository (optionally branch-filtered).
 func (r *remoteRepository) streamBucketData(
 	ctx context.Context,
 	fromLocal *localFullRepository,
 	stream bboltproto.DatasetService_SyncFromClient,
-	datasetIDSet map[uuid.UUID]struct{},
+	primaryIDs []uuid.UUID,
 	branchName string,
 ) error {
 	return fromLocal.db.View(func(tx *bbolt.Tx) error {
-		// Get buckets needed for filtering
+		if len(primaryIDs) > 0 {
+			_, err := syncFilteredDFS(tx, primaryIDs, branchName, &syncFromStreamWriter{stream: stream})
+			return err
+		}
+
+		// Full-repo (or branch-only) type-batched stream.
+		var datasetIDSet map[uuid.UUID]struct{}
 		var dsrBucket, datasetsBucket, commitsBucket *bbolt.Bucket
-		if datasetIDSet != nil || !isAllBranches(branchName) {
+		if !isAllBranches(branchName) {
 			dsrBucket = tx.Bucket(keyDatasetRevisions)
 			datasetsBucket = tx.Bucket(keyDatasets)
 			commitsBucket = tx.Bucket(keyCommits)
 		}
 
-		// 1. Stream NamedGraphRevisions
 		if err := r.streamNamedGraphRevisions(tx, stream, datasetIDSet, dsrBucket, datasetsBucket, commitsBucket, branchName); err != nil {
 			return fmt.Errorf("failed to stream NamedGraphRevisions: %w", err)
 		}
-
-		// 2. Stream DatasetRevisions
 		if err := r.streamDatasetRevisions(tx, stream, datasetIDSet, datasetsBucket, commitsBucket, branchName); err != nil {
 			return fmt.Errorf("failed to stream DatasetRevisions: %w", err)
 		}
-
-		// 3. Stream Datasets
 		if err := r.streamDatasets(tx, stream, datasetIDSet, branchName); err != nil {
 			return fmt.Errorf("failed to stream Datasets: %w", err)
 		}
-
-		// 4. Stream Commits
 		if err := r.streamCommits(tx, stream, datasetIDSet, branchName); err != nil {
 			return fmt.Errorf("failed to stream Commits: %w", err)
 		}
-
-		// 5. Stream document_info
 		if err := r.streamDocumentInfo(tx, stream, datasetIDSet); err != nil {
 			return fmt.Errorf("failed to stream document_info: %w", err)
 		}
-
 		return nil
 	})
 }

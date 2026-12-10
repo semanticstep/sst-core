@@ -8,12 +8,13 @@ import (
 	"fmt"
 	"math"
 	"math/bits"
+	"slices"
 	"sort"
 	"strconv"
+	"strings"
 	"unsafe"
 
 	"github.com/google/uuid"
-	"go.uber.org/zap"
 )
 
 type (
@@ -69,13 +70,12 @@ const (
 	triplesMaxGrowThreshold = 8096
 )
 
-// The flag trackPredicates means that there will be triples where predicates of IBNode in this NamedGraph
-// are tracked by triplex of predicateTriplexKind; by default predicateTriplexKind are not used.
 type namedGraphFlags struct {
-	isReferenced    bool
-	trackPredicates bool
-	modified        bool
-	deleted         bool
+	isReferenced bool
+	// omittedImport marks a referenced NamedGraph standing in for an import checked out WithoutImports.
+	omittedImport bool
+	modified      bool
+	deleted       bool
 }
 
 func copyTriplexesAndImports(to, from *namedGraph) triplexOffset {
@@ -96,6 +96,14 @@ func copyTriplexesAndImports(to, from *namedGraph) triplexOffset {
 
 func copyNodeToNamedGraph(to *namedGraph, t *ibNode) {
 	toOffset := len(to.triplexStorage)
+	// Subject-only reads can leave unused dictionary reservations beyond the
+	// current storage. An empty node has no Triplexes or kind bits to copy.
+	if t.triplexStart == t.triplexEnd {
+		t.ng = to
+		t.triplexStart = triplexOffset(toOffset)
+		t.triplexEnd = triplexOffset(toOffset)
+		return
+	}
 	fromOffset := toOffset - int(t.triplexStart)
 	triplexes := t.ng.triplexStorage[t.triplexStart:t.triplexEnd]
 	to.triplexStorage = append(to.triplexStorage, triplexes...)
@@ -206,7 +214,8 @@ func (r nodeCopyReplacements) mergeNodes(
 				s := r.reTargetNodeToNamedGraph(tx.t.asIBNode(), toC, fromMatch)
 				if s != to {
 					newP, _ = r.maybeReplacePredicate(tx.p, toC, fromMatch)
-					replaceOneOfTriplexes(s,
+					replaceOneOfTriplexes(
+						s,
 						tx.p, newP, &mFrom.typedResource, &from.typedResource,
 						triplex{p: newP, t: &to.typedResource},
 						objectTriplexKind,
@@ -225,7 +234,8 @@ func (r nodeCopyReplacements) mergeNodes(
 			if newP != to && newP.arePredicateTriplexesTracked() {
 				switch tType {
 				case resourceTypeIBNode:
-					replaceOneOfTriplexes(newP,
+					replaceOneOfTriplexes(
+						newP,
 						mFrom, from, tx.t, mTxt,
 						triplex{p: to, t: mTxt},
 						predicateTriplexKind,
@@ -245,7 +255,8 @@ func (r nodeCopyReplacements) mergeNodes(
 			var newP *ibNode
 			if s != to {
 				newP, _ = r.maybeReplacePredicate(tx.p, toC, fromMatch)
-				replaceOneOfTriplexes(s,
+				replaceOneOfTriplexes(
+					s,
 					tx.p, newP, &mFrom.typedResource, &from.typedResource,
 					triplex{p: newP, t: &to.typedResource},
 					subjectTriplexKind,
@@ -261,7 +272,8 @@ func (r nodeCopyReplacements) mergeNodes(
 				if s == from {
 					s = to
 				}
-				replaceOneOfTriplexes(newP,
+				replaceOneOfTriplexes(
+					newP,
 					tx.t.asIBNode(), s, &mFrom.typedResource, &from.typedResource,
 					triplex{p: s, t: &to.typedResource},
 					predicateTriplexKind,
@@ -279,12 +291,14 @@ func (r nodeCopyReplacements) mergeNodes(
 					if o == from {
 						o = to
 					}
-					replaceOneOfTriplexes(s,
+					replaceOneOfTriplexes(
+						s,
 						mFrom, from, tx.t, &o.typedResource,
 						triplex{p: to, t: &o.typedResource},
 						subjectTriplexKind,
 					)
-					replaceOneOfTriplexes(o,
+					replaceOneOfTriplexes(
+						o,
 						mFrom, from, &tx.p.typedResource, &s.typedResource,
 						triplex{p: to, t: &s.typedResource},
 						objectTriplexKind,
@@ -628,17 +642,20 @@ const (
 	blankNodeType              = ibNodeFlag(0b00000010)
 	iriNodeType                = ibNodeFlag(0b00000000)
 
-	ibNodeFlagModified = ibNodeFlag(1 << iota)
+	ibNodeFlagDeletePeer = ibNodeFlag(1 << 5) // DeleteNodes queued this node's window for a scan.
+	ibNodeFlagModified   = ibNodeFlag(1 << 6)
+	ibNodeFlagDeleting   = ibNodeFlag(1 << 7) // DeleteNodes deletes this node in its current batch.
 )
 
 type (
 	// ibNode is a IRI, blank node or a literal type (if namedGraph is staticLiteralGraph).
 	ibNode struct {
 		typedResource
-		ng           *namedGraph
-		triplexStart triplexOffset // inclusive start index in namedGraph.triplexStorage and namedGraph.triplexKinds
-		triplexEnd   triplexOffset // exclusive end index in namedGraph.triplexStorage and namedGraph.triplexKinds
-		flags        ibNodeFlag
+		ng               *namedGraph
+		triplexStart     triplexOffset // inclusive start index in namedGraph.triplexStorage and namedGraph.triplexKinds
+		triplexEnd       triplexOffset // exclusive end index in namedGraph.triplexStorage and namedGraph.triplexKinds
+		readTriplexLimit triplexOffset // end of this node's SST reader allocation
+		flags            ibNodeFlag
 	}
 
 	ibNodeString struct {
@@ -701,6 +718,15 @@ type Node interface {
 // Every IBNode is owned by a NamedGraph with the same base URI.
 type IBNode interface {
 	Node
+	// IsReifier reports whether this node is a complete RDF 1.1 Reifier.
+	// The rdf:Statement MainClass is checked first as a fast pre-check.
+	IsReifier() bool
+
+	// ReifiedTriples returns the triples represented by this Reifier.
+	// RDF 1.1 produces at most one result; the slice also accommodates RDF 1.2,
+	// where one Reifier may reify multiple TripleTerms.
+	ReifiedTriples() []TripleTerm
+
 	// TypeOf returns the IBNode that represents the main type this IBNode is an rdf:type of.
 	// An IBNode might be a type of several classes.
 	// The main class is indicated in the SST Vocabularies by rdf:type ssmeta:MainClass.
@@ -733,14 +759,15 @@ type IBNode interface {
 	// fmt.Print(ib.PrefixedFragment()) // prints "sso:Part"
 	PrefixedFragment() string
 
-	// TripleCount returns the number of triples this IBNode is used as either subject, predicate or object.
+	// TripleCount returns the number of indexed triples associated with this IBNode.
+	// Subject triples are always counted; predicate and object occurrences are counted only when the Stage's TriplexMode maintains them.
 	// This TripleCount may used in combination with GetTriple method.
 	TripleCount() int
 
 	// OwningGraph returns the owning NamedGraph of the IBNode.
 	OwningGraph() NamedGraph
 
-	// ForAll iterates over all triples (subject, predicate or object triplex) of this IBNode.
+	// ForAll iterates over the triples indexed for this IBNode by the Stage's TriplexMode.
 	//
 	// The triples of the owning graph that have receiver node as its subject are called forward triples.
 	// The triples of the owning graph that have receiver node as its object are called inverse triples.
@@ -758,6 +785,8 @@ type IBNode interface {
 	ForAll(c func(a int, subject IBNode, predicate IBNode, object Term) error) error
 
 	// GetObjects returns all Objects for the given Subject(IBNode) with specified Node.
+	// Predicates match by IRI, including across Stages, without creating reference nodes.
+	// A nil predicate returns no objects; it is not a wildcard.
 	// later on: support also subProperty of predicate
 	// return values: a slice of objects which length may be 0 or 1 or more
 	GetObjects(predicate Node) []Term
@@ -779,7 +808,17 @@ type IBNode interface {
 	// An error will be returned if the triple to be added already exist.
 	AddStatementAlt(predicate Node, object Term) error
 
+	// AddStatements adds several objects under one predicate in a single call.
+	// Objects already present under the predicate, and duplicates within objects,
+	// are skipped, the same tolerance AddStatementAlt gives one at a time.
+	// Uniqueness is checked once up front, so N objects cost O(N) where N
+	// AddStatementAlt calls cost O(N^2): each rescans the whole triplex window.
+	AddStatements(predicate Node, objects []Term) error
+
 	// CheckTriple() checks is a triple with the given subject, predicate and object exist and returns TRUE in this case; otherwise FALSE is returned.
+	// Matching is read-only and preserves Literal datatype, precision and language identity.
+	// IRI nodes match across Stages; Blank Nodes and TermCollection heads do not.
+	// LiteralCollection matches by ordered content and datatype. Nil arguments return false.
 	CheckTriple(predicate Node, object Term) bool
 
 	// Delete deletes the target IBNode and all triples
@@ -877,9 +916,7 @@ type IBNode interface {
 	Swap(i int, j int)
 
 	sortAndCountTriples(incImportedRefCount func(IBNode), incExternalRefCount func(IBNode)) ibNodeWriteCounts
-	forMemberNodeRange(fromTriples int, toTriple int, c func(IBNode, IBNode) error) error
 	forPropNodeRange(fromTriple int, toTriple int, writeIBNodePO func(IBNode, IBNode) error) error
-	forMemberLiteralRange(fromTriple int, toTriple int, expectCnt int, c func(IBNode, Term) error) error
 	forPropLiteralRange(fromTriple int, toTriple int, c func(IBNode, Literal) error) error
 	forPropLiteralCollectionRange(fromTriple int, toTriple int, c func(IBNode, *literalCollection) error) error
 	appendUniqueNodeTriple(p IBNode, o IBNode)
@@ -896,7 +933,6 @@ type IBNode interface {
 	arePredicateTriplexesTracked() bool
 	forAll(c func(int, *ibNode, *ibNode, Term) error) error
 	forAllTriplexes(c func(int, triplex, triplexKind) (triplex, error)) error
-	forDeleteTriplexes(c func(int, *ibNode, *ibNode, Term) bool)
 	addAll(c func() (*ibNode, Term, bool), asCollection bool)
 	addTriple(predicate *ibNode, object Term, asCollection bool, collectionIndex triplexOffset) error
 	inVocabulary() ElementInformer
@@ -1038,6 +1074,25 @@ type Term interface {
 	TermKind() TermKind
 }
 
+// TripleTerm provides read-only access to the components of a reified triple.
+// It does not implement Term yet; native RDF 1.2 support can extend it when
+// TripleTerms become storable RDF Terms in SST.
+type TripleTerm interface {
+	Subject() Node
+	Predicate() Node
+	Object() Term
+}
+
+type tripleTerm struct {
+	subject   Node
+	predicate Node
+	object    Term
+}
+
+func (t tripleTerm) Subject() Node   { return t.subject }
+func (t tripleTerm) Predicate() Node { return t.predicate }
+func (t tripleTerm) Object() Term    { return t.object }
+
 // literal is used in triplex storage for literal values.
 type literal struct {
 	typedResource
@@ -1073,17 +1128,18 @@ func literalValue(typeOf *ibNode, valueHolder string) interface{} {
 	switch typeOf {
 	case &literalTypeString.ibNode:
 		return String(valueHolder)
+	case &literalTypeDecimal.ibNode:
+		return Decimal(valueHolder)
 	case &literalTypeDouble.ibNode:
 		return Double(float64FromBytes(valueHolder))
 	case &literalTypeFloat.ibNode:
 		return Float(float32FromBytes(valueHolder))
 	case &literalTypeInteger.ibNode:
-		return Integer(int64FromBytes(valueHolder))
+		return integerFromStorage(valueHolder)
 	case &literalTypeBoolean.ibNode:
 		return Boolean(valueHolder != "")
 	case &literalTypeLangString.ibNode:
-		// last two bytes are language tag
-		return LangString{Val: valueHolder[:len(valueHolder)-2], LangTag: valueHolder[len(valueHolder)-2:]}
+		return decodeLangString(valueHolder)
 	case &literalTypeByte.ibNode:
 		return Byte(int8FromBytes(valueHolder))
 	case &literalTypeShort.ibNode:
@@ -1100,6 +1156,11 @@ func literalValue(typeOf *ibNode, valueHolder string) interface{} {
 		return UnsignedInt(uint32FromBytes(valueHolder))
 	case &literalTypeUnsignedLong.ibNode:
 		return UnsignedLong(uint64FromBytes(valueHolder))
+	case &literalTypeDate.ibNode:
+		return TypedString{Val: valueHolder, Type: &literalTypeDate.ibNode}
+	case &literalTypePositiveInteger.ibNode, &literalTypeNonNegativeInteger.ibNode,
+		&literalTypeNegativeInteger.ibNode, &literalTypeNonPositiveInteger.ibNode:
+		return TypedString{Val: valueHolder, Type: typeOf}
 	case &literalTypeDateTime.ibNode:
 		return TypedString{Val: valueHolder, Type: &literalTypeDateTime.ibNode}
 	case &literalTypeDateTimeStamp.ibNode:
@@ -1229,7 +1290,7 @@ type LiteralCollection interface {
 	// ForMembers invokes callback function e for each member in the collection.
 	ForMembers(e func(int, Literal))
 
-	// MemberCount returns the number of members in this ObjectionCollection.
+	// MemberCount returns the number of members in this LiteralCollection.
 	MemberCount() int
 
 	// Member returns the member as the indicated position starting with 0 for the first position.
@@ -1363,17 +1424,20 @@ type TermCollection interface {
 	// ForMembers invokes callback function e for each member in the collection.
 	ForMembers(e func(int, Term))
 
-	// Members returns the members of this ObjectionCollection as a slice.
+	// Members returns the members of this TermCollection as a slice.
 	Members() []Term
 
-	// MemberCount returns the number of members in this ObjectionCollection.
+	// MemberCount returns the number of members in this TermCollection.
 	MemberCount() int
 
 	// Member returns the member as the indicated position starting with 0 for the first position.
 	// It will panic if the index is negative or if it is equal or greater than MemberCount().
 	Member(index int) Term
 
-	// SetMembers removes the current members of this TermCollection and set all members anew.
+	// SetMembers replaces the current members of this TermCollection with one or more new members.
+	// It panics if members is empty because an empty RDF Collection is represented by rdf:nil,
+	// not by an emptied blank-node collection. Use [NamedGraph.CreateCollection] without members
+	// and replace the Triple that refers to this TermCollection when an empty Collection is required.
 	SetMembers(members ...Term)
 
 	// ID returns the UUID value of this TermCollection, which is a Random (Version 4) UUID .
@@ -1383,7 +1447,7 @@ type TermCollection interface {
 // newTermCollection creates a TermCollection backed by a new blank node with a
 // random type 4 UUID, as documented on the TermCollection.ID() interface.
 func newTermCollection(graph *namedGraph, members ...Term) (TermCollection, error) {
-	d := newUuidNode(graph, uuid.New(), &termCollectionResourceType.ibNode, blankNodeType|uuidNode)
+	d := newUuidNode(graph, newNodeID(), &termCollectionResourceType.ibNode, blankNodeType|uuidNode)
 	d.setCollectionMembers(members...)
 	return &d.ibNode, nil
 }
@@ -1393,7 +1457,7 @@ func (t *ibNode) ForMembers(e func(index int, object Term)) {
 	err := t.forAllTriplexes(func(_ int, tx triplex, k triplexKind) (_ triplex, err error) {
 		switch k {
 		case subjectTriplexKind:
-			if tx.p.Is(rdfFirst) {
+			if tx.p.isVocabularyElement(rdfFirst) {
 				e(index, triplexToObject(tx))
 				index++
 				return
@@ -1423,7 +1487,7 @@ func (t *ibNode) MemberCount() int {
 	var i triplexOffset
 	for i = t.triplexEnd; i > t.triplexStart; i-- {
 		if t.ng.triplexStorage[i-1].p != nil &&
-			t.ng.triplexStorage[i-1].p.Is(rdfFirst) &&
+			t.ng.triplexStorage[i-1].p.isVocabularyElement(rdfFirst) &&
 			triplexKindAtAbs(t.ng, i-1) == subjectTriplexKind {
 			break
 		}
@@ -1440,7 +1504,11 @@ func (t *ibNode) Member(index int) Term {
 }
 
 func (t *ibNode) SetMembers(members ...Term) {
-	t.ng.flags.modified = true
+	if len(members) == 0 {
+		panic("SetMembers requires at least one member; create an empty Collection with NamedGraph.CreateCollection")
+	}
+
+	t.ng.markModified()
 	deletedCnt := t.deleteCollectionMembers()
 	for i := 0; i < deletedCnt; i++ {
 		t.deleteTriplexAt(i)
@@ -1461,13 +1529,18 @@ func (t *ibNode) deleteCollectionMembers() int {
 			continue
 		}
 		if t.triplexKindAt(i) == subjectTriplexKind {
-			if !pair.p.Is(rdfFirst) {
+			if !pair.p.isVocabularyElement(rdfFirst) {
 				break
 			}
-			if resourceTypeRecursive(pair.t) == resourceTypeIBNode {
+			if t.areObjectTriplexesTracked() && resourceTypeRecursive(pair.t) == resourceTypeIBNode {
 				pair.t.asIBNode().deleteTriplex(triplex{
 					p: pair.p, t: &t.typedResource,
 				}, objectTriplexKind)
+			}
+			if pair.p.arePredicateTriplexesTracked() {
+				pair.p.deleteTriplex(triplex{
+					p: t, t: pair.t,
+				}, predicateTriplexKind)
 			}
 			t.deleteTriplexAt(i)
 		} else {
@@ -1522,7 +1595,7 @@ func (t *ibNode) AsCollection() (col TermCollection, ok bool) {
 //	tx1, tx2: The two triplex instances to compare.
 //	considerCollectionMembers: If true, collection members are compared for equality; if false, only basic properties are checked.
 func triplexesEqual(tx1, tx2 triplex, considerCollectionMembers bool) bool {
-	if tx1.p != tx2.p || (!considerCollectionMembers && tx1.p.Is(rdfFirst)) {
+	if tx1.p != tx2.p || (!considerCollectionMembers && tx1.p.isVocabularyElement(rdfFirst)) {
 		return false
 	}
 	if tx1.t == tx2.t {
@@ -1620,9 +1693,8 @@ func (t *ibNode) IRI() IRI {
 // The resulting IRI is returned as a type-casted IRI.
 func (t *ibNodeString) iri() IRI {
 	if t.fragment == "" {
-		//the IBNode.IRI() method on the NG IBNode must return the IRI of the NamedGraph without any trailing "#" and fragment
+		// the IBNode.IRI() method on the NG IBNode must return the IRI of the NamedGraph without any trailing "#" and fragment
 		return *(*IRI)(unsafe.Pointer(&t.ng.baseIRI))
-
 	}
 	resourceIDString := t.ng.baseIRI + "#"
 	resourceIDString += string(t.fragment)
@@ -1771,9 +1843,9 @@ func (t *ibNodeString) setFragment(fragment string) error {
 
 func (t *ibNode) TripleCount() int {
 	count := 0
-	t.forAllTriplexes(func(_ int, tx triplex, _ triplexKind) (_ triplex, err error) {
+	t.forAllTriplexes(func(_ int, _ triplex, _ triplexKind) (_ triplex, err error) {
 		count++
-		return tx, nil
+		return
 	})
 	return count
 }
@@ -1813,9 +1885,13 @@ func (t *ibNode) isPredefinedIBNode() bool {
 	return t.ng == &staticRdfGraph || t.ng == &staticSSTGraph || t.ng == &staticXSDGraph
 }
 
-// TODO: replace this method by just check t.ng.flags.trackPredicates
 func (t *ibNode) arePredicateTriplexesTracked() bool {
-	return t.ng != nil && t.ng.triplexStorage != nil && t.ng.flags.trackPredicates
+	return t.ng != nil && t.ng.triplexStorage != nil && !t.isPredefinedIBNode() &&
+		t.ng.stage != nil && t.ng.stage.tracksPredicateTriplexes()
+}
+
+func (t *ibNode) areObjectTriplexesTracked() bool {
+	return t != nil && t.ng != nil && (t.ng.stage == nil || t.ng.stage.tracksObjectTriplexes())
 }
 
 func (t *ibNode) TypeOf() IBNode {
@@ -1826,6 +1902,56 @@ func (t *ibNode) TypeOf() IBNode {
 	} else {
 		return t.typeOf
 	}
+}
+
+func (t *ibNode) IsReifier() bool {
+	_, ok := t.rdf11ReifiedTriple()
+	return ok
+}
+
+func (t *ibNode) ReifiedTriples() []TripleTerm {
+	triple, ok := t.rdf11ReifiedTriple()
+	if !ok {
+		return nil
+	}
+	return []TripleTerm{triple}
+}
+
+func (t *ibNode) rdf11ReifiedTriple() (TripleTerm, bool) {
+	typeOf := t.TypeOf()
+	if typeOf != nil {
+		if !isRDFStatementMainClass(typeOf) {
+			return nil, false
+		}
+	} else if !t.CheckTriple(rdfType, rdfStatement) {
+		return nil, false
+	}
+
+	subjects := t.GetObjects(rdfSubject)
+	predicates := t.GetObjects(rdfPredicate)
+	objects := t.GetObjects(rdfObject)
+	if len(subjects) != 1 || len(predicates) != 1 || len(objects) != 1 {
+		return nil, false
+	}
+
+	subject, ok := subjects[0].(Node)
+	if !ok {
+		return nil, false
+	}
+	predicate, ok := predicates[0].(IBNode)
+	if !ok || !predicate.IsIRINode() {
+		return nil, false
+	}
+
+	return tripleTerm{subject: subject, predicate: predicate, object: objects[0]}, true
+}
+
+func isRDFStatementMainClass(typeOf IBNode) bool {
+	if typeOf.Is(rdfStatement) {
+		return true
+	}
+	typeInfo := typeOf.InVocabulary()
+	return typeInfo != nil && typeInfo.IsMainClass(rdfStatement)
 }
 
 func (t *ibNode) ForAll(callback func(index int, subject, predicate IBNode, object Term) error) error {
@@ -1918,55 +2044,467 @@ func (t *ibNode) forAllTriplexes(callback func(index int, tx triplex, k triplexK
 }
 
 func (t *ibNode) ForDelete(c func(index int, subject, predicate IBNode, object Term) bool) {
-	t.assertModification()
-	t.forDeleteTriplexes(func(index int, subject, predicate *ibNode, object Term) bool {
-		return c(index, subject, predicate, object)
-	})
+	ForDeleteTriples([]IBNode{t}, c)
 }
 
-func (t *ibNode) forDeleteTriplexes(c func(index int, subject, predicate *ibNode, object Term) bool) {
-	if t.triplexEnd-t.triplexStart == 0 {
-		return
-	}
-	triplexes := t.ng.triplexStorage[int(t.triplexStart):int(t.triplexEnd)]
-	for i, tx := range triplexes {
-		if tx.p == nil {
+// ForDeleteTriples deletes the subject Triples of nodes c accepts, one scan per peer; c must not rely on earlier deletions' mirrors.
+func ForDeleteTriples(nodes []IBNode, c func(index int, subject, predicate IBNode, object Term) bool) {
+	byPeer := make(map[*ibNode][]mirroredTriplex)
+	for _, n := range nodes {
+		t, ok := n.(*ibNode)
+		if !ok || t == nil {
 			continue
 		}
-
-		switch t.triplexKindAt(i) {
-		case subjectTriplexKind: // Forward reference
-
-			toDelete := c(i, t, tx.p, triplexToObject(tx))
-			if toDelete {
-				if isResourceTypeIBNode(tx.t) {
-					tx.t.asIBNode().deleteTriplex(triplex{
-						p: tx.p,
-						t: &t.typedResource,
-					}, objectTriplexKind)
-				}
-				if tx.p.arePredicateTriplexesTracked() {
-					tx.p.deleteTriplex(triplex{
-						p: t,
-						t: tx.t,
-					}, predicateTriplexKind)
-				}
-				t.deleteTriplexAt(i)
+		t.assertModification()
+		t.ng.markModified()
+		triplexes := t.ng.triplexStorage[int(t.triplexStart):int(t.triplexEnd)]
+		for i, tx := range triplexes {
+			if tx.p == nil || t.triplexKindAt(i) != subjectTriplexKind || !c(i, t, tx.p, triplexToObject(tx)) {
+				continue
 			}
+			// Predefined objects hold no Object Triplex.
+			if t.areObjectTriplexesTracked() && isResourceTypeIBNode(tx.t) && !tx.t.asIBNode().isPredefinedIBNode() {
+				peer := tx.t.asIBNode()
+				byPeer[peer] = append(byPeer[peer], mirroredTriplex{triplex{p: tx.p, t: &t.typedResource}, objectTriplexKind})
+			}
+			if tx.p.arePredicateTriplexesTracked() {
+				byPeer[tx.p] = append(byPeer[tx.p], mirroredTriplex{triplex{p: t, t: tx.t}, predicateTriplexKind})
+			}
+			t.deleteTriplexAt(i)
+		}
+		t.ng.markModified() // c may have cached a revision of the half-deleted content.
+	}
+	for peer, mirrors := range byPeer {
+		peer.deleteMirroredTriplexes(mirrors)
+	}
+}
+
+// ReplaceObjects points each subject Triple of nodes, collection members included, at the IBNode
+// replace returns for its object, or leaves it when replace returns nil. The result is that of deleting
+// and adding each Triple, except that a Triple keeps its position, and each other node a replaced
+// Triple names is visited once for all replacements. It panics before replacing any Triple when
+// AddStatement would panic for one, with ErrDuplicateTriplex when a node would state a Triple twice
+// once all its replacements are made.
+func ReplaceObjects(nodes []IBNode, replace func(subject, predicate, object IBNode) IBNode) {
+	type replacement struct {
+		t    *ibNode
+		at   triplexOffset
+		repl *ibNode
+	}
+	var replacements []replacement
+	for _, n := range nodes {
+		t, ok := n.(*ibNode)
+		if !ok || t == nil {
+			continue
+		}
+		t.assertModification()
+		first, stating := len(replacements), false
+		for i, tx := range t.ng.triplexStorage[t.triplexStart:t.triplexEnd] {
+			if tx.p == nil || t.triplexKindAt(i) != subjectTriplexKind || !isResourceTypeIBNode(tx.t) {
+				continue
+			}
+			old := tx.t.asIBNode()
+			r := replace(t, tx.p, old)
+			if r == nil {
+				continue
+			}
+			repl := asIBNode(r)
+			if repl == old {
+				continue
+			}
+			if repl.ng != &staticRdfGraph && t.ng.stage != repl.ng.stage {
+				panic(ErrStagesAreNotTheSame)
+			}
+			stating = stating || !tx.p.isVocabularyElement(rdfFirst)
+			replacements = append(replacements, replacement{t, triplexOffset(i), repl})
+		}
+		if !stating {
+			continue
+		}
+		// Old objects all go before any new one is checked, so objects may trade places.
+		stated := t.statedIBNodeTriplexes()
+		for _, r := range replacements[first:] {
+			delete(stated, t.ng.triplexStorage[t.triplexStart+r.at])
+		}
+		for _, r := range replacements[first:] {
+			p := t.ng.triplexStorage[t.triplexStart+r.at].p
+			if p.isVocabularyElement(rdfFirst) {
+				continue
+			}
+			replaced := triplex{p: p, t: &r.repl.typedResource}
+			if _, duplicate := stated[replaced]; duplicate {
+				panic(ErrDuplicateTriplex)
+			}
+			stated[replaced] = struct{}{}
+		}
+	}
+	byPeer := make(map[*ibNode][]mirroredTriplex)
+	for _, r := range replacements {
+		t, repl := r.t, r.repl
+		// Adding to another node can reallocate the storage, so every access reads it afresh.
+		tx := t.ng.triplexStorage[t.triplexStart+r.at]
+		old := tx.t.asIBNode()
+		t.ng.markModified()
+		t.ng.triplexStorage[t.triplexStart+r.at] = triplex{p: tx.p, t: &repl.typedResource}
+		indexIBNodeVocabulary(t, tx.p, repl)
+		if tx.p.arePredicateTriplexesTracked() {
+			byPeer[tx.p] = append(byPeer[tx.p], mirroredTriplex{triplex{p: t, t: tx.t}, predicateTriplexKind})
+			addTriplexAtOrAfter(tx.p, 0, triplex{p: t, t: &repl.typedResource}, predicateTriplexKind)
+		}
+		if t.areObjectTriplexesTracked() {
+			if !old.isPredefinedIBNode() {
+				byPeer[old] = append(byPeer[old], mirroredTriplex{triplex{p: tx.p, t: &t.typedResource}, objectTriplexKind})
+			}
+			if !repl.isPredefinedIBNode() {
+				addTriplexAtOrAfter(repl, 0, triplex{p: tx.p, t: &t.typedResource}, objectTriplexKind)
+			}
+		}
+	}
+	for peer, mirrors := range byPeer {
+		peer.deleteMirroredTriplexes(mirrors)
+	}
+}
+
+// AddTriples adds the Triple of subjects[i], predicates[i] and objects[i] for each i, as AddStatement
+// would one by one, but gives each node its new storage at once and visits each node the Triples name
+// once. A subject's Triples keep their order. It panics before adding any Triple when AddStatement would
+// panic for one, with ErrDuplicateTriplex when a subject would state a Triple twice.
+func AddTriples(subjects []IBNode, predicates []IBNode, objects []Term) {
+	if len(predicates) != len(subjects) || len(objects) != len(subjects) {
+		panic("AddTriples: subjects, predicates and objects differ in length")
+	}
+	var b tripleBatch
+	b.resolve(subjects, predicates, objects)
+	b.assertUnique()
+	b.write()
+}
+
+// tripleBatch holds the Triplexes AddTriples writes, each node's in the order AddStatement would add them.
+type tripleBatch struct {
+	nodes      []*ibNode
+	index      map[*ibNode]int32 // nil while nodes is short enough to scan
+	entries    []batchEntry
+	predicates map[*ibNode]batchPredicate
+	vocabulary []int // entries whose Triple may set its subject's type
+	graphs     []*namedGraph
+	order      []int32
+	starts     []int32
+}
+
+type batchEntry struct {
+	node int32
+	kind triplexKind
+	tx   triplex
+}
+
+type batchPredicate struct {
+	member, vocabulary, tracked bool
+}
+
+const tripleBatchScan = 16
+
+func (b *tripleBatch) nodeIndex(n *ibNode) int32 {
+	if b.index == nil {
+		for i := len(b.nodes) - 1; i >= 0; i-- {
+			if b.nodes[i] == n {
+				return int32(i)
+			}
+		}
+		if len(b.nodes) < tripleBatchScan {
+			b.nodes = append(b.nodes, n)
+			return int32(len(b.nodes) - 1)
+		}
+		b.index = make(map[*ibNode]int32, 2*len(b.nodes))
+		for i, m := range b.nodes {
+			b.index[m] = int32(i)
+		}
+	}
+	if i, ok := b.index[n]; ok {
+		return i
+	}
+	b.nodes = append(b.nodes, n)
+	b.index[n] = int32(len(b.nodes) - 1)
+	return int32(len(b.nodes) - 1)
+}
+
+func (b *tripleBatch) predicate(p *ibNode) batchPredicate {
+	if bp, ok := b.predicates[p]; ok {
+		return bp
+	}
+	bp := batchPredicate{
+		member:     p.isVocabularyElement(rdfFirst),
+		vocabulary: p.isVocabularyElement(rdfType) || p.isVocabularyElement(rdfsSubPropertyOf),
+		tracked:    p.arePredicateTriplexesTracked(),
+	}
+	if b.predicates == nil {
+		b.predicates = map[*ibNode]batchPredicate{}
+	}
+	b.predicates[p] = bp
+	return bp
+}
+
+func (b *tripleBatch) add(n *ibNode, tx triplex, kind triplexKind) {
+	b.entries = append(b.entries, batchEntry{b.nodeIndex(n), kind, tx})
+}
+
+// resolve checks every Triple as addTriple would and records its Triplexes without writing any.
+func (b *tripleBatch) resolve(subjects []IBNode, predicates []IBNode, objects []Term) {
+	b.entries = make([]batchEntry, 0, 3*len(subjects))
+	var t *ibNode
+	var ti int32
+	for i, subject := range subjects {
+		if s := asIBNode(subject); s != t {
+			t = s
+			t.assertModification()
+			ti = b.nodeIndex(t)
+			if !slices.Contains(b.graphs, t.ng) {
+				b.graphs = append(b.graphs, t.ng)
+			}
+		}
+		if predicates[i] == nil {
+			panic(ErrTriplePredicateNotSet)
+		}
+		if objects[i] == nil {
+			panic(ErrTripleObjectNotSet)
+		}
+		p := asIBNode(predicates[i])
+		if p.ng != &staticRdfGraph && t.ng.stage != p.ng.stage {
+			panic(ErrStagesAreNotTheSame)
+		}
+		bp := b.predicate(p)
+		var object *typedResource
+		_, o := t.fromStatementPredObj(nil, objects[i])
+		switch o.TermKind() {
+		case TermKindIBNode, TermKindTermCollection:
+			on := asIBNode(o.(IBNode))
+			if on.ng != &staticRdfGraph && t.ng.stage != on.ng.stage {
+				panic(ErrStagesAreNotTheSame)
+			}
+			object = &on.typedResource
+			if bp.vocabulary {
+				b.vocabulary = append(b.vocabulary, len(b.entries))
+			}
+			b.entries = append(b.entries, batchEntry{ti, subjectTriplexKind, triplex{p: p, t: object}})
+			if bp.tracked {
+				b.add(p, triplex{p: t, t: object}, predicateTriplexKind)
+			}
+			if !on.isPredefinedIBNode() && t.areObjectTriplexesTracked() {
+				b.add(on, triplex{p: p, t: &t.typedResource}, objectTriplexKind)
+			}
+			continue
+		case TermKindLiteral:
+			object = &objectToLiteral(o.(Literal)).typedResource
+		case TermKindLiteralCollection:
+			object = &o.(*literalCollection).typedResource
+		default:
+			panicf("unexpected term kind %v", o.TermKind())
+		}
+		b.entries = append(b.entries, batchEntry{ti, subjectTriplexKind, triplex{p: p, t: object}})
+		if bp.tracked {
+			b.add(p, triplex{p: t, t: object}, predicateTriplexKind)
+		}
+	}
+	b.sort()
+}
+
+// sort orders entry indices by node, keeping each node's entries in the order they were added.
+func (b *tripleBatch) sort() {
+	b.starts = make([]int32, len(b.nodes)+1)
+	for _, e := range b.entries {
+		b.starts[e.node+1]++
+	}
+	for i := 1; i < len(b.starts); i++ {
+		b.starts[i] += b.starts[i-1]
+	}
+	next := slices.Clone(b.starts[:len(b.nodes)])
+	b.order = make([]int32, len(b.entries))
+	for i, e := range b.entries {
+		b.order[next[e.node]] = int32(i)
+		next[e.node]++
+	}
+}
+
+func (b *tripleBatch) nodeEntries(n int) []int32 {
+	return b.order[b.starts[n]:b.starts[n+1]]
+}
+
+// assertUnique panics with ErrDuplicateTriplex when a subject would state a Triple it states or adds already.
+func (b *tripleBatch) assertUnique() {
+	var stated, added []triplex
+	for n, t := range b.nodes {
+		added = added[:0]
+		for _, e := range b.nodeEntries(n) {
+			if b.entries[e].kind == subjectTriplexKind {
+				added = append(added, b.entries[e].tx)
+			}
+		}
+		if len(added) == 0 {
+			continue
+		}
+		stated = stated[:0]
+		for i := t.triplexStart; i < t.triplexEnd; i++ {
+			if tx := t.ng.triplexStorage[i]; tx.p != nil && triplexKindAtAbs(t.ng, i) == subjectTriplexKind {
+				stated = append(stated, tx)
+			}
+		}
+		stated = append(stated, added...)
+		if len(stated) <= tripleBatchScan {
+			for i := range stated {
+				for j := range i {
+					if triplexesEqual(stated[i], stated[j], false) {
+						panic(ErrDuplicateTriplex)
+					}
+				}
+			}
+			continue
+		}
+		type key struct {
+			p      *ibNode
+			object interface{}
+		}
+		seen := make(map[key]struct{}, len(stated))
+		for _, tx := range stated {
+			if b.predicate(tx.p).member {
+				continue
+			}
+			k := key{tx.p, objectDedupKey(triplexToObject(tx))}
+			if _, duplicate := seen[k]; duplicate {
+				panic(ErrDuplicateTriplex)
+			}
+			seen[k] = struct{}{}
+		}
+	}
+}
+
+// write appends each node's entries after its last used Triplex, moving a window that lacks the room
+// once, to a region of its graph's storage grown once for all moved windows.
+func (b *tripleBatch) write() {
+	for _, e := range b.vocabulary {
+		t := b.nodes[b.entries[e].node]
+		tx := b.entries[e].tx
+		indexIBNodeVocabulary(t, tx.p, tx.t.asIBNode())
+	}
+	type growth struct {
+		g    *namedGraph
+		size int
+	}
+	var growths []growth
+	used := make([]int, len(b.nodes))
+	room := make([]int, len(b.nodes)) // > 0 for windows that move
+	for n, t := range b.nodes {
+		need := len(b.nodeEntries(n))
+		if need == 0 {
+			continue
+		}
+		window := t.ng.triplexStorage[t.triplexStart:t.triplexEnd]
+		used[n] = sort.Search(len(window), func(i int) bool { return window[i].p == nil })
+		free := 0
+		for i := used[n]; i < len(window) && free < need; i++ {
+			if window[i].p == nil {
+				free++
+			}
+		}
+		if free == need {
+			continue
+		}
+		// A window holding Triplexes from earlier calls at least doubles, so repeated calls stay linear.
+		room[n] = max(len(window)+need, 2*len(window))
+		i := slices.IndexFunc(growths, func(gr growth) bool { return gr.g == t.ng })
+		if i < 0 {
+			growths = append(growths, growth{g: t.ng})
+			i = len(growths) - 1
+		}
+		growths[i].size += room[n]
+	}
+	at := make([]triplexOffset, len(growths))
+	for i, gr := range growths {
+		at[i] = triplexOffset(len(gr.g.triplexStorage))
+		gr.g.triplexStorage = slices.Grow(gr.g.triplexStorage, gr.size)[:len(gr.g.triplexStorage)+gr.size]
+		clear(gr.g.triplexStorage[at[i]:])
+	}
+	for _, g := range b.graphs {
+		g.markModified()
+	}
+	for n, t := range b.nodes {
+		entries := b.nodeEntries(n)
+		if len(entries) == 0 {
+			continue
+		}
+		g := t.ng
+		if room[n] > 0 {
+			i := slices.IndexFunc(growths, func(gr growth) bool { return gr.g == g })
+			start, size := at[i], t.triplexEnd-t.triplexStart
+			at[i] += triplexOffset(room[n])
+			for j := range size {
+				from, to := t.triplexStart+j, start+j
+				g.triplexStorage[to] = g.triplexStorage[from]
+				setTriplexKindAbs(g, to, triplexKindAtAbs(g, from))
+				g.triplexStorage[from] = triplex{}
+			}
+			t.triplexStart, t.triplexEnd = start, start+triplexOffset(room[n])
+			used[n] = int(size)
+		}
+		idx := t.triplexStart + triplexOffset(used[n])
+		for _, e := range entries {
+			for g.triplexStorage[idx].p != nil {
+				idx++
+			}
+			g.triplexStorage[idx] = b.entries[e].tx
+			setTriplexKindAbs(g, idx, b.entries[e].kind)
+		}
+	}
+}
+
+// statedIBNodeTriplexes returns the subject Triplexes of t that name an IBNode, which are equal only when identical.
+func (t *ibNode) statedIBNodeTriplexes() map[triplex]struct{} {
+	stated := map[triplex]struct{}{}
+	for i, tx := range t.ng.triplexStorage[t.triplexStart:t.triplexEnd] {
+		if tx.p != nil && t.triplexKindAt(i) == subjectTriplexKind && isResourceTypeIBNode(tx.t) {
+			stated[tx] = struct{}{}
+		}
+	}
+	return stated
+}
+
+type mirroredTriplex struct {
+	tx   triplex
+	kind triplexKind
+}
+
+// deleteMirroredTriplexes deletes one entry of t for each of mirrors, which share their Triple's pointers.
+func (t *ibNode) deleteMirroredTriplexes(mirrors []mirroredTriplex) {
+	want := make(map[mirroredTriplex]int, len(mirrors))
+	for _, m := range mirrors {
+		want[m]++
+	}
+	remaining := len(mirrors)
+	triplexes := t.ng.triplexStorage[int(t.triplexStart):int(t.triplexEnd)]
+	for i := 0; i < len(triplexes) && remaining > 0; i++ {
+		key := mirroredTriplex{triplexes[i], t.triplexKindAt(i)}
+		if key.tx.p != nil && want[key] > 0 {
+			t.deleteTriplexAt(i)
+			want[key]--
+			remaining--
+		}
+	}
+	for m, n := range want {
+		for ; n > 0; n-- {
+			t.deleteTriplex(m.tx, m.kind)
 		}
 	}
 }
 
 func (t *ibNode) DeleteTriples() {
+	t.ng.markModified()
 	triplexes := t.ng.triplexStorage[int(t.triplexStart):int(t.triplexEnd)]
 	for i := range triplexes {
 		if t.triplexKindAt(i) == subjectTriplexKind {
 			pair := triplexes[i]
-			if pair.p != nil && pair.p.Is(rdfFirst) {
+			if pair.p != nil && pair.p.isVocabularyElement(rdfFirst) {
 				continue
 			}
 			if pair.p != nil {
-				if isResourceTypeIBNode(pair.t) {
+				if t.areObjectTriplexesTracked() && isResourceTypeIBNode(pair.t) {
 					pair.t.asIBNode().deleteTriplex(triplex{
 						p: pair.p, t: &t.typedResource,
 					}, objectTriplexKind)
@@ -2009,31 +2547,25 @@ func (t *ibNode) addAll(c func() (predicate *ibNode, object Term, ok bool), asCo
 }
 
 func (t *ibNode) GetObjects(p Node) []Term {
-	var returnSlice []Term
-
-	ontGraph := t.ng
-	var tp *ibNode
-
-	if p != nil {
-		switch p := p.(type) {
-		case IBNode:
-			tp = p.(*ibNode)
-		case Elementer:
-			tp = ontGraph.stage.vocabularyElementToIBNode(p.VocabularyElement())
-		default:
-			tp = ontGraph.stage.vocabularyElementToIBNode(IRI(p.IRI()).VocabularyElement())
-		}
+	if ok := t.IsValid(); !ok {
+		panic(ErrNodeDeletedOrInvalid)
 	}
 
-	t.ForAll(func(_ int, s, predicate IBNode, object Term) error {
-		if object != nil {
-			if t == s { // forward triple
-				if s != nil && predicate != nil && tp == predicate {
-					returnSlice = append(returnSlice, object)
-				}
+	var returnSlice []Term
+	if p == nil {
+		return returnSlice
+	}
+
+	// Filtering on kind and predicate first keeps Term construction off incoming
+	// entries; returning the zero triplex leaves shared storage unwritten.
+	match := queryNodeMatcher(p)
+	t.forAllTriplexes(func(_ int, tx triplex, k triplexKind) (_ triplex, _ error) {
+		if k == subjectTriplexKind && match(tx.p) {
+			if object := triplexToObject(tx); object != nil {
+				returnSlice = append(returnSlice, object)
 			}
 		}
-		return nil
+		return
 	})
 
 	return returnSlice
@@ -2083,7 +2615,7 @@ func (t *ibNode) getTriple(index int) (subject, predicate *ibNode, object Term) 
 func (t *ibNode) AddStatement(predicate Node, object Term) {
 	t.assertModification()
 	// mark ibNode's ng modified
-	t.ng.flags.modified = true
+	t.ng.markModified()
 
 	outP, outO := t.fromStatementPredObj(predicate, object)
 
@@ -2091,7 +2623,7 @@ func (t *ibNode) AddStatement(predicate Node, object Term) {
 		panic(ErrTriplePredicateNotSet)
 	}
 	var err error
-	if outP.Is(rdfFirst) {
+	if outP.isVocabularyElement(rdfFirst) {
 		err = t.addTriple(outP, outO, true, 0)
 	} else {
 		err = t.addTriple(outP, outO, false, 0)
@@ -2104,38 +2636,100 @@ func (t *ibNode) AddStatement(predicate Node, object Term) {
 func (t *ibNode) AddStatementAlt(predicate Node, object Term) error {
 	t.assertModification()
 	// mark ibNode's ng modified
-	t.ng.flags.modified = true
+	t.ng.markModified()
 
 	outP, outO := t.fromStatementPredObj(predicate, object)
 
-	if outP.Is(rdfFirst) {
+	if outP.isVocabularyElement(rdfFirst) {
 		return t.addTriple(outP, outO, true, 0)
 	} else {
 		return t.addTriple(outP, outO, false, 0)
 	}
 }
 
-func (t *ibNode) CheckTriple(predicate Node, object Term) bool {
-	tripleSame := false
-	ibNodePredicate, termObject := t.fromStatementPredObj(predicate, object)
-
-	t.forAllTriplexes(func(index int, tx triplex, k triplexKind) (triplex, error) {
-		txp := tx.p
-		txt := triplexToObject(tx)
-
-		txpString := txp.iriOrID()
-		ibNodePredicateString := ibNodePredicate.iriOrID()
-		predicateSame := txpString == ibNodePredicateString
-
-		txtString := termToString(txt)
-		termObjectString := termToString(termObject)
-		objectSame := txtString == termObjectString
-
-		if predicateSame && objectSame {
-			tripleSame = true
+// objectDedupKey returns a comparable key for object following triplexesEqual's own
+// equality rule: nodes and collections by pointer identity, literals by (type,
+// encoded value), literal collections by (dataType, joined members).
+func objectDedupKey(object Term) interface{} {
+	switch object.TermKind() {
+	case TermKindIBNode, TermKindTermCollection:
+		switch v := object.(type) {
+		case *ibNode:
+			return v
+		case *ibNodeUuid:
+			return &v.ibNode
+		case *ibNodeString:
+			return &v.ibNode
+		default:
+			panicf("unexpected node type %T", object)
+			panic("unreachable")
 		}
+	case TermKindLiteral:
+		l := objectToLiteral(object.(Literal))
+		return [2]interface{}{l.typeOf, l.value}
+	case TermKindLiteralCollection:
+		c := object.(*literalCollection)
+		return [2]interface{}{c.dataType, strings.Join(c.members, "\x00")}
+	default:
+		panicf("unexpected term kind %v", object.TermKind())
+		panic("unreachable")
+	}
+}
 
-		return tx, nil
+// AddStatements adds objects under one predicate in a single pass; the IBNode
+// interface documents its uniqueness and cost guarantees.
+func (t *ibNode) AddStatements(predicate Node, objects []Term) error {
+	if len(objects) == 0 {
+		return nil
+	}
+	t.assertModification()
+	t.ng.markModified()
+
+	outP, _ := t.fromStatementPredObj(predicate, nil)
+
+	seen := make(map[interface{}]bool, len(objects))
+	for _, existing := range t.GetObjects(outP) {
+		seen[objectDedupKey(existing)] = true
+	}
+
+	// Start after the last used Triplex: starting at the window's end relocates it on every call.
+	index := t.triplexEnd - t.triplexStart
+	for index > 0 && t.ng.triplexStorage[t.triplexStart+index-1].p == nil {
+		index--
+	}
+	asCollection := outP.isVocabularyElement(rdfFirst)
+	for _, object := range objects {
+		key := objectDedupKey(object)
+		if seen[key] {
+			continue
+		}
+		seen[key] = true
+
+		_, outO := t.fromStatementPredObj(predicate, object)
+		if err := t.addTripleAt(outP, outO, asCollection, index, true); err != nil {
+			return err
+		}
+		index++
+	}
+	return nil
+}
+
+func (t *ibNode) CheckTriple(predicate Node, object Term) bool {
+	if !t.IsValid() {
+		panic(ErrNodeDeletedOrInvalid)
+	}
+	if predicate == nil || object == nil {
+		return false
+	}
+	tripleSame := false
+	match := queryNodeMatcher(predicate)
+
+	_ = t.forAllTriplexes(func(_ int, tx triplex, k triplexKind) (_ triplex, err error) {
+		if k == subjectTriplexKind && match(tx.p) && sameQueryTerm(triplexToObject(tx), object) {
+			tripleSame = true
+			err = errBreakFor
+		}
+		return
 	})
 
 	return tripleSame
@@ -2149,6 +2743,8 @@ func (t *ibNode) fromStatementPredObj(predicate Node, object Term) (*ibNode, Ter
 		switch p := predicate.(type) {
 		case IBNode:
 			tp = p.(*ibNode)
+		case IRI:
+			tp = ontGraph.stage.iriToIBNode(p)
 		case Elementer:
 			tp = ontGraph.stage.vocabularyElementToIBNode(p.VocabularyElement())
 		default:
@@ -2158,6 +2754,8 @@ func (t *ibNode) fromStatementPredObj(predicate Node, object Term) (*ibNode, Ter
 	var to Term
 	if object != nil {
 		switch o := object.(type) {
+		case IRI:
+			to = ontGraph.stage.iriToIBNode(o)
 		case Elementer:
 			to = ontGraph.stage.vocabularyElementToIBNode(o.VocabularyElement())
 		case Term:
@@ -2176,6 +2774,11 @@ func (t *ibNode) fromStatementPredObj(predicate Node, object Term) (*ibNode, Ter
 // Note that a TermCollection is an IBNode as well.
 // In case of collection, the parameter collectionIndex defines the index of the collection member.
 func (t *ibNode) addTriple(predicate *ibNode, object Term, asCollection bool, collectionIndex triplexOffset) error {
+	return t.addTripleAt(predicate, object, asCollection, collectionIndex, false)
+}
+
+// addTripleAt is addTriple that skips the duplicate scan when knownUnique is set.
+func (t *ibNode) addTripleAt(predicate *ibNode, object Term, asCollection bool, collectionIndex triplexOffset, knownUnique bool) error {
 	if predicate == nil {
 		return ErrTriplePredicateNotSet
 	}
@@ -2187,7 +2790,7 @@ func (t *ibNode) addTriple(predicate *ibNode, object Term, asCollection bool, co
 			return ErrStagesAreNotTheSame
 		}
 	}
-	if !asCollection && predicate.Is(rdfFirst) {
+	if !asCollection && predicate.isVocabularyElement(rdfFirst) {
 		// return ErrCannotSetCollectionMemberPredicate
 		panic(ErrCannotSetCollectionMemberPredicate)
 	}
@@ -2212,25 +2815,33 @@ func (t *ibNode) addTriple(predicate *ibNode, object Term, asCollection bool, co
 		}
 
 		pair := triplex{p: predicate, t: &oIBNode.typedResource}
-		if err := assertUniqueSubjectTriplex(t, collectionIndex, pair); err != nil {
-			return err
+		if !knownUnique {
+			if err := assertUniqueSubjectTriplex(t, collectionIndex, pair); err != nil {
+				return err
+			}
 		}
 		addTriplexAtOrAfter(t, collectionIndex, pair, subjectTriplexKind)
 		indexIBNodeVocabulary(t, predicate, oIBNode)
+		// Predefined objects cannot hold an Object Triplex, but their Triples
+		// still belong in the predicate's index.
+		if predicate.arePredicateTriplexesTracked() {
+			addTriplexAtOrAfter(predicate, 0, triplex{p: t, t: &oIBNode.typedResource}, predicateTriplexKind)
+		}
 		if oIBNode.isPredefinedIBNode() { // Predefined IBNode can not have triples
 			return nil
 		}
-		addTriplexAtOrAfter(oIBNode, 0, triplex{p: predicate, t: &t.typedResource}, objectTriplexKind)
-		if predicate.arePredicateTriplexesTracked() {
-			addTriplexAtOrAfter(predicate, 0, triplex{p: t, t: &oIBNode.typedResource}, predicateTriplexKind)
+		if t.areObjectTriplexesTracked() {
+			addTriplexAtOrAfter(oIBNode, 0, triplex{p: predicate, t: &t.typedResource}, objectTriplexKind)
 		}
 		return nil
 	case TermKindLiteral:
 		o := object.(Literal)
 		literal := objectToLiteral(o)
 		pair := triplex{p: predicate, t: &literal.typedResource}
-		if err := assertUniqueSubjectTriplex(t, collectionIndex, pair); err != nil {
-			return err
+		if !knownUnique {
+			if err := assertUniqueSubjectTriplex(t, collectionIndex, pair); err != nil {
+				return err
+			}
 		}
 		addTriplexAtOrAfter(t, collectionIndex, pair, subjectTriplexKind)
 		if predicate.arePredicateTriplexesTracked() {
@@ -2240,8 +2851,10 @@ func (t *ibNode) addTriple(predicate *ibNode, object Term, asCollection bool, co
 	case TermKindLiteralCollection:
 		o := object.(*literalCollection)
 		pair := triplex{p: predicate, t: &o.typedResource}
-		if err := assertUniqueSubjectTriplex(t, collectionIndex, pair); err != nil {
-			return err
+		if !knownUnique {
+			if err := assertUniqueSubjectTriplex(t, collectionIndex, pair); err != nil {
+				return err
+			}
 		}
 		addTriplexAtOrAfter(t, collectionIndex, pair, subjectTriplexKind)
 		if predicate.arePredicateTriplexesTracked() {
@@ -2256,14 +2869,180 @@ func (t *ibNode) addTriple(predicate *ibNode, object Term, asCollection bool, co
 
 func (t *ibNode) Delete() {
 	t.assertModification()
+	stage := t.ng.stage
+	if stage != nil && (!stage.tracksObjectTriplexes() || !stage.tracksPredicateTriplexes()) {
+		t.deleteBySubjectScan()
+		return
+	}
 	t.delete()
+}
+
+// DeleteNodes deletes nodes as Delete on each would, scanning each peer once: a peer drops every Triplex naming one of them.
+func DeleteNodes(nodes []IBNode) {
+	if len(nodes) == 0 {
+		return
+	}
+
+	concrete := make([]*ibNode, 0, len(nodes))
+	for _, n := range nodes {
+		if cn, ok := n.(*ibNode); ok && cn != nil {
+			cn.assertModification()
+			concrete = append(concrete, cn)
+		}
+	}
+	var peers []*ibNode
+	// Flags left behind by a panic would make later batches drop Triples naming live nodes.
+	defer func() {
+		for _, t := range concrete {
+			t.flags &^= ibNodeFlagDeleting
+		}
+		for _, peer := range peers {
+			peer.flags &^= ibNodeFlagDeletePeer
+		}
+	}()
+	concrete = slices.DeleteFunc(concrete, func(t *ibNode) bool {
+		duplicate := t.flags&ibNodeFlagDeleting != 0
+		t.flags |= ibNodeFlagDeleting
+		return duplicate
+	})
+
+	addPeer := func(peer *ibNode) {
+		// Predefined nodes are shared by every Stage and hold no Triplex naming a Stage's node.
+		if peer == nil || peer.isPredefinedIBNode() || peer.flags&(ibNodeFlagDeleting|ibNodeFlagDeletePeer) != 0 {
+			return
+		}
+		peer.flags |= ibNodeFlagDeletePeer
+		peers = append(peers, peer)
+	}
+	for _, t := range concrete {
+		if err := t.forAllTriplexes(func(index int, tx triplex, k triplexKind) (out triplex, err error) {
+			switch k {
+			case subjectTriplexKind:
+				if t.areObjectTriplexesTracked() && isResourceTypeIBNode(tx.t) {
+					addPeer(tx.t.asIBNode())
+				}
+				if tx.p.arePredicateTriplexesTracked() {
+					addPeer(tx.p)
+				}
+			case objectTriplexKind:
+				addPeer(tx.t.asIBNode())
+				if tx.p.arePredicateTriplexesTracked() {
+					addPeer(tx.p)
+				}
+			case predicateTriplexKind:
+				addPeer(tx.p)
+				if tx.p.areObjectTriplexesTracked() && isResourceTypeIBNode(tx.t) {
+					addPeer(tx.t.asIBNode())
+				}
+			}
+			t.deleteTriplexAt(index)
+			return
+		}); err != nil {
+			panic(err)
+		}
+	}
+
+	for _, peer := range peers {
+		triplexes := peer.ng.triplexStorage[int(peer.triplexStart):int(peer.triplexEnd)]
+		for i, tx := range triplexes {
+			if tx.p == nil {
+				continue
+			}
+			if tx.p.flags&ibNodeFlagDeleting != 0 ||
+				(tx.t != nil && isResourceTypeIBNode(tx.t) && tx.t.asIBNode().flags&ibNodeFlagDeleting != 0) {
+				// A Triple of another NamedGraph naming a deleted node changes that NamedGraph too.
+				if peer.triplexKindAt(i) == subjectTriplexKind {
+					peer.ng.markModified()
+				}
+				peer.deleteTriplexAt(i)
+			}
+		}
+	}
+
+	for _, t := range concrete {
+		t.ng.deleteNode(t)
+		t.ng.markModified()
+		t.ng = nil
+		t.triplexStart, t.triplexEnd = 0, 0
+	}
+}
+
+// deleteBySubjectScan deletes t when its Stage does not maintain all reverse
+// Triplex indexes required by the normal index-based delete path.
+//
+// Subject Triplexes are the authoritative representation of RDF statements in
+// a Stage. Therefore, scanning every Subject Triplex can still find every
+// statement in which t occurs as Subject, Predicate, or Object, even when t has
+// no Predicate or Object Triplex that points back to that statement.
+//
+// For each matching statement, this method removes the authoritative Subject
+// Triplex and any derived Object or Predicate Triplex maintained by the current
+// Stage mode. A derived Triplex stored on t itself need not be removed
+// separately because t's entire Triplex window is discarded at the end. Nodes
+// and statements unrelated to t remain unchanged.
+//
+// This operation scans the complete Stage and is consequently more expensive
+// than delete, which follows the complete reverse indexes in DefaultTriplexMode.
+func (t *ibNode) deleteBySubjectScan() {
+	st := t.ng.stage
+
+	// Referenced NamedGraphs normally have no Subject Triplexes, but they are
+	// included so the scan covers the complete Stage representation.
+	for _, graph := range st.allNamedGraphs() {
+		if err := graph.forAllIBNodes(func(subject *ibNode) error {
+			return subject.forAllTriplexes(func(index int, tx triplex, kind triplexKind) (triplex, error) {
+				// Derived Triplexes are not authoritative and cannot reveal references
+				// consistently in a reduced TriplexMode.
+				if kind != subjectTriplexKind {
+					return tx, nil
+				}
+
+				// Literals cannot refer to t. Resolve the Object only when the
+				// Subject Triplex stores an IBNode or TermCollection resource.
+				object, hasObject := (*ibNode)(nil), false
+				if isResourceTypeIBNode(tx.t) {
+					object, hasObject = tx.t.asIBNode(), true
+				}
+
+				// Keep this statement unless t occurs in one of its three RDF
+				// positions. In particular, do not remove other statements owned by
+				// the same Subject.
+				if subject != t && tx.p != t && (!hasObject || object != t) {
+					return tx, nil
+				}
+
+				// Keep maintained derived indexes consistent. Index entries stored on
+				// t can be skipped because t is removed after the scan.
+				if st.tracksObjectTriplexes() && hasObject && !object.isPredefinedIBNode() && object != t {
+					object.deleteTriplex(triplex{p: tx.p, t: &subject.typedResource}, objectTriplexKind)
+				}
+				if st.tracksPredicateTriplexes() && !tx.p.isPredefinedIBNode() && tx.p != t {
+					tx.p.deleteTriplex(triplex{p: subject, t: tx.t}, predicateTriplexKind)
+				}
+
+				// Remove only the matching authoritative statement. Empty slots are
+				// left for the existing Triplex storage compaction strategy.
+				subject.deleteTriplexAt(index)
+				return triplex{}, nil
+			})
+		}); err != nil {
+			panic(err)
+		}
+	}
+
+	// No Subject Triplex can reference t now. Remove the node from the graph
+	// index and invalidate the API object in the same way as delete.
+	t.ng.deleteNode(t)
+	t.ng.markModified()
+	t.ng = nil
+	t.triplexStart, t.triplexEnd = 0, 0
 }
 
 func (t *ibNode) delete() {
 	if err := t.forAllTriplexes(func(index int, tx triplex, k triplexKind) (out triplex, err error) {
 		switch k {
 		case subjectTriplexKind:
-			if isResourceTypeIBNode(tx.t) {
+			if t.areObjectTriplexesTracked() && isResourceTypeIBNode(tx.t) {
 				tx.t.asIBNode().deleteTriplex(triplex{
 					p: tx.p,
 					t: &t.typedResource,
@@ -2291,7 +3070,7 @@ func (t *ibNode) delete() {
 				p: t,
 				t: tx.t,
 			}, subjectTriplexKind)
-			if isResourceTypeIBNode(tx.t) {
+			if tx.p.areObjectTriplexesTracked() && isResourceTypeIBNode(tx.t) {
 				tx.t.asIBNode().deleteTriplex(triplex{
 					p: t,
 					t: &tx.p.typedResource,
@@ -2304,7 +3083,7 @@ func (t *ibNode) delete() {
 		panic(err)
 	}
 	t.ng.deleteNode(t)
-	t.ng.flags.modified = true
+	t.ng.markModified()
 	t.ng = nil
 	t.triplexStart, t.triplexEnd = 0, 0
 }
@@ -2314,7 +3093,7 @@ func (t *ibNode) deleteSubjectTriplex() error {
 	if err := t.forAllTriplexes(func(index int, tx triplex, k triplexKind) (out triplex, err error) {
 		switch k {
 		case subjectTriplexKind:
-			if isResourceTypeIBNode(tx.t) {
+			if t.areObjectTriplexesTracked() && isResourceTypeIBNode(tx.t) {
 				tx.t.asIBNode().deleteTriplex(triplex{
 					p: tx.p,
 					t: &t.typedResource,
@@ -2369,12 +3148,8 @@ func (t *ibNode) inVocabulary() ElementInformer {
 	ve := vocabularyElementOf(t)
 	i, err := ve.Vocabulary.ElementInformer(ve.Name)
 	if err != nil {
-		GlobalLogger.Debug("IBNode.InVocabulary: cannot get ElementInformer for IBNode",
-			zap.String("baseIRI", ve.Vocabulary.BaseIRI), zap.String("name", string(ve.Name)))
-		// return ElementInfo{Element: ve}
 		return nil
 	}
-
 	return i
 }
 
@@ -2399,6 +3174,8 @@ func (t *ibNode) Is(e Elementer) bool {
 	return t.isVocabularyElement(e.VocabularyElement())
 }
 
+// isVocabularyElement is the allocation-free counterpart of Is: it takes the
+// Element directly, so a hot path need not box an Elementer to ask.
 func (t *ibNode) isVocabularyElement(e Element) bool {
 	if t.ng == nil {
 		return false
@@ -2421,7 +3198,7 @@ func (t *ibNode) IsValid() bool {
 }
 
 // objectToLiteral converts a Literal to a literal.
-// Literal can be of type LangString, String, Double, Integer, Boolean.
+// Public Literal values are normalized through apiValue before storage conversion.
 func objectToLiteral(ol Literal) *literal {
 	if ol, ok := ol.(interface{ asLiteral() *literal }); ok {
 		return ol.asLiteral()
@@ -2431,17 +3208,27 @@ func objectToLiteral(ol Literal) *literal {
 	}
 	switch dt := ol.DataType(); dt {
 	case &literalTypeLangString.ibNode:
-		ls := ol.(LangString)
-		// add language tag to the language value as suffix
-		literal.value = ls.Val + ls.LangTag
+		ls := ol.apiValue().(LangString)
+		literal.value = encodeLangString(ls)
 	case &literalTypeString.ibNode:
 		literal.value = string(ol.apiValue().(String))
+	case &literalTypeDecimal.ibNode:
+		value, err := NewDecimal(string(ol.apiValue().(Decimal)))
+		if err != nil {
+			panic(err)
+		}
+		literal.value = string(value)
 	case &literalTypeDouble.ibNode:
 		literal.value = float64Bytes(float64(ol.apiValue().(Double)))
 	case &literalTypeFloat.ibNode:
 		literal.value = float32Bytes(float32(ol.apiValue().(Float)))
 	case &literalTypeInteger.ibNode:
-		literal.value = int64Bytes(int64(ol.apiValue().(Integer)))
+		value := ol.apiValue().(Integer)
+		if small, ok := value.Int64(); ok {
+			literal.value = int64Bytes(small)
+		} else {
+			literal.value = value.String()
+		}
 	case &literalTypeBoolean.ibNode:
 		bs := ""
 		if bool(ol.apiValue().(Boolean)) {
@@ -2464,6 +3251,16 @@ func objectToLiteral(ol Literal) *literal {
 		literal.value = uint32Bytes(uint32(ol.apiValue().(UnsignedInt)))
 	case &literalTypeUnsignedLong.ibNode:
 		literal.value = uint64Bytes(uint64(ol.apiValue().(UnsignedLong)))
+	case &literalTypeDate.ibNode:
+		literal.value = ol.apiValue().(TypedString).Val
+	case &literalTypePositiveInteger.ibNode, &literalTypeNonNegativeInteger.ibNode,
+		&literalTypeNegativeInteger.ibNode, &literalTypeNonPositiveInteger.ibNode:
+		value := ol.apiValue().(TypedString)
+		checked, err := NewTypedString(value.Val, value.Type)
+		if err != nil {
+			panic(err)
+		}
+		literal.value = checked.Val
 	case &literalTypeDateTime.ibNode:
 		literal.value = ol.apiValue().(TypedString).Val
 	case &literalTypeDateTimeStamp.ibNode:
@@ -2481,6 +3278,7 @@ const (
 	objectTriplexKind
 	predicateTriplexKind
 )
+
 const (
 	uintShiftCount = bits.UintSize/32 + 4                               // 6
 	_, _           = uint(uintShiftCount - 5), uint(6 - uintShiftCount) // Assert that uintShiftCount is either 6 or 5
@@ -2604,7 +3402,7 @@ func addGrowTriplex(t *ibNode, tx triplex, kind triplexKind) {
 	growLen := int(prevTriplexStorageLen)
 	switch {
 	case growLen > triplesMaxGrowThreshold:
-		growLen = int(prevTriplexStorageLen >> 1)
+		growLen = triplesMaxGrowThreshold
 	case growLen < triplexMinGrow:
 		growLen = triplexMinGrow
 	}
@@ -2612,10 +3410,10 @@ func addGrowTriplex(t *ibNode, tx triplex, kind triplexKind) {
 		growLen = int(appendLen)
 	}
 
-	// Use append to extend the triplexStorage array to increase the space for growLen triplex.
-	// Then, take a new triplexStorage length to make sure the space expands correctly.
-	namedGraph.triplexStorage = append(namedGraph.triplexStorage, make([]triplex, growLen)...)
-	namedGraph.triplexStorage = namedGraph.triplexStorage[:prevTriplexStorageLen+appendLen]
+	// Reserve growLen triplexes but zero only the appendLen this node takes; the rest is zeroed when taken.
+	newTriplexStorageLen := prevTriplexStorageLen + appendLen
+	namedGraph.triplexStorage = slices.Grow(namedGraph.triplexStorage, growLen)[:newTriplexStorageLen]
+	clear(namedGraph.triplexStorage[prevTriplexStorageLen:newTriplexStorageLen])
 
 	// If the end of triplexStorage has already reached the end of the storage space, update triplexEnd directly.
 	// Otherwise, copy the existing triplexes to the new storage space and adjust the start and end indexes.
@@ -2638,12 +3436,12 @@ func addGrowTriplex(t *ibNode, tx triplex, kind triplexKind) {
 }
 
 func appendTriplex(t *ibNode, tx triplex, kind triplexKind) {
-	if int(t.triplexEnd) >= len(t.ng.triplexStorage) {
+	if t.triplexEnd >= t.readTriplexLimit {
 		var objStr string
 		if tx.t == nil {
 			objStr = "nil"
 		} else {
-			switch tx.t.resourceType(false) {
+			switch resourceTypeRecursive(tx.t) {
 			case resourceTypeIBNode:
 				objStr = tx.t.asIBNode().iriOrID()
 			case resourceTypeLiteral:
@@ -2660,9 +3458,9 @@ func appendTriplex(t *ibNode, tx triplex, kind triplexKind) {
 			}
 		}
 		panic(fmt.Sprintf(
-			"appendTriplex: triplex storage overflow in graph %q node %q: "+
-				"triplexStart=%d triplexEnd=%d storageLen=%d kind=%v pred=%q obj=%s",
-			t.ng.baseIRI, t.iriOrID(), t.triplexStart, t.triplexEnd, len(t.ng.triplexStorage), kind, tx.p.iriOrID(), objStr,
+			"appendTriplex: node allocation overflow in graph %q node %q: "+
+				"triplexStart=%d triplexEnd=%d readTriplexLimit=%d kind=%v pred=%q obj=%s",
+			t.ng.baseIRI, t.iriOrID(), t.triplexStart, t.triplexEnd, t.readTriplexLimit, kind, tx.p.iriOrID(), objStr,
 		))
 	}
 	t.ng.triplexStorage[t.triplexEnd] = tx

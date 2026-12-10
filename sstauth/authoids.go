@@ -335,12 +335,34 @@ func AccessModeForClientID(claims KCClaims, clientID string) AccessMode {
 	return AccessModeFromRoles(roleList)
 }
 
+// RepositoryAccessMode resolves access from verified claims and token audiences.
+// When inheritSuperAdmin is enabled, the configured super client's SuperAdmin
+// grants Admin access to its Repository Entries, without requiring their audiences.
+// Explicit roles on a target with a matching audience can grant a higher mode.
+func RepositoryAccessMode(claims KCClaims, audience []string, superClientID, clientID string, inheritSuperAdmin bool) (AccessMode, error) {
+	hasAudience := slices.Contains(audience, clientID)
+	mode := AccessMode_None
+	if hasAudience {
+		mode = AccessModeForClientID(claims, clientID)
+	}
+	if inheritSuperAdmin && IsPerRepoClientID(superClientID, clientID) &&
+		slices.Contains(audience, superClientID) && AccessModeForClientID(claims, superClientID) == AccessMode_SuperAdmin {
+		return max(mode, AccessMode_Admin), nil
+	}
+	if !hasAudience {
+		return AccessMode_None, status.Error(codes.PermissionDenied, "invalid audience")
+	}
+	return mode, nil
+}
+
 // CheckRepoAccess validates that the principal in ctx has the required access
 // mode for the requested repo URL. It is intended for streaming RPC handlers
 // that receive the repo name in their first message.
 //
 // If useSuperClient is true, repoURL is ignored and the super client ID is used.
 // Otherwise repoURL is expected to be the full repo client ID (superClientID + "#" + repoName).
+// The optional inheritSuperAdmin enables super-client SuperAdmin inheritance;
+// omitting it preserves per-Repository isolation.
 func CheckRepoAccess(
 	ctx context.Context,
 	repoURL string,
@@ -348,6 +370,7 @@ func CheckRepoAccess(
 	methodRoles map[string]AccessMode,
 	superClientID string,
 	useSuperClient bool,
+	inheritSuperAdmin ...bool,
 ) error {
 	p, ok := PrincipalFromContext(ctx)
 	if !ok {
@@ -359,11 +382,11 @@ func CheckRepoAccess(
 		expectedClientID = repoURL
 	}
 
-	if !slices.Contains(p.Audience, expectedClientID) {
-		return status.Error(codes.PermissionDenied, "invalid audience")
+	inherit := len(inheritSuperAdmin) != 0 && inheritSuperAdmin[0]
+	mode, err := RepositoryAccessMode(p.Claims, p.Audience, superClientID, expectedClientID, inherit)
+	if err != nil {
+		return err
 	}
-
-	mode := AccessModeForClientID(p.Claims, expectedClientID)
 	if required, found := methodRoles[fullMethod]; found {
 		if !HasAccess(mode, required) {
 			return status.Error(codes.PermissionDenied, "forbidden")
@@ -377,6 +400,7 @@ func UnaryRBACInterceptor(
 	superClientID string,
 	perRepoAuth bool,
 	methodRoles map[string]AccessMode,
+	inheritSuperAdmin ...bool,
 ) grpc.UnaryServerInterceptor {
 	return func(ctx context.Context, req any, info *grpc.UnaryServerInfo, handler grpc.UnaryHandler) (any, error) {
 		tok, err := tokenFromIncomingContext(ctx)
@@ -404,11 +428,11 @@ func UnaryRBACInterceptor(
 			expectedClientID = PerRepoClientID(superClientID, repoName)
 		}
 
-		if !slices.Contains(idToken.Audience, expectedClientID) {
-			return nil, status.Error(codes.PermissionDenied, "invalid audience")
+		inherit := perRepoAuth && len(inheritSuperAdmin) != 0 && inheritSuperAdmin[0]
+		mode, err := RepositoryAccessMode(c, idToken.Audience, superClientID, expectedClientID, inherit)
+		if err != nil {
+			return nil, err
 		}
-
-		mode := AccessModeForClientID(c, expectedClientID)
 
 		// Method-level RBAC
 		if required, ok := methodRoles[info.FullMethod]; ok {
@@ -442,11 +466,14 @@ func PrincipalFromContext(ctx context.Context) (*Principal, bool) {
 	return p, ok
 }
 
+// StreamRBACInterceptor authorizes streaming RPCs. Under per-repo auth, a method in repoCheckedMethods is
+// left to its handler's CheckRepoAccess alone, as UnaryRBACInterceptor checks only the Repository's client.
 func StreamRBACInterceptor(
 	verifier *oidc.IDTokenVerifier,
 	superClientID string,
 	perRepoAuth bool,
 	methodRoles map[string]AccessMode,
+	repoCheckedMethods ...string,
 ) grpc.StreamServerInterceptor {
 	return func(srv any, ss grpc.ServerStream, info *grpc.StreamServerInfo, handler grpc.StreamHandler) error {
 		tok, err := tokenFromIncomingContext(ss.Context())
@@ -493,7 +520,8 @@ func StreamRBACInterceptor(
 			// message. The handler will enforce the per-repo method role there.
 			// Only enforce super-client roles here when the token actually
 			// targets the super client.
-			enforceSuperRole := !perRepoAuth || slices.Contains(idToken.Audience, superClientID)
+			enforceSuperRole := !perRepoAuth ||
+				(slices.Contains(idToken.Audience, superClientID) && !slices.Contains(repoCheckedMethods, info.FullMethod))
 			if enforceSuperRole {
 				superMode := AccessModeForClientID(c, superClientID)
 				if !HasAccess(superMode, methodRequired) {

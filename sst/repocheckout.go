@@ -4,10 +4,14 @@ package sst
 
 import (
 	"context"
+	"fmt"
 	"sort"
 )
 
 func checkoutCommitFromCommitDetails(ctx context.Context, repo Repository, commitID Hash, mode TriplexMode, cd *CommitDetails) (Stage, error) {
+	if !isSupportedTriplexMode(mode) {
+		return nil, wrapError(fmt.Errorf("%w: %d", ErrUnsupportedTriplexMode, mode))
+	}
 	if len(cd.DatasetRevisions) == 0 {
 		st := repo.OpenStage(mode)
 		if st == nil {
@@ -23,6 +27,7 @@ func checkoutCommitFromCommitDetails(ctx context.Context, repo Repository, commi
 	sort.Slice(dsIRIs, func(i, j int) bool { return dsIRIs[i] < dsIRIs[j] })
 
 	var result Stage
+	var merged bool
 	for _, dsIRI := range dsIRIs {
 		ds, err := repo.Dataset(ctx, dsIRI)
 		if err != nil {
@@ -36,8 +41,14 @@ func checkoutCommitFromCommitDetails(ctx context.Context, repo Repository, commi
 			result = st
 			continue
 		}
-		if _, err = result.MoveAndMerge(ctx, st); err != nil {
+		if _, err = result.(*stage).moveAndMerge(ctx, st, false); err != nil {
 			return nil, wrapError(err)
+		}
+		merged = true
+	}
+	if merged {
+		if err := result.(*stage).rebuildDerivedTriplexes(); err != nil {
+			return nil, err
 		}
 	}
 	return result, nil

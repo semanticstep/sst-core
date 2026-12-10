@@ -304,7 +304,7 @@ func TestWriteDiffAddDifferentTypeOfLiteralTriples(t *testing.T) {
 			john.AddStatement(rdfs.Label, sst.String("China"))
 			john.AddStatement(rdfs.Label, sst.LangString{Val: "Hello", LangTag: "en"})
 			john.AddStatement(rdfs.Label, sst.Double(3.14))
-			john.AddStatement(rdfs.Label, sst.Integer(42))
+			john.AddStatement(rdfs.Label, sst.IntegerOf(42))
 			john.AddStatement(rdfs.Label, sst.Boolean(true))
 		})
 	})
@@ -346,7 +346,7 @@ func TestWriteDiffAddDifferentTypeOfLiteralTriples(t *testing.T) {
 					foundDouble = true
 				}
 			case sst.Integer:
-				if v == 42 {
+				if v == sst.IntegerOf(42) {
 					foundInteger = true
 				}
 			case sst.Boolean:
@@ -382,7 +382,7 @@ func TestWriteDiffRemoveDifferentTypeOfLiteralTriples(t *testing.T) {
 			john.AddStatement(rdfs.Label, sst.String("China"))
 			john.AddStatement(rdfs.Label, sst.LangString{Val: "Hello", LangTag: "en"})
 			john.AddStatement(rdfs.Label, sst.Double(3.14))
-			john.AddStatement(rdfs.Label, sst.Integer(42))
+			john.AddStatement(rdfs.Label, sst.IntegerOf(42))
 			john.AddStatement(rdfs.Label, sst.Boolean(true))
 		})
 		createAndWriteNamedGraph(testName+"NGA_after", func(stage sst.Stage, ngA sst.NamedGraph) {
@@ -427,7 +427,7 @@ func TestWriteDiffRemoveDifferentTypeOfLiteralTriples(t *testing.T) {
 					foundDouble = true
 				}
 			case sst.Integer:
-				if v == 42 {
+				if v == sst.IntegerOf(42) {
 					foundInteger = true
 				}
 			case sst.Boolean:
@@ -680,7 +680,6 @@ func TestWriteDiffLiteralLiteralCollectionTriple(t *testing.T) {
 			}
 			return nil
 		})
-
 	})
 
 	t.Run("Cleanup", func(t *testing.T) {
@@ -793,8 +792,8 @@ func Test_DiffOnLiterals(t *testing.T) {
 			ttlTo:   ttl2,
 			want: []sst.DiffTriple{
 				T(0, ":uuid1", "sso:occurrenceQuantity", "_:b0"),
-				T(-1, "_:b0", "qau:metre", "5.00"),
-				T(+1, "", "", "7.00"),
+				T(-1, "_:b0", "qau:metre", `"5.0"^^xsd:decimal`),
+				T(+1, "", "", `"7.0"^^xsd:decimal`),
 			},
 		},
 		{
@@ -804,7 +803,7 @@ func Test_DiffOnLiterals(t *testing.T) {
 			want: []sst.DiffTriple{
 				T(-1, ":uuid2", "sso:occurrenceQuantity", "_:b1"),
 				T(+1, "", "", "_:b0"),
-				T(-1, "_:b1", "qau:metre", "5.00"),
+				T(-1, "_:b1", "qau:metre", `"5.0"^^xsd:decimal`),
 				T(-1, "", "rdf:type", "qau:Length"),
 			},
 		},
@@ -816,10 +815,10 @@ func Test_DiffOnLiterals(t *testing.T) {
 				T(0, ":uuid1", "sso:occurrenceQuantity", "_:b0"),
 				T(-1, ":uuid2", "sso:occurrenceQuantity", "_:b1"),
 				T(+1, "", "", "_:b0"),
-				T(-1, "_:b1", "qau:metre", "5.00"),
+				T(-1, "_:b1", "qau:metre", `"5.0"^^xsd:decimal`),
 				T(-1, "", "rdf:type", "qau:Length"),
-				T(-1, "_:b0", "qau:metre", "5.00"),
-				T(+1, "", "", "7.00"),
+				T(-1, "_:b0", "qau:metre", `"5.0"^^xsd:decimal`),
+				T(+1, "", "", `"7.0"^^xsd:decimal`),
 			},
 		},
 
@@ -862,7 +861,6 @@ func Test_DiffOnLiterals(t *testing.T) {
 			if diff := cmp.Diff(tt.want, diffTriples); diff != "" {
 				t.Fatalf("mismatch (-want +got):\n%s", diff)
 			}
-
 		})
 	}
 }

@@ -42,7 +42,6 @@ const (
 	prefixDSRevDefault  = byte(0x00)
 	prefixDSRevImported = byte(0x00)
 	prefixDSRevAllNGs   = byte(0x01)
-	prefixDSRevCommit   = byte(0x02)
 )
 
 // startRepositoryServer starts a RepositoryServer for the given repository directory
@@ -122,12 +121,6 @@ func dsRevAllNGsKey(ngID uuid.UUID) []byte {
 // a DatasetRevisions sub-bucket.
 func dsRevDefaultNGKey() []byte {
 	return []byte{prefixDSRevDefault}
-}
-
-// dsRevCommitKey returns the key for the creating commit hash inside a
-// DatasetRevisions sub-bucket.
-func dsRevCommitKey() []byte {
-	return []byte{prefixDSRevCommit}
 }
 
 // openRemoteRepoWithURL opens a RemoteRepository for the given URL using test credentials.
@@ -271,17 +264,6 @@ func getDSRevisionNGHash(t *testing.T, dsRevSub *bbolt.Bucket) sst.Hash {
 	return sst.BytesToHash(value)
 }
 
-// getDSRevisionCommitHash reads the creating commit hash from a
-// DatasetRevisions sub-bucket.
-func getDSRevisionCommitHash(t *testing.T, dsRevSub *bbolt.Bucket) sst.Hash {
-	t.Helper()
-
-	value := dsRevSub.Get(dsRevCommitKey())
-	require.NotNil(t, value, "commit hash not found in DatasetRevision")
-	require.Len(t, value, sha256.Size, "commit hash has wrong length")
-	return sst.BytesToHash(value)
-}
-
 // Test_RemoteToRemote_BBolt_OneNG verifies the bbolt structure after syncing
 // a single NamedGraph from a remote repository to another remote repository.
 func Test_RemoteToRemote_BBolt_OneNG(t *testing.T) {
@@ -352,7 +334,6 @@ func Test_RemoteToRemote_BBolt_OneNG(t *testing.T) {
 		dsRevSub := dsrBucket.Bucket(dsRevHash[:])
 		require.NotNil(t, dsRevSub)
 		ngRevHash := getDSRevisionNGHash(t, dsRevSub)
-		require.Equal(t, commitHash, getDSRevisionCommitHash(t, dsRevSub))
 
 		requireNGRKeyExists(t, ngrBucket, ngRevHash)
 
@@ -423,7 +404,6 @@ func Test_RemoteToRemote_BBolt_TwoUnrelatedNGs(t *testing.T) {
 		dsRevSub1 := dsrBucket.Bucket(dsRevHash1[:])
 		require.NotNil(t, dsRevSub1)
 		ngRevHash1 := getDSRevisionNGHash(t, dsRevSub1)
-		require.Equal(t, commitHash1, getDSRevisionCommitHash(t, dsRevSub1))
 		requireNGRKeyExists(t, ngrBucket, ngRevHash1)
 
 		// dsRev1 should not reference ngID2 because the datasets are unrelated.
@@ -444,7 +424,6 @@ func Test_RemoteToRemote_BBolt_TwoUnrelatedNGs(t *testing.T) {
 		dsRevSub2 := dsrBucket.Bucket(dsRevHash2[:])
 		require.NotNil(t, dsRevSub2)
 		ngRevHash2 := getDSRevisionNGHash(t, dsRevSub2)
-		require.Equal(t, commitHash2, getDSRevisionCommitHash(t, dsRevSub2))
 		requireNGRKeyExists(t, ngrBucket, ngRevHash2)
 
 		// dsRev2 should not reference ngID1.
@@ -524,7 +503,6 @@ func Test_RemoteToRemote_BBolt_ImportedNGs(t *testing.T) {
 
 		ngRevHashA := getDSRevisionNGHash(t, dsRevSubA)
 		requireNGRKeyExists(t, ngrBucket, ngRevHashA)
-		require.Equal(t, expectedCommitHash, getDSRevisionCommitHash(t, dsRevSubA))
 
 		// dsRev_A must reference the imported dataset B.
 		importedDsRevB := dsRevSubA.Get(dsRevImportedDsKey(ngID_B))
@@ -553,8 +531,7 @@ func Test_RemoteToRemote_BBolt_ImportedNGs(t *testing.T) {
 
 // Test_RemoteToRemote_BBolt_SameDatasetDifferentContent verifies the bbolt structure
 // after syncing a dataset that already exists in the target repository with different
-// content. The current simplified merge strategy preserves the target branch pointer
-// but makes the source commit history available.
+// content. Source-wins policy: source tip takes master; old target tip becomes a leaf.
 func Test_RemoteToRemote_BBolt_SameDatasetDifferentContent(t *testing.T) {
 	ngID := uuid.MustParse("f6a7b8c9-d0e1-2345-fabc-678901234567")
 
@@ -602,8 +579,8 @@ func Test_RemoteToRemote_BBolt_SameDatasetDifferentContent(t *testing.T) {
 		require.NotNil(t, commitsBucket)
 		require.Equal(t, 2, countBucketKeys(commitsBucket), "Commits bucket should contain both source and target commits")
 
-		// The target's existing master branch pointer must be preserved.
-		requireDatasetBranchPointer(t, dsBucket, ngID, sst.DefaultBranch, targetCommitHash)
+		// Source tip takes master; old target tip remains as a commit object.
+		requireDatasetBranchPointer(t, dsBucket, ngID, sst.DefaultBranch, sourceCommitHash)
 
 		// Source commit must be present in the Commits bucket.
 		require.NotNil(t, commitsBucket.Bucket(sourceCommitHash[:]), "source commit should be present in target Commits bucket")
@@ -616,7 +593,6 @@ func Test_RemoteToRemote_BBolt_SameDatasetDifferentContent(t *testing.T) {
 		require.NotNil(t, sourceDSRevSub)
 		sourceNGRevHash := getDSRevisionNGHash(t, sourceDSRevSub)
 		requireNGRKeyExists(t, ngrBucket, sourceNGRevHash)
-		require.Equal(t, sourceCommitHash, getDSRevisionCommitHash(t, sourceDSRevSub))
 
 		// Verify the target commit structure and cross-reference.
 		targetCommitSub := commitsBucket.Bucket(targetCommitHash[:])
@@ -626,7 +602,6 @@ func Test_RemoteToRemote_BBolt_SameDatasetDifferentContent(t *testing.T) {
 		require.NotNil(t, targetDSRevSub)
 		targetNGRevHash := getDSRevisionNGHash(t, targetDSRevSub)
 		requireNGRKeyExists(t, ngrBucket, targetNGRevHash)
-		require.Equal(t, targetCommitHash, getDSRevisionCommitHash(t, targetDSRevSub))
 
 		// The two commits must reference different dataset revisions.
 		require.NotEqual(t, sourceDSRevHash, targetDSRevHash)

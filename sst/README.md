@@ -1,5 +1,102 @@
 # Semantic STEP Technology - SST API
 
+## Literal datatype support
+
+SST provides native storage for 21 XSD datatypes, including exact `xsd:decimal`,
+calendar `xsd:date`, arbitrary-precision `xsd:integer`, and its four
+sign-restricted derived datatypes. Language-tagged text uses the separate
+`rdf:langString` datatype through `sst.LangString`.
+
+### Construction examples
+
+The examples use these imports.
+
+```go
+import (
+    "github.com/semanticstep/sst-core/sst"
+    _ "github.com/semanticstep/sst-core/vocabularies/dict"
+    "github.com/semanticstep/sst-core/vocabularies/xsd"
+)
+```
+
+Construction examples are documented next to the public Literal type declarations
+and appear in Go documentation and editor hover information.
+
+- Text, language-tagged text, Boolean, fixed-width integers, and floating-point
+  values. [Literal definitions](literals.go)
+- Exact decimal values with checked construction. [Decimal](literals.go)
+- Arbitrary-precision integers with int64 and decimal-text inputs. [Integer](literals.go)
+- Date, DateTime, DateTimeStamp, and all four sign-restricted integer datatypes,
+  including their checked constructors and value constraints. [TypedString](literals.go)
+
+The executable round-trip test lists all supported types and checks scalar
+Literals, LiteralCollections, and mixed TermCollections through SST, Turtle, and
+TriG. [TestSupportedLiteralRoundTrip](../sst_test/literal_roundtrip_test.go)
+
+### Checked construction and value handling
+
+Use checked constructors when accepting decimal or calendar values from callers.
+
+```go
+amount, err := sst.NewDecimal("12345678901234567890.123456789")
+if err != nil {
+    return err
+}
+date, err := sst.NewTypedString("2026-02-25", xsd.Date)
+if err != nil {
+    return err
+}
+node.AddStatement(amountPredicate, amount)
+node.AddStatement(datePredicate, date)
+```
+
+Decimal stores its legal lexical form and exact decimal value. Date retains its
+optional timezone. `TypedStringOf` preserves raw lexical forms, while
+`NewTypedString` validates Date, DateTime, DateTimeStamp, positiveInteger,
+nonNegativeInteger, negativeInteger, and nonPositiveInteger. Native SHACL uses
+the same calendar and integer value-space rules.
+
+`sst.Integer` is an immutable, arbitrary-precision structure whose zero value
+represents zero. `NewInteger` parses decimal text and returns `(Integer, error)`
+for every magnitude. `IntegerOf` constructs an Integer from an int64.
+
+```go
+small := sst.IntegerOf(42)
+large, err := sst.NewInteger("123456789012345678901234567890")
+if err != nil {
+    return err
+}
+node.AddStatement(integerPredicate, small)
+node.AddStatement(integerPredicate, large)
+```
+
+This changes the former Go `type Integer int64` API. Migrate `sst.Integer(n)`
+to `sst.IntegerOf(int64(n))` for machine integers. Use `value.String()` for
+canonical decimal text, `value.BigInt()` for an independent `*big.Int`, and
+`value.Int64()` for an `(int64, bool)` result with an explicit range check.
+Integer equality and map keys use the canonical mathematical value.
+JSON encodes Integer as a number and accepts integer numbers or decimal strings
+when decoding. Text encoding uses canonical decimal text.
+`sst.Long` represents the separate, int64-bounded `xsd:long` datatype.
+
+RDF import now preserves `xsd:decimal`, including bare Turtle values such as
+`12.50`. Callers requiring `xsd:double` can express that datatype explicitly or
+use Turtle exponent notation such as `12.50e0`. An RDF Collection containing both
+Decimal and Double members becomes a TermCollection so both datatypes survive.
+Homogeneous Literal members can use a LiteralCollection.
+
+Decimal and Date use the existing reserved SST-1.0 kinds 3 and 7. The four
+sign-restricted integer types use reserved kinds 27–30. Integer values in the
+int64 range retain kind 4 and its signed varint encoding. Larger Integer values
+use kind 33 with canonical decimal text. Old Integer data reads exactly into the
+new structure and rewrites with the same Integer bytes.
+Both the SST header and reversible Diff marker retain their current versions.
+A client and server containing these new Literal codecs are required to exchange the new
+types. Older readers continue to read the types they implement and report an
+unsupported Literal kind when encountering these new types. Previously stored
+Double values retain their datatype. Exact decimal digits already lost through
+historical floating-point conversion require recovery from the original source.
+
 ## Abstract
 
 SST is based on the W3C **Semantic Web** standards **RDF**, **RDFS** and **OWL**
@@ -141,6 +238,11 @@ SST organises RDF/OWL data in memory as follows:
   where subject and predicate are always of type IBNodes
   while the object might be an **IBNode**, **Literal** or **Collection**.
 
+* Literal positions in all written TermCollections use `(F,N)`, where
+  `N` is the file dictionary's node count. The IRI `rdf:first` is an ordinary Node
+  member. The SST-1.0 header stays unchanged. Old `(F,F)` Literal positions remain
+  readable and are rewritten with `N`, so their bytes and Hashes can change.
+
 * an IBNode is either an **IRI node** or a **blank node**.
 
 * an IBNode
@@ -200,6 +302,28 @@ SST organises RDF/OWL data in an SST Repository as follows:
   * the Commits are on different *Datasets*. .... TBD
   * the Commit represents a **Merge** actions of two or more revisions.
     ISSUE? what if adding a new import
+
+The Commit DAG of one Dataset can be traversed with `Dataset.CommitHistoryPage`. With no start Hashes, traversal begins
+at all Branch and unnamed Commit references. Supplying one or more Commit Hashes in `DatasetHistoryOptions.Starts`
+restricts traversal to those roots. The result is breadth-first from newest to oldest, contains each Commit once, and
+follows only the parent links belonging to the receiver Dataset. It reads lightweight entries directly from BBolt
+without loading DatasetRevision or NamedGraphRevision objects. The opaque cursor preserves the Dataset DAG frontier
+across pages:
+
+```go
+page, err := dataset.CommitHistoryPage(ctx, sst.DatasetHistoryOptions{PageSize: 100})
+branchPage, err := dataset.CommitHistoryPage(ctx, sst.DatasetHistoryOptions{
+    Starts:   []sst.Hash{tip},
+    PageSize: 100,
+})
+next, err := dataset.CommitHistoryPage(ctx, sst.DatasetHistoryOptions{
+    PageSize: 100,
+    Cursor:   page.NextCursor,
+})
+```
+
+Each page costs one BBolt read transaction locally or one unary gRPC request remotely. A page contains only the
+Commit Hash, DatasetRevision Hash, parent Commit Hashes, author, timestamp, and message for the receiver Dataset.
 
 * Creating new *Datasets*, *NamedGraphs*, *IBNodes*, ... can be done
   in a **Stage** before the first Commit

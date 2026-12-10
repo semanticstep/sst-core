@@ -9,8 +9,11 @@ import (
 	"crypto/sha256"
 	"errors"
 	"io"
+	"maps"
+	"slices"
 	"sort"
 	"strings"
+	"sync/atomic"
 	"unsafe"
 
 	"github.com/google/uuid"
@@ -71,6 +74,8 @@ type (
 		flags          namedGraphFlags
 		directImports  map[uuid.UUID]*namedGraph
 		isImportedBy   map[uuid.UUID]*namedGraph
+
+		currentNGRevisionCache atomic.Value // *ngRevisionCacheEntry; atomic, so Info stays safe to call concurrently.
 
 		// checkedOutCommits - to indicate which commit this NG belonging
 		// usages:
@@ -159,6 +164,20 @@ type NamedGraph interface {
 	// is returning this error.
 	ForAllIBNodes(c ForEachNode) error
 
+	// ForEachTriple visits matching Triples in this NamedGraph in unspecified order.
+	// Nil filters are wildcards. IRIs match across Stages; Blank Nodes retain their
+	// Stage and NamedGraph identity. Literal matching follows CheckTriple.
+	// The callback returns true to continue, false to stop successfully, or an error
+	// to abort. Context cancellation is returned as ctx.Err(). Neither the callback
+	// nor another goroutine may modify the input or close its Stage during iteration.
+	// Ontology and direct-import metadata are included once, without reading imported
+	// graph contents. Metadata may contain plain IRI Nodes rather than IBNodes.
+	// Collections retain SST's compact representation, including ordered member
+	// occurrences; this method does not project an RDF first/rest chain.
+	// The query creates no stored nodes and returns an error for invalid inputs.
+	ForEachTriple(ctx context.Context, subject Node, predicate Node, object Term,
+		visit func(subject Node, predicate Node, object Term) (bool, error)) error
+
 	// ForIRINodes calls given callback function c for reach IRI node.
 	// In case the callback function c returns an error, the loop terminates and this method
 	// is returning this error.
@@ -208,9 +227,19 @@ type NamedGraph interface {
 	// The returned blank node is not (yet) associated with any triple.
 	CreateBlankNode(types ...Term) IBNode
 
-	// CreateCollection returns a TermCollection, which is created by given members in the namedGraph.
-	// A TermCollection with no member is treated in SST by rdf:nil.
-	// a TermCollection is (at least in Turtle) treated as a BlankNode
+	// CreateIRIReifier creates an IRI node that reifies the specified triple using
+	// the RDF 1.1 reification vocabulary. An empty fragment generates a random UUID
+	// fragment. It does not assert the specified triple.
+	CreateIRIReifier(fragment string, subject Node, predicate Node, object Term) IBNode
+
+	// CreateBlankReifier creates a blank node that reifies the specified triple
+	// using the RDF 1.1 reification vocabulary. It does not assert the specified triple.
+	CreateBlankReifier(subject Node, predicate Node, object Term) IBNode
+
+	// CreateCollection creates a TermCollection containing the given members in this NamedGraph.
+	// When called without members, it returns the empty RDF Collection represented by rdf:nil.
+	// Use this method, rather than calling TermCollection.SetMembers without members, when an
+	// empty Collection is required.
 	CreateCollection(members1 ...Term) TermCollection
 
 	// GetIRINodeByFragment returns IBNode which is an IRI node with given fragment.
@@ -271,6 +300,10 @@ type NamedGraph interface {
 	// The function checks access permissions and ensures both graphs belong to the same stage before moving.
 	MoveIBNode(s IBNode, fragment string)
 
+	// MoveIBNodes moves the specified IBNodes to the receiver NamedGraph, each keeping its fragment,
+	// as MoveIBNode does for one; the receiver grows its storage once for all of them.
+	MoveIBNodes(nodes []IBNode)
+
 	// SstWrite writes NamedGraph into given writer using SST file format.
 	SstWrite(w io.Writer) error
 
@@ -318,6 +351,10 @@ type NamedGraph interface {
 	// 4. Iterates over the directImports map and applies the recursive function to count indirect imports.
 	// 5. Iterates over the triplexStorage slice and counts the number of triples.
 	Info() NamedGraphInfo
+
+	// SortTriples reorders, in place, the triples of every IBNode into the order SstWrite writes and
+	// Info leaves them in, which a NamedGraph read from storage already has.
+	SortTriples()
 
 	// SetCommits sets 0, 1, or many CheckoutCommit values that are to be used for further Commit operations
 	// on the owning Stage resulting in new parent commits.
@@ -367,7 +404,7 @@ type NamedGraph interface {
 	// 	2025/10/21 13:35:41 NamedGraph ID: eedb4dec-f20c-4a44-aeb4-57bc3f684798
 	// 	2025/10/21 13:35:41 graph BaseURI: urn:uuid:eedb4dec-f20c-4a44-aeb4-57bc3f684798
 	// 	2025/10/21 13:35:41 graph flags:  isReferenced: false
-	// 	2025/10/21 13:35:41              trackPredicates: true    modified: true
+	// 	2025/10/21 13:35:41              modified: true
 	// 	2025/10/21 13:35:41 directImports ( 0 ) :
 	// 	2025/10/21 13:35:41 stringNodes ( 1 ) :
 	// 	2025/10/21 13:35:41 0
@@ -738,7 +775,7 @@ func iriToUUID(baseIRI IRI) (uuid.UUID, error) {
 	return uuid.NewSHA1(uuid.NameSpaceURL, []byte(s)), nil
 }
 
-func newNamedGraphIRI(stage *stage, baseIRI IRI, isReferenced bool, trackPredicates bool) *namedGraph {
+func newNamedGraphIRI(stage *stage, baseIRI IRI, isReferenced bool) *namedGraph {
 	var err error
 	if baseIRI == "" {
 		// generate a random uuid for baseIRI
@@ -760,8 +797,7 @@ func newNamedGraphIRI(stage *stage, baseIRI IRI, isReferenced bool, trackPredica
 	graph := namedGraph{
 		baseIRI: baseIRI.String(),
 		flags: namedGraphFlags{
-			isReferenced:    isReferenced,
-			trackPredicates: trackPredicates,
+			isReferenced: isReferenced,
 			// if this is a referenced NG, the modified should be false.
 			// if this is a local NG, the modified flag should be true.
 			modified: !isReferenced,
@@ -947,36 +983,121 @@ func (g *namedGraph) lastCheckedOutDSRevision() Hash {
 	return emptyHash
 }
 
+// computeDatasetRevisionHash computes the DatasetRevision hash from the
+// NamedGraph's own revision hash and the revision hashes of all directly
+// and indirectly imported NamedGraphs. The imported hashes are fed to the
+// hasher in canonical order (sorted by NG UUID), so the result is
+// deterministic regardless of map iteration or traversal order (#1491).
+// This is the single place where the DatasetRevision hash is computed;
+// it is used both by the in-memory calculation in calculateCurrentRevisions
+// and by the persisting calculation in commitNewVersion.
+func computeDatasetRevisionHash(ownNGRev Hash, importedNGRevByID map[uuid.UUID]Hash) Hash {
+	dsHasher := sha256.New()
+	dsHasher.Write(ownNGRev[:])
+	importedIDs := make([]uuid.UUID, 0, len(importedNGRevByID))
+	for id := range importedNGRevByID {
+		importedIDs = append(importedIDs, id)
+	}
+	sort.Slice(importedIDs, func(i, j int) bool {
+		return bytes.Compare(importedIDs[i][:], importedIDs[j][:]) < 0
+	})
+	for _, id := range importedIDs {
+		rev := importedNGRevByID[id]
+		dsHasher.Write(rev[:])
+	}
+	return BytesToHash(dsHasher.Sum(nil))
+}
+
+type ngRevisionCacheEntry struct {
+	stage             *stage
+	modificationCount uint64
+	revision          Hash   // Unset until hashed when content is set.
+	content           []byte // The serialisation cacheSstContent recorded; nil otherwise.
+	hashed            bool
+}
+
+// markModified advances the whole Stage's count: moving a node changes how other NamedGraphs serialise it.
+func (g *namedGraph) markModified() {
+	g.flags.modified = true
+	if g.stage != nil {
+		g.stage.modificationCount++
+	}
+}
+
+func (g *namedGraph) modificationCount() uint64 {
+	if g.stage == nil {
+		return 0
+	}
+	return g.stage.modificationCount
+}
+
+// validNGRevisionCache is the cached revision, or nil once anything in the Stage has changed since.
+func (g *namedGraph) validNGRevisionCache() *ngRevisionCacheEntry {
+	cached, _ := g.currentNGRevisionCache.Load().(*ngRevisionCacheEntry)
+	if cached == nil || cached.stage != g.stage || cached.modificationCount != g.modificationCount() {
+		return nil
+	}
+	return cached
+}
+
+// cacheSstContent records content as g's serialisation until anything in its Stage changes.
+func (g *namedGraph) cacheSstContent(content []byte) {
+	g.currentNGRevisionCache.Store(&ngRevisionCacheEntry{stage: g.stage, modificationCount: g.modificationCount(), content: content})
+}
+
+// cachedSstContent is the content cacheSstContent recorded, while it is still g's serialisation.
+func (g *namedGraph) cachedSstContent() []byte {
+	if cached := g.validNGRevisionCache(); cached != nil {
+		return cached.content
+	}
+	return nil
+}
+
+func (g *namedGraph) currentNGRevision() Hash {
+	if g.flags.deleted || g.IsEmpty() {
+		return emptyHash
+	}
+	cached := g.validNGRevisionCache()
+	if cached != nil && cached.hashed {
+		return cached.revision
+	}
+	if cached != nil && cached.content != nil {
+		hashed := *cached
+		hashed.revision, hashed.hashed = sha256.Sum256(cached.content), true
+		g.currentNGRevisionCache.Store(&hashed)
+		return hashed.revision
+	}
+	count := g.modificationCount()
+	hasher := sha256.New()
+	bw := bufio.NewWriter(hasher)
+	if err := g.SstWrite(bw); err != nil {
+		panic(err)
+	}
+	_ = bw.Flush()
+	revision := BytesToHash(hasher.Sum(nil))
+	g.currentNGRevisionCache.Store(&ngRevisionCacheEntry{stage: g.stage, modificationCount: count, revision: revision, hashed: true})
+	return revision
+}
+
 // calculateCurrentRevisions computes the actual NamedGraphRevision and DatasetRevision
 // based on the current in-memory content. This mirrors the logic in commitNewVersion
 // without persisting to the repository.
 func (g *namedGraph) calculateCurrentRevisions() (ngRev Hash, dsRev Hash) {
-	if g.flags.deleted || g.IsEmpty() {
-		ngRev = emptyHash
-	} else {
-		var buf bytes.Buffer
-		bw := bufio.NewWriter(&buf)
-		err := g.SstWrite(bw)
-		if err != nil {
-			panic(err)
-		}
-		_ = bw.Flush()
-		ngRev = sha256.Sum256(buf.Bytes())
-	}
+	ngRev = g.currentNGRevision()
 
-	dsHasher := sha256.New()
-	dsHasher.Write(ngRev[:])
-	for _, importedNG := range g.allImports() {
+	imports := g.allImports()
+	importedNGRevByID := make(map[uuid.UUID]Hash, len(imports))
+	for _, importedNG := range imports {
 		importImpl := importedNG.(*namedGraph)
 		var importNGRev Hash
 		if importImpl.flags.modified {
-			importNGRev, _ = importImpl.calculateCurrentRevisions()
+			importNGRev = importImpl.currentNGRevision()
 		} else {
 			importNGRev = importImpl.lastCheckedOutNGRevision()
 		}
-		dsHasher.Write(importNGRev[:])
+		importedNGRevByID[importImpl.id] = importNGRev
 	}
-	dsRev = BytesToHash(dsHasher.Sum(nil))
+	dsRev = computeDatasetRevisionHash(ngRev, importedNGRevByID)
 	return
 }
 
@@ -1029,7 +1150,7 @@ func (g *namedGraph) Empty() {
 		panicf("NamedGraph %s Empty: %d uuidNodes remain after deletion", g.IRI(), len(g.uuidNodes))
 	}
 
-	g.flags.modified = true
+	g.markModified()
 }
 
 func (g *namedGraph) Delete() error {
@@ -1150,13 +1271,17 @@ func (g *namedGraph) CreateIRINode(fragment string, types ...Term) IBNode {
 		return nil
 	}
 
+	// Invalidate cached write state while constructing the graph. An isolated
+	// IRI node contributes persisted RDF only once a local Triple uses it.
+	g.markModified()
+
 	var isUuidFragment bool
 	var uuidFragment uuid.UUID
 	var ib IBNode
 
 	if fragment == "" {
 		isUuidFragment = true
-		uuidFragment = uuid.New()
+		uuidFragment = newNodeID()
 	} else if uuidFragment, err = uuid.Parse(fragment); err == nil {
 		isUuidFragment = true
 	} else {
@@ -1186,6 +1311,11 @@ func (g *namedGraph) CreateBlankNode(types ...Term) IBNode {
 	if err != nil {
 		return nil
 	}
+
+	// Invalidate cached write state; an isolated Blank Node is not RDF content
+	// until it participates in a local Triple.
+	g.markModified()
+
 	s := g.createBlankUUIDNode()
 
 	for _, t := range types {
@@ -1195,10 +1325,25 @@ func (g *namedGraph) CreateBlankNode(types ...Term) IBNode {
 	return s
 }
 
+func (g *namedGraph) CreateIRIReifier(fragment string, subject Node, predicate Node, object Term) IBNode {
+	return initializeReifier(g.CreateIRINode(fragment, rdfStatement), subject, predicate, object)
+}
+
+func (g *namedGraph) CreateBlankReifier(subject Node, predicate Node, object Term) IBNode {
+	return initializeReifier(g.CreateBlankNode(rdfStatement), subject, predicate, object)
+}
+
+func initializeReifier(reifier IBNode, subject Node, predicate Node, object Term) IBNode {
+	reifier.AddStatement(rdfSubject, subject)
+	reifier.AddStatement(rdfPredicate, predicate)
+	reifier.AddStatement(rdfObject, object)
+	return reifier
+}
+
 // createBlankUUIDNode creates a new blank node with a random type 4 UUID.
 // This is the runtime creation path; the UUID is not persisted in SST files.
 func (g *namedGraph) createBlankUUIDNode() *ibNode {
-	d := newUuidNode(g, uuid.New(), nil, blankNodeType|uuidNode)
+	d := newUuidNode(g, newNodeID(), nil, blankNodeType|uuidNode)
 	g.uuidNodes[d.id] = d
 
 	return &d.ibNode
@@ -1272,7 +1417,7 @@ func (g *namedGraph) ForTermCollection(c func(TermCollection) error) error {
 	}
 
 	for _, s := range g.uuidNodes {
-		if s.typeOf != nil && *s.typedResource.typeOf == termCollectionResourceType.ibNode {
+		if s.typedResource.typeOf == &termCollectionResourceType.ibNode {
 			err := c(&s.ibNode)
 			if err != nil {
 				return err
@@ -1293,7 +1438,7 @@ func (g *namedGraph) TermCollectionCount() int {
 
 	for _, s := range g.uuidNodes {
 		if s.IsBlankNode() {
-			if s.typeOf != nil && *s.typedResource.typeOf == termCollectionResourceType.ibNode {
+			if s.typedResource.typeOf == &termCollectionResourceType.ibNode {
 				count++
 			}
 		}
@@ -1331,6 +1476,9 @@ func (g *namedGraph) CreateCollection(members ...Term) TermCollection {
 		panic(err)
 	}
 
+	// Creating a collection writes rdf:first/rdf:rest triples into this graph.
+	g.markModified()
+
 	if g.uuidNodes != nil {
 		g.uuidNodes[d.(*ibNode).asUuidIBNode().id] = d.(*ibNode).asUuidIBNode()
 	}
@@ -1348,6 +1496,11 @@ func (g *namedGraph) IsReferenced() bool {
 
 func (g *namedGraph) setReferenced(referenced bool) {
 	g.flags.isReferenced = referenced
+	if !referenced && g.flags.omittedImport {
+		// The local graph merged into it next brings the checkout lineage; the stand-in's would double it.
+		g.flags.omittedImport = false
+		g.checkedOutCommits, g.checkedOutNGRevisions, g.checkedOutDSRevisions = nil, nil, nil
+	}
 }
 
 // RemoveImport removes the NamedGraph ng from this NamedGraph.
@@ -1363,7 +1516,7 @@ func (g *namedGraph) RemoveImport(ng NamedGraph) error {
 
 	delete(g.directImports, ng.ID())
 	delete(ng.(*namedGraph).isImportedBy, g.id)
-	g.flags.modified = true
+	g.markModified()
 	return nil
 }
 
@@ -1382,7 +1535,7 @@ func (g *namedGraph) AddImport(ng NamedGraph) error {
 
 	g.directImports[ng.ID()] = ng.(*namedGraph)
 	ng.(*namedGraph).isImportedBy[g.id] = g
-	g.flags.modified = true
+	g.markModified()
 	return nil
 }
 
@@ -1454,6 +1607,54 @@ func (g *namedGraph) MoveIBNode(s IBNode, mergedFragment string) {
 	}
 	s.OwningGraph().(*namedGraph).assertSameStageGraph(g)
 	s.OwningGraph().(*namedGraph).moveNodeToNamedGraph(g, s.(*ibNode), mergedFragment)
+}
+
+func (g *namedGraph) MoveIBNodes(nodes []IBNode) {
+	err := g.assertAccess()
+	if err != nil {
+		panic(err)
+	}
+	var triplexes, stringNodes, uuidNodes int
+	for _, n := range nodes {
+		t := n.(*ibNode)
+		t.ng.assertSameStageGraph(g)
+		if t.ng == g {
+			continue
+		}
+		triplexes += int(t.triplexEnd - t.triplexStart)
+		switch t.ibNodeType().(type) {
+		case *ibNodeString:
+			stringNodes++
+		case *ibNodeUuid:
+			uuidNodes++
+		}
+	}
+	g.triplexStorage = slices.Grow(g.triplexStorage, triplexes)
+	if kinds := (len(g.triplexStorage)+triplexes)>>triplexKindShiftOffset + 1; kinds > len(g.triplexKinds) {
+		g.triplexKinds = slices.Grow(g.triplexKinds, kinds-len(g.triplexKinds))
+	}
+	g.stringNodes = withRoomFor(g.stringNodes, stringNodes)
+	if g.uuidNodes != nil {
+		g.uuidNodes = withRoomFor(g.uuidNodes, uuidNodes)
+	}
+	for _, n := range nodes {
+		t := n.(*ibNode)
+		var fragment string
+		if s, ok := t.ibNodeType().(*ibNodeString); ok {
+			fragment = s.fragment
+		}
+		_ = t.ng.moveNodeToNamedGraph(g, t, fragment)
+	}
+}
+
+// withRoomFor returns m, or a copy sized for n more entries when those outnumber the ones it has.
+func withRoomFor[K comparable, V any](m map[K]V, n int) map[K]V {
+	if n <= len(m) {
+		return m
+	}
+	grown := make(map[K]V, len(m)+n)
+	maps.Copy(grown, m)
+	return grown
 }
 
 func (g *namedGraph) IsEmpty() bool {
@@ -1542,16 +1743,6 @@ func (g *namedGraph) renameIBNodeUuid(d *ibNodeUuid, newFragment uuid.UUID) erro
 	return nil
 }
 
-func (g *namedGraph) deleteSubjectTriples() error {
-	for _, d := range g.stringNodes {
-		d.DeleteTriples()
-	}
-	for _, d := range g.uuidNodes {
-		d.DeleteTriples()
-	}
-	return nil
-}
-
 func (ng *namedGraph) deleteNode(ib *ibNode) {
 	switch s := ib.ibNodeType().(type) {
 	case *ibNodeString:
@@ -1616,6 +1807,10 @@ func (g *namedGraph) moveNodeToNamedGraph(to *namedGraph, s *ibNode, mergedFragm
 		}
 	}
 	copyNodeToNamedGraph(to, s)
+	// Moving a node changes the content of both graphs: it is removed from
+	// the source and added to the target.
+	g.markModified()
+	to.markModified()
 	return nil
 }
 

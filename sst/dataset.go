@@ -4,7 +4,52 @@ package sst
 
 import (
 	"context"
+	"time"
 )
+
+// DatasetHistoryEntry contains the history metadata for one Dataset in one Commit.
+// Unlike [CommitDetails], it is scoped to the receiver Dataset: DatasetRevision
+// identifies that Dataset's revision and ParentCommits contains only that Dataset's
+// parent Commit Hashes. Keeping this lightweight representation avoids reading and
+// transferring revisions of unrelated Datasets and NamedGraphs when a Commit contains
+// changes to more than one Dataset.
+type DatasetHistoryEntry struct {
+	Commit                      Hash
+	DatasetRevision             Hash
+	DefaultNamedGraphRevision   Hash
+	ImportedDatasetRevisions    map[IRI]Hash
+	ImportedNamedGraphRevisions map[IRI]Hash
+	ParentCommits               []Hash
+	Author                      string
+	AuthorDate                  time.Time
+	Message                     string
+}
+
+// DatasetHistoryOptions controls one page of Dataset history traversal.
+//
+// Starts specifies the Commit Hashes from which a new traversal begins. When Starts
+// is empty, traversal begins at all Branch and unnamed Commit references of the
+// Dataset. Starts must be empty when Cursor is set.
+//
+// PageSize specifies the maximum number of entries to return. Zero selects the
+// default of 100; values greater than 1000 or less than zero are rejected.
+//
+// Cursor continues a traversal and must be the unmodified NextCursor returned by a
+// previous call for the same Dataset. Cursor is opaque and callers must not parse or
+// modify it.
+type DatasetHistoryOptions struct {
+	Starts   []Hash
+	PageSize int
+	Cursor   string
+}
+
+// DatasetHistoryPage contains one page of Dataset Commit history.
+// NextCursor is empty when traversal is complete. Otherwise, pass it as
+// [DatasetHistoryOptions.Cursor] to retrieve the next page.
+type DatasetHistoryPage struct {
+	Entries    []DatasetHistoryEntry
+	NextCursor string
+}
 
 // Dataset is the representation of an RDF Dataset and all it's revisions within an SST Repository.
 // Like an RDF Dataset an SST Dataset consists of a default NamedGraph and all the other NamedGraphs that are either directly or indirectly imported.
@@ -37,7 +82,14 @@ type Dataset interface {
 	// If a Dataset is deleted, all branches are removed and thus an empty map is returned.
 	Branches(ctx context.Context) (map[string]Hash, error)
 
-	// LeafCommits returns all leaf commits of this Dataset that are not identified by a branch Name.
+	// UnnamedCommitRefs returns the persisted Commit references that are not identified
+	// by a Branch name. These references are not necessarily tips of the Commit DAG.
+	// A Repository that does not support history returns an empty slice.
+	UnnamedCommitRefs(ctx context.Context) ([]Hash, error)
+
+	// LeafCommits returns the same unnamed Commit references as UnnamedCommitRefs.
+	// Deprecated: use UnnamedCommitRefs. The returned Commits are not necessarily
+	// graph-theoretic leaves or tips of the Commit DAG.
 	// A SST Repository that does not support history returns an empty slice.
 	LeafCommits(ctx context.Context) ([]Hash, error)
 
@@ -51,13 +103,27 @@ type Dataset interface {
 	// Dataset an error errBranchNotFound is returned.
 	CommitDetailsByBranch(ctx context.Context, branch string) (*CommitDetails, error)
 
+	// CommitHistoryPage reads one lightweight page directly from the Repository's
+	// history storage. It traverses the Dataset's Commit DAG breadth-first from newest
+	// to oldest and returns each reachable Commit at most once. Commit Hashes within
+	// the same breadth-first level are ordered lexicographically, not by AuthorDate.
+	//
+	// For the first call, Cursor must be empty. When Starts is empty, traversal begins
+	// at every Branch and unnamed Commit reference of the Dataset; otherwise it begins
+	// at the supplied Commit Hashes. A supplied Commit that does not contain the
+	// receiver Dataset is rejected with [ErrCommitNotFound].
+	//
+	// To continue traversal, pass [DatasetHistoryPage.NextCursor] as Cursor and leave
+	// Starts empty. The Cursor is opaque, belongs to this Dataset, and represents the
+	// traversal state established by the first call. Commits created after that call
+	// are not automatically added to the traversal.
+	//
+	// Repositories without Commit history return an empty page.
+	CommitHistoryPage(ctx context.Context, options DatasetHistoryOptions) (DatasetHistoryPage, error)
+
 	// SetBranchCommit moves or sets a branch Name to the revision of this Dataset that was created in the specified commit.
 	// If this branch Name was set before to another revision of this Dataset, it is removed from that revision.
 	SetBranchCommit(ctx context.Context, commit Hash, branch string) error
-
-	// SetBranchRevision moves or sets a branch Name to the revision of this Dataset identified by the given datasetRevision.
-	// If this branch Name was set before to another revision of this Dataset, it is removed from that revision.
-	SetBranchRevision(ctx context.Context, datasetRevision Hash, branch string) error
 
 	// RemoveBranch deletes a dataset branch from the repository.
 	RemoveBranch(ctx context.Context, branch string) error
@@ -67,19 +133,15 @@ type Dataset interface {
 
 	// CheckoutCommit returns a new Stage that is based on the given commit but is not
 	// related to any branch optionally using provided options.
-	CheckoutCommit(ctx context.Context, commitID Hash, mode TriplexMode) (Stage, error)
+	CheckoutCommit(ctx context.Context, commitID Hash, mode TriplexMode, opts ...CheckoutOption) (Stage, error)
 
 	// CheckoutBranch returns a Stage that operates on the receiver Dataset for the commit that is
 	// specified by the tip of the given branch and optionally using provided options.
-	CheckoutBranch(ctx context.Context, branchName string, mode TriplexMode) (Stage, error)
+	CheckoutBranch(ctx context.Context, branchName string, mode TriplexMode, opts ...CheckoutOption) (Stage, error)
 
-	// CheckoutRevision returns a new Stage that is based on the given DatasetRevision.
-	// This is useful when a DatasetRevision exists that is not associated with a branch name.
-	CheckoutRevision(ctx context.Context, datasetRevision Hash, mode TriplexMode) (Stage, error)
-
-	// CommitForRevision returns the commit hash that created the given dataset revision hash.
+	// CommitForRevision returns all Commits that contain the given DatasetRevision.
 	// If the dataset revision is not found in this repository, ErrDatasetRevisionNotFound is returned.
-	CommitForRevision(ctx context.Context, datasetRevision Hash) (Hash, error)
+	CommitForRevision(ctx context.Context, datasetRevision Hash) ([]Hash, error)
 
 	// FindCommonParentRevision searches for a common ancestor of commit revision1 and commit revision2
 	// of this Dataset and returns its common parent commit revision Hash.

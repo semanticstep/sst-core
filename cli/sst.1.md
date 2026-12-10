@@ -10,7 +10,9 @@
 
 **sst** **interactive**
 
-**sst** **version**
+**sst** **import** *input* **-o** *output.ttl*
+
+**sst** **validate** *input.ttl* | *input.trig*
 
 Inside interactive mode (after the `sst >` prompt), commands are free-form lines; see **INTERACTIVE SYNTAX** below.
 
@@ -31,15 +33,18 @@ Print help for **sst** (and, when shown for the root command, a short footer poi
 
 Cobra may also accept **--help** on subcommands (e.g. `sst interactive --help`).
 
-There is **no** top-level **-v** / **--version** flag; use **sst** **version** instead.
-
 ## COMMANDS
+
+**import** *input* **-o** *output.ttl*
+
+Import a STEP Part 21 (`.stp`, `.step`, `.p21`), AP242 XML (`.xml`), or SVG (`.svg`) file and write the resulting NamedGraph as Turtle. The output option is required. Existing output files are not replaced.
+
+**validate** *input.ttl* | *input.trig*
+
+Read a Turtle or TriG file and print only its validation report. Data validation findings are reported without treating them as command execution errors.
 
 **interactive**  
 Start **interactive mode**: print the same startup line as a bare **sst** run(read lines after `sst >`, dispatch commands, until `q`). Behavior matches **sst** with **no** subcommand; **sst interactive** is only an explicit way to enter that mode from the shell. No arguments.
-
-**version**  
-Print one line of version information and exit. Implementation: `cli/cmd/version.go`. No arguments.
 
 ## INTERACTIVE SYNTAX
 
@@ -78,6 +83,7 @@ The following tables mirror the built-in `help` output and the dispatch logic in
 |---------|-------------|
 | **q** | Exit interactive mode. |
 | **help** | Print the full command list (same categories as below). |
+| **version** | Print the sst-core and sst-ontologies versions. |
 | **status** | List opened repositories, datasets, stages, named graphs, IBNodes and aliases. |
 
 ### Opening and imports (no leading alias)
@@ -103,6 +109,7 @@ The following tables mirror the built-in `help` output and the dispatch logic in
 | **superrepository** | If this repo belongs to a SuperRepository, show that linkage/info. |
 | **datasets** | List datasets. |
 | **dataset** *iri* | Open dataset by IRI (new dataset alias). |
+| **validate** | Validate every Branch of every Dataset; repositories without Branch history validate each current Dataset state once. |
 | **query** *bleve-query* [**--limit** *n*] | Bleve full-text query over the repository index. |
 | **listfield** | List indexed Bleve field names. |
 | **log** [**-v** \| **--verbose**] | Repository commit log; verbose for details. |
@@ -113,11 +120,10 @@ The following tables mirror the built-in `help` output and the dispatch logic in
 | **dump** *bucket-key*[**/***sub-key*] | Dump internal Bolt buckets (**ngr**, **dsr**, **c**, **ds**, **dl**); dangerous on production data. |
 | **openstage** | Create an empty stage on this repo. |
 | **syncfrom** *source-repo-alias* [*branch*] [*dataset* …] | Copy/sync from another open repository (see in-app usage text for branch and dataset selection). |
-| **clone** *target-directory* | Clone repository to a local directory. |
 | **documentinfo** *hash* | Document metadata. |
 | **documents** | List documents. |
 | **documentdelete** *hash* | Delete document by hash. |
-| **documentset** *file* | Upload a document file. |
+| **documentset** *file* [*classificationN*=*IRI* …] | Upload a document file, optionally setting classifications. |
 | **documentget** *hash* *output-path* | Download document by hash. |
 
 **dump** bucket keys: **ngr** (NamedGraphRevisions), **dsr** (DatasetRevisions), **c** (Commits), **ds** (Datasets), **dl** (DatasetLog).
@@ -143,10 +149,8 @@ The following tables mirror the built-in `help` output and the dispatch logic in
 | **branches** | List branches and commit hashes. |
 | **leafcommits** | List leaf commit hashes only. |
 | **checkoutcommit** *hash* [**-a** *stage-alias*] | Materialize a stage at a commit (single dataset scope). |
-| **checkoutrevision** *hash* [**-a** *stage-alias*] | Materialize a stage at a dataset revision. |
 | **checkoutbranch** *branch* [**-a** *stage-alias*] | Materialize a stage at a branch tip. |
 | **setbranchcommit** *commit-hash* *branch* | Set a branch to point to a commit. |
-| **setbranchrevision** *dataset-revision-hash* *branch* | Set a branch to point to a dataset revision. |
 | **removebranch** *branch* | Remove a branch from the dataset. |
 | **diff** *NGR-hash1* *NGR-hash2* | Triple-level diff between two NamedGraphRevision hashes. |
 | **history** | Print/visualize dataset commit history graph. |
@@ -162,7 +166,7 @@ The following tables mirror the built-in `help` output and the dispatch logic in
 | **moveandmerge** *source-stage-alias* | Merge graphs from another open stage into this stage. |
 | **alignhistory** *from-stage-alias* | Copy repository pointer and checkout metadata from *from-stage-alias* onto this stage (e.g. after external RDF edit and `rdfread`). Does not merge triples or unregister the source stage. |
 | **commit** *message* [*branch*] | Commit staged changes. |
-| **validate** [*-o* *file*] | RDF / domain-range validation; print report to console, or write to *file* with `-o` (default extension `.txt`). |
+| **validate** [*kind*…] [*-o* *file*] | Validate the stage. Optional *kind* values: `rdf_type`, `domain_range`, `functional_property`. Omit kinds to run all. Print report to console, or write to *file* with `-o` (default extension `.txt`). |
 | **rdfwrite** *file* | Write stage as TriG. |
 | **trig** | Print stage TriG to stdout. |
 | **writesstfilesdirectory** *directory* | Write modified NamedGraphs as SST binary files into *directory*. |
@@ -194,31 +198,14 @@ The **info** subcommand is dispatched by alias type: SuperRepository, repository
 
 ## ENVIRONMENT
 
-**`.env.sst-cli`** (gitignored, local only)  
-Loaded at startup from `./.env.sst-cli` or `$HOME/.env.sst-cli`. Shell variables already set are not overwritten.
-
-**File format**
-
-- One variable per line: `KEY=VALUE`
-- Empty lines and lines starting with `#` are ignored
-- Values may be double- or single-quoted: `KEY="value"`
-
-**Required** (remote repository authentication)
+The CLI uses built-in Keycloak settings for remote Repository authentication. The following process environment variables can override them:
 
 | Variable | Format |
 |----------|--------|
-| **SST_OIDC_REALM_URL** | Keycloak realm base URL, no trailing slash (e.g. `https://host/auth/realms/users`) |
-| **SST_OIDC_CLIENT_ID** | OAuth client id (non-empty string) |
-| **SST_OIDC_CLIENT_SECRET** | OAuth client secret (non-empty string) |
+| **SST_OIDC_REALM_URL** | Keycloak Realm URL; default `https://semanticstep.net/auth/realms/users` |
+| **SST_OIDC_CLIENT_ID** | Keycloak public client ID; default `sst-cli` |
 
-**Optional**
-
-| Variable | Format |
-|----------|--------|
-| **SST_USERNAME** | Keycloak username; used only if **SST_PASSWORD** is also set |
-| **SST_PASSWORD** | Keycloak password; used only if **SST_USERNAME** is also set |
-
-If either **SST_USERNAME** or **SST_PASSWORD** is missing, the CLI prompts interactively. **Storing passwords in the environment is a security risk** on shared machines; prefer interactive entry when possible.
+The CLI opens a browser for Keycloak sign-in and listens on `http://127.0.0.1:8765/callback` for the authorization response. Configure this exact URI as a Valid redirect URI on the public client, enable Standard flow, and require PKCE method S256. If the browser does not open, the CLI prints the authorization URL. The CLI refreshes the access token when possible; after the session expires, it prompts for browser sign-in again.
 
 Other variables depend on the host OS and gRPC / TLS stack; there are no additional SST-specific variables required for local-only use.
 

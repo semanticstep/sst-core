@@ -885,7 +885,7 @@ func TestWriteOnlyLiteral(t *testing.T) {
 		ib.AddStatement(rdfs.Label, sst.String("ABC Ltd."))
 		ib.AddStatement(rdfs.Label, sst.LangString{Val: "Hello", LangTag: "en"})
 		ib.AddStatement(rdfs.Label, sst.Double(3.14))
-		ib.AddStatement(rdfs.Label, sst.Integer(42))
+		ib.AddStatement(rdfs.Label, sst.IntegerOf(42))
 		ib.AddStatement(rdfs.Label, sst.Boolean(true))
 
 		outTTLFile, err := os.Create(outTTLFileName)
@@ -1148,7 +1148,7 @@ func TestWrite(t *testing.T) {
 		ib.AddStatement(rdfs.Label, sst.String("ABC Ltd."))
 		ib.AddStatement(rdfs.Label, sst.LangString{Val: "Hello", LangTag: "en"})
 		ib.AddStatement(rdfs.Label, sst.Double(3.14))
-		ib.AddStatement(rdfs.Label, sst.Integer(42))
+		ib.AddStatement(rdfs.Label, sst.IntegerOf(42))
 		ib.AddStatement(rdfs.Label, sst.Boolean(true))
 
 		ib1.AddStatement(rdf.Type, blank)

@@ -1,4 +1,4 @@
-﻿// Copyright Semantic STEP Technology GmbH, Germany & DCT Co., Ltd. Tianjin, China
+// Copyright Semantic STEP Technology GmbH, Germany & DCT Co., Ltd. Tianjin, China
 
 package interactive
 
@@ -7,6 +7,8 @@ import (
 	"os"
 	"sort"
 	"strings"
+
+	"github.com/semanticstep/sst-core/cli/cmd/utils"
 )
 
 type aliasHandler func(alias string, args []string)
@@ -46,17 +48,21 @@ func registerTopLevelCommands() {
 	topLevelCommands = []TopLevelCommandDef{
 		{Name: "q", Handler: func(_ []string) { fmt.Println("Exiting...") }, Usage: "q", Help: "Exit interactive mode"},
 		{Name: "help", Handler: func(_ []string) { displayHelp(os.Stdout) }, Usage: "help", Help: "Show this help message"},
+		{Name: "version", Handler: func(_ []string) {
+			fmt.Println("sst-core version:", utils.SSTCoreVersion())
+			fmt.Println("sst-ontologies version:", utils.SSTOntologiesVersion())
+		}, Usage: "version", Help: "Show sst-core and sst-ontologies versions"},
 		{Name: "openlocalrepository", Handler: func(args []string) { handleOpen(append([]string{"local"}, args...)) }, Usage: "openlocalrepository <path>", Help: "Open a local repository"},
 		{Name: "createlocalrepository", Handler: func(args []string) { handleCreateLocalRepository(args) }, Usage: "createlocalrepository <path> [--basic]", Help: "Create a new local repository at the given path"},
 		{Name: "openlocalflatrepository", Handler: func(args []string) { handleOpenLocalFlatRepository(args) }, Usage: "openlocalflatrepository <path>", Help: "Open a local flat repository (directory of .sst files)"},
-		{Name: "openremoterepository", Handler: func(args []string) { handleOpen(append([]string{"remote"}, args...)) }, Usage: "openremoterepository <URL>", Help: "Open a remote repository"},
+		{Name: "openremoterepository", Handler: func(args []string) { handleOpen(append([]string{"remote"}, args...)) }, Usage: "openremoterepository <URL>", Help: "Open a remote repository (host:port) or one inside a SuperRepository (host:port#repoName)"},
 		{Name: "openlocalsuperrepository", Handler: func(args []string) { handleOpenLocalSuperRepository(args) }, Usage: "openlocalsuperrepository <path>", Help: "Open a local SuperRepository"},
 		{Name: "openremotesuperrepository", Handler: func(args []string) { handleOpenRemoteSuperRepository(args) }, Usage: "openremotesuperrepository <URL>", Help: "Open a remote SuperRepository"},
 		{Name: "status", Handler: func(_ []string) { handleStatus() }, Usage: "status", Help: "Show currently opened repo, dataset ..."},
 		{Name: "rdfread", Handler: func(args []string) { handleRDFRead(args) }, Usage: "rdfread <file>", Help: "Read an RDF file in Turtle or TriG format into a new stage"},
 		{Name: "sstread", Handler: func(args []string) { handleSstRead(args) }, Usage: "sstread <file>", Help: "Read an SST binary file into a new stage"},
 		{Name: "importap242xml", Handler: func(args []string) { handleImportAP242XML(args) }, Usage: "importap242xml <file>", Help: "Import AP242 XML file into a new stage"},
-		{Name: "importp21", Handler: func(args []string) { handleImportP21(args) }, Usage: "importp21 <file> [-o <raw-ttl>]", Help: "Import P21/STEP file into a new stage; use -o to write pre-conversion raw P21 Turtle for debugging"},
+		{Name: "importp21", Handler: func(args []string) { handleImportP21(args) }, Usage: "importp21 <file> [-a <stage-alias>]", Help: "Import P21/STEP file into a new stage"},
 		{Name: "importsvg", Handler: func(args []string) { handleImportSVG(args) }, Usage: "importsvg <file.svg>", Help: "Convert SVG into a new SST geometry stage"},
 	}
 }
@@ -64,13 +70,14 @@ func registerTopLevelCommands() {
 func registerAliasCommands() {
 	aliasCommands = []AliasCommandDef{
 		// shared across multiple kinds
-		{Name: "info", Kinds: []aliasKind{kindSuperRepository, kindRepository, kindStage, kindNamedGraph}, Handler: func(alias string, _ []string) { handleInfo(alias) }, Usage: "info", Help: "Show info"},
+		{Name: "info", Kinds: []aliasKind{kindRepository, kindStage, kindNamedGraph}, Handler: func(alias string, _ []string) { handleInfo(alias) }, Usage: "info", Help: "Show info"},
 		{Name: "close", Kinds: []aliasKind{kindSuperRepository, kindRepository}, Handler: func(alias string, _ []string) { handleClose(alias) }, Usage: "close", Help: "Close a repository or SuperRepository"},
 
 		// repository
 		{Name: "superrepository", Kinds: []aliasKind{kindRepository}, Handler: func(alias string, _ []string) { handleRepositorySuperRepository(alias) }, Usage: "superrepository", Help: "Show SuperRepository information for this repository"},
 		{Name: "datasets", Kinds: []aliasKind{kindRepository}, Handler: func(alias string, _ []string) { handleDatasets(alias) }, Usage: "datasets", Help: "List datasets"},
 		{Name: "dataset", Kinds: []aliasKind{kindRepository}, Handler: handleDataset, Usage: "dataset <iri>", Help: "Get dataset by IRI"},
+		{Name: "validate", Kinds: []aliasKind{kindRepository}, Handler: handleRepositoryValidate, Usage: "validate", Help: "Validate every Branch of every Dataset"},
 		{Name: "query", Kinds: []aliasKind{kindRepository}, Handler: handleQuery, Usage: "query <bleve-query>", Help: "Run a Bleve text query in the repository index"},
 		{Name: "listfield", Kinds: []aliasKind{kindRepository}, Handler: func(alias string, _ []string) { handleListField(alias) }, Usage: "listfield", Help: "List indexed fields in the repository"},
 		{Name: "log", Kinds: []aliasKind{kindRepository}, Handler: handleLog, Usage: "log [-v|--verbose]", Help: "List commit history; use -v to show detailed info"},
@@ -79,15 +86,13 @@ func registerAliasCommands() {
 		{Name: "checkoutcommit", Kinds: []aliasKind{kindRepository}, Handler: handleRepoCheckoutCommit, Usage: "checkoutcommit <hash>", Help: "Materialize a stage at a repository commit (all NamedGraphs affected by the commit)"},
 		{Name: "dump", Kinds: []aliasKind{kindRepository}, Handler: handleDump, Usage: "dump <bucket-key>[/<sub-key>]", Help: "Dump internal BoltDB data. Use with caution. See below for key meanings."},
 		{Name: "openstage", Kinds: []aliasKind{kindRepository}, Handler: handleOpenStage, Usage: "openstage", Help: "Create an empty stage"},
-		{Name: "documentset", Kinds: []aliasKind{kindRepository}, Handler: handleDocumentSet, Usage: "documentset <file>", Help: "Upload a document file"},
+		{Name: "documentset", Kinds: []aliasKind{kindRepository}, Handler: handleDocumentSet, Usage: "documentset <file> [classificationN=IRI ...]", Help: "Upload a document file, optionally setting classifications"},
 		{Name: "documentget", Kinds: []aliasKind{kindRepository}, Handler: handleDocument, Usage: "documentget <hash> <output>", Help: "Download a document by hash to a local file"},
 		{Name: "documentinfo", Kinds: []aliasKind{kindRepository}, Handler: handleDocumentInfo, Usage: "documentinfo <hash>", Help: "Show document metadata in the repository"},
 		{Name: "documents", Kinds: []aliasKind{kindRepository}, Handler: func(alias string, _ []string) { handleDocuments(alias) }, Usage: "documents", Help: "List all documents in the repository"},
 		{Name: "documentdelete", Kinds: []aliasKind{kindRepository}, Handler: handleDocumentDelete, Usage: "documentdelete <hash>", Help: "Delete a document by its hash"},
 		{Name: "extractsstfile", Kinds: []aliasKind{kindRepository}, Handler: handleExtractSstFile, Usage: "extractsstfile <hash>", Help: "Extract the raw SST file of a NamedGraphRevision by its hash"},
-		{Name: "filterextract", Kinds: []aliasKind{kindRepository}, Handler: handleFilterExtract, Usage: "filterextract <input-directory>", Help: "Split large Turtle graphs into imported subgraphs and commit results to the repository"},
 		{Name: "syncfrom", Kinds: []aliasKind{kindRepository}, Handler: handleSyncFrom, Usage: "syncfrom <source-repo-alias> [branch] [dataset1] [dataset2] ...", Help: "Sync data from another repository to this repository."},
-		{Name: "clone", Kinds: []aliasKind{kindRepository}, Handler: handleClone, Usage: "clone <target-directory>", Help: "Clone this repository to a local directory"},
 
 		// superrepository
 		{Name: "list", Kinds: []aliasKind{kindSuperRepository}, Handler: handleSuperRepositoryList, Usage: "list", Help: "List all repositories in the SuperRepository"},
@@ -102,10 +107,8 @@ func registerAliasCommands() {
 		{Name: "branches", Kinds: []aliasKind{kindDataset}, Handler: handleBranches, Usage: "branches", Help: "List all branches and their commit hashes"},
 		{Name: "leafcommits", Kinds: []aliasKind{kindDataset}, Handler: handleLeafCommits, Usage: "leafcommits", Help: "List all leaf commits (commits not identified by a branch)"},
 		{Name: "checkoutcommit", Kinds: []aliasKind{kindDataset}, Handler: handleCheckoutCommit, Usage: "checkoutcommit <hash>", Help: "Checkout commit"},
-		{Name: "checkoutrevision", Kinds: []aliasKind{kindDataset}, Handler: handleCheckoutRevision, Usage: "checkoutrevision <hash>", Help: "Checkout dataset revision"},
 		{Name: "checkoutbranch", Kinds: []aliasKind{kindDataset}, Handler: handleCheckoutBranch, Usage: "checkoutbranch <name>", Help: "Checkout branch"},
 		{Name: "setbranchcommit", Kinds: []aliasKind{kindDataset}, Handler: handleSetBranchCommit, Usage: "setbranchcommit <commit-hash> <branch-name>", Help: "Set a branch to point to a commit"},
-		{Name: "setbranchrevision", Kinds: []aliasKind{kindDataset}, Handler: handleSetBranchRevision, Usage: "setbranchrevision <dataset-revision-hash> <branch-name>", Help: "Set a branch to point to a dataset revision"},
 		{Name: "removebranch", Kinds: []aliasKind{kindDataset}, Handler: handleRemoveBranch, Usage: "removebranch <branch-name>", Help: "Remove a branch from the dataset"},
 		{Name: "diff", Kinds: []aliasKind{kindDataset}, Handler: handleDiff, Usage: "diff <NGR-hash1> <NGR-hash2>", Help: "Compare two NamedGraphRevision hashes and show their differences"},
 		{Name: "history", Kinds: []aliasKind{kindDataset}, Handler: handleHistory, Usage: "history", Help: "Show commit history graph for the dataset"},
@@ -116,8 +119,19 @@ func registerAliasCommands() {
 		{Name: "namedgraph", Kinds: []aliasKind{kindStage}, Handler: handleNamedGraph, Usage: "namedgraph <iri>", Help: "Get named graph by IRI"},
 		{Name: "moveandmerge", Kinds: []aliasKind{kindStage}, Handler: handleMoveAndMerge, Usage: "moveandmerge", Help: "Move and merge named graphs"},
 		{Name: "alignhistory", Kinds: []aliasKind{kindStage}, Handler: handleAlignHistory, Usage: "alignhistory <from-stage>", Help: "Copy repository pointer and checkout metadata from from-stage onto to-stage (e.g. after rdfread) so commit preserves original history"},
+		{
+			Name:  "linktorepository",
+			Kinds: []aliasKind{kindStage, kindNamedGraph},
+			ByKind: map[aliasKind]aliasHandler{
+				kindStage:      handleStageLinkToRepository,
+				kindNamedGraph: handleNamedGraphLinkToRepository,
+			},
+			Usage: "linktorepository <repo-alias> [branch]",
+			Help:  "Link stage/named graph to a repository (and branch tip history when present) so a later commit can continue that lineage",
+		},
 		{Name: "commit", Kinds: []aliasKind{kindStage}, Handler: handleStageCommit, Usage: "commit <message> [branch]", Help: "Commit current changes in the stage, with a message and optional branch name"},
-		{Name: "validate", Kinds: []aliasKind{kindStage}, Handler: handleStageValidate, Usage: "validate [-o <file>]", Help: "Validate stage (rdf/domain-range); print report to console, or write to file with -o (default extension .txt)"},
+		{Name: "validate", Kinds: []aliasKind{kindStage}, Handler: handleStageValidate, Usage: "validate [rdf_type|domain_range|functional_property]... [-o <file>]", Help: "Validate stage; omit kinds to run all (rdf_type, domain_range, functional_property); print report to console, or write to file with -o (default extension .txt)"},
+		{Name: "filterextract", Kinds: []aliasKind{kindStage}, Handler: handleFilterExtract, Usage: "filterextract", Help: "Split every NamedGraph in the Stage into imported subgraphs"},
 		{Name: "trig", Kinds: []aliasKind{kindStage}, Handler: handleStageTriG, Usage: "trig", Help: "Print RDF of the Stage to the console (TriG format)"},
 		{Name: "writesstfilesdirectory", Kinds: []aliasKind{kindStage}, Handler: handleWriteSstFilesDirectory, Usage: "writesstfilesdirectory <directory>", Help: "Write modified NamedGraphs as SST files into a directory (IRI-base64 filenames)"},
 		{

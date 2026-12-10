@@ -6,6 +6,7 @@ import (
 	"context"
 	"fmt"
 	"net/url"
+	"sync"
 
 	"github.com/semanticstep/sst-core/bboltproto"
 	"github.com/semanticstep/sst-core/bleveproto"
@@ -21,6 +22,8 @@ type remoteSuperRepository struct {
 	url       *url.URL
 	cc        *grpc.ClientConn
 	mgrClient bboltproto.RepoManagerServiceClient
+	closeOnce sync.Once
+	closeErr  error
 }
 
 func OpenRemoteSuperRepository(
@@ -28,7 +31,10 @@ func OpenRemoteSuperRepository(
 	URL string,
 	tlsOption grpc.DialOption,
 ) (*remoteSuperRepository, error) {
-	var dialOptions []grpc.DialOption
+	dialOptions := []grpc.DialOption{
+		grpc.WithDisableServiceConfig(),
+		grpc.WithDefaultCallOptions(grpc.MaxCallRecvMsgSize(maxRemoteRecvMsgSize)),
+	}
 	if tlsOption != nil {
 		dialOptions = append(dialOptions, tlsOption)
 	}
@@ -105,10 +111,11 @@ func (r *remoteSuperRepository) Get(ctx context.Context, name string) (Repositor
 	}
 
 	repo := &remoteRepository{
-		url:      &url.URL{Scheme: r.url.Scheme, Host: r.url.Host, Fragment: name},
-		cc:       r.cc,
-		repoName: name,
-		sr:       r,
+		url:                           &url.URL{Scheme: r.url.Scheme, Host: r.url.Host, Fragment: name},
+		cc:                            r.cc,
+		usesSuperRepositoryConnection: true,
+		repoName:                      name,
+		sr:                            r,
 
 		dsClient:     bboltproto.NewDatasetServiceClient(r.cc),
 		commitClient: bboltproto.NewCommitServiceClient(r.cc),
@@ -119,6 +126,28 @@ func (r *remoteSuperRepository) Get(ctx context.Context, name string) (Repositor
 		},
 	}
 	repo.state.Store(int32(stateOpen))
+
+	// Verify that the repository actually exists on the server.
+	opts, err := perRPCCallOpts(ctx)
+	if err != nil {
+		return nil, err
+	}
+	_, err = repo.dsClient.GetRepositoryInfo(ctx, &bboltproto.GetRepositoryInfoRequest{RepoName: name}, opts...)
+	if err != nil {
+		if s, ok := status.FromError(err); ok {
+			switch {
+			// Older servers return Unknown; maintenance admission uses NotFound.
+			case s.Code() == codes.NotFound || (s.Code() == codes.Unknown && s.Message() == ErrRepoNotFound.Error()):
+				return nil, fmt.Errorf("repository %q does not exist: %w", name, ErrRepositoryDoesNotExist)
+			case s.Code() == codes.PermissionDenied || s.Code() == codes.Unauthenticated:
+				// The caller is not authorized for this repository, so its
+				// existence can neither be confirmed nor denied. Defer access
+				// enforcement to subsequent operations on the repository.
+				return repo, nil
+			}
+		}
+		return nil, err
+	}
 
 	return repo, nil
 }
@@ -197,8 +226,11 @@ func (r *remoteSuperRepository) SetMaxRepositoryCount(ctx context.Context, count
 
 // Close closes the gRPC connection to the remote super repository.
 func (r *remoteSuperRepository) Close() error {
-	if r.cc != nil {
-		return r.cc.Close()
-	}
-	return nil
+	r.closeOnce.Do(func() {
+		if r.cc != nil {
+			r.closeErr = r.cc.Close()
+		}
+	})
+
+	return r.closeErr
 }

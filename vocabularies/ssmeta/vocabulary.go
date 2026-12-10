@@ -44,7 +44,7 @@ var AbstractClass = abstractClassI{sst.ElementInfo{
 	Element: sst.Element{Vocabulary: SSMETAVocabulary, Name: "AbstractClass"},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -73,7 +73,7 @@ var AbstractProperty = abstractPropertyI{sst.ElementInfo{
 	Element: sst.Element{Vocabulary: SSMETAVocabulary, Name: "AbstractProperty"},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -101,7 +101,7 @@ var ConnotationalClass = connotationalClassI{sst.ElementInfo{
 	Element: sst.Element{Vocabulary: SSMETAVocabulary, Name: "ConnotationalClass"},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -129,7 +129,7 @@ var DefinedType = definedTypeI{sst.ElementInfo{
 	Element: sst.Element{Vocabulary: SSMETAVocabulary, Name: "DefinedType"},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{},
 }}
@@ -158,7 +158,7 @@ var DummyStepIrClass = dummyStepIrClassI{sst.ElementInfo{
 	Element: sst.Element{Vocabulary: SSMETAVocabulary, Name: "DummyStepIrClass"},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -186,7 +186,7 @@ var Entity = entityI{sst.ElementInfo{
 	Element: sst.Element{Vocabulary: SSMETAVocabulary, Name: "Entity"},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{},
 }}
@@ -215,7 +215,7 @@ var EntityInstance = entityInstanceI{sst.ElementInfo{
 	Element: sst.Element{Vocabulary: SSMETAVocabulary, Name: "EntityInstance"},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{},
 }}
@@ -244,7 +244,7 @@ var EnumerationClass = enumerationClassI{sst.ElementInfo{
 	Element: sst.Element{Vocabulary: SSMETAVocabulary, Name: "EnumerationClass"},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -272,7 +272,7 @@ var EnumerationValue = enumerationValueI{sst.ElementInfo{
 	Element: sst.Element{Vocabulary: SSMETAVocabulary, Name: "EnumerationValue"},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{},
 }}
@@ -302,7 +302,7 @@ var Field = fieldI{sst.ElementInfo{
 	Element: sst.Element{Vocabulary: SSMETAVocabulary, Name: "Field"},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{},
 }}
@@ -332,7 +332,7 @@ var ListOfProperties = listOfPropertiesI{sst.ElementInfo{
 	Element: sst.Element{Vocabulary: SSMETAVocabulary, Name: "ListOfProperties"},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -361,7 +361,7 @@ var MainClass = mainClassI{sst.ElementInfo{
 	Element: sst.Element{Vocabulary: SSMETAVocabulary, Name: "MainClass"},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -391,7 +391,7 @@ var OptionClass = optionClassI{sst.ElementInfo{
 	Element: sst.Element{Vocabulary: SSMETAVocabulary, Name: "OptionClass"},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -419,7 +419,7 @@ var PropertyAssignment = propertyAssignmentI{sst.ElementInfo{
 	Element: sst.Element{Vocabulary: SSMETAVocabulary, Name: "PropertyAssignment"},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -447,7 +447,7 @@ var Schema = schemaI{sst.ElementInfo{
 	Element: sst.Element{Vocabulary: SSMETAVocabulary, Name: "Schema"},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{},
 }}
@@ -477,7 +477,7 @@ var SelectClass = selectClassI{sst.ElementInfo{
 	Element: sst.Element{Vocabulary: SSMETAVocabulary, Name: "SelectClass"},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -505,7 +505,7 @@ var SingleEntityValue = singleEntityValueI{sst.ElementInfo{
 	Element: sst.Element{Vocabulary: SSMETAVocabulary, Name: "SingleEntityValue"},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{},
 }}
@@ -534,7 +534,7 @@ var SpecialPropertyValue = specialPropertyValueI{sst.ElementInfo{
 	Element: sst.Element{Vocabulary: SSMETAVocabulary, Name: "SpecialPropertyValue"},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{},
 }}
@@ -564,7 +564,7 @@ var StepImMapAttributeSpecial = stepImMapAttributeSpecialI{sst.ElementInfo{
 	Element: sst.Element{Vocabulary: SSMETAVocabulary, Name: "StepImMapAttributeSpecial"},
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: true,
 }}
 
@@ -593,7 +593,7 @@ var AssignedProperty = assignedPropertyI{sst.ElementInfo{
 	ADomain:           PropertyAssignment,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, 
+	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -623,7 +623,7 @@ var AssignedPropertyMandatory = assignedPropertyMandatoryI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{AssignedProperty},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, 
+	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -653,7 +653,7 @@ var AssignedPropertyMandatorySet = assignedPropertyMandatorySetI{sst.ElementInfo
 	ASubtypeOf:        []sst.ElementInformer{AssignedProperty},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, 
+	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -683,7 +683,7 @@ var AssignedPropertyOptional = assignedPropertyOptionalI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{AssignedProperty},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, 
+	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -713,7 +713,7 @@ var AssignedPropertyOptionalSet = assignedPropertyOptionalSetI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{AssignedProperty},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, 
+	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -741,7 +741,7 @@ var AttributeValues = attributeValuesI{sst.ElementInfo{
 	Element: sst.Element{Vocabulary: SSMETAVocabulary, Name: "attributeValues"},
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, 
+	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -771,7 +771,7 @@ var ComplexInstanceValue = complexInstanceValueI{sst.ElementInfo{
 	ARange:            SingleEntityValue,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, 
+	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -800,7 +800,7 @@ var DerivedValue = derivedValueI{sst.ElementInfo{
 	Element: sst.Element{Vocabulary: SSMETAVocabulary, Name: "derivedValue"},
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: true,
 }}
 
@@ -828,7 +828,7 @@ var Directive = directiveI{sst.ElementInfo{
 	Element: sst.Element{Vocabulary: SSMETAVocabulary, Name: "directive"},
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -857,7 +857,7 @@ var EmptyAgggregateValue = emptyAgggregateValueI{sst.ElementInfo{
 	Element: sst.Element{Vocabulary: SSMETAVocabulary, Name: "emptyAgggregateValue"},
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: true,
 }}
 
@@ -887,7 +887,7 @@ var EntityInstanceType = entityInstanceTypeI{sst.ElementInfo{
 	ARange:            Entity,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, 
+	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -916,7 +916,7 @@ var ExternalMap = externalMapI{sst.ElementInfo{
 	Element: sst.Element{Vocabulary: SSMETAVocabulary, Name: "externalMap"},
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -946,7 +946,7 @@ var Flag = flagI{sst.ElementInfo{
 	Element: sst.Element{Vocabulary: SSMETAVocabulary, Name: "flag"},
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: true, AnIndividual: false,
 }}
 
@@ -975,7 +975,7 @@ var FormClassProperties = formClassPropertiesI{sst.ElementInfo{
 	ARange:            ListOfProperties,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, 
+	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -1004,7 +1004,7 @@ var FormIndividualProperties = formIndividualPropertiesI{sst.ElementInfo{
 	ARange:            ListOfProperties,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, 
+	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -1033,7 +1033,7 @@ var FormProperties = formPropertiesI{sst.ElementInfo{
 	ARange:            ListOfProperties,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, 
+	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -1061,7 +1061,7 @@ var GoAlias = goAliasI{sst.ElementInfo{
 	Element: sst.Element{Vocabulary: SSMETAVocabulary, Name: "goAlias"},
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -1090,7 +1090,7 @@ var IndeterminateValue = indeterminateValueI{sst.ElementInfo{
 	Element: sst.Element{Vocabulary: SSMETAVocabulary, Name: "indeterminateValue"},
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: true,
 }}
 
@@ -1118,7 +1118,7 @@ var IsAbstract = isAbstractI{sst.ElementInfo{
 	Element: sst.Element{Vocabulary: SSMETAVocabulary, Name: "isAbstract"},
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -1146,7 +1146,7 @@ var IsActive = isActiveI{sst.ElementInfo{
 	Element: sst.Element{Vocabulary: SSMETAVocabulary, Name: "isActive"},
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -1174,7 +1174,7 @@ var IsSystem = isSystemI{sst.ElementInfo{
 	Element: sst.Element{Vocabulary: SSMETAVocabulary, Name: "isSystem"},
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -1202,7 +1202,7 @@ var OfType = ofTypeI{sst.ElementInfo{
 	Element: sst.Element{Vocabulary: SSMETAVocabulary, Name: "ofType"},
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, 
+	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -1231,7 +1231,7 @@ var SimpleInstanceValue = simpleInstanceValueI{sst.ElementInfo{
 	ADomain:           EntityInstance,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -1261,7 +1261,7 @@ var SingleEntityValueType = singleEntityValueTypeI{sst.ElementInfo{
 	ARange:            Entity,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, 
+	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -1289,7 +1289,7 @@ var SourceDataset = sourceDatasetI{sst.ElementInfo{
 	Element: sst.Element{Vocabulary: SSMETAVocabulary, Name: "sourceDataset"},
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -1317,7 +1317,7 @@ var SourceDatasetDateTime = sourceDatasetDateTimeI{sst.ElementInfo{
 	Element: sst.Element{Vocabulary: SSMETAVocabulary, Name: "sourceDatasetDateTime"},
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -1345,7 +1345,7 @@ var SourceDatasetHash256 = sourceDatasetHash256I{sst.ElementInfo{
 	Element: sst.Element{Vocabulary: SSMETAVocabulary, Name: "sourceDatasetHash256"},
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -1373,7 +1373,7 @@ var SourceSystem = sourceSystemI{sst.ElementInfo{
 	Element: sst.Element{Vocabulary: SSMETAVocabulary, Name: "sourceSystem"},
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -1402,7 +1402,7 @@ var StepArmMap = stepArmMapI{sst.ElementInfo{
 	Element: sst.Element{Vocabulary: SSMETAVocabulary, Name: "stepArmMap"},
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -1431,7 +1431,7 @@ var StepDmEnumerationMap = stepDmEnumerationMapI{sst.ElementInfo{
 	Element: sst.Element{Vocabulary: SSMETAVocabulary, Name: "stepDmEnumerationMap"},
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -1460,7 +1460,7 @@ var StepDmMap = stepDmMapI{sst.ElementInfo{
 	Element: sst.Element{Vocabulary: SSMETAVocabulary, Name: "stepDmMap"},
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -1489,7 +1489,7 @@ var StepImAttributeMap = stepImAttributeMapI{sst.ElementInfo{
 	Element: sst.Element{Vocabulary: SSMETAVocabulary, Name: "stepImAttributeMap"},
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -1518,7 +1518,7 @@ var StepImDefinedTypeMap = stepImDefinedTypeMapI{sst.ElementInfo{
 	Element: sst.Element{Vocabulary: SSMETAVocabulary, Name: "stepImDefinedTypeMap"},
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -1547,7 +1547,7 @@ var StepImEntityMap = stepImEntityMapI{sst.ElementInfo{
 	Element: sst.Element{Vocabulary: SSMETAVocabulary, Name: "stepImEntityMap"},
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -1576,7 +1576,7 @@ var StepImEnumerationMap = stepImEnumerationMapI{sst.ElementInfo{
 	Element: sst.Element{Vocabulary: SSMETAVocabulary, Name: "stepImEnumerationMap"},
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -1605,7 +1605,7 @@ var StepImMapAttributeOrder = stepImMapAttributeOrderI{sst.ElementInfo{
 	ADomain:           MainClass,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, 
+	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -1634,7 +1634,7 @@ var StepImMapSupertypeOrder = stepImMapSupertypeOrderI{sst.ElementInfo{
 	ADomain:           MainClass,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, 
+	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -1663,6 +1663,6 @@ var StepImSelectMap = stepImSelectMapI{sst.ElementInfo{
 	Element: sst.Element{Vocabulary: SSMETAVocabulary, Name: "stepImSelectMap"},
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}

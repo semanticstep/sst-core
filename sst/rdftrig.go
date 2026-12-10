@@ -3,6 +3,7 @@
 package sst
 
 import (
+	"errors"
 	"io"
 )
 
@@ -10,19 +11,19 @@ import (
 // TriG allows multiple named graphs to be serialized in a single document using the syntax:
 //
 //	@prefix ex: <http://example.org/> .
-//	
+//
 //	ex:graph1 {
 //	    ex:subject ex:predicate ex:object .
 //	}
-//	
+//
 //	ex:graph2 {
 //	    ex:subject2 ex:predicate2 ex:object2 .
 //	}
 type trigReader struct {
-	*ttlReader
-	currentGraph       IRI   // The current named graph being parsed (empty for default graph)
-	graphForNextTriple IRI   // The graph context for the next triple to be emitted
-	graphStack         []IRI // Stack of graph contexts for triples in the pipeline
+	*ttlReader               // Shared Turtle syntax state and Triple emission queue.
+	currentGraph       IRI   // Current NamedGraph context; empty denotes the default Graph context.
+	graphForNextTriple IRI   // Context of the Triple returned by read, used for collector grouping.
+	graphStack         []IRI // Contexts aligned with queued Triples, consumed from the front despite the name.
 }
 
 // newTriGReader creates a new TriG reader that wraps the TTL reader with TriG-specific handling.
@@ -56,9 +57,9 @@ func (d *trigReader) read() (t rdfTriple, err error) {
 		triplesBefore := len(d.triples)
 		// Record the current graph context
 		graphContext := d.currentGraph
-		
+
 		d.state = d.state(d.ttlReader)
-		
+
 		// Associate any newly emitted triples with the captured graph context
 		triplesAfter := len(d.triples)
 		for i := triplesBefore; i < triplesAfter; i++ {
@@ -86,7 +87,7 @@ done:
 // parseStartTriG is the TriG entry point that handles directives and graph blocks.
 func (d *trigReader) parseStartTriG(t *ttlReader) parseFn {
 	tok := t.next()
-	
+
 	switch tok.typ {
 	case tokenPrefix, tokenSparqlPrefix, tokenBase, tokenSparqlBase:
 		// Handle directives using TTL parser
@@ -140,44 +141,44 @@ func (d *trigReader) parseDirectiveTriG(t *ttlReader) parseFn {
 func (d *trigReader) parseGraphOrTriple(t *ttlReader) parseFn {
 	// Look ahead to see if this is a graph block: graphName { ... }
 	// We need to check: IRI (or prefixed name) followed by '{'
-	
+
 	tok1 := t.next() // First token (potential graph name)
-	
+
 	switch tok1.typ {
 	case tokenIRIAbs:
 		// Absolute IRI as graph name
 		tok2 := t.peek()
-		
+
 		if tok2.typ == tokenGraphStart {
 			// This is a named graph block
 			d.currentGraph = IRI(tok1.text)
 			t.next() // consume '{'
 			return d.parseGraphBlock
 		}
-		
+
 		// Not a graph block - back up and parse as regular triple
-		t.backup()
+		t.backup2(tok1)
 		return parseTriple
-		
+
 	case tokenIRIRel:
 		// Relative IRI as graph name - resolve against base
 		tok2 := t.peek()
-		
+
 		if tok2.typ == tokenGraphStart {
 			// This is a named graph block
 			d.currentGraph = IRI(t.base.String() + tok1.text)
 			t.next() // consume '{'
 			return d.parseGraphBlock
 		}
-		
+
 		// Not a graph block - back up and parse as regular triple
-		t.backup()
+		t.backup2(tok1)
 		return parseTriple
-		
+
 	case tokenPrefixLabel:
 		// Prefixed name as graph name - need to resolve prefix and get suffix
 		tok2 := t.peek()
-		
+
 		if tok2.typ == tokenGraphStart {
 			// This is a named graph block
 			ns, ok := t.ns[tok1.text]
@@ -190,12 +191,12 @@ func (d *trigReader) parseGraphOrTriple(t *ttlReader) parseFn {
 			t.next() // consume '{'
 			return d.parseGraphBlock
 		}
-		
+
 		if tok2.typ == tokenIRISuffix {
 			// Check if this is graphName:suffix followed by '{'
 			t.next() // consume suffix
 			tok3 := t.peek()
-			
+
 			if tok3.typ == tokenGraphStart {
 				// This is a named graph block with prefixed name
 				ns, ok := t.ns[tok1.text]
@@ -207,12 +208,14 @@ func (d *trigReader) parseGraphOrTriple(t *ttlReader) parseFn {
 				t.next() // consume '{'
 				return d.parseGraphBlock
 			}
+			t.backup3(tok1, tok2)
+			return parseTriple
 		}
-		
+
 		// Not a graph block - back up and parse as regular triple
-		t.backup()
+		t.backup2(tok1)
 		return parseTriple
-		
+
 	default:
 		// Not a graph name - back up and parse as regular triple
 		t.backup()
@@ -226,23 +229,23 @@ func (d *trigReader) parseGraphBlock(t *ttlReader) parseFn {
 	// Parse triples (and inline prefixes) until we encounter '}'
 	for {
 		tok := t.peek()
-		
+
 		switch tok.typ {
 		case tokenGraphEnd:
 			// End of graph block
-			t.next() // consume '}'
+			t.next()            // consume '}'
 			d.currentGraph = "" // Reset current graph
 			return d.parseStartTriG
-			
+
 		case tokenEOF:
 			t.errorf("unexpected EOF in graph block, expected '}'")
 			return nil
-			
+
 		case tokenPrefix, tokenSparqlPrefix:
 			// Prefix declarations can appear inside graph blocks too
 			// Handle them and continue parsing
 			d.parsePrefixInGraph(t)
-			
+
 		default:
 			// Parse a triple within the graph block
 			state := parseTriple
@@ -277,7 +280,7 @@ func (d *trigReader) parsePrefixInGraph(t *ttlReader) {
 // the RdfRead function uses the internal currentGraph state.
 func (d *trigReader) readAll() ([]rdfTriple, error) {
 	var ts []rdfTriple
-	for t, err := d.read(); err != io.EOF; t, err = d.read() {
+	for t, err := d.read(); !errors.Is(err, io.EOF); t, err = d.read() {
 		if err != nil {
 			return nil, err
 		}

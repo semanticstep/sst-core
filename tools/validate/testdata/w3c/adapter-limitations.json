@@ -1,0 +1,50 @@
+{
+  "core/complex/shacl-shacl.ttl": {
+    "category": "IRI ownership",
+    "detail": "SST IRI ownership: subject <http://www.w3.org/ns/shacl-shacl#> has no fragment"
+  },
+  "core/node/datatype-001.ttl": {
+    "category": "import",
+    "detail": "SST import limitation: :6: strconv.Atoi: parsing \"aldi\": invalid syntax from triple {http://datashapes.org/sh/tests/core/node/datatype-001.test#TestShape http://www.w3.org/ns/shacl#targetNode aldi}"
+  },
+  "core/node/datatype-002.ttl": {
+    "category": "import",
+    "detail": "SST import limitation: :5: with literal <span>Hello</span> of type http://www.w3.org/1999/02/22-rdf-syntax-ns#HTML: unsupported literal from triple {http://datashapes.org/sh/tests/core/node/datatype-002.test#TestShape http://www.w3.org/ns/shacl#targetNode <span>Hello</span>}"
+  },
+  "core/node/qualified-001.ttl": {
+    "category": "IRI ownership",
+    "detail": "SST IRI ownership: subject <http://example.org/shacl-test/i> has no fragment"
+  },
+  "core/node/xone-duplicate.ttl": {
+    "category": "IRI ownership",
+    "detail": "SST IRI ownership: subject <http://example.org/shacl-test/i> has no fragment"
+  },
+  "core/path/path-complex-002.ttl": {
+    "category": "IRI ownership",
+    "detail": "SST IRI ownership: subject <http://example.org/shacl/tests/j> has no fragment"
+  },
+  "core/path/path-unused-001.ttl": {
+    "category": "IRI ownership",
+    "detail": "SST IRI ownership: subject <http://example.org/shacl/tests/j> has no fragment"
+  },
+  "core/property/datatype-ill-formed.ttl": {
+    "category": "IRI ownership",
+    "detail": "SST IRI ownership: subject <http://example.org/shacl-test/i> has no fragment"
+  },
+  "core/property/or-datatypes-001.ttl": {
+    "category": "import",
+    "detail": "SST import limitation: :10: strconv.ParseBool: parsing \"none\": invalid syntax from triple {http://datashapes.org/sh/tests/core/property/or-datatypes-001.test#InvalidResource1 http://www.w3.org/2000/01/rdf-schema#comment none}"
+  },
+  "core/property/qualifiedValueShape-001.ttl": {
+    "category": "import",
+    "detail": "SST import limitation: :6: with literal has-component of type http://datashapes.org/sh/tests/core/property/qualifiedValueShape-001.test#code: unsupported literal from triple {N85e0c6df00b34ba8be1fc82abc960bbe http://datashapes.org/sh/tests/core/property/qualifiedValueShape-001.test#related_type has-component}"
+  },
+  "core/property/uniqueLang-002.ttl": {
+    "category": "IRI ownership",
+    "detail": "SST IRI ownership: subject <http://example.org/shacl-test/i> has no fragment"
+  },
+  "core/validation-reports/shared.ttl": {
+    "category": "IRI ownership",
+    "detail": "SST IRI ownership: subject <http://example.org/shacl-test/i> has no fragment"
+  }
+}

@@ -8,6 +8,7 @@ import (
 	"sort"
 	"time"
 
+	"github.com/semanticstep/sst-core/bboltproto"
 	"github.com/semanticstep/sst-core/sstauth"
 	"github.com/google/uuid"
 	"go.etcd.io/bbolt"
@@ -116,7 +117,7 @@ func collectSyncFromAffectedEntries(
 				if !isAllBranches(branchName) && branch != branchName {
 					return nil
 				}
-			case refLeafPrefix:
+			case refUnnamedCommitPrefix:
 				if !isAllBranches(branchName) {
 					return nil
 				}
@@ -220,4 +221,191 @@ func writeSyncFromLogAfterSync(
 		return fmt.Errorf("failed to collect sync_from log entries: %w", err)
 	}
 	return writeSyncFromLogEntry(ctx, r.db, fromRepoURL, affected)
+}
+
+// fillSyncFromSummary populates summary with counts of newly synced DatasetRevisions per Dataset.
+// datasetIDs identifies primary (specified) Datasets; when empty, all entries go into Specified.
+func fillSyncFromSummary(
+	db *bbolt.DB,
+	existingDSRs map[Hash]struct{},
+	branchName string,
+	datasetIDs []uuid.UUID,
+	summary *SyncFromSummary,
+) error {
+	if summary == nil {
+		return nil
+	}
+	*summary = SyncFromSummary{}
+
+	var counts map[string]int
+	var dsIDByIRI map[string]uuid.UUID
+	err := db.View(func(tx *bbolt.Tx) error {
+		var collectErr error
+		counts, dsIDByIRI, collectErr = collectNewDSRCountsByDataset(tx, existingDSRs, branchName)
+		return collectErr
+	})
+	if err != nil {
+		return err
+	}
+	if len(counts) == 0 {
+		return nil
+	}
+
+	specifiedIDs := make(map[uuid.UUID]struct{}, len(datasetIDs))
+	for _, id := range datasetIDs {
+		specifiedIDs[id] = struct{}{}
+	}
+	filterSpecified := len(datasetIDs) > 0
+
+	iris := make([]string, 0, len(counts))
+	for iri := range counts {
+		iris = append(iris, iri)
+	}
+	sort.Strings(iris)
+
+	for _, iri := range iris {
+		entry := SyncFromDatasetSummary{DatasetIRI: iri, NewRevisions: counts[iri]}
+		if !filterSpecified {
+			summary.Specified = append(summary.Specified, entry)
+			continue
+		}
+		if id, ok := dsIDByIRI[iri]; ok {
+			if _, isSpecified := specifiedIDs[id]; isSpecified {
+				summary.Specified = append(summary.Specified, entry)
+				continue
+			}
+		}
+		summary.Imported = append(summary.Imported, entry)
+	}
+	return nil
+}
+
+// collectNewDSRCountsByDataset returns IRI → count of unique new DatasetRevisions and IRI → dataset ID.
+func collectNewDSRCountsByDataset(
+	tx *bbolt.Tx,
+	existingDSRs map[Hash]struct{},
+	branchName string,
+) (map[string]int, map[string]uuid.UUID, error) {
+	dsrBucket := tx.Bucket(keyDatasetRevisions)
+	datasetsBucket := tx.Bucket(keyDatasets)
+	commitsBucket := tx.Bucket(keyCommits)
+	if dsrBucket == nil || datasetsBucket == nil {
+		return nil, nil, nil
+	}
+
+	newDSRs := make(map[Hash]struct{})
+	if err := dsrBucket.ForEach(func(k, _ []byte) error {
+		if dsrBucket.Bucket(k) == nil {
+			return nil
+		}
+		h := BytesToHash(k)
+		if _, existed := existingDSRs[h]; !existed {
+			newDSRs[h] = struct{}{}
+		}
+		return nil
+	}); err != nil {
+		return nil, nil, err
+	}
+	if len(newDSRs) == 0 {
+		return nil, nil, nil
+	}
+
+	counts := make(map[string]int)
+	dsIDByIRI := make(map[string]uuid.UUID)
+
+	if err := datasetsBucket.ForEach(func(k, _ []byte) error {
+		if datasetsBucket.Bucket(k) == nil {
+			return nil
+		}
+		dsID := uuid.UUID(k)
+		dsBucket := datasetsBucket.Bucket(dsID[:])
+		if dsBucket == nil {
+			return nil
+		}
+		datasetIRI := getDatasetIRI(dsBucket, dsID)
+		if datasetIRI == "" {
+			datasetIRI = dsID.URN()
+		}
+
+		seen := make(map[Hash]struct{})
+		visitTip := func(tip Hash) {
+			walkCommitAncestry(tip, dsID, commitsBucket, func(_ Hash, commitBucket *bbolt.Bucket) bool {
+				rev, ok := datasetRevisionHashFromCommit(commitBucket, dsID)
+				if !ok {
+					return false
+				}
+				if _, isNew := newDSRs[rev]; !isNew {
+					return false
+				}
+				if _, dup := seen[rev]; dup {
+					return false
+				}
+				seen[rev] = struct{}{}
+				return false
+			})
+		}
+
+		// Branch tips (filtered) plus leaf refs so imported Datasets stored as leaves are counted.
+		forEachBranchTip(dsID, branchName, datasetsBucket, visitTip)
+		_ = dsBucket.ForEach(func(refKey, v []byte) error {
+			if len(refKey) == 0 || refKey[0] != byte(refUnnamedCommitPrefix) {
+				return nil
+			}
+			if len(v) != len(Hash{}) {
+				return nil
+			}
+			visitTip(BytesToHash(v))
+			return nil
+		})
+
+		if len(seen) == 0 {
+			return nil
+		}
+		counts[datasetIRI] = len(seen)
+		dsIDByIRI[datasetIRI] = dsID
+		return nil
+	}); err != nil {
+		return nil, nil, err
+	}
+
+	return counts, dsIDByIRI, nil
+}
+
+func syncFromDatasetSummariesToProto(entries []SyncFromDatasetSummary) []*bboltproto.SyncFromDatasetSummary {
+	if len(entries) == 0 {
+		return nil
+	}
+	out := make([]*bboltproto.SyncFromDatasetSummary, len(entries))
+	for i, entry := range entries {
+		out[i] = &bboltproto.SyncFromDatasetSummary{
+			DatasetIri:   entry.DatasetIRI,
+			NewRevisions: int32(entry.NewRevisions),
+		}
+	}
+	return out
+}
+
+func applySyncFromSummaryFromProto(summary *SyncFromSummary, resp *bboltproto.SyncFromResponse) {
+	if summary == nil || resp == nil {
+		return
+	}
+	*summary = SyncFromSummary{}
+	for _, entry := range resp.GetSpecifiedDatasets() {
+		if entry == nil {
+			continue
+		}
+		summary.Specified = append(summary.Specified, SyncFromDatasetSummary{
+			DatasetIRI:   entry.GetDatasetIri(),
+			NewRevisions: int(entry.GetNewRevisions()),
+		})
+	}
+	for _, entry := range resp.GetImportedDatasets() {
+		if entry == nil {
+			continue
+		}
+		summary.Imported = append(summary.Imported, SyncFromDatasetSummary{
+			DatasetIRI:   entry.GetDatasetIri(),
+			NewRevisions: int(entry.GetNewRevisions()),
+		})
+	}
 }

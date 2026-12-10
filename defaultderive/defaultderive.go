@@ -12,9 +12,14 @@ import (
 	"context"
 	"errors"
 	"fmt"
+	"math"
 	"regexp"
+	"runtime"
+	"slices"
 	"sort"
+	"strconv"
 	"strings"
+	"sync"
 	"unicode/utf8"
 
 	phrase "github.com/semanticstep/sst-core/defaultderive/analyzerphrase"
@@ -42,7 +47,7 @@ const (
 	partSpecificationDocumentType      = "PartSpecification"
 	genericPartDocumentType            = "GenericPart"
 	organizationDocumentType           = "Organization"
-	representationContextDocumentType  = "RepresentationContext"
+	representationContextDocumentType  = "GeometricRepresentationContext"
 	shapeFeatureDefinitionDocumentType = "ShapeFeatureDefinition"
 	classificationSystemType           = "ClassificationSystem"
 	classSystemType                    = "ClassSystem"
@@ -309,7 +314,8 @@ func deriveIndexFromNamedGraph(r sst.Repository, g sst.NamedGraph) (gID string,
 		sort.Strings(eImportIDs)
 		gID = g.ID().String()
 	}
-	literalSet := map[string]struct{}{}
+	// Formatting and deduplicating the literals is the bulk of the work, so it waits for the walk and runs in parallel.
+	var literals []sst.Term
 	typeSubdocument := [...]map[string]interface{}{{}, {}}
 	var documentType [2]string
 	var nodeCnt int
@@ -323,6 +329,7 @@ func deriveIndexFromNamedGraph(r sst.Repository, g sst.NamedGraph) (gID string,
 		var ok bool
 		var recognizedType bool
 		var recognizedSubtype bool
+		var recognizedReptype bool
 		if d.TypeOf() != nil {
 			switch d.TypeOf().InVocabulary().(type) {
 			case sso.KindGenericPart:
@@ -410,6 +417,9 @@ func deriveIndexFromNamedGraph(r sst.Repository, g sst.NamedGraph) (gID string,
 					typeSubdocument[1][mainNodeField] = string(d.Fragment())
 				}
 				recognizedType = true
+			case rep.KindRepresentation:
+				recognizedType = true
+				recognizedReptype = true
 			}
 		}
 		var ids map[sst.IBNode]map[string]interface{}
@@ -483,6 +493,13 @@ func deriveIndexFromNamedGraph(r sst.Repository, g sst.NamedGraph) (gID string,
 								if len(category) < len(typeName) {
 									addDataElementValue(typeSubdocument[0], shapeFeatureTypeFieldSuffix, category)
 								}
+							} else if recognizedReptype {
+								typeName := o.PrefixedFragment()
+								category := strings.TrimPrefix(typeName, "rep:")
+								if len(category) < len(typeName) {
+									addDataElementValue(typeSubdocument[0], specificTypeField, category)
+								}
+								return errBreakForAll
 							}
 						}
 					}
@@ -656,7 +673,7 @@ func deriveIndexFromNamedGraph(r sst.Repository, g sst.NamedGraph) (gID string,
 													return nil
 												}
 
-												// does recursion needed here ?
+												var enteredID, enteredLabel bool
 												err = node2.ForAll(func(index int, s, p sst.IBNode, o sst.Term) error {
 													if s != node2 {
 														return nil
@@ -665,7 +682,21 @@ func deriveIndexFromNamedGraph(r sst.Repository, g sst.NamedGraph) (gID string,
 													pv := p.InVocabulary()
 													switch pv.(type) {
 													case sso.KindID:
+														if enteredLabel {
+															// label already processed; skip id
+															break
+														}
+														enteredID = true
 														// we just extract id here
+														sst.GlobalLogger.Debug("idOwner literal", zap.String("value", fmt.Sprintf("%v", o.(sst.Literal))))
+														setDataElement(g, typeSubdocument[0], idOwnerField, o)
+													case rdfs.KindLabel:
+														if enteredID {
+															// id already processed; skip label
+															break
+														}
+														enteredLabel = true
+														// use label if no id predicate
 														sst.GlobalLogger.Debug("idOwner literal", zap.String("value", fmt.Sprintf("%v", o.(sst.Literal))))
 														setDataElement(g, typeSubdocument[0], idOwnerField, o)
 													}
@@ -710,10 +741,13 @@ func deriveIndexFromNamedGraph(r sst.Repository, g sst.NamedGraph) (gID string,
 				}
 			}
 
-			addLiteralValues(literalSet, o)
+			switch o.TermKind() {
+			case sst.TermKindLiteral, sst.TermKindLiteralCollection:
+				literals = append(literals, o)
+			}
 			return nil
 		})
-		if err != nil {
+		if err != nil && !errors.Is(err, errBreakForAll) {
 			return err
 		}
 		if recognizedType {
@@ -780,7 +814,7 @@ func deriveIndexFromNamedGraph(r sst.Repository, g sst.NamedGraph) (gID string,
 			graphURIField:     g.IRI().String(),
 			directImportField: eImportIDs,
 			nodeCountField:    nodeCnt,
-			literalField:      sortStringSet(literalSet),
+			literalField:      sortedLiteralValues(literals),
 			// partCategoryField: "",
 		}
 	} else {
@@ -906,15 +940,6 @@ func appendIDPreCondition(preConditionQueries []query.Query, documentType, owner
 		return append(preConditionQueries, bleve.NewConjunctionQuery(q1, q2, q3))
 	}
 	return append(preConditionQueries, bleve.NewConjunctionQuery(q1, q2))
-}
-
-func sortStringSet(set map[string]struct{}) []string {
-	var sorted []string
-	for m := range set {
-		sorted = append(sorted, m)
-	}
-	sort.Strings(sorted)
-	return sorted
 }
 
 func addAdditionalTypes(
@@ -1101,24 +1126,82 @@ func addIDOwnerValues(g sst.NamedGraph, id map[string]interface{}, idOwner sst.I
 	})
 }
 
-func addLiteralValues(literalSet map[string]struct{}, o sst.Term) {
+// sortedLiteralValues is the distinct non-empty values of terms' literals, formatted with %v, in order.
+func sortedLiteralValues(terms []sst.Term) []string {
+	shards := make([][]string, min(runtime.GOMAXPROCS(0), len(terms)/(1<<14)+1))
+	var wg sync.WaitGroup
+	for i := range shards {
+		part := terms[i*len(terms)/len(shards) : (i+1)*len(terms)/len(shards)]
+		wg.Go(func() {
+			var values []string
+			for _, t := range part {
+				values = appendLiteralValues(values, t)
+			}
+			slices.Sort(values)
+			shards[i] = slices.Compact(values)
+		})
+	}
+	wg.Wait()
+	for len(shards) > 1 {
+		merged := make([][]string, 0, (len(shards)+1)/2)
+		for i := 0; i+1 < len(shards); i += 2 {
+			merged = append(merged, mergeSortedUnique(shards[i], shards[i+1]))
+		}
+		if len(shards)%2 == 1 {
+			merged = append(merged, shards[len(shards)-1])
+		}
+		shards = merged
+	}
+	if len(shards[0]) == 0 {
+		return nil
+	}
+	return shards[0]
+}
+
+func appendLiteralValues(values []string, o sst.Term) []string {
 	switch o.TermKind() {
-	case sst.TermKindIBNode:
 	case sst.TermKindLiteral:
-		o := o.(sst.Literal)
-		lv := fmt.Sprintf("%v", o)
-		if len(lv) > 0 {
-			literalSet[lv] = struct{}{}
+		if lv := literalValue(o.(sst.Literal)); len(lv) > 0 {
+			values = append(values, lv)
 		}
 	case sst.TermKindLiteralCollection:
-		o := o.(sst.LiteralCollection)
-		o.ForMembers(func(_ int, l sst.Literal) {
-			lv := fmt.Sprintf("%v", l)
-			if len(lv) > 0 {
-				literalSet[lv] = struct{}{}
+		o.(sst.LiteralCollection).ForMembers(func(_ int, l sst.Literal) {
+			if lv := literalValue(l); len(lv) > 0 {
+				values = append(values, lv)
 			}
 		})
 	}
+	return values
+}
+
+// literalValue is l formatted with %v, without fmt for the most common kinds.
+func literalValue(l sst.Literal) string {
+	switch l := l.(type) {
+	case sst.String:
+		return string(l)
+	case sst.Integer:
+		return l.String()
+	case sst.Double:
+		if f := float64(l); !math.IsInf(f, 0) && !math.IsNaN(f) {
+			return strconv.FormatFloat(f, 'g', -1, 64)
+		}
+	}
+	return fmt.Sprintf("%v", l)
+}
+
+func mergeSortedUnique(a, b []string) []string {
+	merged := make([]string, 0, len(a)+len(b))
+	for len(a) > 0 && len(b) > 0 {
+		switch {
+		case a[0] < b[0]:
+			merged, a = append(merged, a[0]), a[1:]
+		case b[0] < a[0]:
+			merged, b = append(merged, b[0]), b[1:]
+		default:
+			merged, a, b = append(merged, a[0]), a[1:], b[1:]
+		}
+	}
+	return append(append(merged, a...), b...)
 }
 
 func sortIDMap(partIDs map[sst.IBNode]map[string]interface{}) []map[string]interface{} {

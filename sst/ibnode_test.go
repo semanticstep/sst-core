@@ -17,7 +17,7 @@ type mockedTestGraph struct {
 }
 
 func Test_nodeCopyReplacements_mergeNodeToNamedGraph(t *testing.T) {
-	st := OpenStage(DefaultTriplexMode)
+	st := OpenStage(SubjectObjectTriplexMode)
 	type args struct {
 		s              *ibNode
 		toC            map[*namedGraph]namedGraphsAndOffset
@@ -33,7 +33,7 @@ func Test_nodeCopyReplacements_mergeNodeToNamedGraph(t *testing.T) {
 	lc1 := literalCollection{
 		typedResource: typedResource{&literalCollectionResourceType.ibNode},
 		dataType:      &literalTypeLangString.ibNode,
-		members:       []string{"m1", "m2"},
+		members:       []string{encodeLangString(LangStringOf("m1", "en")), encodeLangString(LangStringOf("m2", "en"))},
 	}
 	newMockedGraphWithNodes := func(c *namedGraph, dd ...*ibNode) (g mockedTestGraph) {
 		g = mockedTestGraph{namedGraph: *c}
@@ -46,9 +46,10 @@ func Test_nodeCopyReplacements_mergeNodeToNamedGraph(t *testing.T) {
 		return
 	}
 	type test struct {
-		r         nodeCopyReplacements
-		args      args
-		assertion assert.ErrorAssertionFunc
+		r               nodeCopyReplacements
+		args            args
+		trackPredicates bool
+		assertion       assert.ErrorAssertionFunc
 	}
 	tests := []struct {
 		name string
@@ -1159,7 +1160,8 @@ func Test_nodeCopyReplacements_mergeNodeToNamedGraph(t *testing.T) {
 		{
 			name: "move and merge node with tracked property references",
 			test: test{
-				r: nodeMoveReplacements(),
+				r:               nodeMoveReplacements(),
+				trackPredicates: true,
 				args: func() args {
 					var s1c1, s2c1, p1c1 ibNodeString
 
@@ -1175,7 +1177,6 @@ func Test_nodeCopyReplacements_mergeNodeToNamedGraph(t *testing.T) {
 							"s1": &s1c1,
 							"p1": &p1c1,
 						},
-						flags: namedGraphFlags{trackPredicates: true},
 					}
 
 					s1c1 = ibNodeString{
@@ -1222,7 +1223,6 @@ func Test_nodeCopyReplacements_mergeNodeToNamedGraph(t *testing.T) {
 							"s1": &s1c2,
 							"p1": &p1c2,
 						},
-						flags: namedGraphFlags{trackPredicates: true},
 					}
 					s1c2 = ibNodeString{
 						ibNode: ibNode{
@@ -1286,7 +1286,8 @@ func Test_nodeCopyReplacements_mergeNodeToNamedGraph(t *testing.T) {
 		{
 			name: "move and merge tracked property node from merge candidate",
 			test: test{
-				r: nodeMoveReplacements(),
+				r:               nodeMoveReplacements(),
+				trackPredicates: true,
 				args: func() args {
 					var s1c1, s2c1, p1c1 ibNodeString
 					var s3c2, s4c2, p1c2 ibNodeString
@@ -1306,7 +1307,6 @@ func Test_nodeCopyReplacements_mergeNodeToNamedGraph(t *testing.T) {
 							"s1": &s1c1,
 							"p1": &p1c1,
 						},
-						flags: namedGraphFlags{trackPredicates: true},
 					}
 
 					s1c1 = ibNodeString{
@@ -1346,7 +1346,6 @@ func Test_nodeCopyReplacements_mergeNodeToNamedGraph(t *testing.T) {
 						stringNodes: map[string]*ibNodeString{
 							"p1": &p1c2,
 						},
-						flags: namedGraphFlags{trackPredicates: true},
 					}
 					s3c2 = ibNodeString{
 						ibNode: ibNode{
@@ -1402,7 +1401,8 @@ func Test_nodeCopyReplacements_mergeNodeToNamedGraph(t *testing.T) {
 		{
 			name: "move and merge referenced node from tracked property merge candidate",
 			test: test{
-				r: nodeMoveReplacements(),
+				r:               nodeMoveReplacements(),
+				trackPredicates: true,
 				args: func() args {
 					var s1c1, s2c1, s3c1, p1c1 ibNodeString
 					var s3c2, s4c2, p1c2 ibNodeString
@@ -1423,7 +1423,6 @@ func Test_nodeCopyReplacements_mergeNodeToNamedGraph(t *testing.T) {
 							"s3": &s3c1,
 							"p1": &p1c1,
 						},
-						flags: namedGraphFlags{trackPredicates: true},
 					}
 					g1 := mockedTestGraph{
 						namedGraph: c1,
@@ -1477,7 +1476,6 @@ func Test_nodeCopyReplacements_mergeNodeToNamedGraph(t *testing.T) {
 							"s3": &s3c2,
 							"p1": &p1c2,
 						},
-						flags: namedGraphFlags{trackPredicates: true},
 					}
 					s3c2 = ibNodeString{
 						ibNode: ibNode{
@@ -1525,7 +1523,8 @@ func Test_nodeCopyReplacements_mergeNodeToNamedGraph(t *testing.T) {
 		{
 			name: "move_and_merge_self_referenced_node_with_tracked_predicate",
 			test: test{
-				r: nodeMoveReplacements(),
+				r:               nodeMoveReplacements(),
+				trackPredicates: true,
 				args: func() args {
 					p := newTestProperty()
 					var s1c1 ibNodeString
@@ -1539,7 +1538,6 @@ func Test_nodeCopyReplacements_mergeNodeToNamedGraph(t *testing.T) {
 						stringNodes: map[string]*ibNodeString{
 							"s1": &s1c1,
 						},
-						flags: namedGraphFlags{trackPredicates: true},
 					}
 					s1c1 = ibNodeString{
 						ibNode: ibNode{
@@ -1563,7 +1561,6 @@ func Test_nodeCopyReplacements_mergeNodeToNamedGraph(t *testing.T) {
 							"s1": &s1c2,
 							"p1": &p1c2,
 						},
-						flags: namedGraphFlags{trackPredicates: true},
 					}
 					s1c2 = ibNodeString{
 						ibNode: ibNode{
@@ -1607,7 +1604,8 @@ func Test_nodeCopyReplacements_mergeNodeToNamedGraph(t *testing.T) {
 		{
 			name: "move and merge tracked predicate for self referenced node",
 			test: test{
-				r: nodeMoveReplacements(),
+				r:               nodeMoveReplacements(),
+				trackPredicates: true,
 				args: func() args {
 					p := newTestProperty()
 					var s1c1, p1c1 ibNodeString
@@ -1625,7 +1623,6 @@ func Test_nodeCopyReplacements_mergeNodeToNamedGraph(t *testing.T) {
 							"s1": &s1c1,
 							"p1": &p1c1,
 						},
-						flags: namedGraphFlags{trackPredicates: true},
 					}
 					g1 := mockedTestGraph{
 						namedGraph: c1,
@@ -1657,7 +1654,6 @@ func Test_nodeCopyReplacements_mergeNodeToNamedGraph(t *testing.T) {
 						stringNodes: map[string]*ibNodeString{
 							"p1": &p1c2,
 						},
-						flags: namedGraphFlags{trackPredicates: true},
 					}
 					p1c2 = ibNodeString{
 						ibNode: ibNode{
@@ -1693,7 +1689,8 @@ func Test_nodeCopyReplacements_mergeNodeToNamedGraph(t *testing.T) {
 			name: "copy_and_merge_self_referenced_node_with_tracked_predicate",
 			test: func() (tt test) {
 				tt = test{
-					r: nodeCopyReplacements{},
+					r:               nodeCopyReplacements{},
+					trackPredicates: true,
 					args: func() args {
 						p := newTestProperty()
 						var s1c1 ibNodeString
@@ -1707,7 +1704,6 @@ func Test_nodeCopyReplacements_mergeNodeToNamedGraph(t *testing.T) {
 							stringNodes: map[string]*ibNodeString{
 								"s1": &s1c1,
 							},
-							flags: namedGraphFlags{trackPredicates: true},
 						}
 						s1c1 = ibNodeString{
 							ibNode: ibNode{
@@ -1731,7 +1727,6 @@ func Test_nodeCopyReplacements_mergeNodeToNamedGraph(t *testing.T) {
 								"s1": &s1c2,
 								"p1": &p1c2,
 							},
-							flags: namedGraphFlags{trackPredicates: true},
 						}
 						s1c2 = ibNodeString{
 							ibNode: ibNode{
@@ -1857,7 +1852,8 @@ func Test_nodeCopyReplacements_mergeNodeToNamedGraph(t *testing.T) {
 		{
 			name: "move_and_merge_with_tracked_property_literal",
 			test: test{
-				r: nodeMoveReplacements(),
+				r:               nodeMoveReplacements(),
+				trackPredicates: true,
 				args: func() args {
 					var s1c1, p1c1 ibNodeString
 
@@ -1872,7 +1868,6 @@ func Test_nodeCopyReplacements_mergeNodeToNamedGraph(t *testing.T) {
 							"s1": &s1c1,
 							"p1": &p1c1,
 						},
-						flags: namedGraphFlags{trackPredicates: true},
 					}
 
 					s1c1 = ibNodeString{
@@ -1911,7 +1906,6 @@ func Test_nodeCopyReplacements_mergeNodeToNamedGraph(t *testing.T) {
 							"s1": &s1c2,
 							"p1": &p1c2,
 						},
-						flags: namedGraphFlags{trackPredicates: true},
 					}
 					s1c2 = ibNodeString{
 						ibNode: ibNode{
@@ -1955,7 +1949,8 @@ func Test_nodeCopyReplacements_mergeNodeToNamedGraph(t *testing.T) {
 		{
 			name: "move_and_merge_with_tracked_property_lit_collection",
 			test: test{
-				r: nodeMoveReplacements(),
+				r:               nodeMoveReplacements(),
+				trackPredicates: true,
 				args: func() args {
 					var s1c1, p1c1 ibNodeString
 
@@ -1970,7 +1965,6 @@ func Test_nodeCopyReplacements_mergeNodeToNamedGraph(t *testing.T) {
 							"s1": &s1c1,
 							"p1": &p1c1,
 						},
-						flags: namedGraphFlags{trackPredicates: true},
 					}
 
 					s1c1 = ibNodeString{
@@ -1994,12 +1988,12 @@ func Test_nodeCopyReplacements_mergeNodeToNamedGraph(t *testing.T) {
 					lc1c2a := literalCollection{
 						typedResource: typedResource{&literalCollectionResourceType.ibNode},
 						dataType:      &literalTypeLangString.ibNode,
-						members:       []string{"m1", "m2"},
+						members:       []string{encodeLangString(LangStringOf("m1", "en")), encodeLangString(LangStringOf("m2", "en"))},
 					}
 					lc1c2b := literalCollection{
 						typedResource: typedResource{&literalCollectionResourceType.ibNode},
 						dataType:      &literalTypeLangString.ibNode,
-						members:       []string{"m1", "m2"},
+						members:       []string{encodeLangString(LangStringOf("m1", "en")), encodeLangString(LangStringOf("m2", "en"))},
 					}
 					var s1c2, p1c2 ibNodeString
 					c2 := namedGraph{
@@ -2013,7 +2007,6 @@ func Test_nodeCopyReplacements_mergeNodeToNamedGraph(t *testing.T) {
 							"s1": &s1c2,
 							"p1": &p1c2,
 						},
-						flags: namedGraphFlags{trackPredicates: true},
 					}
 					s1c2 = ibNodeString{
 						ibNode: ibNode{
@@ -2057,7 +2050,8 @@ func Test_nodeCopyReplacements_mergeNodeToNamedGraph(t *testing.T) {
 		{
 			name: "move_and_merge_tracked_property_with_literal",
 			test: test{
-				r: nodeMoveReplacements(),
+				r:               nodeMoveReplacements(),
+				trackPredicates: true,
 				args: func() args {
 					var s1c1, p1c1 ibNodeString
 
@@ -2072,7 +2066,6 @@ func Test_nodeCopyReplacements_mergeNodeToNamedGraph(t *testing.T) {
 							"s1": &s1c1,
 							"p1": &p1c1,
 						},
-						flags: namedGraphFlags{trackPredicates: true},
 					}
 
 					s1c1 = ibNodeString{
@@ -2113,7 +2106,6 @@ func Test_nodeCopyReplacements_mergeNodeToNamedGraph(t *testing.T) {
 							"s1": &s1c2,
 							"p1": &p1c2,
 						},
-						flags: namedGraphFlags{trackPredicates: true},
 					}
 					s1c2 = ibNodeString{
 						ibNode: ibNode{
@@ -2157,7 +2149,8 @@ func Test_nodeCopyReplacements_mergeNodeToNamedGraph(t *testing.T) {
 		{
 			name: "move_and_merge_tracked_property_with_lit_collection",
 			test: test{
-				r: nodeMoveReplacements(),
+				r:               nodeMoveReplacements(),
+				trackPredicates: true,
 				args: func() args {
 					var s1c1, p1c1 ibNodeString
 
@@ -2172,7 +2165,6 @@ func Test_nodeCopyReplacements_mergeNodeToNamedGraph(t *testing.T) {
 							"s1": &s1c1,
 							"p1": &p1c1,
 						},
-						flags: namedGraphFlags{trackPredicates: true},
 					}
 
 					s1c1 = ibNodeString{
@@ -2196,12 +2188,12 @@ func Test_nodeCopyReplacements_mergeNodeToNamedGraph(t *testing.T) {
 					lc1c2a := literalCollection{
 						typedResource: typedResource{&literalCollectionResourceType.ibNode},
 						dataType:      &literalTypeLangString.ibNode,
-						members:       []string{"m1", "m2"},
+						members:       []string{encodeLangString(LangStringOf("m1", "en")), encodeLangString(LangStringOf("m2", "en"))},
 					}
 					lc1c2b := literalCollection{
 						typedResource: typedResource{&literalCollectionResourceType.ibNode},
 						dataType:      &literalTypeLangString.ibNode,
-						members:       []string{"m1", "m2"},
+						members:       []string{encodeLangString(LangStringOf("m1", "en")), encodeLangString(LangStringOf("m2", "en"))},
 					}
 					var s1c2, p1c2 ibNodeString
 					c2 := namedGraph{
@@ -2215,7 +2207,6 @@ func Test_nodeCopyReplacements_mergeNodeToNamedGraph(t *testing.T) {
 							"s1": &s1c2,
 							"p1": &p1c2,
 						},
-						flags: namedGraphFlags{trackPredicates: true},
 					}
 					s1c2 = ibNodeString{
 						ibNode: ibNode{
@@ -2261,6 +2252,12 @@ func Test_nodeCopyReplacements_mergeNodeToNamedGraph(t *testing.T) {
 		t.Run(tt.name, func(t *testing.T) {
 			if tt.args.s == nil {
 				return
+			}
+			if tt.trackPredicates {
+				for fromC, toCOffset := range tt.args.toC {
+					fromC.stage.mode = DefaultTriplexMode
+					toCOffset.c.stage.mode = DefaultTriplexMode
+				}
 			}
 			for fromC, toCOffset := range tt.args.toC {
 				toCOffset.offset = copyTriplexesAndImports(toCOffset.c, fromC)
@@ -2443,7 +2440,8 @@ func Test_copyNodeToNamedGraph(t *testing.T) {
 				var s1c2, s2c2, s3c2 ibNodeString
 				c2 := namedGraph{
 					stage: st.(*stage),
-					triplexStorage: append(make([]triplex, bits.UintSize-5),
+					triplexStorage: append(
+						make([]triplex, bits.UintSize-5),
 						triplex{p: &p.ibNode, t: &s1c2.typedResource},
 						triplex{p: &p.ibNode, t: &s2c2.typedResource},
 						triplex{p: &p.ibNode, t: &l1.typedResource},
@@ -2509,7 +2507,8 @@ func Test_copyNodeToNamedGraph(t *testing.T) {
 				type tx = triplex
 				c2 := namedGraph{
 					stage: st.(*stage),
-					triplexStorage: append(make([]tx, bits.UintSize-4),
+					triplexStorage: append(
+						make([]tx, bits.UintSize-4),
 						tx{p: &p.ibNode, t: &s1c2.typedResource},
 						tx{p: &p.ibNode, t: &s2c2.typedResource},
 						tx{p: &p.ibNode, t: &l1.typedResource},
@@ -2575,7 +2574,8 @@ func Test_copyNodeToNamedGraph(t *testing.T) {
 				type tx = triplex
 				c2 := namedGraph{
 					stage: st.(*stage),
-					triplexStorage: append(make([]tx, bits.UintSize-4),
+					triplexStorage: append(
+						make([]tx, bits.UintSize-4),
 						tx{p: &p.ibNode, t: &s1c2.typedResource},
 						tx{p: &p.ibNode, t: &s2c2.typedResource},
 						tx{p: &p.ibNode, t: &l1.typedResource},
@@ -2706,7 +2706,8 @@ func TestLiteral_Value(t *testing.T) {
 func TestNewIBNode(t *testing.T) {
 	st := OpenStage(DefaultTriplexMode)
 	g := namedGraph{
-		stage: st.(*stage)}
+		stage: st.(*stage),
+	}
 	t1 := ibNode{
 		typedResource: typedResource{
 			typeOf: nil,
@@ -2781,6 +2782,7 @@ func TestIBNode_Graph(t *testing.T) {
 		})
 	}
 }
+
 func Test_NewIRI(t *testing.T) {
 	tests := []struct {
 		in      string
@@ -2939,7 +2941,6 @@ func TestIBNode_ResourceID(t *testing.T) {
 				fragment: tt.fields.fragment,
 			}
 			assert.Equal(t, tt.want, tr.iri())
-
 		})
 	}
 }
@@ -3522,7 +3523,6 @@ func TestIBNode_AddAll(t *testing.T) {
 						{p: &s1c1.ibNode, t: &s2c1.typedResource},
 					},
 					triplexKinds: []uint{0b_10_01_00},
-					flags:        namedGraphFlags{trackPredicates: true},
 				}
 				s1c1 = ibNodeString{
 					ibNode: ibNode{
@@ -3593,7 +3593,6 @@ func TestIBNode_AddAll(t *testing.T) {
 						{p: &s1c1.ibNode, t: &l1.typedResource},
 					},
 					triplexKinds: []uint{0b_10_00},
-					flags:        namedGraphFlags{trackPredicates: true},
 				}
 				s1c1 = ibNodeString{
 					ibNode: ibNode{
@@ -3686,7 +3685,7 @@ func TestIBNode_AddAll2(t *testing.T) {
 		},
 		value: "part value",
 	}
-	staticStage := stage{}
+	staticStage := stage{mode: SubjectObjectTriplexMode}
 	graph = namedGraph{
 		stage: &staticStage,
 		triplexStorage: []triplex{
@@ -4492,7 +4491,6 @@ func TestIBNode_AddTriple(t *testing.T) {
 					stage:          st.(*stage),
 					triplexStorage: []triplex{},
 					triplexKinds:   nil,
-					flags:          namedGraphFlags{trackPredicates: true},
 				}
 				s1c1 = ibNodeString{
 					ibNode: ibNode{
@@ -4863,9 +4861,7 @@ func Test_ibNode_Delete(t *testing.T) {
 						{p: &s1c1.ibNode, t: &s2c1.typedResource},
 					},
 					triplexKinds: []uint{0b_10_00_01_01_00},
-					flags: namedGraphFlags{
-						trackPredicates: true,
-					},
+					flags:        namedGraphFlags{},
 				}
 				g1 := mockedTestGraph{
 					namedGraph: c1,
@@ -4939,9 +4935,7 @@ func Test_ibNode_Delete(t *testing.T) {
 						{p: &s1c1.ibNode, t: &s2c1.typedResource},
 					},
 					triplexKinds: []uint{0b_10_01_00},
-					flags: namedGraphFlags{
-						trackPredicates: true,
-					},
+					flags:        namedGraphFlags{},
 				}
 				g1 := mockedTestGraph{
 					namedGraph: c1,
@@ -5009,9 +5003,7 @@ func Test_ibNode_Delete(t *testing.T) {
 						{p: &s2c1.ibNode, t: &s1c1.typedResource},
 					},
 					triplexKinds: []uint{0b_10_00_00_01_01},
-					flags: namedGraphFlags{
-						trackPredicates: true,
-					},
+					flags:        namedGraphFlags{},
 				}
 				g1 := mockedTestGraph{
 					namedGraph: c1,
@@ -5085,9 +5077,7 @@ func Test_ibNode_Delete(t *testing.T) {
 						{p: &s2c1.ibNode, t: &s1c1.typedResource},
 					},
 					triplexKinds: []uint{0b_10_00_01},
-					flags: namedGraphFlags{
-						trackPredicates: true,
-					},
+					flags:        namedGraphFlags{},
 				}
 				g1 := mockedTestGraph{
 					namedGraph: c1,
@@ -5151,9 +5141,7 @@ func Test_ibNode_Delete(t *testing.T) {
 						{p: &s1c1.ibNode, t: &l1.typedResource},
 					},
 					triplexKinds: []uint{0b_10_00},
-					flags: namedGraphFlags{
-						trackPredicates: true,
-					},
+					flags:        namedGraphFlags{},
 				}
 				g1 := mockedTestGraph{
 					namedGraph: c1,
@@ -5206,9 +5194,7 @@ func Test_ibNode_Delete(t *testing.T) {
 						{p: &s1c1.ibNode, t: &l1.typedResource},
 					},
 					triplexKinds: []uint{0b_10_00},
-					flags: namedGraphFlags{
-						trackPredicates: true,
-					},
+					flags:        namedGraphFlags{},
 				}
 				g1 := mockedTestGraph{
 					namedGraph: c1,
@@ -5298,7 +5284,6 @@ func Test_ibNode_Delete(t *testing.T) {
 			} else {
 				tt.d.Delete()
 			}
-
 		})
 	}
 }
@@ -6448,9 +6433,47 @@ func TestTermCollection_SetMembers(t *testing.T) {
 	}
 }
 
+func TestTermCollection_SetMembersRejectsEmptyCollection(t *testing.T) {
+	graph := &namedGraph{}
+	collection := &ibNode{ng: graph}
+
+	assert.PanicsWithValue(
+		t,
+		"SetMembers requires at least one member; create an empty Collection with NamedGraph.CreateCollection",
+		func() { collection.SetMembers() },
+	)
+	assert.False(t, graph.flags.modified)
+}
+
+func TestIBNodeCheckTripleIgnoresObjectTriplex(t *testing.T) {
+	st := OpenStage(DefaultTriplexMode)
+	graph := st.CreateNamedGraph(IRI("urn:uuid:10000000-0000-0000-0000-000000000001"))
+	subject := graph.CreateIRINode("subject")
+	object := graph.CreateIRINode("object")
+	predicate := graph.CreateIRINode("predicate")
+
+	subject.AddStatement(predicate, object)
+
+	assert.True(t, subject.CheckTriple(predicate, object))
+	assert.False(t, object.CheckTriple(predicate, subject))
+}
+
+func TestIBNodeCheckTripleIgnoresPredicateTriplex(t *testing.T) {
+	st := OpenStage(DefaultTriplexMode)
+	graph := st.CreateNamedGraph(IRI("urn:uuid:10000000-0000-0000-0000-000000000002"))
+	subject := graph.CreateIRINode("subject")
+	object := graph.CreateIRINode("object")
+	predicate := graph.CreateIRINode("predicate")
+
+	subject.AddStatement(predicate, object)
+
+	assert.True(t, subject.CheckTriple(predicate, object))
+	assert.False(t, predicate.CheckTriple(subject, object))
+}
+
 func newTestProperty() ibNodeString {
 	pg := namedGraph{
-		stage:          OpenStage(DefaultTriplexMode).(*stage),
+		stage:          OpenStage(SubjectObjectTriplexMode).(*stage),
 		triplexStorage: []triplex{},
 	}
 	return ibNodeString{

@@ -7,6 +7,7 @@ import (
 	"encoding/json"
 	"errors"
 	"fmt"
+	"net"
 	"net/url"
 	"os"
 	"path/filepath"
@@ -17,6 +18,7 @@ import (
 
 	"github.com/semanticstep/sst-core/bboltproto"
 	"github.com/semanticstep/sst-core/bleveproto"
+	"go.uber.org/zap"
 	"google.golang.org/grpc"
 	"google.golang.org/grpc/codes"
 	"google.golang.org/grpc/reflection"
@@ -24,6 +26,10 @@ import (
 )
 
 const defaultSuperRepoName = "default"
+
+// superAdminInheritsRepoAdmin is an internal server policy, captured at startup.
+// Change it and rebuild to enable Admin inheritance for all Repository Entries.
+var superAdminInheritsRepoAdmin = true
 
 // SuperRepository is a container that manages multiple related Repository Entries.
 // It provides functionality to create, retrieve, list, and delete Repository
@@ -142,6 +148,9 @@ func NewLocalSuperRepository(rootDir string) (*localSuperRepository, error) {
 		if !e.IsDir() {
 			continue
 		}
+		if e.Name() == repositoryMaintenanceDirectory {
+			continue
+		}
 		name := e.Name()
 		// only store repo names
 		s.known[name] = struct{}{}
@@ -240,6 +249,9 @@ func (s *localSuperRepository) Get(ctx context.Context, name string) (Repository
 	repo, ok := s.repos[name]
 	s.mu.RUnlock()
 	if ok {
+		if full, isFull := repo.(*localFullRepository); isFull && full.repositoryUpgradeRequested() {
+			return repo, nil
+		}
 		if repo.Bleve() == nil {
 			if s.deriveInfo != nil {
 				err := repo.RegisterIndexHandler(s.deriveInfo)
@@ -281,6 +293,9 @@ func (s *localSuperRepository) Get(ctx context.Context, name string) (Repository
 }
 
 func (s *localSuperRepository) Create(ctx context.Context, name string) (Repository, error) {
+	if name == repositoryMaintenanceDirectory {
+		return nil, fmt.Errorf("reserved Repository name")
+	}
 	if name == "" {
 		return nil, fmt.Errorf("empty repository name")
 	}
@@ -337,6 +352,12 @@ func (s *localSuperRepository) Delete(ctx context.Context, name string) error {
 
 	s.mu.Lock()
 	repo, opened := s.repos[name]
+	if opened {
+		if full, ok := repo.(*localFullRepository); ok && full.repositoryUpgradeRequested() {
+			s.mu.Unlock()
+			return ErrRepositoryMaintenance
+		}
+	}
 	if opened {
 		delete(s.repos, name)
 	}
@@ -600,6 +621,8 @@ type SuperRepositoryServer struct {
 // NewSuperServer creates a gRPC server that exposes a SuperRepository over the network.
 // It initializes a local SuperRepository at the configured directory and registers
 // all necessary gRPC services for remote repository access.
+// Startup and Bleve progress logs use GlobalLogger; configure SetLogger or
+// EnableDefaultLogger before calling NewSuperServer to enable them.
 //
 // The function performs the following:
 //   - Creates/opens a local SuperRepository at c.RepoDir
@@ -613,7 +636,10 @@ type SuperRepositoryServer struct {
 //
 // Returns an error if the SuperRepository cannot be created or if service
 // registration fails.
-func NewSuperServer(c *RepositoryServerConfig, opts ...grpc.ServerOption) (*SuperRepositoryServer, error) {
+func NewSuperServer(c *RepositoryServerConfig, opts ...grpc.ServerOption) (server *SuperRepositoryServer, err error) {
+	c.superAdminInheritsRepoAdmin = superAdminInheritsRepoAdmin
+	finish := logServerInitialization("SuperRepository", c.RepoDir)
+	defer func() { finish(err) }()
 	// for now, all repository in the superRepository will use the same bleve deriveInfo
 	// Enable per-repo authorization for SuperRepositories, but only when a real
 	// OIDC issuer is configured. The test://issuer bypasses RBAC, so per-repo
@@ -623,6 +649,7 @@ func NewSuperServer(c *RepositoryServerConfig, opts ...grpc.ServerOption) (*Supe
 	if err != nil {
 		return nil, err
 	}
+	GlobalLogger.Info("SuperRepository opened", zap.String("path", c.RepoDir), zap.Int("repositories", len(super.known)))
 	err = super.RegisterIndexHandler(c.DeriveInfo)
 	if err != nil {
 		return nil, err
@@ -637,9 +664,12 @@ func NewSuperServer(c *RepositoryServerConfig, opts ...grpc.ServerOption) (*Supe
 	// 	r.RegisterIndexHandler(super.deriveInfo)
 	// }
 
-	s := newServerWithConfig(c)
+	lookup := maintenanceRepositoryLookup(super.Get)
+	s := newServerWithConfig(c, lookup)
+	bboltproto.RegisterRepositoryMaintenanceServiceServer(s, &repositoryMaintenanceService{lookup: lookup})
+	bboltproto.RegisterRepositoryInspectionServiceServer(s, &repositoryInspectionService{lookup: lookup})
 
-	dsService := datasetServiceServer{r: r, sr: super, clientID: c.ClientID, perRepoAuth: c.PerRepoAuth, TimeNow: time.Now}
+	dsService := datasetServiceServer{r: r, sr: super, repoAccess: newRepoAccess(c, c.PerRepoAuth), TimeNow: time.Now, maxCommitBytes: c.MaxCommitBytes}
 	bboltproto.RegisterDatasetServiceServer(s, &dsService)
 	GlobalLogger.Info("datasetService has been registered")
 
@@ -647,11 +677,13 @@ func NewSuperServer(c *RepositoryServerConfig, opts ...grpc.ServerOption) (*Supe
 	bboltproto.RegisterRefServiceServer(s, &refService)
 	GlobalLogger.Info("refService has been registered")
 
-	commitService := commitServiceServer{r: r, sr: super}
+	commitService := commitServiceServer{
+		r: r, sr: super, repoAccess: newRepoAccess(c, c.PerRepoAuth), maxCommitBytes: c.MaxCommitBytes,
+	}
 	bboltproto.RegisterCommitServiceServer(s, &commitService)
 	GlobalLogger.Info("commitService has been registered")
 
-	bleveproto.RegisterIndexServiceServer(s, initIndexServiceServer(r, super, c.ClientID, c.PerRepoAuth, repositoryMethodRoles))
+	bleveproto.RegisterIndexServiceServer(s, initIndexServiceServer(r, super, newRepoAccess(c, c.PerRepoAuth)))
 	GlobalLogger.Info("IndexService has been registered")
 
 	bboltproto.RegisterRepoManagerServiceServer(s, newRepoManagerService(super))
@@ -665,6 +697,11 @@ func NewSuperServer(c *RepositoryServerConfig, opts ...grpc.ServerOption) (*Supe
 	}
 
 	return srv, nil
+}
+
+// Serve starts accepting gRPC requests and logs the listener address and outcome.
+func (s SuperRepositoryServer) Serve(listener net.Listener) error {
+	return serveRepositoryGRPC(s.Server, listener, "SuperRepository")
 }
 
 // GracefulStopAndClose gracefully stops the gRPC server and closes the repository.

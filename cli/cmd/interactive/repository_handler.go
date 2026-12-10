@@ -7,10 +7,12 @@ import (
 	"bytes"
 	"context"
 	"crypto/sha256"
+	"errors"
 	"fmt"
 	"io"
 	"os"
 	"path/filepath"
+	"sort"
 	"strconv"
 	"strings"
 	"sync"
@@ -19,10 +21,83 @@ import (
 	"github.com/semanticstep/sst-core/defaultderive"
 	"github.com/semanticstep/sst-core/sst"
 	"github.com/semanticstep/sst-core/sstauth"
+	"github.com/semanticstep/sst-core/tools/validate"
 	"github.com/blevesearch/bleve/v2"
 	"github.com/google/uuid"
 	"go.etcd.io/bbolt"
 )
+
+func handleRepositoryValidate(repoAlias string, args []string) {
+	if len(args) != 0 {
+		fmt.Printf("Usage: %s.validate\n", repoAlias)
+		return
+	}
+
+	repository, exists := interactiveConfig.Repositories[repoAlias]
+	if !exists {
+		fmt.Printf("Error: Repository alias '%s' not found.\n", repoAlias)
+		return
+	}
+
+	authCtx := utils.GetAuthContext(repository, interactiveConfig.AuthContexts)
+	validated, err := validateRepository(authCtx, repository, os.Stdout)
+	if err != nil {
+		utils.PrintCLIProblem("validate repository", err)
+		return
+	}
+	if validated == 0 {
+		fmt.Printf("No Dataset Branches found in Repository '%s'.\n", repoAlias)
+	}
+}
+
+// validateRepository validates every Branch of every Dataset in repository.
+// Repositories without Branch support expose one current Dataset state, which is
+// checked out through DefaultBranch for compatibility with their Dataset API.
+func validateRepository(ctx context.Context, repository sst.Repository, output io.Writer) (int, error) {
+	validated := 0
+	err := repository.ForDatasets(ctx, func(dataset sst.Dataset) error {
+		branches, err := dataset.Branches(ctx)
+		if err != nil {
+			if !errors.Is(err, sst.ErrNotSupported) {
+				return fmt.Errorf("list Branches of Dataset %s: %w", dataset.IRI(), err)
+			}
+			branches = map[string]sst.Hash{sst.DefaultBranch: {}}
+		}
+
+		names := make([]string, 0, len(branches))
+		for name := range branches {
+			names = append(names, name)
+		}
+		sort.Strings(names)
+
+		for _, branch := range names {
+			if err := validateDatasetBranch(ctx, output, dataset, branch); err != nil {
+				return err
+			}
+			validated++
+		}
+		return nil
+	})
+	return validated, err
+}
+
+func validateDatasetBranch(ctx context.Context, output io.Writer, dataset sst.Dataset, branch string) error {
+	stage, err := dataset.CheckoutBranch(ctx, branch, sst.DefaultTriplexMode)
+	if err != nil {
+		return fmt.Errorf("checkout Dataset %s Branch %q: %w", dataset.IRI(), branch, err)
+	}
+	defer stage.Close()
+
+	report, err := validate.ValidateAll(stage)
+	if err != nil {
+		return fmt.Errorf("validate Dataset %s Branch %q: %w", dataset.IRI(), branch, err)
+	}
+
+	if _, err := fmt.Fprintf(output, "Dataset: %s\nBranch: %s\n\n%s", dataset.IRI(), branch, report.FormatHumanReadable()); err != nil {
+		return fmt.Errorf("write validation report for Dataset %s Branch %q: %w", dataset.IRI(), branch, err)
+	}
+	return nil
+}
 
 // handleClose handles closing a repository or SuperRepository based on its alias
 func handleClose(alias string) {
@@ -65,12 +140,6 @@ func handleClose(alias string) {
 }
 
 func handleInfo(alias string) {
-	// Check if alias is a SuperRepository
-	if _, exists := interactiveConfig.SuperRepositories[alias]; exists {
-		handleSuperRepositoryInfo(alias)
-		return
-	}
-
 	// Check if alias is a Repository
 	if repository, exists := interactiveConfig.Repositories[alias]; exists {
 		handleRepositoryInfo(repository)
@@ -96,7 +165,7 @@ func handleInfo(alias string) {
 	}
 
 	// If alias does not match any known type
-	fmt.Printf("Error: Alias '%s' not found in superrepositories, repositories, stages, datasets, or named graphs.\n", alias)
+	fmt.Printf("Error: Alias '%s' not found in repositories, stages, datasets, or named graphs.\n", alias)
 }
 
 // Handle repository info
@@ -378,7 +447,6 @@ func handleLog(alias string, args []string) {
 	authCtx := utils.GetAuthContext(repo, interactiveConfig.AuthContexts)
 
 	logs, err := repo.Log(authCtx, nil, nil)
-
 	if err != nil {
 		utils.PrintCLIProblem("get repository log", err)
 		return
@@ -637,12 +705,18 @@ func handleCommitDiff(alias string, args []string) {
 }
 
 func handleDocumentSet(alias string, args []string) {
-	if len(args) != 1 {
-		fmt.Println("Usage: <repo>.upload <file_path>")
+	if len(args) < 1 {
+		fmt.Println("Usage: <repo>.documentset <file_path> [classificationN=IRI ...]")
 		return
 	}
 
 	inputPath := args[0]
+
+	updates, err := parseClassificationArgs(args[1:])
+	if err != nil {
+		fmt.Println("Error:", err)
+		return
+	}
 
 	repo, exists := interactiveConfig.Repositories[alias]
 	if !exists {
@@ -689,6 +763,13 @@ func handleDocumentSet(alias string, args []string) {
 			fmt.Printf("Author: %s\n", docInfo.Author)
 			fmt.Printf("Timestamp: %s\n", docInfo.Timestamp.Format("2006-01-02T15:04:05Z"))
 		}
+		if len(updates) > 0 {
+			if err := repo.DocumentClassificationsSet(authCtx, hash, updates); err != nil {
+				utils.PrintCLIProblem("set document classifications", err)
+				return
+			}
+			fmt.Println("Classifications updated.")
+		}
 		fmt.Println("(No new upload log entry created due to content deduplication)")
 		return
 	}
@@ -716,6 +797,14 @@ func handleDocumentSet(alias string, args []string) {
 	}
 
 	fmt.Println("Upload successful! Hash:", uploadedHash.String())
+
+	if len(updates) > 0 {
+		if err := repo.DocumentClassificationsSet(authCtx, uploadedHash, updates); err != nil {
+			utils.PrintCLIProblem("set document classifications", err)
+			return
+		}
+		fmt.Println("Classifications set.")
+	}
 }
 
 func handleDocument(alias string, args []string) {
@@ -819,7 +908,6 @@ func handleDocuments(alias string) {
 	ctx := utils.GetAuthContext(repo, interactiveConfig.AuthContexts)
 
 	docs, err := repo.Documents(ctx)
-
 	if err != nil {
 		utils.PrintCLIProblem("list documents", err)
 		return
@@ -856,6 +944,20 @@ func handleDocumentDelete(alias string, args []string) {
 	}
 
 	fmt.Println("Document deleted successfully.")
+}
+
+// parseClassificationArgs parses key=IRI pairs like "classification1=urn:example:Pump".
+// An empty IRI ("classification1=") deletes that classification.
+func parseClassificationArgs(args []string) (map[string]sst.IRI, error) {
+	updates := make(map[string]sst.IRI, len(args))
+	for _, arg := range args {
+		key, value, found := strings.Cut(arg, "=")
+		if !found || key == "" {
+			return nil, fmt.Errorf("invalid classification %q: expected format classificationN=IRI", arg)
+		}
+		updates[key] = sst.IRI(value)
+	}
+	return updates, nil
 }
 
 func handleExtractSstFile(alias string, args []string) {
@@ -1053,24 +1155,14 @@ func handleSyncFrom(alias string, args []string) {
 	}
 
 	// Build sync options
+	var summary sst.SyncFromSummary
 	var syncOptions []sst.SyncOption
+	syncOptions = append(syncOptions, sst.WithSyncFromSummary(&summary))
 	if branchName != "" {
 		syncOptions = append(syncOptions, sst.WithBranch(branchName))
 	}
 	if len(datasetIRIs) > 0 {
 		syncOptions = append(syncOptions, sst.WithDatasetIRIs(datasetIRIs...))
-	}
-
-	// Print sync information
-	if branchName != "" {
-		fmt.Printf("Syncing branch: %s\n", branchName)
-	} else {
-		fmt.Println("Syncing all branches")
-	}
-	if len(datasetIRIs) > 0 {
-		fmt.Printf("Syncing specified datasets (including import dependencies): %d dataset(s)\n", len(datasetIRIs))
-	} else {
-		fmt.Println("Syncing all datasets")
 	}
 
 	// Get auth context based on repository types
@@ -1082,14 +1174,24 @@ func handleSyncFrom(alias string, args []string) {
 		ctx = utils.GetAuthContext(sourceRepo, interactiveConfig.AuthContexts)
 	}
 
-	// Perform the sync
-	fmt.Printf("Syncing from repository '%s' to repository '%s'...\n", sourceAlias, alias)
 	err := targetRepo.SyncFrom(ctx, sourceRepo, syncOptions...)
-
 	if err != nil {
 		utils.PrintCLIProblem("sync repository", err)
 		return
 	}
 
-	fmt.Printf("Successfully synced from repository '%s' to repository '%s'.\n", sourceAlias, alias)
+	printSyncFromSummary(&summary)
+}
+
+func printSyncFromSummary(summary *sst.SyncFromSummary) {
+	if summary == nil || (len(summary.Specified) == 0 && len(summary.Imported) == 0) {
+		fmt.Println("No new DatasetRevisions synced.")
+		return
+	}
+	for _, entry := range summary.Specified {
+		fmt.Printf("specified DS: %s / %d revisions\n", entry.DatasetIRI, entry.NewRevisions)
+	}
+	for _, entry := range summary.Imported {
+		fmt.Printf("imported DS:  %s / %d revisions\n", entry.DatasetIRI, entry.NewRevisions)
+	}
 }

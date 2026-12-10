@@ -51,3 +51,21 @@ func TestAccessModeSuperAdmin(t *testing.T) {
 		t.Fatalf("Admin should not have SuperAdmin access")
 	}
 }
+
+func TestAccessModeFromRolesHighestMode(t *testing.T) {
+	for _, roles := range [][]string{
+		{"Admin", "super_admin"},
+		{"super_admin", "Admin"},
+		{"ReadWrite", "Admin", "SuperAdmin"},
+		{"Admin", "ReadWrite", "SuperAdmin"},
+	} {
+		if got := AccessModeFromRoles(roles); got != AccessMode_SuperAdmin {
+			t.Errorf("AccessModeFromRoles(%v) = %v, want SuperAdmin", roles, got)
+		}
+	}
+	for _, roles := range [][]string{{"Admin", "ReadWrite", "ReadOnly"}, {"ReadOnly", "ReadWrite", "Admin"}} {
+		if got := AccessModeFromRoles(roles); got != AccessMode_Admin {
+			t.Errorf("AccessModeFromRoles(%v) = %v, want Admin", roles, got)
+		}
+	}
+}

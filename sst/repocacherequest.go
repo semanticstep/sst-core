@@ -27,10 +27,16 @@ type dsIDCommitIDKey struct {
 	commitID Hash
 }
 
+type datasetInquiryKey struct {
+	dsID           uuid.UUID
+	commitID       Hash
+	withoutImports bool
+}
+
 type remoteRequestCache struct {
 	getDataset                      cache.Cache[uuid.UUID, *grpc.PreparedMsg]
 	datasetInquiryNoParentsByBranch cache.Cache[dsIDBranchNameKey, *grpc.PreparedMsg]
-	datasetInquiryNoParentsByCommit cache.Cache[dsIDCommitIDKey, *grpc.PreparedMsg]
+	datasetInquiryNoParentsByCommit cache.Cache[datasetInquiryKey, *grpc.PreparedMsg]
 	getRefByBranch                  cache.Cache[dsIDBranchNameKey, *grpc.PreparedMsg]
 	getRefByCommit                  cache.Cache[dsIDCommitIDKey, *grpc.PreparedMsg]
 	getCommit                       cache.Cache[Hash, *grpc.PreparedMsg]
@@ -42,7 +48,7 @@ func newRemoteRequestCache() *remoteRequestCache {
 	return &remoteRequestCache{
 		getDataset:                      cache.NewCache[uuid.UUID, *grpc.PreparedMsg]().WithMaxKeys(1024),
 		datasetInquiryNoParentsByBranch: cache.NewCache[dsIDBranchNameKey, *grpc.PreparedMsg]().WithMaxKeys(1024),
-		datasetInquiryNoParentsByCommit: cache.NewCache[dsIDCommitIDKey, *grpc.PreparedMsg]().WithMaxKeys(1024),
+		datasetInquiryNoParentsByCommit: cache.NewCache[datasetInquiryKey, *grpc.PreparedMsg]().WithMaxKeys(1024),
 		getRefByBranch:                  cache.NewCache[dsIDBranchNameKey, *grpc.PreparedMsg]().WithMaxKeys(1024),
 		getRefByCommit:                  cache.NewCache[dsIDCommitIDKey, *grpc.PreparedMsg]().WithMaxKeys(1024),
 		getCommit:                       cache.NewCache[Hash, *grpc.PreparedMsg]().WithMaxKeys(1024),
@@ -74,15 +80,15 @@ func (c *remoteRequestCache) storeDatasetInquiryNoParentsByBranchMsg(
 }
 
 func (c *remoteRequestCache) loadDatasetInquiryNoParentsByCommitMsg(
-	dsID uuid.UUID, commitID Hash,
+	dsID uuid.UUID, commitID Hash, withoutImports bool,
 ) (*grpc.PreparedMsg, bool) {
-	return c.datasetInquiryNoParentsByCommit.Get(dsIDCommitIDKey{dsID: dsID, commitID: commitID})
+	return c.datasetInquiryNoParentsByCommit.Get(datasetInquiryKey{dsID, commitID, withoutImports})
 }
 
 func (c *remoteRequestCache) storeDatasetInquiryNoParentsByCommitMsg(
-	dsID uuid.UUID, commitID Hash, stream cacheStream, req *bboltproto.DatasetInquiry,
+	dsID uuid.UUID, commitID Hash, withoutImports bool, stream cacheStream, req *bboltproto.DatasetInquiry,
 ) (*grpc.PreparedMsg, error) {
-	return putPreparedMessage(c.datasetInquiryNoParentsByCommit, dsIDCommitIDKey{dsID: dsID, commitID: commitID}, stream, req)
+	return putPreparedMessage(c.datasetInquiryNoParentsByCommit, datasetInquiryKey{dsID, commitID, withoutImports}, stream, req)
 }
 
 func (c *remoteRequestCache) loadRefByBranchMsg(dsID uuid.UUID, brName string) (*grpc.PreparedMsg, bool) {

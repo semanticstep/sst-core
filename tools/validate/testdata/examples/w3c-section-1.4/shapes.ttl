@@ -1,0 +1,24 @@
+# Copyright © 2017 W3C® (MIT, ERCIM, Keio, Beihang).
+# Source: https://www.w3.org/TR/2017/REC-shacl-20170720/#shacl-example
+# W3C document use rules: https://www.w3.org/Consortium/Legal/copyright-documents
+# Namespace declarations and formatting were added; anonymous Shapes are unchanged.
+@prefix ex: <http://example.com/ns#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+ex:PersonShape a sh:NodeShape .
+ex:PersonShape sh:targetClass ex:Person .
+ex:PersonShape sh:property [
+    sh:path ex:ssn ;
+    sh:maxCount 1 ;
+    sh:datatype xsd:string ;
+    sh:pattern "^\\d{3}-\\d{2}-\\d{4}$" ;
+] .
+ex:PersonShape sh:property [
+    sh:path ex:worksFor ;
+    sh:class ex:Company ;
+    sh:nodeKind sh:IRI ;
+] .
+ex:PersonShape sh:closed true .
+ex:PersonShape sh:ignoredProperties ( rdf:type ) .

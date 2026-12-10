@@ -147,6 +147,12 @@ func formatAliasCmdError(err error) string {
 	case errCommandNotFound:
 		return fmt.Sprintf("Unknown command '%s' for %s '%s'.", acErr.Command, acErr.AliasKind, acErr.Alias)
 	case errCommandWrongKind:
+		if strings.EqualFold(acErr.Command, "info") && acErr.AliasKind == kindSuperRepository {
+			return fmt.Sprintf(
+				"SuperRepository '%s' does not support 'info'.\nUse '%s.list' to list repositories, or '%s.get <name>' then '<repo-alias>.info'.",
+				acErr.Alias, acErr.Alias, acErr.Alias,
+			)
+		}
 		kindNames := make([]string, 0, len(acErr.AllowedKinds))
 		for _, k := range acErr.AllowedKinds {
 			kindNames = append(kindNames, string(k))

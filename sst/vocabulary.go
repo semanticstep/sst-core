@@ -10,6 +10,8 @@ import (
 	"strings"
 	"sync"
 	"unicode"
+
+	"github.com/google/uuid"
 )
 
 // registerDictionaryProvider registers dictionaryProvider by provided dictFS fs.
@@ -89,6 +91,10 @@ var ErrElementInformerNotFound = errors.New("element informer not found")
 var (
 	vocabularyMap        map[Element]ElementInformer
 	namespaceToPrefixMap map[string]string
+	// registeredElementIRIs memoises Element.IRI for registered elements only, a fixed set unlike Elements built from data.
+	registeredElementIRIs sync.Map
+	// vocabularyGraphIDs memoises iriToUUID for the base IRIs of the registered vocabularies.
+	vocabularyGraphIDs map[string]uuid.UUID
 )
 
 // RegisterDictionary initializes the vocabulary map and namespace-to-prefix map,
@@ -101,6 +107,12 @@ var (
 func RegisterDictionary(vm map[Element]ElementInformer, dictFS embed.FS, np map[string]string) {
 	if vocabularyMap == nil {
 		vocabularyMap = vm
+		vocabularyGraphIDs = make(map[string]uuid.UUID)
+		for e := range vm {
+			if id, err := iriToUUID(IRI(e.Vocabulary.BaseIRI)); err == nil {
+				vocabularyGraphIDs[e.Vocabulary.BaseIRI] = id
+			}
+		}
 	}
 	namespaceToPrefixMap = np
 	registerDictionaryProvider(dictFS)
@@ -129,12 +141,14 @@ type (
 	ElementInformer interface {
 		Node
 		Elementer
-		IsClass() bool            // IsClass returns true if the element is an owl:Class.
-		IsProperty() bool         // IsProperty returns true if the element is an rdf:Property or owl:DatatypeProperty or owl:ObjectProperty.
-		IsDatatypeProperty() bool // IsDatatypeProperty returns true if the element is an owl:DatatypeProperty.
-		IsObjectProperty() bool   // IsObjectProperty returns true if the element is an owl:ObjectProperty.
-		IsDatatype() bool         // IsDatatype returns true if the element is an rdfs:Datatype.
-		IsIndividual() bool       // IsIndividual returns true if the element is neither a class nor a property nor a datatype.
+		IsClass() bool               // IsClass returns true if the element is an owl:Class.
+		IsAbstractClass() bool       // IsAbstractClass returns true if the element is a ssmeta:AbstractClass.
+		IsProperty() bool            // IsProperty returns true if the element is an rdf:Property or owl:DatatypeProperty or owl:ObjectProperty.
+		IsDatatypeProperty() bool    // IsDatatypeProperty returns true if the element is an owl:DatatypeProperty.
+		IsObjectProperty() bool      // IsObjectProperty returns true if the element is an owl:ObjectProperty.
+		IsIrreflexiveProperty() bool // IsIrreflexiveProperty returns true if the element is an owl:IrreflexiveProperty.
+		IsDatatype() bool            // IsDatatype returns true if the element is an rdfs:Datatype.
+		IsIndividual() bool          // IsIndividual returns true if the element is neither a class nor a property nor a datatype.
 
 		// IsMainClass returns true if the target is directly or indirectly of the mainClass type.
 		IsMainClass(mainClass Element) bool
@@ -185,15 +199,16 @@ type (
 	// implement the ElementInformer interface.
 	ElementInfo struct {
 		Element
-		AClass            bool // true if the element is an owl:Class.
-		AnOptionClass     bool // true if the element is a ssmeta:OptionClass.
-		AnAbstractClass   bool // true if the element is a ssmeta:AbstractClass.
-		ARootClass        bool // true if the element is a ssmeta:RootClass.
-		AProperty         bool // true if the element is an rdf:Property.
-		ADatatypeProperty bool // true if the element is an owl:DatatypeProperty.
-		AnObjectProperty  bool // true if the element is an owl:ObjectProperty.
-		ADatatype         bool // true if the element is an rdfs:Datatype.
-		AnIndividual      bool // true if the element is neither a class nor a property nor a datatype.
+		AClass                bool // true if the element is an owl:Class.
+		AnOptionClass         bool // true if the element is a ssmeta:OptionClass.
+		AnAbstractClass       bool // true if the element is a ssmeta:AbstractClass.
+		ARootClass            bool // true if the element is a ssmeta:RootClass.
+		AProperty             bool // true if the element is an rdf:Property.
+		ADatatypeProperty     bool // true if the element is an owl:DatatypeProperty.
+		AnObjectProperty      bool // true if the element is an owl:ObjectProperty.
+		AnIrreflexiveProperty bool // true if the element is an owl:IrreflexiveProperty.
+		ADatatype             bool // true if the element is an rdfs:Datatype.
+		AnIndividual          bool // true if the element is neither a class nor a property nor a datatype.
 
 		// AMainClassSupersedure provides the main classes this element supersedes.
 		// AMainClassSupersedure is set to empty map[Element]struct{} in case the
@@ -240,6 +255,11 @@ func (i ElementInfo) IsClass() bool {
 	return i.AClass
 }
 
+// IsAbstractClass returns true if the element is a ssmeta:AbstractClass.
+func (i ElementInfo) IsAbstractClass() bool {
+	return i.AnAbstractClass
+}
+
 // IsProperty returns true if the element is an rdf:Property.
 func (i ElementInfo) IsProperty() bool {
 	return i.AProperty
@@ -253,6 +273,11 @@ func (i ElementInfo) IsDatatypeProperty() bool {
 // IsObjectProperty returns true if the element is an owl:ObjectProperty.
 func (i ElementInfo) IsObjectProperty() bool {
 	return i.AnObjectProperty
+}
+
+// IsIrreflexiveProperty returns true if the element is an owl:IrreflexiveProperty.
+func (i ElementInfo) IsIrreflexiveProperty() bool {
+	return i.AnIrreflexiveProperty
 }
 
 // IsDatatype returns true if the element is an rdfs:Datatype.
@@ -355,9 +380,18 @@ func (e Element) GoSimpleName() string {
 
 // ResourceID returns the RDF resource identifier of the element as IRI string.
 func (e Element) IRI() IRI {
+	_, registered := vocabularyMap[e]
+	if registered {
+		if iri, found := registeredElementIRIs.Load(e); found {
+			return iri.(IRI)
+		}
+	}
 	iri, err := NewIRI(e.Vocabulary.BaseIRI + "#" + e.Name)
 	if err != nil {
 		panic(err)
+	}
+	if registered {
+		registeredElementIRIs.Store(e, iri)
 	}
 	return iri
 }

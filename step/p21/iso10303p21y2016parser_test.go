@@ -3,7 +3,6 @@
 package p21
 
 import (
-	"bufio"
 	"os"
 	"testing"
 
@@ -14,7 +13,7 @@ import (
 
 func Test_yyParserImpl_Parse(t *testing.T) {
 	type args struct {
-		src *bufio.Reader
+		src []byte
 	}
 	tests := []struct {
 		name      string
@@ -25,13 +24,10 @@ func Test_yyParserImpl_Parse(t *testing.T) {
 		{
 			name: "AP214miniPart",
 			args: func() args {
-				f, err := os.Open("testdata/AP214miniPart.stp")
+				src, err := os.ReadFile("testdata/AP214miniPart.stp")
 				require.NoError(t, err)
-				t.Cleanup(func() {
-					require.NoError(t, f.Close())
-				})
 				return args{
-					src: bufio.NewReader(f),
+					src: src,
 				}
 			}(),
 			want: 0,
@@ -45,13 +41,10 @@ func Test_yyParserImpl_Parse(t *testing.T) {
 		{
 			name: "AP214miniPartExtended",
 			args: func() args {
-				f, err := os.Open("testdata/AP214miniPartExtended.stp")
+				src, err := os.ReadFile("testdata/AP214miniPartExtended.stp")
 				require.NoError(t, err)
-				t.Cleanup(func() {
-					require.NoError(t, f.Close())
-				})
 				return args{
-					src: bufio.NewReader(f),
+					src: src,
 				}
 			}(),
 			want: 0,
@@ -65,13 +58,10 @@ func Test_yyParserImpl_Parse(t *testing.T) {
 		{
 			name: "AP242_DOM",
 			args: func() args {
-				f, err := os.Open("testdata/dictionaries/AP242_DOM.p21")
+				src, err := os.ReadFile("testdata/dictionaries/AP242_DOM.p21")
 				require.NoError(t, err)
-				t.Cleanup(func() {
-					require.NoError(t, f.Close())
-				})
 				return args{
-					src: bufio.NewReader(f),
+					src: src,
 				}
 			}(),
 			want: 0,
@@ -82,13 +72,10 @@ func Test_yyParserImpl_Parse(t *testing.T) {
 		{
 			name: "AP242_MIMLF",
 			args: func() args {
-				f, err := os.Open("testdata/dictionaries/AP242_MIMLF.p21")
+				src, err := os.ReadFile("testdata/dictionaries/AP242_MIMLF.p21")
 				require.NoError(t, err)
-				t.Cleanup(func() {
-					require.NoError(t, f.Close())
-				})
 				return args{
-					src: bufio.NewReader(f),
+					src: src,
 				}
 			}(),
 			want: 0,
@@ -102,7 +89,7 @@ func Test_yyParserImpl_Parse(t *testing.T) {
 			savedStdout := os.Stdout
 			t.Cleanup(func() { os.Stdout = savedStdout })
 			os.Stdout = nil
-			l := newLexer(tt.args.src, newTestSstData(t))
+			l := newLexer(tt.args.src, newTestRecordParser(t))
 			yyrcvr := yyNewParser()
 			// yyDebug = 4
 			assert.Equal(t, tt.want, yyrcvr.Parse(l))

@@ -4,16 +4,12 @@
 package p21
 
 import (
+	"bytes"
 	"fmt"
-	"io"
 	"strconv"
 	"strings"
 	"unicode"
-
-	"github.com/semanticstep/sst-core/vocabularies/ssmeta"
 )
-
-const maxInt = ^uint64(0) >> 1
 
 // lexer conditions, see http://dinosaur.compilertools.net/flex/flex_11.html
 //  see abbreviations in func (l *lexer) Lex(lval *yySymType) int {...}
@@ -43,19 +39,20 @@ type lexer struct {
 	sc           int
 	prevSC       int
 	endSC        int
-	src          io.ByteReader
-	val          []byte
+	src          []byte
+	pos          int // offset of the byte after l.c
+	start        int // offset of the current token
 	parserResult parserResultT  // added by VN
-	sd *sstData // added by LK
+	rp           *recordParser
 }
 
-func newLexer(src io.ByteReader, sd *sstData) (l *lexer) {
+func newLexer(src []byte, rp *recordParser) (l *lexer) {
 	l = &lexer{
 		src:   src,
 		nline: 1,
 		ncol:  0,
 		sc:    lexerStartConditionCode,
-		sd: sd,
+		rp:    rp,
 	}
 	l.next()
 	return
@@ -66,18 +63,16 @@ func yylexer(yylex yyLexer) *lexer {
 }
 
 func (l *lexer) next() int {
-	if l.c != 0 {
-		l.val = append(l.val, byte(l.c))
-	}
 	l.c = 0
-	if b, err := l.src.ReadByte(); err == nil {
+	if l.pos < len(l.src) {
+		b := l.src[l.pos]
+		l.pos++
 		l.c = int(b)
-		switch l.c {
-		case '\n':
+		if b == '\n' {
 			l.lcol = l.ncol
 			l.nline++
 			l.ncol = 0
-		default:
+		} else {
 			l.ncol++
 		}
 	} else {
@@ -92,6 +87,15 @@ func (l *lexer) next() int {
 		l.sc = l.endSC
 	}
 	return l.c
+}
+
+// text returns the current token: the bytes read since it started, without the lookahead byte l.c.
+func (l *lexer) text() []byte {
+	end := l.pos
+	if l.c != 0 {
+		end--
+	}
+	return l.src[l.start:end]
 }
 
 func (l *lexer) err(s string, arg ...interface{}) {
@@ -153,7 +157,7 @@ sign                    \+|\-
 
 integer                 {sign}?{digit}+
 
-real                    {sign}?{digit}+"."{digit}*(E{sign}?{digit}+)?
+real                    {sign}?{digit}*"."{digit}*(E{sign}?{digit}+)?
 
 hex_one                 {hex}{hex}
 
@@ -173,11 +177,17 @@ extended4               {reverse_solidus}X4{reverse_solidus}{hex_four}+{end_exte
 
 arbitrary               {reverse_solidus}X{reverse_solidus}{hex_one}
 
-control_directive       {page}|{alphabet}|{extended2}|{extended4}|{arbitrary}
+extended2_unterminated  {reverse_solidus}X2{reverse_solidus}{hex_two}+
+
+extended4_unterminated  {reverse_solidus}X4{reverse_solidus}{hex_four}+
+
+control_directive       {page}|{alphabet}|{extended2}|{extended4}|{arbitrary}|{extended2_unterminated}|{extended4_unterminated}
 
 print_control_directive {reverse_solidus}(N|F){reverse_solidus}
 
-string                  {apostrophe}([^\x01-\x1F\\']|\r|\n|{apostrophe}{apostrophe}|{reverse_solidus}{reverse_solidus}|{control_directive}|{print_control_directive})*{apostrophe}
+/* Exporters emit raw control characters where Part 21 wants a \X\ escape;
+   tolerating them keeps one stray byte from failing a whole file. */
+string                  {apostrophe}([^\x01-\x1F\\']|[\x01-\x1F]|{apostrophe}{apostrophe}|{reverse_solidus}{reverse_solidus}|{control_directive}|{print_control_directive}|{reverse_solidus})*{apostrophe}
 
 entity_instance_name    #{digit}+
 
@@ -219,7 +229,10 @@ signature_content       {base64}
 
 %%
 		// code be executed for each token
-		l.val = l.val[:0]
+		l.start = l.pos
+		if l.c != 0 {
+			l.start--
+		}
 		l.line, l.col = l.nline, l.ncol
 		lval.item = nil
 
@@ -234,82 +247,79 @@ signature_content       {base64}
 <code,data,tag,signature,signcontent>[ \t\n\r]+
 
 <code,tag>{anchor_name} {
-		lval.item = string(l.val[1:len(l.val)-1])
+		val := l.text()
+		lval.item = string(val[1:len(val)-1])
 		return ANCHOR_NAME
 	}
 
 <code,tag>{binary} return l.bin(lval)
 
 <code,tag>{constant_entity_name} {
-		lval.item = string(l.val[1:])
+		lval.item = string(l.text()[1:])
 		return CONSTANT_ENTITY_NAME
 	}
 
 <code,tag>{constant_value_name} {
-		lval.item = string(l.val[1:])
+		lval.item = string(l.text()[1:])
 		return CONSTANT_VALUE_NAME
 	}
 
 <code,tag>{entity_instance_name} return l.instanceName(lval, ENTITY_INSTANCE_NAME)
 
 <code,tag>{enumeration} {
-    	l.sd.stringValue = string(l.val[1:len(l.val)-1])
-    	lval.item = l.sd.stringValue
+		val := l.text()
+		l.rp.enumValue = l.rp.enum(val[1:len(val)-1])
 		return ENUMERATION
 	}
 
 <code,tag>{integer} {
-    	n, err := strconv.ParseInt(string(l.val), 0, 64)
+    	if l.joinIntegerAcrossLineWrap() {
+	    	return l.realToken(lval)
+    	}
+    	n, err := parseInteger(l.text())
 	    if err != nil {
 		    l.err("integer literal: %v", err)
     		return int(unicode.ReplacementChar)
 	    }
-       	l.sd.integerValue = n
-    	switch {
-	    case uint64(n) < maxInt:
-		    lval.item = int(n)
-	    default:
-		    lval.item = n
-    	}
+       	l.rp.integerValue = n
 	    return INTEGER
     }
 
 <code,tag>{real} {
-    	n, err := strconv.ParseFloat(string(l.val), 64)
-    	if err != nil {
-	    	l.err("float literal: %v", err)
-		    return int(unicode.ReplacementChar)
-    	}
-    	l.sd.realValue = n
-    	lval.item = n
-	    return REAL
+    	l.joinRealAcrossLineWrap()
+    	return l.realToken(lval)
     }
 
 <code,tag>{resource} {
-		lval.item = string(l.val[1:len(l.val)-1])
+		val := l.text()
+		lval.item = string(val[1:len(val)-1])
 		return RESOURCE
 	}
 
 <code>{standard_keyword} {
-        l.sd.stringValue = string(l.val)
-		lval.item = l.sd.stringValue
+        l.joinAcrossLineWrap(isKeywordChar)
+        l.rp.keywordValue = l.rp.keyword(l.text())
 		return STANDARD_KEYWORD
 	}
 
 <code,tag>{string} {
-    	// TODO: process escape sequences
-    	l.sd.stringValue = strings.NewReplacer("\r", "", "\n", "").Replace(string(l.val[1:len(l.val)-1]))
-    	lval.item = l.sd.stringValue
-	    return STRING
-    }
+	decoded, err := decodeP21StringToken(l.text())
+	if err != nil {
+		l.err("string literal: %v", err)
+		return int(unicode.ReplacementChar)
+	}
+	l.rp.stringValue = decoded
+	return STRING
+	}
 
 <tag>{tag_name} {
-		lval.item = string(l.val)
+		lval.item = string(l.text())
 		return TAG_NAME
 	}
 
 <code>{user_defined_keyword} {
-		lval.item = string(l.val[1:])
+		l.joinAcrossLineWrap(isKeywordChar)
+		l.rp.keywordValue = l.rp.keyword(l.text())
 		return USER_DEFINED_KEYWORD
 	}
 
@@ -349,6 +359,8 @@ signature_content       {base64}
         return SIGNATURE
     }
 
+<signature>.|\n
+
 <signcontent>"ENDSEC;" return ENDSEC
 
 <signcontent>{signature_content} return SIGNATURE_CONTENT
@@ -358,7 +370,7 @@ signature_content       {base64}
         BEGIN(comment)
     }
 
-<code,tag>. return int(l.val[0])
+<code,tag>. return int(l.text()[0])
 
 <comment>"*/" BEGIN(l.prevSC)
 
@@ -370,35 +382,132 @@ signature_content       {base64}
 	return int(unicode.ReplacementChar)
 }
 
-func (l *lexer) instanceName(lval *yySymType, expectedToken int) int {
-	n, err := strconv.ParseInt(string(l.val[1:]), 0, 64)
-	if err != nil {
-		l.err("instance name: %v", err)
-		return int(unicode.ReplacementChar)
-	}
-
-	lval.item = n
-	instance := l.sd.instanceMap[n]
-	if instance == nil {
-		instance = l.sd.graph.CreateIRINode("", ssmeta.EntityInstance)
-		l.sd.instanceMap[n] = instance
-	}
-	l.sd.instanceValue = instance
-	return expectedToken
+// stripEmbeddedWhitespace drops the raw whitespace joinAcrossLineWrap pulled
+// into a literal, leaving text that parses as a single value.
+func stripEmbeddedWhitespace(b []byte) string {
+	return strings.Map(func(r rune) rune {
+		switch r {
+		case ' ', '\t', '\r', '\n':
+			return -1
+		default:
+			return r
+		}
+	}, string(b))
 }
 
-func (l *lexer) real(lval *yySymType) int {
-	n, err := strconv.ParseFloat(string(l.val), 64)
+func isASCIIDigit(c int) bool {
+	return c >= '0' && c <= '9'
+}
+
+func isKeywordChar(c int) bool {
+	return (c >= 'A' && c <= 'Z') || c == '_' || isASCIIDigit(c)
+}
+
+func isJoiningWhitespace(c int) bool {
+	switch c {
+	case ' ', '\t', '\r', '\n':
+		return true
+	default:
+		return false
+	}
+}
+
+// joinAcrossLineWrap extends a matched integer, real or keyword token past a
+// run of raw whitespace when more of the same kind of character follows, so a
+// token split by a hard line wrap lexes as one. It lives here rather than as a
+// trailing-whitespace alternative in the rules above because golex's scanner
+// has no backtracking: there, a failed extension aborts the whole token.
+func (l *lexer) joinAcrossLineWrap(isContinuation func(int) bool) (wrapped bool) {
+	for isJoiningWhitespace(l.c) {
+		wrapped = true
+		l.skipJoiningWhitespace()
+		if !isContinuation(l.c) {
+			return wrapped
+		}
+		for isContinuation(l.c) {
+			l.next()
+		}
+	}
+	return wrapped
+}
+
+// skipJoiningWhitespace pulls raw whitespace into the matched token, from which
+// stripEmbeddedWhitespace drops it again.
+func (l *lexer) skipJoiningWhitespace() {
+	for isJoiningWhitespace(l.c) {
+		l.next()
+	}
+}
+
+// joinRealAcrossLineWrap extends a real past a hard line wrap, over the rest of
+// its mantissa and its exponent.
+func (l *lexer) joinRealAcrossLineWrap() {
+	if l.joinAcrossLineWrap(isASCIIDigit) {
+		l.joinRealTailAcrossLineWrap()
+	}
+}
+
+// joinIntegerAcrossLineWrap extends a matched integer past a hard line wrap and
+// reports whether it turned into a real: a "." never legally follows an integer,
+// so one seen across the wrap is the decimal point the wrap split off.
+func (l *lexer) joinIntegerAcrossLineWrap() (isReal bool) {
+	if !l.joinAcrossLineWrap(isASCIIDigit) || l.c != '.' {
+		return false
+	}
+	l.next()
+	l.joinRealTailAcrossLineWrap()
+	return true
+}
+
+// joinRealTailAcrossLineWrap consumes the mantissa and exponent that a hard line
+// wrap kept {real} from matching, tolerating further wraps between the parts. A
+// real is never legally followed by "E", so an E seen here is its own exponent.
+func (l *lexer) joinRealTailAcrossLineWrap() {
+	for isASCIIDigit(l.c) {
+		l.next()
+	}
+	l.joinAcrossLineWrap(isASCIIDigit)
+	if l.c != 'E' || bytes.IndexByte(l.text(), 'E') >= 0 {
+		return
+	}
+	l.next()
+	l.skipJoiningWhitespace()
+	if l.c == '+' || l.c == '-' {
+		l.next()
+		l.skipJoiningWhitespace()
+	}
+	for isASCIIDigit(l.c) {
+		l.next()
+	}
+	l.joinAcrossLineWrap(isASCIIDigit)
+}
+
+func (l *lexer) realToken(lval *yySymType) int {
+	n, err := parseReal(l.text())
 	if err != nil {
 		l.err("float literal: %v", err)
 		return int(unicode.ReplacementChar)
 	}
-
-	lval.item = n
+	l.rp.realValue = n
 	return REAL
 }
 
+func (l *lexer) instanceName(lval *yySymType, expectedToken int) int {
+	l.joinAcrossLineWrap(isASCIIDigit)
+	digits := l.text()[1:]
+	n, ok := parseInstanceNumber(digits)
+	if !ok {
+		var err error
+		if n, err = strconv.ParseInt(stripEmbeddedWhitespace(digits), 10, 64); err != nil {
+			l.err("instance name: %v", err)
+			return int(unicode.ReplacementChar)
+		}
+	}
+	l.rp.instanceValue, l.rp.instanceNumber = l.rp.instance(n), n
+	return expectedToken
+}
+
 func (l *lexer) bin(lval *yySymType) int {
-	lval.item = string(l.val)
+	lval.item = string(l.text())
 	return BINARY
 }

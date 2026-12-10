@@ -66,11 +66,10 @@ func Test_remoteRepositoryLog_SingleCommit(t *testing.T) {
 
 		stage := repo.OpenStage(sst.DefaultTriplexMode)
 		ng := stage.CreateNamedGraph("")
-		node := ng.CreateIRINode("logNode")
 
 		// Commit 10 times with unique values
 		for i := 0; i < 10; i++ {
-			node.AddStatementAlt(rdf.Type, rep.SchematicPort)
+			ng.CreateIRINode(fmt.Sprintf("logNode%d", i)).AddStatement(rdf.Type, rep.SchematicPort)
 			_, _, err := stage.Commit(ctx, fmt.Sprintf("Remote commit #%d", i), sst.DefaultBranch)
 			require.NoError(t, err)
 		}

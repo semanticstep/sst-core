@@ -130,7 +130,8 @@ func ibNodeValuesToLogString(graph sst.NamedGraph, s sst.IBNode, vv ...any) stri
 						return f.FormatTripleString(
 							graphPrefixedFragment(graph, s),
 							graphPrefixedFragment(graph, p),
-							valuesToLogString(graph, o)[1:])
+							valuesToLogString(graph, o)[1:],
+						)
 					}
 				}
 			}
@@ -143,12 +144,16 @@ func literalToString(l sst.Literal) string {
 	switch o := l.(type) {
 	case sst.String:
 		return string(o)
+	case sst.Decimal:
+		return string(o) + "^^xsd:decimal"
+	case sst.TypedString:
+		return strconv.Quote(o.Val) + "^^<" + o.DataType().IRI().String() + ">"
 	case sst.LangString:
 		return string(o.Val) + "@" + string(o.LangTag)
 	case sst.Double:
-		return strconv.FormatFloat(float64(o), 'f', 2, 64)
+		return strconv.FormatFloat(float64(o), 'g', -1, 64)
 	case sst.Integer:
-		return strconv.FormatInt(int64(o), 10)
+		return o.String()
 	case sst.Boolean:
 		return strconv.FormatBool(bool(o))
 	default:
@@ -211,16 +216,18 @@ func (l outputLog) LogfForGraph(level LogLevel, t sst.NamedGraph, format string,
 type ValidationKind string
 
 const (
-	KindRdfType            ValidationKind = "rdf_type"
-	KindDomainRange        ValidationKind = "domain_range"
-	KindFunctionalProperty ValidationKind = "functional_property"
+	KindRdfType             ValidationKind = "rdf_type"
+	KindDomainRange         ValidationKind = "domain_range"
+	KindFunctionalProperty  ValidationKind = "functional_property"
+	KindIrreflexiveProperty ValidationKind = "irreflexive_property"
 )
 
 type Rule string
 
 const (
-	RuleRdfTypeMissing Rule = "RdfType_missing"
-	RuleRdfTypeWrong   Rule = "RdfType_wrong"
+	RuleRdfTypeMissing             Rule = "RdfType_missing"
+	RuleRdfTypeWrong               Rule = "RdfType_wrong"
+	RuleAbstractClassUsedAsRdfType Rule = "abstract_class_used_as_rdf_type"
 
 	RuleDomainMismatch       Rule = "domain_mismatch"
 	RuleRangeMismatch        Rule = "range_mismatch"
@@ -229,6 +236,7 @@ const (
 
 	RulePredicateFunctionalProperty        Rule = "predicate_is_functional_property"
 	RulePredicateInverseFunctionalProperty Rule = "predicate_is_inverse_functional_property"
+	RuleIrreflexivePropertySelfReference   Rule = "irreflexive_property_self_reference"
 
 	// RuleRangeMismatch  Rule = "range_mismatch".
 )
@@ -442,7 +450,7 @@ func (r *ValidateReport) FormatHumanReadable() string {
 // If no kinds are specified, all validation kinds are performed by default.
 func Validate(stage sst.Stage, kinds ...ValidationKind) (*ValidateReport, error) {
 	if len(kinds) == 0 {
-		kinds = []ValidationKind{KindRdfType, KindDomainRange, KindFunctionalProperty}
+		kinds = []ValidationKind{KindRdfType, KindDomainRange, KindFunctionalProperty, KindIrreflexiveProperty}
 	}
 	report := NewReport(kinds...)
 	for _, graph := range stage.NamedGraphs() {
@@ -461,6 +469,11 @@ func Validate(stage sst.Stage, kinds ...ValidationKind) (*ValidateReport, error)
 
 			case KindFunctionalProperty:
 				err := FunctionalProperty(graph, &report, outputLog{graph})
+				if err != nil {
+					return &report, err
+				}
+			case KindIrreflexiveProperty:
+				err := IrreflexiveProperty(graph, &report, outputLog{graph})
 				if err != nil {
 					return &report, err
 				}

@@ -12,7 +12,6 @@ import (
 	"strings"
 
 	"github.com/google/uuid"
-	"go.uber.org/zap"
 )
 
 var ErrMissingImports = errors.New("missing import(s)")
@@ -46,8 +45,10 @@ type writingNodeContext = struct {
 type varintBufT = [binary.MaxVarintLen64]byte
 
 type graphWritingContext struct {
-	blankNodeCount   int
-	blankNodeSubPred map[uuid.UUID]string
+	nodeCount          uint
+	blankNodeCount     int
+	blankNodeSubPred   map[uuid.UUID]string
+	blankNodeReadOrder map[uuid.UUID]int
 
 	// for main graph IBNodes
 	ibNodeContexts map[IBNode]ibNodeWritingContext
@@ -66,11 +67,11 @@ type graphWritingContext struct {
 
 // SstWrite writes NamedGraph into given writer using SST file format.
 func (graph *namedGraph) SstWrite(w io.Writer) error {
-	gc, err := sstWriteHeader(graph, w)
+	gc, err := collectGraphContext(graph)
 	if err != nil {
 		panic(err)
 	}
-	err = sstWriteDictionary(&gc, w)
+	err = sstWriteDictionary(graph, &gc, w)
 	if err != nil {
 		panic(err)
 	}
@@ -81,66 +82,9 @@ func (graph *namedGraph) SstWrite(w io.Writer) error {
 	return nil
 }
 
-func sstWriteHeader(graph NamedGraph, w io.Writer) (gc graphWritingContext, err error) {
-	_, err = w.Write(sstFileHeader[:])
-	if err != nil {
-		return gc, err
-	}
-	graphURI := graph.IRI().String()
-	err = writeString(graphURI, &gc.varintBuf, w)
-	if err != nil {
-		return gc, err
-	}
-	GlobalLogger.Debug("writeString: ", zap.String("graphURI", graphURI))
-
-	gc, err = collectGraphContext(graph)
-	if err != nil {
-		return gc, err
-	}
-	err = writeUint(uint(len(gc.sortedImportNamedGraphs)), &gc.varintBuf, w)
-	if err != nil {
-		return gc, err
-	}
-	GlobalLogger.Debug("imported Graphs: ", zap.Uint("count", uint(len(gc.sortedImportNamedGraphs))))
-
-	for _, grImport := range gc.sortedImportNamedGraphs {
-		// grID := grImport.ID()
-		// switch grID.Version() {
-		// case 3, 5:
-		// 	ig := graph.Stage().NamedGraph(grID)
-		// 	if ig == nil {
-		// 		return gc, err
-		// 	}
-		// 	graphURI = ig.IRI().String()
-		// default:
-		// 	graphURI = "urn:uuid:" + grID.String()
-		// }
-		graphURI = grImport.(*namedGraph).baseIRI
-		err = writeString(graphURI, &gc.varintBuf, w)
-		if err != nil {
-			return gc, err
-		}
-		GlobalLogger.Debug("imported Graphs: ", zap.String("graphURI", graphURI))
-	}
-	err = writeUint(uint(len(gc.sortedReferencedGraphs)), &gc.varintBuf, w)
-	if err != nil {
-		return gc, err
-	}
-	GlobalLogger.Debug("referenced Graphs: ", zap.Uint("count", uint(len(gc.sortedReferencedGraphs))))
-
-	for _, exImport := range gc.sortedReferencedGraphs {
-		err = writeString(exImport.IRI().String(), &gc.varintBuf, w)
-		if err != nil {
-			return gc, err
-		}
-		GlobalLogger.Debug("referenced Graphs: ", zap.String("graphURI", exImport.IRI().String()))
-	}
-	return gc, nil
-}
-
 // This function will extract all information about this NamedGraph and put it into graphWritingContext.
 func collectGraphContext(graph NamedGraph) (gc graphWritingContext, err error) {
-	gc.ibNodeContexts = map[IBNode]ibNodeWritingContext{}
+	gc.ibNodeContexts = make(map[IBNode]ibNodeWritingContext, len(graph.(*namedGraph).stringNodes)+len(graph.(*namedGraph).uuidNodes))
 	gc.importedNodeContexts = map[uuid.UUID]writingNodeContext{}
 	gc.referencedGraphNodeContexts = map[IRI]writingNodeContext{}
 	gc.blankNodeSubPred = map[uuid.UUID]string{}
@@ -149,13 +93,6 @@ func collectGraphContext(graph NamedGraph) (gc graphWritingContext, err error) {
 		if s.IsBlankNode() {
 			gc.blankNodeCount++
 			gc.blankNodeSubPred[s.ID()] = ""
-			s.ForAll(func(index int, sub, p IBNode, o Term) error {
-				// is object triple
-				if s == o && !sub.IsBlankNode() {
-					gc.blankNodeSubPred[s.ID()] = sub.iriOrID() + p.iriOrID()
-				}
-				return nil
-			})
 		}
 		tempIBNodeWritingContext := s.(*ibNode).sortAndCountTriplesForSSTWrite(&gc)
 		gc.ibNodeContexts[s] = ibNodeWritingContext{
@@ -164,30 +101,30 @@ func collectGraphContext(graph NamedGraph) (gc graphWritingContext, err error) {
 		}
 		return nil
 	})
-
-	for {
-		emptyModified := false
-
-		for key, val := range gc.blankNodeSubPred {
-			if val == "" {
-				graph.GetBlankNodeByID(key).ForAll(func(index int, sub, p IBNode, o Term) error {
-					// is object triple
-					switch o.TermKind() {
-					case TermKindIBNode:
-						if o.(IBNode).IsBlankNode() && key == o.(IBNode).ID() && gc.blankNodeSubPred[key] != "" {
-							gc.blankNodeSubPred[key] = gc.blankNodeSubPred[key] + p.iriOrID()
-							emptyModified = true
-						}
-					}
-
-					return nil
-				})
-			}
+	collectModeIndependentWriteState(&gc)
+	// Recognize the positional UUIDs assigned by SST readers. When ownership
+	// paths tie, preserve the file's dictionary order instead of map order.
+	gc.blankNodeReadOrder = make(map[uuid.UUID]int, gc.blankNodeCount)
+	for i := 0; i < gc.blankNodeCount; i++ {
+		data := [11]byte{'b'}
+		n := binary.PutUvarint(data[1:], uint64(i))
+		gc.blankNodeReadOrder[uuid.NewSHA1(graph.ID(), data[:n+1])] = i + 1
+	}
+	// Persist terms used by this graph's Triples, plus its NamedGraph node.
+	// Constructing an isolated node adds no RDF content. Foreign references
+	// alone must not change this NamedGraphRevision's Hash either.
+	// Establish the original Blank Node order above before dropping any nodes.
+	for node, context := range gc.ibNodeContexts {
+		if node.IsIRINode() && node.Fragment() == "" {
+			continue
 		}
-
-		// if not modified in this round, means there is no more blankNodes can be identified, then break
-		if !emptyModified {
-			break
+		if context.termCollectionMemberCount+context.nonTermCollectionIBNodeTripleCount+
+			context.nonTermCollectionLiteralTripleCount+context.nonTermCollectionLiteralCollectionCount+
+			context.extraCount == 0 {
+			delete(gc.ibNodeContexts, node)
+			if node.IsBlankNode() {
+				gc.blankNodeCount--
+			}
 		}
 	}
 
@@ -216,70 +153,176 @@ func collectGraphContext(graph NamedGraph) (gc graphWritingContext, err error) {
 	return
 }
 
-func sstWriteDictionary(gc *graphWritingContext, w io.Writer) error {
-	var err error
-	sortWritingNodes(gc)
-	err = writeUint(uint(len(gc.sortedNodes)-gc.blankNodeCount), &gc.varintBuf, w)
-	GlobalLogger.Debug("writeUint: ", zap.Uint("iri node count", uint(len(gc.sortedNodes)-gc.blankNodeCount)))
-	if err != nil {
+// collectModeIndependentWriteState derives local reference counts and Blank Node
+// anchors from subject Triplexes, which are present in every Stage mode.
+func collectModeIndependentWriteState(gc *graphWritingContext) {
+	type incomingEdge struct {
+		owner     IBNode
+		predicate *ibNode
+	}
+	byCore := make(map[*ibNode]IBNode, len(gc.ibNodeContexts))
+	incoming := make(map[uuid.UUID][]incomingEdge)
+	for node, context := range gc.ibNodeContexts {
+		byCore[asIBNode(node)] = node
+		context.extraCount = 0
+		gc.ibNodeContexts[node] = context
+	}
+	for owner := range gc.ibNodeContexts {
+		core := asIBNode(owner)
+		for index := core.triplexStart; index < core.triplexEnd; index++ {
+			if triplexKindAtAbs(core.ng, index) != subjectTriplexKind {
+				continue
+			}
+			tx := core.ng.triplexStorage[index]
+			if tx.p == nil {
+				continue
+			}
+			if predicate, ok := byCore[tx.p]; ok {
+				context := gc.ibNodeContexts[predicate]
+				context.extraCount++
+				gc.ibNodeContexts[predicate] = context
+			}
+			if !isResourceTypeIBNode(tx.t) {
+				continue
+			}
+			if object, ok := byCore[tx.t.asIBNode()]; ok {
+				context := gc.ibNodeContexts[object]
+				context.extraCount++
+				gc.ibNodeContexts[object] = context
+				if object.IsBlankNode() && (!core.IsBlankNode() || !object.IsTermCollection()) {
+					incoming[object.ID()] = append(incoming[object.ID()], incomingEdge{owner, tx.p})
+				}
+			}
+		}
+	}
+	// Resolve shortest owner paths first. Ties use lexical order, independently
+	// of map iteration and of which inverse indexes the Stage maintains.
+	for depth := 0; depth < len(incoming); depth++ {
+		pending := make(map[uuid.UUID]string)
+		for id, edges := range incoming {
+			if gc.blankNodeSubPred[id] != "" {
+				continue
+			}
+			best := ""
+			for _, edge := range edges {
+				anchor := edge.owner.iriOrID()
+				if edge.owner.IsBlankNode() {
+					anchor = gc.blankNodeSubPred[edge.owner.ID()]
+					if anchor == "" {
+						continue
+					}
+				}
+				candidate := anchor + edge.predicate.iriOrID()
+				if best == "" || candidate < best {
+					best = candidate
+				}
+			}
+			if best != "" {
+				pending[id] = best
+			}
+		}
+		if len(pending) == 0 {
+			break
+		}
+		for id, anchor := range pending {
+			gc.blankNodeSubPred[id] = anchor
+		}
+	}
+}
+
+// sstDictionary is what an SST file's header and dictionary list, in file order.
+type sstDictionary struct {
+	iri        string
+	imports    []string // Each imported graph's base IRI.
+	referenced []string // Each referenced graph's IRI.
+	iriNodes   int      // How many of nodes are IRI nodes, which come first; the rest are blank.
+	nodes      []IBNode
+	graphs     [][]IBNode       // The nodes of each imported graph, then of each referenced graph.
+	allocated  func(IBNode) int // The Triplexes a node of nodes or graphs holds.
+}
+
+// writeSstDictionary writes d as the header and dictionary of an SST file, for SstWrite and the canonical check alike.
+func writeSstDictionary(d *sstDictionary, buf *varintBufT, w io.Writer) error {
+	if _, err := w.Write(sstFileHeader[:]); err != nil {
 		return err
 	}
-	err = writeUint(uint(gc.blankNodeCount), &gc.varintBuf, w)
-	GlobalLogger.Debug("writeUint: ", zap.Uint("blank node count", uint(gc.blankNodeCount)))
-	if err != nil {
+	if err := writeString(d.iri, buf, w); err != nil {
 		return err
 	}
-	for _, t := range gc.sortedNodes {
-		var fragment string
-		if t.IsBlankNode() {
-			fragment = ""
-			// do nothing
-		} else {
-			fragment = t.Fragment()
-			err = writeString(fragment, &gc.varintBuf, w)
-			GlobalLogger.Debug("write string: ", zap.String("fragment", fragment))
-			// fmt.Println("write string: ", fragment)
-			if err != nil {
+	for _, iris := range [][]string{d.imports, d.referenced} {
+		if err := writeUint(uint(len(iris)), buf, w); err != nil {
+			return err
+		}
+		for _, iri := range iris {
+			if err := writeString(iri, buf, w); err != nil {
 				return err
 			}
 		}
-
-		c := gc.ibNodeContexts[t]
-		tc := c.termCollectionMemberCount + c.nonTermCollectionIBNodeTripleCount + c.nonTermCollectionLiteralTripleCount + c.nonTermCollectionLiteralCollectionCount + c.extraCount
-		err = writeUint(uint(tc), &gc.varintBuf, w)
-		if t.IsBlankNode() {
-			GlobalLogger.Debug("blankNode: ", zap.String("ID", t.fragOrID()), zap.Uint("tc", uint(tc)))
-		} else {
-			GlobalLogger.Debug("writeUint: ", zap.Uint("tc", uint(tc)))
+	}
+	if err := writeUint(uint(d.iriNodes), buf, w); err != nil {
+		return err
+	}
+	if err := writeUint(uint(len(d.nodes)-d.iriNodes), buf, w); err != nil {
+		return err
+	}
+	for i, node := range d.nodes {
+		if i < d.iriNodes {
+			if err := writeString(node.Fragment(), buf, w); err != nil {
+				return err
+			}
 		}
-
-		if err != nil {
+		if err := writeUint(uint(d.allocated(node)), buf, w); err != nil {
 			return err
 		}
 	}
-	for _, graphImport := range gc.sortedImportNamedGraphs {
-		gID := graphImport.ID()
-		gc.importedNodeContexts[gID], err = writeRefIBNodes(gc.importedNodeContexts[gID], &gc.varintBuf, w)
-		if err != nil {
+	for _, nodes := range d.graphs {
+		if err := writeUint(uint(len(nodes)), buf, w); err != nil {
 			return err
 		}
-	}
-	for _, namedGraph := range gc.sortedReferencedGraphs {
-		baseIRI := namedGraph.IRI()
-		gc.referencedGraphNodeContexts[baseIRI], err = writeRefIBNodes(gc.referencedGraphNodeContexts[baseIRI], &gc.varintBuf, w)
-		if err != nil {
-			return err
+		for _, node := range nodes {
+			if err := writeString(node.Fragment(), buf, w); err != nil {
+				return err
+			}
+			if err := writeUint(uint(d.allocated(node)), buf, w); err != nil {
+				return err
+			}
 		}
 	}
 	return nil
 }
 
-func writeRefIBNodes(rc writingNodeContext, varintBuf *varintBufT, w io.Writer) (writingNodeContext, error) {
-	err := writeUint(uint(len(rc.nodeCountIndexMap)), varintBuf, w)
-	if err != nil {
-		return rc, err
+func sstWriteDictionary(graph NamedGraph, gc *graphWritingContext, w io.Writer) error {
+	sortWritingNodes(gc)
+	d := sstDictionary{iri: graph.IRI().String(), iriNodes: len(gc.sortedNodes) - gc.blankNodeCount, nodes: gc.sortedNodes}
+	referencedCounts := map[IBNode]int{}
+	addGraph := func(rc writingNodeContext) writingNodeContext {
+		rc = sortRefIBNodes(rc)
+		for node, c := range rc.nodeCountIndexMap {
+			referencedCounts[node] = c.count
+		}
+		d.graphs = append(d.graphs, rc.sortedNodes)
+		return rc
 	}
-	GlobalLogger.Debug("writeUint: ", zap.Uint("ref node count", uint(len(rc.nodeCountIndexMap))))
+	for _, graphImport := range gc.sortedImportNamedGraphs {
+		d.imports = append(d.imports, graphImport.(*namedGraph).baseIRI)
+		gc.importedNodeContexts[graphImport.ID()] = addGraph(gc.importedNodeContexts[graphImport.ID()])
+	}
+	for _, referenced := range gc.sortedReferencedGraphs {
+		d.referenced = append(d.referenced, referenced.IRI().String())
+		gc.referencedGraphNodeContexts[referenced.IRI()] = addGraph(gc.referencedGraphNodeContexts[referenced.IRI()])
+	}
+	d.allocated = func(node IBNode) int {
+		if c, local := gc.ibNodeContexts[node]; local {
+			return c.termCollectionMemberCount + c.nonTermCollectionIBNodeTripleCount + c.nonTermCollectionLiteralTripleCount +
+				c.nonTermCollectionLiteralCollectionCount + c.extraCount
+		}
+		return referencedCounts[node]
+	}
+	return writeSstDictionary(&d, &gc.varintBuf, w)
+}
+
+// sortRefIBNodes sorts the nodes of an imported or referenced graph by fragment, which must be unique.
+func sortRefIBNodes(rc writingNodeContext) writingNodeContext {
 	rc.sortedNodes = make([]IBNode, 0, len(rc.nodeCountIndexMap))
 	for t := range rc.nodeCountIndexMap {
 		rc.sortedNodes = append(rc.sortedNodes, t)
@@ -294,28 +337,7 @@ func writeRefIBNodes(rc writingNodeContext, varintBuf *varintBufT, w io.Writer) 
 	if len(duplicates) > 0 {
 		panic(fmt.Errorf("%w: %s", ErrDuplicatedNodes, duplicates))
 	}
-	for _, t := range rc.sortedNodes {
-		// outputString := ""
-		// if t.Fragment() == rdfFirstProperty.fragment {
-		// 	outputString = string((t.(*ibNode).ng.baseIRI) + "#" + t.Fragment())
-		// } else {
-		outputString := string(t.Fragment())
-		// }
-
-		err = writeString(outputString, varintBuf, w)
-		if err != nil {
-			return rc, err
-		}
-		GlobalLogger.Debug("write string: ", zap.String("fragment", outputString))
-
-		err = writeUint(uint(rc.nodeCountIndexMap[t].count), varintBuf, w)
-		if err != nil {
-			return rc, err
-		}
-		GlobalLogger.Debug("writeUint: ", zap.Uint("count", uint(rc.nodeCountIndexMap[t].count)))
-	}
-
-	return rc, nil
+	return rc
 }
 
 func sortWritingNodes(gc *graphWritingContext) {
@@ -330,107 +352,117 @@ func sortWritingNodes(gc *graphWritingContext) {
 
 func sstWriteContent(graph NamedGraph, gc *graphWritingContext, w io.Writer) error {
 	assignWritingNodeIndices(gc)
+	index := func(n *ibNode) int { return writeNodeIndex(graph, gc, n) }
 	for _, s := range gc.sortedNodes {
-		GlobalLogger.Debug("IBNode", zap.String("fragment", s.fragOrID()))
+		sc := gc.ibNodeContexts[s].ibNodeWriteCounts
+		node := asIBNode(s)
+		subjects := node.ng.triplexStorage[int(node.triplexStart) : int(node.triplexStart)+subjectTriplexCount(sc)]
+		if err := writeNodeTriples(node, subjects, sc, index, gc.nodeCount, &gc.varintBuf, w); err != nil {
+			return err
+		}
+	}
+	return nil
+}
 
-		sc := gc.ibNodeContexts[s]
-		err := writeUint(uint(sc.termCollectionMemberCount+sc.nonTermCollectionIBNodeTripleCount), &gc.varintBuf, w)
-		if err != nil {
-			return err
-		}
-		GlobalLogger.Debug("non-literal triple count: ", zap.Uint("value", uint(sc.termCollectionMemberCount+sc.nonTermCollectionIBNodeTripleCount)))
-		writeIBNodePO := func(p IBNode, o IBNode) error {
-			err = writeUint(uint(writeNodeIndex(graph, gc, p)), &gc.varintBuf, w)
-			if err != nil {
-				return err
-			}
-			GlobalLogger.Debug("write Pred: ", zap.Uint("index", uint(writeNodeIndex(graph, gc, p))), zap.String("fragment", p.fragOrID()))
-			err = writeUint(uint(writeNodeIndex(graph, gc, o)), &gc.varintBuf, w)
-			if err != nil {
-				return err
-			}
-			GlobalLogger.Debug("write Obj: ", zap.Uint("index", uint(writeNodeIndex(graph, gc, o))), zap.String("fragment", o.fragOrID()))
-			return nil
-		}
-		err = s.forMemberNodeRange(0, sc.termCollectionMemberCount, writeIBNodePO)
-		if err != nil {
-			return err
-		}
-		err = s.forPropNodeRange(sc.termCollectionMemberCount, sc.termCollectionMemberCount+sc.nonTermCollectionIBNodeTripleCount, writeIBNodePO)
-		if err != nil {
-			return err
-		}
-		err = writeUint(uint(sc.termCollectionLiteralMemberCount+sc.nonTermCollectionLiteralTripleCount+sc.nonTermCollectionLiteralCollectionCount), &gc.varintBuf, w)
-		if err != nil {
-			return err
-		}
-		GlobalLogger.Debug("literal triple count: ", zap.Uint("value", uint(sc.termCollectionLiteralMemberCount+sc.nonTermCollectionLiteralTripleCount+sc.nonTermCollectionLiteralCollectionCount)))
+func subjectTriplexCount(sc ibNodeWriteCounts) int {
+	return sc.termCollectionMemberCount + sc.nonTermCollectionIBNodeTripleCount + sc.nonTermCollectionLiteralTripleCount + sc.nonTermCollectionLiteralCollectionCount
+}
 
-		literalCallback := func(p IBNode, o Literal) error {
-			err = writeUint(uint(writeNodeIndex(graph, gc, p)), &gc.varintBuf, w)
-			if err != nil {
-				return err
-			}
-			GlobalLogger.Debug("write Pred: ", zap.Uint("index", uint(writeNodeIndex(graph, gc, p))), zap.String("fragment", p.fragOrID()))
-			err = writeLiteral(o, &gc.varintBuf, w)
-			if err != nil {
-				return err
-			}
-			GlobalLogger.Debug("write Obj Literal: ", zap.String("value", literalToString(o)))
-			return nil
+// writeNodeTriples writes the content of s, whose subject Triplexes are sorted for writing, with index giving each node's dictionary position.
+func writeNodeTriples(s *ibNode, subjects []triplex, sc ibNodeWriteCounts, index func(*ibNode) int, nodeCount uint, varintBuf *varintBufT, w io.Writer) error {
+	members := subjects[:sc.termCollectionMemberCount]
+	if len(members) != 0 && s.typeOf != &termCollectionResourceType.ibNode {
+		panic("TermCollection expected")
+	}
+	properties := subjects[len(members) : len(members)+sc.nonTermCollectionIBNodeTripleCount]
+	literals := subjects[len(members)+len(properties) : len(members)+len(properties)+sc.nonTermCollectionLiteralTripleCount]
+	literalCollections := subjects[len(members)+len(properties)+len(literals):]
+	// Blank Node objects follow IRI node objects in file order: their UUIDs change on reading, so cannot order them.
+	sort.SliceStable(properties, func(i, j int) bool {
+		if order := compareIBNodes(properties[i].p, properties[j].p); order != 0 {
+			return order < 0
 		}
-		literalColCallback := func(p IBNode, o *literalCollection) error {
-			err = writeUint(uint(writeNodeIndex(graph, gc, p)), &gc.varintBuf, w)
-			if err != nil {
-				return err
+		a, b := properties[i].t.asIBNode(), properties[j].t.asIBNode()
+		if a.IsBlankNode() || b.IsBlankNode() {
+			if a.IsBlankNode() && b.IsBlankNode() {
+				return index(a) < index(b)
 			}
-			GlobalLogger.Debug("write Pred: ", zap.Uint("index", uint(writeNodeIndex(graph, gc, p))), zap.String("fragment", p.fragOrID()))
-			err = writeUint(uint(writtenLiteralCollection), &gc.varintBuf, w)
-			if err != nil {
-				return err
-			}
-			err = writeUint(uint(o.MemberCount()), &gc.varintBuf, w)
-			if err != nil {
-				return err
-			}
-			GlobalLogger.Debug("write LiteralCollection: ", zap.Uint("flag", uint(writtenLiteralCollection)), zap.Uint("memberCount", uint(o.MemberCount())))
-
-			o.forInternalMembers(func(_ int, l Literal) {
-				if err == nil {
-					err = writeLiteral(l, &gc.varintBuf, w)
-					GlobalLogger.Debug("write Literal: ", zap.String("value", literalToString(l)))
-				}
-			})
+			return b.IsBlankNode()
+		}
+		return compareIBNodes(a, b) < 0
+	})
+	writePO := func(p, o *ibNode) error {
+		if err := writeUint(uint(index(p)), varintBuf, w); err != nil {
 			return err
 		}
-		err = s.forMemberLiteralRange(0, sc.termCollectionMemberCount, sc.termCollectionLiteralMemberCount,
-			func(predicate IBNode, object Term) error {
-				switch o := object.(type) {
-				case Literal:
-					return literalCallback(predicate, o)
-				case *literalCollection:
-					return literalColCallback(predicate, o)
-				default:
-					panic(o)
-				}
-			})
+		return writeUint(uint(index(o)), varintBuf, w)
+	}
+	if err := writeUint(uint(len(members)+len(properties)), varintBuf, w); err != nil {
+		return err
+	}
+	for _, tx := range members {
+		// A literal member's position is rdf:first and nodeCount, which names no node; its value follows among the literals.
+		var err error
+		if isResourceTypeIBNode(tx.t) {
+			err = writePO(tx.p, tx.t.asIBNode())
+		} else if err = writeUint(uint(index(tx.p)), varintBuf, w); err == nil {
+			err = writeUint(nodeCount, varintBuf, w)
+		}
 		if err != nil {
 			return err
 		}
-		err = s.forPropLiteralRange(
-			sc.termCollectionMemberCount+sc.nonTermCollectionIBNodeTripleCount,
-			sc.termCollectionMemberCount+sc.nonTermCollectionIBNodeTripleCount+sc.nonTermCollectionLiteralTripleCount,
-			literalCallback,
-		)
+	}
+	for _, tx := range properties {
+		if err := writePO(tx.p, tx.t.asIBNode()); err != nil {
+			return err
+		}
+	}
+	if err := writeUint(uint(sc.termCollectionLiteralMemberCount+len(literals)+len(literalCollections)), varintBuf, w); err != nil {
+		return err
+	}
+	writeLiteralTriple := func(p *ibNode, o Literal) error {
+		if err := writeUint(uint(index(p)), varintBuf, w); err != nil {
+			return err
+		}
+		return writeLiteral(o, varintBuf, w)
+	}
+	writeLiteralCollectionTriple := func(p *ibNode, o *literalCollection) error {
+		if err := writeUint(uint(index(p)), varintBuf, w); err != nil {
+			return err
+		}
+		if err := writeUint(uint(writtenLiteralCollection), varintBuf, w); err != nil {
+			return err
+		}
+		if err := writeUint(uint(o.MemberCount()), varintBuf, w); err != nil {
+			return err
+		}
+		var err error
+		o.forInternalMembers(func(_ int, l Literal) {
+			if err == nil {
+				err = writeLiteral(l, varintBuf, w)
+			}
+		})
+		return err
+	}
+	for _, tx := range members {
+		var err error
+		switch o := triplexToObject(tx).(type) {
+		case Literal:
+			err = writeLiteralTriple(tx.p, o)
+		case *literalCollection:
+			err = writeLiteralCollectionTriple(tx.p, o)
+		}
 		if err != nil {
 			return err
 		}
-		err = s.forPropLiteralCollectionRange(
-			sc.termCollectionMemberCount+sc.nonTermCollectionIBNodeTripleCount+sc.nonTermCollectionLiteralTripleCount,
-			sc.termCollectionMemberCount+sc.nonTermCollectionIBNodeTripleCount+sc.nonTermCollectionLiteralTripleCount+sc.nonTermCollectionLiteralCollectionCount,
-			literalColCallback,
-		)
-		if err != nil {
+	}
+	for _, tx := range literals {
+		if err := writeLiteralTriple(tx.p, literalToObject(tx.t.asLiteral()).(Literal)); err != nil {
+			return err
+		}
+	}
+	for _, tx := range literalCollections {
+		if err := writeLiteralCollectionTriple(tx.p, tx.t.asLiteralCollection()); err != nil {
 			return err
 		}
 	}
@@ -450,6 +482,7 @@ func assignWritingNodeIndices(gc *graphWritingContext) {
 	for _, namedGraph := range gc.sortedReferencedGraphs {
 		offset = assignWritingRefNodeIndices(gc.referencedGraphNodeContexts[namedGraph.IRI()], offset)
 	}
+	gc.nodeCount = uint(offset)
 }
 
 func assignWritingRefNodeIndices(refNode writingNodeContext, offset int) int {
@@ -502,14 +535,47 @@ func writeLiteral(o Literal, varintBuf *varintBufT, w io.Writer) error {
 			return err
 		}
 	case &literalTypeInteger.ibNode:
+		value := o.apiValue().(Integer)
+		small, ok := value.Int64()
+		if !ok {
+			if err := writeUint(uint(writtenLiteralIntegerText), varintBuf, w); err != nil {
+				return err
+			}
+			return writeString(value.String(), varintBuf, w)
+		}
 		err := writeUint(uint(writtenLiteralInteger), varintBuf, w)
 		if err != nil {
 			return err
 		}
-		err = writeInt64(int64(o.apiValue().(Integer)), varintBuf, w)
+		err = writeInt64(small, varintBuf, w)
 		if err != nil {
 			return err
 		}
+	case &literalTypeDecimal.ibNode:
+		if err := writeUint(uint(writtenLiteralDecimal), varintBuf, w); err != nil {
+			return err
+		}
+		return writeString(string(o.apiValue().(Decimal)), varintBuf, w)
+	case &literalTypeDate.ibNode:
+		if err := writeUint(uint(writtenLiteralDate), varintBuf, w); err != nil {
+			return err
+		}
+		return writeString(o.apiValue().(TypedString).Val, varintBuf, w)
+	case &literalTypePositiveInteger.ibNode, &literalTypeNonNegativeInteger.ibNode,
+		&literalTypeNegativeInteger.ibNode, &literalTypeNonPositiveInteger.ibNode:
+		kind := writtenLiteralPositiveInteger
+		switch o.DataType() {
+		case &literalTypeNonNegativeInteger.ibNode:
+			kind = writtenLiteralNonNegativeInteger
+		case &literalTypeNegativeInteger.ibNode:
+			kind = writtenLiteralNegativeInteger
+		case &literalTypeNonPositiveInteger.ibNode:
+			kind = writtenLiteralNonPositiveInteger
+		}
+		if err := writeUint(uint(kind), varintBuf, w); err != nil {
+			return err
+		}
+		return writeString(o.apiValue().(TypedString).Val, varintBuf, w)
 	case &literalTypeDouble.ibNode:
 		err := writeUint(uint(writtenLiteralDouble), varintBuf, w)
 		if err != nil {

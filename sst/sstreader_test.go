@@ -4,10 +4,29 @@ package sst
 
 import (
 	"bufio"
+	"strings"
 	"testing"
+	"testing/fstest"
 
 	"github.com/stretchr/testify/assert"
 )
+
+func TestReadStageFromSstFilesReturnsMalformedFileError(t *testing.T) {
+	stageFS := fstest.MapFS{
+		"broken.sst": &fstest.MapFile{Data: []byte("not an SST file")},
+	}
+
+	stage, err := ReadStageFromSstFiles(stageFS, DefaultTriplexMode)
+	if err == nil {
+		t.Fatal("ReadStageFromSstFiles() error = nil, want malformed SST error")
+	}
+	if !strings.Contains(err.Error(), "failed to read SST file broken.sst") {
+		t.Fatalf("ReadStageFromSstFiles() error = %q, want file context", err)
+	}
+	if stage == nil {
+		t.Fatal("ReadStageFromSstFiles() stage = nil, want partial stage")
+	}
+}
 
 func TestReadGraphImports(t *testing.T) {
 	type args struct {

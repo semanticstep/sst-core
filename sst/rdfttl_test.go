@@ -3,7 +3,9 @@
 package sst
 
 import (
+	"bufio"
 	"bytes"
+	"errors"
 	"io"
 	"reflect"
 	"strings"
@@ -473,7 +475,7 @@ func BenchmarkReadTTL(b *testing.B) {
 	b.ResetTimer()
 	for n := 0; n < b.N; n++ {
 		dec := newTripleReader(bytes.NewReader(bf.Bytes()), RdfFormatTurtle)
-		for _, err := dec.read(); err != io.EOF; _, err = dec.read() {
+		for _, err := dec.read(); !errors.Is(err, io.EOF); _, err = dec.read() {
 			if err != nil {
 				b.Fatal(err)
 			}
@@ -497,7 +499,6 @@ func TestWritingTTL(t *testing.T) {
 		enc.Namespaces["http://www.w3.org/1999/02/22-rdf-syntax-ns"] = "rdf"
 
 		err = enc.writeAll(triples)
-
 		if err != nil {
 			t.Fatal(err)
 		}
@@ -508,6 +509,46 @@ func TestWritingTTL(t *testing.T) {
 		if buf.String() != ttlBenchOutputs[i] {
 			t.Fatalf("Read/write roundtrip failed, re-writing:\n%v\ngot:\n%v\nwant:\n%v", ex, buf.String(), ttlBenchOutputs[i])
 		}
+	}
+}
+
+func TestRdfParserAnonymousLabelsStayDistinct(t *testing.T) {
+	const input = `_:b1 <http://example.org/#p> [] . [] <http://example.org/#q> _:b1 .`
+	want := []rdfTriple{
+		{
+			Subj: rdfTypeBlank{id: "_:b1"},
+			Pred: IRI("http://example.org/#p"),
+			Obj:  rdfTypeBlank{id: "_:b1", generated: true},
+		},
+		{
+			Subj: rdfTypeBlank{id: "_:b2", generated: true},
+			Pred: IRI("http://example.org/#q"),
+			Obj:  rdfTypeBlank{id: "_:b1"},
+		},
+	}
+	for _, test := range []struct {
+		name   string
+		format RdfFormat
+		input  string
+	}{
+		{"Turtle", RdfFormatTurtle, input},
+		{"TriG default graph", RdfFormatTriG, input},
+		{"TriG named graph", RdfFormatTriG, "<urn:uuid:0f12da9a-89d9-46b6-b744-f55fd81a9274> { " + input + " }"},
+	} {
+		t.Run(test.name, func(t *testing.T) {
+			// Direct parser use must distinguish anonymous nodes without Stage setup.
+			reader := newTripleReader(strings.NewReader(test.input), test.format)
+			triples, err := reader.readAll()
+			if err != nil {
+				t.Fatal(err)
+			}
+			if !reflect.DeepEqual(triples, want) {
+				t.Fatalf("parsed blank identities: got %#v, want %#v", triples, want)
+			}
+			if triples[0].Subj.(rdfTypeBlank).key() == triples[0].Obj.(rdfTypeBlank).key() {
+				t.Fatal("explicit and anonymous nodes with the same label must have distinct keys")
+			}
+		})
 	}
 }
 
@@ -530,6 +571,39 @@ func TestTTL(t *testing.T) {
 		if !reflect.DeepEqual(triples, test.want) {
 			t.Fatalf("ParseTTL(%s) => %v,\nwant: %v", test.input, triples, test.want)
 		}
+	}
+}
+
+func TestIssue775RejectCommaInCollection(t *testing.T) {
+	input := `@prefix : <http://example.org/> .
+:a :rgb ( 0, 255, 255 ) .`
+	dec := newTripleReader(bytes.NewBufferString(input), RdfFormatTurtle)
+	_, err := dec.readAll()
+	if err == nil {
+		t.Fatal("expected a Turtle syntax error for a comma in an RDF collection")
+	}
+	if !strings.Contains(err.Error(), "unexpected comma in RDF collection; separate collection members with whitespace") {
+		t.Fatalf("unexpected error: %v", err)
+	}
+}
+
+func TestIssue775RdfReadReportsCommaInCollection(t *testing.T) {
+	input := `@prefix : <urn:uuid:77500000-0000-0000-0000-000000000000#> .
+:a :rgb ( 0, 255, 255 ) .`
+	stage, err := RdfRead(
+		bufio.NewReader(strings.NewReader(input)),
+		RdfFormatTurtle,
+		StrictHandler,
+		DefaultTriplexMode,
+	)
+	if stage != nil {
+		stage.Close()
+	}
+	if err == nil {
+		t.Fatal("expected RdfRead to reject a comma in an RDF collection")
+	}
+	if !strings.Contains(err.Error(), "unexpected comma in RDF collection; separate collection members with whitespace") {
+		t.Fatalf("unexpected error: %v", err)
 	}
 }
 
@@ -715,7 +789,8 @@ p: <http://a.example/p> <http://a.example/o> .`, "", []rdfTriple{
 	//   mf:result    <IRI_spo.nt> ;
 	//   .
 
-	{`@prefix AZazÀÖØöø˿ͰͽͿ῿‌‍⁰↏Ⰰ⿯、퟿豈﷏ﷰ�𐀀󯿽: <http://a.example/> . 
+	{
+		`@prefix AZazÀÖØöø˿ͰͽͿ῿‌‍⁰↏Ⰰ⿯、퟿豈﷏ﷰ�𐀀󯿽: <http://a.example/> .
 <http://a.example/s> <http://a.example/p> AZazÀÖØöø˿ͰͽͿ῿‌‍⁰↏Ⰰ⿯、퟿豈﷏ﷰ�𐀀󯿽:o .`, //lint:ignore ST1018 for test
 		"",
 		[]rdfTriple{
@@ -724,7 +799,8 @@ p: <http://a.example/p> <http://a.example/o> .`, "", []rdfTriple{
 				Pred: IRI("http://a.example/p"),
 				Obj:  IRI("http://a.example/o"),
 			},
-		}},
+		},
+	},
 
 	//<#prefix_with_non_leading_extras> rdf:type rdft:TestTurtleEval ;
 	//   mf:name      "prefix_with_non_leading_extras" ;
@@ -1109,7 +1185,7 @@ p:a·̀ͯ‿.⁀ <http://a.example/p> <http://a.example/o> .`, "", []rdfTriple{
 
 	{`[] <http://a.example/p> <http://a.example/o> .`, "", []rdfTriple{
 		{
-			Subj: rdfTypeBlank{id: "_:b1"},
+			Subj: rdfTypeBlank{id: "_:b1", generated: true},
 			Pred: IRI("http://a.example/p"),
 			Obj:  IRI("http://a.example/o"),
 		},
@@ -1127,7 +1203,7 @@ p:a·̀ͯ‿.⁀ <http://a.example/p> <http://a.example/o> .`, "", []rdfTriple{
 		{
 			Subj: IRI("http://a.example/s"),
 			Pred: IRI("http://a.example/p"),
-			Obj:  rdfTypeBlank{id: "_:b1"},
+			Obj:  rdfTypeBlank{id: "_:b1", generated: true},
 		},
 	}},
 
@@ -1141,7 +1217,7 @@ p:a·̀ͯ‿.⁀ <http://a.example/p> <http://a.example/o> .`, "", []rdfTriple{
 
 	{`[ <http://a.example/p> <http://a.example/o> ] .`, "", []rdfTriple{
 		{
-			Subj: rdfTypeBlank{id: "_:b1"},
+			Subj: rdfTypeBlank{id: "_:b1", generated: true},
 			Pred: IRI("http://a.example/p"),
 			Obj:  IRI("http://a.example/o"),
 		},
@@ -1157,12 +1233,12 @@ p:a·̀ͯ‿.⁀ <http://a.example/p> <http://a.example/o> .`, "", []rdfTriple{
 
 	{`[ <http://a.example/p> <http://a.example/o> ] <http://a.example/p2> <http://a.example/o2> .`, "", []rdfTriple{
 		{
-			Subj: rdfTypeBlank{id: "_:b1"},
+			Subj: rdfTypeBlank{id: "_:b1", generated: true},
 			Pred: IRI("http://a.example/p"),
 			Obj:  IRI("http://a.example/o"),
 		},
 		{
-			Subj: rdfTypeBlank{id: "_:b1"},
+			Subj: rdfTypeBlank{id: "_:b1", generated: true},
 			Pred: IRI("http://a.example/p2"),
 			Obj:  IRI("http://a.example/o2"),
 		},
@@ -1180,10 +1256,10 @@ p:a·̀ͯ‿.⁀ <http://a.example/p> <http://a.example/o> .`, "", []rdfTriple{
 		{
 			Subj: IRI("http://a.example/s"),
 			Pred: IRI("http://a.example/p"),
-			Obj:  rdfTypeBlank{id: "_:b1"},
+			Obj:  rdfTypeBlank{id: "_:b1", generated: true},
 		},
 		{
-			Subj: rdfTypeBlank{id: "_:b1"},
+			Subj: rdfTypeBlank{id: "_:b1", generated: true},
 			Pred: IRI("http://a.example/p2"),
 			Obj:  IRI("http://a.example/o2"),
 		},
@@ -1199,17 +1275,17 @@ p:a·̀ͯ‿.⁀ <http://a.example/p> <http://a.example/o> .`, "", []rdfTriple{
 
 	{`[ <http://a.example/p1> <http://a.example/o1> ; <http://a.example/p2> <http://a.example/o2> ] <http://a.example/p> <http://a.example/o> .`, "", []rdfTriple{
 		{
-			Subj: rdfTypeBlank{id: "_:b1"},
+			Subj: rdfTypeBlank{id: "_:b1", generated: true},
 			Pred: IRI("http://a.example/p1"),
 			Obj:  IRI("http://a.example/o1"),
 		},
 		{
-			Subj: rdfTypeBlank{id: "_:b1"},
+			Subj: rdfTypeBlank{id: "_:b1", generated: true},
 			Pred: IRI("http://a.example/p2"),
 			Obj:  IRI("http://a.example/o2"),
 		},
 		{
-			Subj: rdfTypeBlank{id: "_:b1"},
+			Subj: rdfTypeBlank{id: "_:b1", generated: true},
 			Pred: IRI("http://a.example/p"),
 			Obj:  IRI("http://a.example/o"),
 		},
@@ -1225,17 +1301,17 @@ p:a·̀ͯ‿.⁀ <http://a.example/p> <http://a.example/o> .`, "", []rdfTriple{
 
 	{`[ <http://a.example/p1> [ <http://a.example/p2> <http://a.example/o2> ] ; <http://a.example/p> <http://a.example/o> ].`, "", []rdfTriple{
 		{
-			Subj: rdfTypeBlank{id: "_:b1"},
+			Subj: rdfTypeBlank{id: "_:b1", generated: true},
 			Pred: IRI("http://a.example/p1"),
-			Obj:  rdfTypeBlank{id: "_:b2"},
+			Obj:  rdfTypeBlank{id: "_:b2", generated: true},
 		},
 		{
-			Subj: rdfTypeBlank{id: "_:b2"},
+			Subj: rdfTypeBlank{id: "_:b2", generated: true},
 			Pred: IRI("http://a.example/p2"),
 			Obj:  IRI("http://a.example/o2"),
 		},
 		{
-			Subj: rdfTypeBlank{id: "_:b1"},
+			Subj: rdfTypeBlank{id: "_:b1", generated: true},
 			Pred: IRI("http://a.example/p"),
 			Obj:  IRI("http://a.example/o"),
 		},
@@ -1251,17 +1327,17 @@ p:a·̀ͯ‿.⁀ <http://a.example/p> <http://a.example/o> .`, "", []rdfTriple{
 
 	{`[ <http://a.example/p1> (1) ] .`, "", []rdfTriple{
 		{
-			Subj: rdfTypeBlank{id: "_:b1"},
+			Subj: rdfTypeBlank{id: "_:b1", generated: true},
 			Pred: IRI("http://a.example/p1"),
-			Obj:  rdfTypeBlank{id: "_:b2"},
+			Obj:  rdfTypeBlank{id: "_:b2", generated: true},
 		},
 		{
-			Subj: rdfTypeBlank{id: "_:b2"},
+			Subj: rdfTypeBlank{id: "_:b2", generated: true},
 			Pred: IRI("http://www.w3.org/1999/02/22-rdf-syntax-ns#first"),
 			Obj:  rdfTypeLiteral{str: "1", DataType: xsdInteger},
 		},
 		{
-			Subj: rdfTypeBlank{id: "_:b2"},
+			Subj: rdfTypeBlank{id: "_:b2", generated: true},
 			Pred: IRI("http://www.w3.org/1999/02/22-rdf-syntax-ns#rest"),
 			Obj:  IRI("http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"),
 		},
@@ -1277,17 +1353,17 @@ p:a·̀ͯ‿.⁀ <http://a.example/p> <http://a.example/o> .`, "", []rdfTriple{
 
 	{`(1) <http://a.example/p> <http://a.example/o> .`, "", []rdfTriple{
 		{
-			Subj: rdfTypeBlank{id: "_:b1"},
+			Subj: rdfTypeBlank{id: "_:b1", generated: true},
 			Pred: IRI("http://www.w3.org/1999/02/22-rdf-syntax-ns#first"),
 			Obj:  rdfTypeLiteral{str: "1", DataType: xsdInteger},
 		},
 		{
-			Subj: rdfTypeBlank{id: "_:b1"},
+			Subj: rdfTypeBlank{id: "_:b1", generated: true},
 			Pred: IRI("http://www.w3.org/1999/02/22-rdf-syntax-ns#rest"),
 			Obj:  IRI("http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"),
 		},
 		{
-			Subj: rdfTypeBlank{id: "_:b1"},
+			Subj: rdfTypeBlank{id: "_:b1", generated: true},
 			Pred: IRI("http://a.example/p"),
 			Obj:  IRI("http://a.example/o"),
 		},
@@ -1305,15 +1381,15 @@ p:a·̀ͯ‿.⁀ <http://a.example/p> <http://a.example/o> .`, "", []rdfTriple{
 		{
 			Subj: IRI("http://a.example/s"),
 			Pred: IRI("http://a.example/p"),
-			Obj:  rdfTypeBlank{id: "_:b1"},
+			Obj:  rdfTypeBlank{id: "_:b1", generated: true},
 		},
 		{
-			Subj: rdfTypeBlank{id: "_:b1"},
+			Subj: rdfTypeBlank{id: "_:b1", generated: true},
 			Pred: IRI("http://www.w3.org/1999/02/22-rdf-syntax-ns#first"),
 			Obj:  rdfTypeLiteral{str: "1", DataType: xsdInteger},
 		},
 		{
-			Subj: rdfTypeBlank{id: "_:b1"},
+			Subj: rdfTypeBlank{id: "_:b1", generated: true},
 			Pred: IRI("http://www.w3.org/1999/02/22-rdf-syntax-ns#rest"),
 			Obj:  IRI("http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"),
 		},
@@ -1347,25 +1423,25 @@ p:a·̀ͯ‿.⁀ <http://a.example/p> <http://a.example/o> .`, "", []rdfTriple{
 		{
 			Subj: IRI("http://a.example/s"),
 			Pred: IRI("http://a.example/p"),
-			Obj:  rdfTypeBlank{id: "_:b1"},
+			Obj:  rdfTypeBlank{id: "_:b1", generated: true},
 		},
 		{
-			Subj: rdfTypeBlank{id: "_:b1"},
+			Subj: rdfTypeBlank{id: "_:b1", generated: true},
 			Pred: IRI("http://www.w3.org/1999/02/22-rdf-syntax-ns#first"),
-			Obj:  rdfTypeBlank{id: "_:b2"},
+			Obj:  rdfTypeBlank{id: "_:b2", generated: true},
 		},
 		{
-			Subj: rdfTypeBlank{id: "_:b2"},
+			Subj: rdfTypeBlank{id: "_:b2", generated: true},
 			Pred: IRI("http://www.w3.org/1999/02/22-rdf-syntax-ns#first"),
 			Obj:  rdfTypeLiteral{str: "1", DataType: xsdInteger},
 		},
 		{
-			Subj: rdfTypeBlank{id: "_:b2"},
+			Subj: rdfTypeBlank{id: "_:b2", generated: true},
 			Pred: IRI("http://www.w3.org/1999/02/22-rdf-syntax-ns#rest"),
 			Obj:  IRI("http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"),
 		},
 		{
-			Subj: rdfTypeBlank{id: "_:b1"},
+			Subj: rdfTypeBlank{id: "_:b1", generated: true},
 			Pred: IRI("http://www.w3.org/1999/02/22-rdf-syntax-ns#rest"),
 			Obj:  IRI("http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"),
 		},
@@ -1383,35 +1459,35 @@ p:a·̀ͯ‿.⁀ <http://a.example/p> <http://a.example/o> .`, "", []rdfTriple{
 		{
 			Subj: IRI("http://a.example/s"),
 			Pred: IRI("http://a.example/p"),
-			Obj:  rdfTypeBlank{id: "_:b1"},
+			Obj:  rdfTypeBlank{id: "_:b1", generated: true},
 		},
 		{
-			Subj: rdfTypeBlank{id: "_:b1"},
+			Subj: rdfTypeBlank{id: "_:b1", generated: true},
 			Pred: IRI("http://www.w3.org/1999/02/22-rdf-syntax-ns#first"),
-			Obj:  rdfTypeBlank{id: "_:b2"},
+			Obj:  rdfTypeBlank{id: "_:b2", generated: true},
 		},
 		{
-			Subj: rdfTypeBlank{id: "_:b2"},
+			Subj: rdfTypeBlank{id: "_:b2", generated: true},
 			Pred: IRI("http://www.w3.org/1999/02/22-rdf-syntax-ns#first"),
 			Obj:  rdfTypeLiteral{str: "1", DataType: xsdInteger},
 		},
 		{
-			Subj: rdfTypeBlank{id: "_:b2"},
+			Subj: rdfTypeBlank{id: "_:b2", generated: true},
 			Pred: IRI("http://www.w3.org/1999/02/22-rdf-syntax-ns#rest"),
 			Obj:  IRI("http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"),
 		},
 		{
-			Subj: rdfTypeBlank{id: "_:b1"},
+			Subj: rdfTypeBlank{id: "_:b1", generated: true},
 			Pred: IRI("http://www.w3.org/1999/02/22-rdf-syntax-ns#rest"),
-			Obj:  rdfTypeBlank{id: "_:b3"},
+			Obj:  rdfTypeBlank{id: "_:b3", generated: true},
 		},
 		{
-			Subj: rdfTypeBlank{id: "_:b3"},
+			Subj: rdfTypeBlank{id: "_:b3", generated: true},
 			Pred: IRI("http://www.w3.org/1999/02/22-rdf-syntax-ns#first"),
 			Obj:  rdfTypeLiteral{str: "2", DataType: xsdInteger},
 		},
 		{
-			Subj: rdfTypeBlank{id: "_:b3"},
+			Subj: rdfTypeBlank{id: "_:b3", generated: true},
 			Pred: IRI("http://www.w3.org/1999/02/22-rdf-syntax-ns#rest"),
 			Obj:  IRI("http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"),
 		},
@@ -1429,35 +1505,35 @@ p:a·̀ͯ‿.⁀ <http://a.example/p> <http://a.example/o> .`, "", []rdfTriple{
 		{
 			Subj: IRI("http://a.example/s"),
 			Pred: IRI("http://a.example/p"),
-			Obj:  rdfTypeBlank{id: "_:b1"},
+			Obj:  rdfTypeBlank{id: "_:b1", generated: true},
 		},
 		{
-			Subj: rdfTypeBlank{id: "_:b1"},
+			Subj: rdfTypeBlank{id: "_:b1", generated: true},
 			Pred: IRI("http://www.w3.org/1999/02/22-rdf-syntax-ns#first"),
 			Obj:  rdfTypeLiteral{str: "1", DataType: xsdInteger},
 		},
 		{
-			Subj: rdfTypeBlank{id: "_:b1"},
+			Subj: rdfTypeBlank{id: "_:b1", generated: true},
 			Pred: IRI("http://www.w3.org/1999/02/22-rdf-syntax-ns#rest"),
-			Obj:  rdfTypeBlank{id: "_:b2"},
+			Obj:  rdfTypeBlank{id: "_:b2", generated: true},
 		},
 		{
-			Subj: rdfTypeBlank{id: "_:b2"},
+			Subj: rdfTypeBlank{id: "_:b2", generated: true},
 			Pred: IRI("http://www.w3.org/1999/02/22-rdf-syntax-ns#first"),
-			Obj:  rdfTypeBlank{id: "_:b3"},
+			Obj:  rdfTypeBlank{id: "_:b3", generated: true},
 		},
 		{
-			Subj: rdfTypeBlank{id: "_:b3"},
+			Subj: rdfTypeBlank{id: "_:b3", generated: true},
 			Pred: IRI("http://www.w3.org/1999/02/22-rdf-syntax-ns#first"),
 			Obj:  rdfTypeLiteral{str: "2", DataType: xsdInteger},
 		},
 		{
-			Subj: rdfTypeBlank{id: "_:b3"},
+			Subj: rdfTypeBlank{id: "_:b3", generated: true},
 			Pred: IRI("http://www.w3.org/1999/02/22-rdf-syntax-ns#rest"),
 			Obj:  IRI("http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"),
 		},
 		{
-			Subj: rdfTypeBlank{id: "_:b2"},
+			Subj: rdfTypeBlank{id: "_:b2", generated: true},
 			Pred: IRI("http://www.w3.org/1999/02/22-rdf-syntax-ns#rest"),
 			Obj:  IRI("http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"),
 		},
@@ -2825,7 +2901,7 @@ def'''@en .`, "", []rdfTriple{
 	{`@prefix : <http://www.w3.org/2013/TurtleTests/> .
 [] :p :o .`, "", []rdfTriple{
 		{
-			Subj: rdfTypeBlank{id: "_:b1"},
+			Subj: rdfTypeBlank{id: "_:b1", generated: true},
 			Pred: IRI("http://www.w3.org/2013/TurtleTests/p"),
 			Obj:  IRI("http://www.w3.org/2013/TurtleTests/o"),
 		},
@@ -2843,7 +2919,7 @@ def'''@en .`, "", []rdfTriple{
 		{
 			Subj: IRI("http://www.w3.org/2013/TurtleTests/s"),
 			Pred: IRI("http://www.w3.org/2013/TurtleTests/p"),
-			Obj:  rdfTypeBlank{id: "_:b1"},
+			Obj:  rdfTypeBlank{id: "_:b1", generated: true},
 		},
 	}},
 
@@ -2859,10 +2935,10 @@ def'''@en .`, "", []rdfTriple{
 		{
 			Subj: IRI("http://www.w3.org/2013/TurtleTests/s"),
 			Pred: IRI("http://www.w3.org/2013/TurtleTests/p"),
-			Obj:  rdfTypeBlank{id: "_:b1"},
+			Obj:  rdfTypeBlank{id: "_:b1", generated: true},
 		},
 		{
-			Subj: rdfTypeBlank{id: "_:b1"},
+			Subj: rdfTypeBlank{id: "_:b1", generated: true},
 			Pred: IRI("http://www.w3.org/2013/TurtleTests/q"),
 			Obj:  IRI("http://www.w3.org/2013/TurtleTests/o"),
 		},
@@ -2880,15 +2956,15 @@ def'''@en .`, "", []rdfTriple{
 		{
 			Subj: IRI("http://www.w3.org/2013/TurtleTests/s"),
 			Pred: IRI("http://www.w3.org/2013/TurtleTests/p"),
-			Obj:  rdfTypeBlank{id: "_:b1"},
+			Obj:  rdfTypeBlank{id: "_:b1", generated: true},
 		},
 		{
-			Subj: rdfTypeBlank{id: "_:b1"},
+			Subj: rdfTypeBlank{id: "_:b1", generated: true},
 			Pred: IRI("http://www.w3.org/2013/TurtleTests/q1"),
 			Obj:  IRI("http://www.w3.org/2013/TurtleTests/o1"),
 		},
 		{
-			Subj: rdfTypeBlank{id: "_:b1"},
+			Subj: rdfTypeBlank{id: "_:b1", generated: true},
 			Pred: IRI("http://www.w3.org/2013/TurtleTests/q2"),
 			Obj:  IRI("http://www.w3.org/2013/TurtleTests/o2"),
 		},
@@ -2904,17 +2980,17 @@ def'''@en .`, "", []rdfTriple{
 	{`@prefix : <http://www.w3.org/2013/TurtleTests/> .
 [ :q1 :o1 ; :q2 :o2 ] :p :o .`, "", []rdfTriple{
 		{
-			Subj: rdfTypeBlank{id: "_:b1"},
+			Subj: rdfTypeBlank{id: "_:b1", generated: true},
 			Pred: IRI("http://www.w3.org/2013/TurtleTests/q1"),
 			Obj:  IRI("http://www.w3.org/2013/TurtleTests/o1"),
 		},
 		{
-			Subj: rdfTypeBlank{id: "_:b1"},
+			Subj: rdfTypeBlank{id: "_:b1", generated: true},
 			Pred: IRI("http://www.w3.org/2013/TurtleTests/q2"),
 			Obj:  IRI("http://www.w3.org/2013/TurtleTests/o2"),
 		},
 		{
-			Subj: rdfTypeBlank{id: "_:b1"},
+			Subj: rdfTypeBlank{id: "_:b1", generated: true},
 			Pred: IRI("http://www.w3.org/2013/TurtleTests/p"),
 			Obj:  IRI("http://www.w3.org/2013/TurtleTests/o"),
 		},
@@ -2968,7 +3044,7 @@ _:a  :p :o .`, "", []rdfTriple{
 	{`@prefix : <http://www.w3.org/2013/TurtleTests/> .
 [ :p  :o ] .`, "", []rdfTriple{
 		{
-			Subj: rdfTypeBlank{id: "_:b1"},
+			Subj: rdfTypeBlank{id: "_:b1", generated: true},
 			Pred: IRI("http://www.w3.org/2013/TurtleTests/p"),
 			Obj:  IRI("http://www.w3.org/2013/TurtleTests/o"),
 		},
@@ -2985,12 +3061,12 @@ _:a  :p :o .`, "", []rdfTriple{
 [ :p  :o1,:2 ] .
 :s :p :o  .`, "", []rdfTriple{
 		{
-			Subj: rdfTypeBlank{id: "_:b1"},
+			Subj: rdfTypeBlank{id: "_:b1", generated: true},
 			Pred: IRI("http://www.w3.org/2013/TurtleTests/p"),
 			Obj:  IRI("http://www.w3.org/2013/TurtleTests/o1"),
 		},
 		{
-			Subj: rdfTypeBlank{id: "_:b1"},
+			Subj: rdfTypeBlank{id: "_:b1", generated: true},
 			Pred: IRI("http://www.w3.org/2013/TurtleTests/p"),
 			Obj:  IRI("http://www.w3.org/2013/TurtleTests/2"),
 		},
@@ -3019,12 +3095,12 @@ _:a  :p :o .`, "", []rdfTriple{
 			Obj:  IRI("http://www.w3.org/2013/TurtleTests/o"),
 		},
 		{
-			Subj: rdfTypeBlank{id: "_:b1"},
+			Subj: rdfTypeBlank{id: "_:b1", generated: true},
 			Pred: IRI("http://www.w3.org/2013/TurtleTests/p1"),
 			Obj:  IRI("http://www.w3.org/2013/TurtleTests/o1"),
 		},
 		{
-			Subj: rdfTypeBlank{id: "_:b1"},
+			Subj: rdfTypeBlank{id: "_:b1", generated: true},
 			Pred: IRI("http://www.w3.org/2013/TurtleTests/p2"),
 			Obj:  IRI("http://www.w3.org/2013/TurtleTests/o2"),
 		},
@@ -3424,35 +3500,35 @@ _:a  :p :o .`, "", []rdfTriple{
 		{
 			Subj: IRI("http://www.w3.org/2013/TurtleTests/s"),
 			Pred: IRI("http://www.w3.org/2013/TurtleTests/p"),
-			Obj:  rdfTypeBlank{id: "_:b1"},
+			Obj:  rdfTypeBlank{id: "_:b1", generated: true},
 		},
 		{
-			Subj: rdfTypeBlank{id: "_:b1"},
+			Subj: rdfTypeBlank{id: "_:b1", generated: true},
 			Pred: IRI("http://www.w3.org/1999/02/22-rdf-syntax-ns#first"),
 			Obj:  rdfTypeLiteral{str: "1", DataType: xsdInteger},
 		},
 		{
-			Subj: rdfTypeBlank{id: "_:b1"},
+			Subj: rdfTypeBlank{id: "_:b1", generated: true},
 			Pred: IRI("http://www.w3.org/1999/02/22-rdf-syntax-ns#rest"),
-			Obj:  rdfTypeBlank{id: "_:b2"},
+			Obj:  rdfTypeBlank{id: "_:b2", generated: true},
 		},
 		{
-			Subj: rdfTypeBlank{id: "_:b2"},
+			Subj: rdfTypeBlank{id: "_:b2", generated: true},
 			Pred: IRI("http://www.w3.org/1999/02/22-rdf-syntax-ns#first"),
 			Obj:  rdfTypeLiteral{str: "2", DataType: xsdString},
 		},
 		{
-			Subj: rdfTypeBlank{id: "_:b2"},
+			Subj: rdfTypeBlank{id: "_:b2", generated: true},
 			Pred: IRI("http://www.w3.org/1999/02/22-rdf-syntax-ns#rest"),
-			Obj:  rdfTypeBlank{id: "_:b3"},
+			Obj:  rdfTypeBlank{id: "_:b3", generated: true},
 		},
 		{
-			Subj: rdfTypeBlank{id: "_:b3"},
+			Subj: rdfTypeBlank{id: "_:b3", generated: true},
 			Pred: IRI("http://www.w3.org/1999/02/22-rdf-syntax-ns#first"),
 			Obj:  IRI("http://www.w3.org/2013/TurtleTests/o"),
 		},
 		{
-			Subj: rdfTypeBlank{id: "_:b3"},
+			Subj: rdfTypeBlank{id: "_:b3", generated: true},
 			Pred: IRI("http://www.w3.org/1999/02/22-rdf-syntax-ns#rest"),
 			Obj:  IRI("http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"),
 		},
@@ -3468,27 +3544,27 @@ _:a  :p :o .`, "", []rdfTriple{
 	{`@prefix : <http://www.w3.org/2013/TurtleTests/> .
 (1) :p (1) .`, "", []rdfTriple{
 		{
-			Subj: rdfTypeBlank{id: "_:b1"},
+			Subj: rdfTypeBlank{id: "_:b1", generated: true},
 			Pred: IRI("http://www.w3.org/1999/02/22-rdf-syntax-ns#first"),
 			Obj:  rdfTypeLiteral{str: "1", DataType: xsdInteger},
 		},
 		{
-			Subj: rdfTypeBlank{id: "_:b1"},
+			Subj: rdfTypeBlank{id: "_:b1", generated: true},
 			Pred: IRI("http://www.w3.org/1999/02/22-rdf-syntax-ns#rest"),
 			Obj:  IRI("http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"),
 		},
 		{
-			Subj: rdfTypeBlank{id: "_:b1"},
+			Subj: rdfTypeBlank{id: "_:b1", generated: true},
 			Pred: IRI("http://www.w3.org/2013/TurtleTests/p"),
-			Obj:  rdfTypeBlank{id: "_:b2"},
+			Obj:  rdfTypeBlank{id: "_:b2", generated: true},
 		},
 		{
-			Subj: rdfTypeBlank{id: "_:b2"},
+			Subj: rdfTypeBlank{id: "_:b2", generated: true},
 			Pred: IRI("http://www.w3.org/1999/02/22-rdf-syntax-ns#first"),
 			Obj:  rdfTypeLiteral{str: "1", DataType: xsdInteger},
 		},
 		{
-			Subj: rdfTypeBlank{id: "_:b2"},
+			Subj: rdfTypeBlank{id: "_:b2", generated: true},
 			Pred: IRI("http://www.w3.org/1999/02/22-rdf-syntax-ns#rest"),
 			Obj:  IRI("http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"),
 		},
@@ -3504,27 +3580,27 @@ _:a  :p :o .`, "", []rdfTriple{
 	{`@prefix : <http://www.w3.org/2013/TurtleTests/> .
 (()) :p (()) .`, "", []rdfTriple{
 		{
-			Subj: rdfTypeBlank{id: "_:b1"},
+			Subj: rdfTypeBlank{id: "_:b1", generated: true},
 			Pred: IRI("http://www.w3.org/1999/02/22-rdf-syntax-ns#first"),
 			Obj:  IRI("http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"),
 		},
 		{
-			Subj: rdfTypeBlank{id: "_:b1"},
+			Subj: rdfTypeBlank{id: "_:b1", generated: true},
 			Pred: IRI("http://www.w3.org/1999/02/22-rdf-syntax-ns#rest"),
 			Obj:  IRI("http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"),
 		},
 		{
-			Subj: rdfTypeBlank{id: "_:b1"},
+			Subj: rdfTypeBlank{id: "_:b1", generated: true},
 			Pred: IRI("http://www.w3.org/2013/TurtleTests/p"),
-			Obj:  rdfTypeBlank{id: "_:b2"},
+			Obj:  rdfTypeBlank{id: "_:b2", generated: true},
 		},
 		{
-			Subj: rdfTypeBlank{id: "_:b2"},
+			Subj: rdfTypeBlank{id: "_:b2", generated: true},
 			Pred: IRI("http://www.w3.org/1999/02/22-rdf-syntax-ns#first"),
 			Obj:  IRI("http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"),
 		},
 		{
-			Subj: rdfTypeBlank{id: "_:b2"},
+			Subj: rdfTypeBlank{id: "_:b2", generated: true},
 			Pred: IRI("http://www.w3.org/1999/02/22-rdf-syntax-ns#rest"),
 			Obj:  IRI("http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"),
 		},
@@ -3540,97 +3616,97 @@ _:a  :p :o .`, "", []rdfTriple{
 	{`@prefix : <http://www.w3.org/2013/TurtleTests/> .
 (1 2 (1 2)) :p (( "a") "b" :o) .`, "", []rdfTriple{
 		{
-			Subj: rdfTypeBlank{id: "_:b1"},
+			Subj: rdfTypeBlank{id: "_:b1", generated: true},
 			Pred: IRI("http://www.w3.org/1999/02/22-rdf-syntax-ns#first"),
 			Obj:  rdfTypeLiteral{str: "1", DataType: xsdInteger},
 		},
 		{
-			Subj: rdfTypeBlank{id: "_:b1"},
+			Subj: rdfTypeBlank{id: "_:b1", generated: true},
 			Pred: IRI("http://www.w3.org/1999/02/22-rdf-syntax-ns#rest"),
-			Obj:  rdfTypeBlank{id: "_:b2"},
+			Obj:  rdfTypeBlank{id: "_:b2", generated: true},
 		},
 		{
-			Subj: rdfTypeBlank{id: "_:b2"},
+			Subj: rdfTypeBlank{id: "_:b2", generated: true},
 			Pred: IRI("http://www.w3.org/1999/02/22-rdf-syntax-ns#first"),
 			Obj:  rdfTypeLiteral{str: "2", DataType: xsdInteger},
 		},
 		{
-			Subj: rdfTypeBlank{id: "_:b2"},
+			Subj: rdfTypeBlank{id: "_:b2", generated: true},
 			Pred: IRI("http://www.w3.org/1999/02/22-rdf-syntax-ns#rest"),
-			Obj:  rdfTypeBlank{id: "_:b3"},
+			Obj:  rdfTypeBlank{id: "_:b3", generated: true},
 		},
 		{
-			Subj: rdfTypeBlank{id: "_:b3"},
+			Subj: rdfTypeBlank{id: "_:b3", generated: true},
 			Pred: IRI("http://www.w3.org/1999/02/22-rdf-syntax-ns#first"),
-			Obj:  rdfTypeBlank{id: "_:b4"},
+			Obj:  rdfTypeBlank{id: "_:b4", generated: true},
 		},
 		{
-			Subj: rdfTypeBlank{id: "_:b4"},
+			Subj: rdfTypeBlank{id: "_:b4", generated: true},
 			Pred: IRI("http://www.w3.org/1999/02/22-rdf-syntax-ns#first"),
 			Obj:  rdfTypeLiteral{str: "1", DataType: xsdInteger},
 		},
 		{
-			Subj: rdfTypeBlank{id: "_:b4"},
+			Subj: rdfTypeBlank{id: "_:b4", generated: true},
 			Pred: IRI("http://www.w3.org/1999/02/22-rdf-syntax-ns#rest"),
-			Obj:  rdfTypeBlank{id: "_:b5"},
+			Obj:  rdfTypeBlank{id: "_:b5", generated: true},
 		},
 		{
-			Subj: rdfTypeBlank{id: "_:b5"},
+			Subj: rdfTypeBlank{id: "_:b5", generated: true},
 			Pred: IRI("http://www.w3.org/1999/02/22-rdf-syntax-ns#first"),
 			Obj:  rdfTypeLiteral{str: "2", DataType: xsdInteger},
 		},
 		{
-			Subj: rdfTypeBlank{id: "_:b5"},
+			Subj: rdfTypeBlank{id: "_:b5", generated: true},
 			Pred: IRI("http://www.w3.org/1999/02/22-rdf-syntax-ns#rest"),
 			Obj:  IRI("http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"),
 		},
 		{
-			Subj: rdfTypeBlank{id: "_:b3"},
+			Subj: rdfTypeBlank{id: "_:b3", generated: true},
 			Pred: IRI("http://www.w3.org/1999/02/22-rdf-syntax-ns#rest"),
 			Obj:  IRI("http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"),
 		},
 		{
-			Subj: rdfTypeBlank{id: "_:b1"},
+			Subj: rdfTypeBlank{id: "_:b1", generated: true},
 			Pred: IRI("http://www.w3.org/2013/TurtleTests/p"),
-			Obj:  rdfTypeBlank{id: "_:b6"},
+			Obj:  rdfTypeBlank{id: "_:b6", generated: true},
 		},
 		{
-			Subj: rdfTypeBlank{id: "_:b6"},
+			Subj: rdfTypeBlank{id: "_:b6", generated: true},
 			Pred: IRI("http://www.w3.org/1999/02/22-rdf-syntax-ns#first"),
-			Obj:  rdfTypeBlank{id: "_:b7"},
+			Obj:  rdfTypeBlank{id: "_:b7", generated: true},
 		},
 		{
-			Subj: rdfTypeBlank{id: "_:b7"},
+			Subj: rdfTypeBlank{id: "_:b7", generated: true},
 			Pred: IRI("http://www.w3.org/1999/02/22-rdf-syntax-ns#first"),
 			Obj:  rdfTypeLiteral{str: "a", DataType: xsdString},
 		},
 		{
-			Subj: rdfTypeBlank{id: "_:b7"},
+			Subj: rdfTypeBlank{id: "_:b7", generated: true},
 			Pred: IRI("http://www.w3.org/1999/02/22-rdf-syntax-ns#rest"),
 			Obj:  IRI("http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"),
 		},
 		{
-			Subj: rdfTypeBlank{id: "_:b6"},
+			Subj: rdfTypeBlank{id: "_:b6", generated: true},
 			Pred: IRI("http://www.w3.org/1999/02/22-rdf-syntax-ns#rest"),
-			Obj:  rdfTypeBlank{id: "_:b8"},
+			Obj:  rdfTypeBlank{id: "_:b8", generated: true},
 		},
 		{
-			Subj: rdfTypeBlank{id: "_:b8"},
+			Subj: rdfTypeBlank{id: "_:b8", generated: true},
 			Pred: IRI("http://www.w3.org/1999/02/22-rdf-syntax-ns#first"),
 			Obj:  rdfTypeLiteral{str: "b", DataType: xsdString},
 		},
 		{
-			Subj: rdfTypeBlank{id: "_:b8"},
+			Subj: rdfTypeBlank{id: "_:b8", generated: true},
 			Pred: IRI("http://www.w3.org/1999/02/22-rdf-syntax-ns#rest"),
-			Obj:  rdfTypeBlank{id: "_:b9"},
+			Obj:  rdfTypeBlank{id: "_:b9", generated: true},
 		},
 		{
-			Subj: rdfTypeBlank{id: "_:b9"},
+			Subj: rdfTypeBlank{id: "_:b9", generated: true},
 			Pred: IRI("http://www.w3.org/1999/02/22-rdf-syntax-ns#first"),
 			Obj:  IRI("http://www.w3.org/2013/TurtleTests/o"),
 		},
 		{
-			Subj: rdfTypeBlank{id: "_:b9"},
+			Subj: rdfTypeBlank{id: "_:b9", generated: true},
 			Pred: IRI("http://www.w3.org/1999/02/22-rdf-syntax-ns#rest"),
 			Obj:  IRI("http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"),
 		},
@@ -4525,7 +4601,7 @@ def`, "bad literal: no closing quote: '\"'", []rdfTriple{}},
 	{`@prefix : <#> .
 [] :x :y .`, "", []rdfTriple{
 		{
-			Subj: rdfTypeBlank{id: "_:b1"},
+			Subj: rdfTypeBlank{id: "_:b1", generated: true},
 			Pred: IRI("#x"),
 			Obj:  IRI("#y"),
 		},
@@ -4636,14 +4712,14 @@ a:a a:b a:c .
 [] :a :b .
 :c :d [] .`, "", []rdfTriple{
 		{
-			Subj: rdfTypeBlank{id: "_:b1"},
+			Subj: rdfTypeBlank{id: "_:b1", generated: true},
 			Pred: IRI("http://example.org/base#a"),
 			Obj:  IRI("http://example.org/base#b"),
 		},
 		{
 			Subj: IRI("http://example.org/base#c"),
 			Pred: IRI("http://example.org/base#d"),
-			Obj:  rdfTypeBlank{id: "_:b2"},
+			Obj:  rdfTypeBlank{id: "_:b2", generated: true},
 		},
 	}},
 
@@ -4660,22 +4736,22 @@ a:a a:b a:c .
 [ :a :b ] :c :d .
 :e :f [ :g :h ] .`, "", []rdfTriple{
 		{
-			Subj: rdfTypeBlank{id: "_:b1"},
+			Subj: rdfTypeBlank{id: "_:b1", generated: true},
 			Pred: IRI("http://example.org/base#a"),
 			Obj:  IRI("http://example.org/base#b"),
 		},
 		{
-			Subj: rdfTypeBlank{id: "_:b1"},
+			Subj: rdfTypeBlank{id: "_:b1", generated: true},
 			Pred: IRI("http://example.org/base#c"),
 			Obj:  IRI("http://example.org/base#d"),
 		},
 		{
 			Subj: IRI("http://example.org/base#e"),
 			Pred: IRI("http://example.org/base#f"),
-			Obj:  rdfTypeBlank{id: "_:b2"},
+			Obj:  rdfTypeBlank{id: "_:b2", generated: true},
 		},
 		{
-			Subj: rdfTypeBlank{id: "_:b2"},
+			Subj: rdfTypeBlank{id: "_:b2", generated: true},
 			Pred: IRI("http://example.org/base#g"),
 			Obj:  IRI("http://example.org/base#h"),
 		},
@@ -4715,25 +4791,25 @@ a:a a:b a:c .
 			{
 				Subj: IRI("http://example.org/stuff/1.0#a"),
 				Pred: IRI("http://example.org/stuff/1.0#b"),
-				Obj:  rdfTypeBlank{id: "_:b1"},
+				Obj:  rdfTypeBlank{id: "_:b1", generated: true},
 			},
 			{
-				Subj: rdfTypeBlank{id: "_:b1"},
+				Subj: rdfTypeBlank{id: "_:b1", generated: true},
 				Pred: IRI("http://www.w3.org/1999/02/22-rdf-syntax-ns#first"),
 				Obj:  rdfTypeLiteral{str: "apple", DataType: xsdString},
 			},
 			{
-				Subj: rdfTypeBlank{id: "_:b1"},
+				Subj: rdfTypeBlank{id: "_:b1", generated: true},
 				Pred: IRI("http://www.w3.org/1999/02/22-rdf-syntax-ns#rest"),
-				Obj:  rdfTypeBlank{id: "_:b2"},
+				Obj:  rdfTypeBlank{id: "_:b2", generated: true},
 			},
 			{
-				Subj: rdfTypeBlank{id: "_:b2"},
+				Subj: rdfTypeBlank{id: "_:b2", generated: true},
 				Pred: IRI("http://www.w3.org/1999/02/22-rdf-syntax-ns#first"),
 				Obj:  rdfTypeLiteral{str: "banana", DataType: xsdString},
 			},
 			{
-				Subj: rdfTypeBlank{id: "_:b2"},
+				Subj: rdfTypeBlank{id: "_:b2", generated: true},
 				Pred: IRI("http://www.w3.org/1999/02/22-rdf-syntax-ns#rest"),
 				Obj:  IRI("http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"),
 			},
@@ -4785,17 +4861,17 @@ _:hasParent a owl:ObjectProperty .
 			Obj:  IRI("http://www.w3.org/2002/07/owl#ObjectProperty"),
 		},
 		{
-			Subj: rdfTypeBlank{id: "_:b1"},
+			Subj: rdfTypeBlank{id: "_:b1", generated: true},
 			Pred: IRI("http://www.w3.org/1999/02/22-rdf-syntax-ns#type"),
 			Obj:  IRI("http://www.w3.org/2002/07/owl#Restriction"),
 		},
 		{
-			Subj: rdfTypeBlank{id: "_:b1"},
+			Subj: rdfTypeBlank{id: "_:b1", generated: true},
 			Pred: IRI("http://www.w3.org/2002/07/owl#onProperty"),
 			Obj:  rdfTypeBlank{id: "_:hasParent"},
 		},
 		{
-			Subj: rdfTypeBlank{id: "_:b1"},
+			Subj: rdfTypeBlank{id: "_:b1", generated: true},
 			Pred: IRI("http://www.w3.org/2002/07/owl#maxCardinality"),
 			Obj:  rdfTypeLiteral{str: "2", DataType: xsdInteger},
 		},
@@ -4938,9 +5014,9 @@ ex:foo :_345 "678" .`, "", []rdfTriple{
 `, "",
 		[]rdfTriple{
 			{
-				Subj: rdfTypeBlank{id: "_:b1"},
+				Subj: rdfTypeBlank{id: "_:b1", generated: true},
 				Pred: IRI("http://example.org/ron"),
-				Obj:  rdfTypeBlank{id: "_:b2"},
+				Obj:  rdfTypeBlank{id: "_:b2", generated: true},
 			},
 			{
 				Subj: IRI("http://example.org/ron"),

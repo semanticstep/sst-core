@@ -3,9 +3,31 @@
 package sst
 
 import (
+	"bufio"
+	"bytes"
+	"errors"
 	"fmt"
+	"strings"
 	"testing"
 )
+
+func TestUnsupportedRdfFormatReturnsError(t *testing.T) {
+	const unsupportedFormat RdfFormat = 99
+
+	if _, err := RdfRead(bufio.NewReader(bytes.NewBufferString("")), unsupportedFormat, StrictHandler, DefaultTriplexMode); !errors.Is(err, ErrUnsupportedRdfFormat) {
+		t.Fatalf("RdfRead() error = %v, want ErrUnsupportedRdfFormat", err)
+	}
+
+	stage := OpenStage(DefaultTriplexMode)
+	graph := stage.CreateNamedGraph(IRI("urn:uuid:11111111-1111-1111-1111-111111111111"))
+
+	if err := graph.RdfWrite(&bytes.Buffer{}, unsupportedFormat); !errors.Is(err, ErrUnsupportedRdfFormat) {
+		t.Fatalf("NamedGraph.RdfWrite() error = %v, want ErrUnsupportedRdfFormat", err)
+	}
+	if err := stage.RdfWrite(&bytes.Buffer{}, unsupportedFormat); !errors.Is(err, ErrUnsupportedRdfFormat) {
+		t.Fatalf("Stage.RdfWrite() error = %v, want ErrUnsupportedRdfFormat", err)
+	}
+}
 
 func Test_Split(t *testing.T) {
 	iri1 := IRI("http://example.com#resource")
@@ -71,12 +93,14 @@ func TestLiteral(t *testing.T) {
 	}{
 		{"en", ""},
 		{"en-GB", ""},
-		{"nb-no2", ""},
-		{"no-no-a", "invalid language tag: only one '-' allowed"},
-		{"1", "invalid language tag: unexpected character: '1'"},
-		{"fr-ø", "invalid language tag: unexpected character: 'ø'"},
-		{"en-", "invalid language tag: trailing '-' disallowed"},
-		{"-en", "invalid language tag: must start with a letter"},
+		{"zh-Hant-TW", ""},
+		{"sl-rozaj-biske-1994", ""},
+		{"de-DE-u-co-phonebk", ""},
+		{"x-private", ""},
+		{"i-klingon", ""},
+	}
+	for _, tag := range []string{"", "nb-no2", "no-no-a", "1", "fr-ø", "en-", "-en", "de-1901-1901", "en-a-foo-a-bar"} {
+		langTagTests = append(langTagTests, struct{ tag, errWant string }{tag, fmt.Sprintf("invalid language tag: %q", tag)})
 	}
 	for _, tt := range langTagTests {
 		_, err := rdfNewLangLiteral("string", tt.tag)
@@ -85,7 +109,7 @@ func TestLiteral(t *testing.T) {
 				t.Errorf("NewLangLiteral(\"string\", %#v) failed with %v; want no error", tt.tag, err)
 				continue
 			}
-			if tt.errWant != err.Error() {
+			if !strings.HasSuffix(err.Error(), tt.errWant) {
 				t.Errorf("NewLangLiteral(\"string\", %#v) failed with %v; want %v", tt.tag, err, tt.errWant)
 				continue
 			}

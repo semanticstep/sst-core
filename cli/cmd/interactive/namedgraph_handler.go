@@ -5,6 +5,7 @@ package interactive
 import (
 	"bufio"
 	"fmt"
+	"io"
 	"os"
 	"path/filepath"
 	"strings"
@@ -27,7 +28,6 @@ func handleListForIRINode(graphAlias string) {
 		lines = append(lines, fmt.Sprintf("- IRI: %s", node.IRI()))
 		return nil
 	})
-
 	if err != nil {
 		utils.PrintCLIProblem("list IRI nodes", err)
 		return
@@ -58,7 +58,6 @@ func handleListForAllIBNodes(graphAlias string) {
 		}
 		return nil
 	})
-
 	if err != nil {
 		utils.PrintCLIProblem("list IB nodes", err)
 		return
@@ -85,7 +84,6 @@ func handleListForBlankNode(graphAlias string) {
 		lines = append(lines, fmt.Sprintf("- ID: %s", node.ID()))
 		return nil
 	})
-
 	if err != nil {
 		utils.PrintCLIProblem("list blank nodes", err)
 		return
@@ -258,6 +256,53 @@ func handleRdfWrite(graphAlias string, args []string) {
 	fmt.Printf("RDF successfully written to %s\n", fileName)
 }
 
+// <namedgraph-alias>.linktorepository <repo-alias> [branch]
+// Links this NamedGraph to a repository for a subsequent commit.
+func handleNamedGraphLinkToRepository(graphAlias string, args []string) {
+	if len(args) < 1 || len(args) > 2 {
+		fmt.Println("Usage: <namedgraph-alias>.linktorepository <repo-alias> [branch]")
+		return
+	}
+
+	graph, ok := interactiveConfig.NamedGraphs[graphAlias]
+	if !ok {
+		fmt.Printf("NamedGraph alias '%s' not found.\n", graphAlias)
+		return
+	}
+	if graph == nil || !graph.IsValid() {
+		fmt.Printf("NamedGraph '%s' is not valid.\n", graphAlias)
+		return
+	}
+
+	repoAlias := args[0]
+	repo, ok := interactiveConfig.Repositories[repoAlias]
+	if !ok {
+		fmt.Printf("Repository alias '%s' not found.\n", repoAlias)
+		return
+	}
+	if repo == nil {
+		fmt.Printf("Repository '%s' is nil.\n", repoAlias)
+		return
+	}
+
+	branch := sst.DefaultBranch
+	if len(args) == 2 {
+		branch = strings.TrimSpace(args[1])
+		if branch == "" {
+			fmt.Println("Error: branch name cannot be empty.")
+			return
+		}
+	}
+
+	ctx := utils.GetAuthContext(repo, interactiveConfig.AuthContexts)
+	if err := graph.LinkToRepository(ctx, repo, branch); err != nil {
+		utils.PrintCLIProblem("linktorepository", err)
+		return
+	}
+
+	fmt.Printf("Linked NamedGraph '%s' to repository '%s' on branch '%s'.\n", graphAlias, repoAlias, branch)
+}
+
 func handleSstWrite(graphAlias string, args []string) {
 	graph, exists := interactiveConfig.NamedGraphs[graphAlias]
 	if !exists {
@@ -374,22 +419,40 @@ func handleNamedGraphExportSVG(graphAlias string, args []string) {
 		}
 	}
 
-	f, err := os.Create(outPath)
-	if err != nil {
-		fmt.Fprintf(os.Stderr, "exportsvg: failed to create %q: %v\n", outPath, err)
-		return
-	}
-	defer func() { _ = f.Close() }()
-
-	w := bufio.NewWriter(f)
-	if err := ssttosvg.ConvertGraphToSVG(graph, w); err != nil {
-		fmt.Fprintf(os.Stderr, "exportsvg: conversion failed: %v\n", err)
-		return
-	}
-	if err := w.Flush(); err != nil {
-		fmt.Fprintf(os.Stderr, "exportsvg: failed to flush %q: %v\n", outPath, err)
+	if err := writeSVGFile(outPath, func(w io.Writer) error {
+		return ssttosvg.ConvertGraphToSVG(graph, w)
+	}); err != nil {
+		fmt.Fprintf(os.Stderr, "exportsvg: %v\n", err)
 		return
 	}
 
 	fmt.Printf("SVG successfully written to %s\n", outPath)
+}
+
+// writeSVGFile replaces the destination only after conversion and writing succeed.
+// The temporary file is removed even if conversion panics.
+func writeSVGFile(outPath string, convert func(io.Writer) error) error {
+	f, err := os.CreateTemp(filepath.Dir(outPath), ".sst-svg-*")
+	if err != nil {
+		return fmt.Errorf("create temporary SVG: %w", err)
+	}
+	defer func() {
+		_ = f.Close()
+		_ = os.Remove(f.Name())
+	}()
+
+	w := bufio.NewWriter(f)
+	if err := convert(w); err != nil {
+		return fmt.Errorf("conversion failed: %w", err)
+	}
+	if err := w.Flush(); err != nil {
+		return fmt.Errorf("flush SVG: %w", err)
+	}
+	if err := f.Close(); err != nil {
+		return fmt.Errorf("close SVG: %w", err)
+	}
+	if err := os.Rename(f.Name(), outPath); err != nil {
+		return fmt.Errorf("replace %q: %w", outPath, err)
+	}
+	return nil
 }

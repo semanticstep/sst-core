@@ -58,6 +58,7 @@ type Repository interface {
 	SuperRepository() SuperRepository
 
 	// OpenStage(DefaultTriplexMode) will create an empty stage to work on persistent data in this SST Repository to which it is linked to.
+	// OpenStage returns nil when mode is not supported or the Repository cannot be accessed.
 	// Linking means that data can be loaded from the SST Repository to the Stage and written back to it.
 	// As a result, Datasets from this Repository can be loaded, modified, committed or created anew to this SST Repository.
 	// TODO: Several Stages for the same Repository can be opened.
@@ -86,13 +87,15 @@ type Repository interface {
 	// CheckoutCommit materializes a Stage at the given repository commit.
 	// The Stage contains the Named Graphs recorded in CommitDetails.NamedGraphRevisions
 	// for that commit, each at the correct NamedGraphRevision, with checkout lineage metadata set.
-	CheckoutCommit(ctx context.Context, commitID Hash, mode TriplexMode) (Stage, error)
+	CheckoutCommit(ctx context.Context, commitID Hash, mode TriplexMode, opts ...CheckoutOption) (Stage, error)
 
 	// ----- Index management -----
 
 	// A new created sst.Repository has initially no indexMapping, meaning there is no query functionality.
 	// RegisterIndexHandler checks if the provided DerivePackageVersion is same with the DerivePackageVersion in the Repository.
 	// If they are different,  the complete recreation of the bleve index will be performed.
+	// During a rebuild, uniqueness conflicts in existing data are logged as warnings;
+	// new Commits still enforce the registered constraints.
 	// Application might use the default index mapping provided by defaultderive.DeriveInfo()
 	// or create their own specific index mapping.
 	// IndexMapping can be empty SSTDeriveInfo struct to remove an existing bleve index.
@@ -108,6 +111,8 @@ type Repository interface {
 
 	// RebuildBleveIndex closes the current Bleve index, removes the index directory,
 	// and rebuilds it from scratch.
+	// Uniqueness conflicts in existing data are logged as warnings. Index I/O and
+	// query failures still abort the rebuild; new Commit constraints remain strict.
 	//
 	// Supported by:
 	//   - localFullRepository: full rebuild with revision history preserved.
@@ -118,6 +123,11 @@ type Repository interface {
 	//   - localFlatRepository: returns ErrNotAvailable (no Bleve index).
 	//   - localFlatFileSystemRepository: returns ErrNotAvailable (no Bleve index).
 	RebuildBleveIndex() error
+
+	// CheckIntegrity performs a read-only integrity check. RepositoryIntegrityCore and
+	// RepositoryIntegrityFull are supported by Local Full Repositories and, server-side, by Remote Repositories.
+	// A remote check requires Admin access.
+	CheckIntegrity(ctx context.Context, options RepositoryIntegrityOptions) (RepositoryIntegrityReport, error)
 
 	// Close closes the Repository
 	Close() error
@@ -174,6 +184,11 @@ type Repository interface {
 	// Documents returns a list of all document metadata stored in the repository.
 	Documents(ctx context.Context) ([]DocumentInfo, error)
 
+	// DocumentClassificationsSet atomically updates the supplied classification1…n properties.
+	// An empty IRI deletes that property; omitted properties are preserved.
+	// The document must already exist. Class definitions are not resolved or validated.
+	DocumentClassificationsSet(ctx context.Context, hash Hash, updates map[string]IRI) error
+
 	// DocumentDelete removes the document content and its DocumentInfo from the repository using the given hash.
 	DocumentDelete(ctx context.Context, hash Hash) error
 }
@@ -210,7 +225,9 @@ var (
 	ErrNotALocalBasicRepository                    = errors.New("not a LocalBasic Repository")
 	ErrUnrecognizedOption                          = errors.New("unrecognized option")
 	ErrBranchNotFound                              = errors.New("branch not found")
+	ErrBranchHasMoved                              = errors.New("branch has moved since checkout")
 	ErrEmptyCommitMessage                          = errors.New("empty commit message")
+	ErrEmptyCommitAuthor                           = errors.New("empty commit author")
 	ErrQuotaExceeded                               = errors.New("repository quota exceeded")
 )
 
@@ -273,8 +290,13 @@ func OpenRemoteRepository(ctx context.Context, URL string, tlsOption grpc.DialOp
 		}
 		r, err = sr.Get(ctx, repo)
 		if err != nil {
+			_ = sr.Close()
 			return nil, err
 		}
+		// OpenRemoteRepository created the SuperRepository solely to reach this
+		// Repository Entry, so transfer responsibility for its connection to the
+		// returned Repository.
+		r.(*remoteRepository).usesSuperRepositoryConnection = false
 	} else {
 		GlobalLogger.Debug("Opening remote repository", zap.String("url", URL))
 		r, err = dialRepository(URL, dialOptions)
@@ -288,6 +310,7 @@ func OpenRemoteRepository(ctx context.Context, URL string, tlsOption grpc.DialOp
 	if p, ok := authProvider.(sstauth.Provider); ok {
 		token, err := p.Oauth2Token()
 		if err != nil {
+			_ = r.Close()
 			return nil, err
 		}
 		opts = append(opts, grpc.PerRPCCredentials(oauth.NewOauthAccess(token)))
@@ -297,6 +320,7 @@ func OpenRemoteRepository(ctx context.Context, URL string, tlsOption grpc.DialOp
 	// this is checking if this is an effective connection
 	repoInfo, err := r.Info(ctx, "")
 	if err != nil {
+		_ = r.Close()
 		return nil, err
 	}
 	GlobalLogger.Debug(
@@ -386,6 +410,7 @@ func CreateLocalRepository(repoDir string, email string, name string, revisionHi
 			authInfo:    &sstauth.SstUserInfo{Email: email},
 			db:          createdBbolt,
 			accessRight: sstauth.AccessMode_ReadWrite,
+			commitSlot:  make(chan struct{}, 1),
 		}
 
 		// Write initial log entry
@@ -464,6 +489,7 @@ func writeInitialLogEntry(db *bbolt.DB, name, email string) error {
 
 // OpenLocalRepository opens an existing local repository located at the specified directory.
 // It returns a Repository interface and an error if any issues occur during the process.
+// Acquiring the BBolt file lock waits at most two seconds before returning bbolt.ErrTimeout.
 //
 // Parameters:
 // - repoDir: The directory path where the repository is located.
@@ -517,7 +543,7 @@ func OpenLocalRepository(repoDir string, email string, name string) (Repository,
 
 	bboltPath := filepath.Join(repoDir, bboltName)
 	openedBBolt, err := bbolt.Open(bboltPath, 0o666, &bbolt.Options{
-		Timeout:        0,
+		Timeout:        2 * time.Second,
 		NoFreelistSync: true,
 		FreelistType:   bbolt.FreelistMapType,
 	})
@@ -554,10 +580,17 @@ func OpenLocalRepository(repoDir string, email string, name string) (Repository,
 			authInfo:    &sstauth.SstUserInfo{Email: email},
 			db:          openedBBolt,
 			accessRight: accessModeFromDir(repoDir),
+			commitSlot:  make(chan struct{}, 1),
 		}
 		returnRepo.(*localFullRepository).state.Store(int32(stateOpen))
 	}
 
+	if full, ok := returnRepo.(*localFullRepository); ok {
+		if err := full.recoverRepositoryUpgrade(); err != nil {
+			_ = openedBBolt.Close()
+			return nil, err
+		}
+	}
 	return returnRepo, nil
 }
 
@@ -695,9 +728,12 @@ func OpenLocalFlatRepository(repoDir string) (Repository, error) {
 
 func OpenLocalFlatFileSystemRepository(dictFS fs.FS) (Repository, error) {
 	// check file system root
-	_, err := dictFS.Open(".")
+	root, err := dictFS.Open(".")
 	if err != nil {
 		return nil, err
+	}
+	if err := root.Close(); err != nil {
+		return nil, wrapError(fmt.Errorf("failed to close Repository root: %w", err))
 	}
 
 	return &localFlatFileSystemRepository{fs: dictFS}, nil
@@ -707,6 +743,8 @@ func OpenLocalFlatFileSystemRepository(dictFS fs.FS) (Repository, error) {
 type RepositoryInfo struct {
 	URL                         string             `json:"url"`
 	AccessRight                 sstauth.AccessMode `json:"AccessRight"`
+	CreatedAt                   string             `json:"createdAt"`
+	UpdatedAt                   string             `json:"updatedAt"`
 	MasterDBSize                int64              `json:"masterDBSize"`  // BboltSize
 	DerivedDBSize               int64              `json:"derivedDBSize"` // BleveSize
 	DocumentDBSize              int64              `json:"documentDBSize"`
@@ -724,6 +762,43 @@ type RepositoryInfo struct {
 	BleveName                   string             `json:"bleveName"`
 	BleveVersion                string             `json:"bleveVersion"`
 	VersionHash                 string             `json:"versionHash"`
+}
+
+func repositoryTimestamps(db *bbolt.DB) (string, string, error) {
+	var createdAt string
+	if err := db.View(func(tx *bbolt.Tx) error {
+		logs := tx.Bucket([]byte("log"))
+		if logs == nil {
+			return nil
+		}
+		readTimestamp := func(bucket *bbolt.Bucket) string {
+			if bucket == nil {
+				return ""
+			}
+			timestamp := string(bucket.Get([]byte("timestamp")))
+			if parsed, err := time.Parse(time.RFC3339, timestamp); err == nil {
+				return parsed.UTC().Format(time.RFC3339)
+			}
+			return ""
+		}
+		createdAt = readTimestamp(logs.Bucket(make([]byte, 8)))
+		if createdAt != "" {
+			return nil
+		}
+		cursor := logs.Cursor()
+		for key, _ := cursor.First(); key != nil && createdAt == ""; key, _ = cursor.Next() {
+			createdAt = readTimestamp(logs.Bucket(key))
+		}
+		return nil
+	}); err != nil {
+		return "", "", wrapError(fmt.Errorf("failed to read Repository creation time: %w", err))
+	}
+
+	var updatedAt string
+	if info, err := os.Stat(db.Path()); err == nil {
+		updatedAt = info.ModTime().UTC().Format(time.RFC3339)
+	}
+	return createdAt, updatedAt, nil
 }
 
 // RepositoryQuota describes the configured size limit and current usage for a repository.
@@ -809,6 +884,19 @@ type RepositoryLogEntry struct {
 	Fields map[string]string // timestamp, type, commit_id, message, ...
 }
 
+// SyncFromDatasetSummary reports how many new DatasetRevisions were synced for one Dataset.
+type SyncFromDatasetSummary struct {
+	DatasetIRI   string
+	NewRevisions int
+}
+
+// SyncFromSummary reports newly synced DatasetRevisions, split into specified vs imported Datasets.
+// When no dataset filter is used, all entries appear in Specified.
+type SyncFromSummary struct {
+	Specified []SyncFromDatasetSummary
+	Imported  []SyncFromDatasetSummary
+}
+
 // SyncOptions contains options for synchronizing data between repositories.
 type SyncOptions struct {
 	// DatasetIDs is a list of dataset UUIDs to sync.
@@ -819,6 +907,9 @@ type SyncOptions struct {
 	// Empty string "" or "*" means sync all branches.
 	// Otherwise, it specifies a particular branch name (e.g., "master").
 	BranchName string
+
+	// Summary, if non-nil, is filled with newly synced DatasetRevision counts after a successful sync.
+	Summary *SyncFromSummary
 }
 
 // SyncOption is a function that modifies SyncOptions.
@@ -862,6 +953,14 @@ func WithBranch(branchName string) SyncOption {
 		} else {
 			opts.BranchName = branchName
 		}
+	}
+}
+
+// WithSyncFromSummary requests that SyncFrom fill summary with newly synced DatasetRevision counts.
+// Local full targets fill it from the local DB; remote targets return it via the SyncFrom gRPC response.
+func WithSyncFromSummary(summary *SyncFromSummary) SyncOption {
+	return func(opts *SyncOptions) {
+		opts.Summary = summary
 	}
 }
 

@@ -410,19 +410,33 @@ func TestLocalFullRepository_SyncFrom_WithDatasetFilter(t *testing.T) {
 		dsA, err := targetRepo.Dataset(context.TODO(), sst.IRI(ngIDA.URN()))
 		assert.NoError(t, err)
 		assert.NotNil(t, dsA)
+		_, err = dsA.CheckoutBranch(context.TODO(), sst.DefaultBranch, sst.DefaultTriplexMode)
+		require.NoError(t, err)
 
 		dsB, err := targetRepo.Dataset(context.TODO(), sst.IRI(ngIDB.URN()))
 		assert.NoError(t, err)
 		assert.NotNil(t, dsB)
+		branchesB, err := dsB.Branches(context.TODO())
+		require.NoError(t, err)
+		assert.NotContains(t, branchesB, sst.DefaultBranch)
+		leavesB, err := dsB.LeafCommits(context.TODO())
+		require.NoError(t, err)
+		assert.NotEmpty(t, leavesB)
 
 		dsC, err := targetRepo.Dataset(context.TODO(), sst.IRI(ngIDC.URN()))
 		assert.NoError(t, err)
 		assert.NotNil(t, dsC)
 
-		// Verify D was NOT synced
+		// Sibling D is materialized as a leaf so the shared Commit is complete.
 		dsD, err := targetRepo.Dataset(context.TODO(), sst.IRI(ngIDD.URN()))
-		assert.Error(t, err)
-		assert.Nil(t, dsD)
+		require.NoError(t, err)
+		require.NotNil(t, dsD)
+		branchesD, err := dsD.Branches(context.TODO())
+		require.NoError(t, err)
+		assert.NotContains(t, branchesD, sst.DefaultBranch)
+		leavesD, err := dsD.LeafCommits(context.TODO())
+		require.NoError(t, err)
+		assert.NotEmpty(t, leavesD)
 	})
 
 	t.Run("sync_multiple_datasets_with_overlapping_imports", func(t *testing.T) {
@@ -1210,23 +1224,23 @@ func TestSyncFrom_Remote(t *testing.T) {
 		leafCommits, err := ds.LeafCommits(constructCtx)
 		require.NoError(t, err)
 		assert.Len(t, leafCommits, 1)
-		assert.Contains(t, leafCommits, sourceCommitHash)
+		assert.Contains(t, leafCommits, targetCommitHash)
 
-		// The simplified merge policy must preserve the target's existing branch tip.
+		// Source-wins policy: source tip takes master; old target tip becomes a leaf.
 		tipDetails, err := ds.CommitDetailsByBranch(constructCtx, sst.DefaultBranch)
 		require.NoError(t, err)
 		require.NotNil(t, tipDetails)
-		assert.Equal(t, targetCommitHash, tipDetails.Commit)
-		assert.Equal(t, "commit Beta", tipDetails.Message)
+		assert.Equal(t, sourceCommitHash, tipDetails.Commit)
+		assert.Equal(t, "commit Alpha", tipDetails.Message)
 
-		// The source commit must also be reachable by hash.
-		sourceDetails, err := ds.CommitDetailsByHash(constructCtx, sourceCommitHash)
+		// The old target commit must also be reachable by hash.
+		targetDetails, err := ds.CommitDetailsByHash(constructCtx, targetCommitHash)
 		require.NoError(t, err)
-		require.NotNil(t, sourceDetails)
-		assert.Equal(t, sourceCommitHash, sourceDetails.Commit)
-		assert.Equal(t, "commit Alpha", sourceDetails.Message)
+		require.NotNil(t, targetDetails)
+		assert.Equal(t, targetCommitHash, targetDetails.Commit)
+		assert.Equal(t, "commit Beta", targetDetails.Message)
 
-		// Checkout the current master branch and verify it carries the target content.
+		// Checkout the current master branch and verify it carries the source content.
 		st, err := ds.CheckoutBranch(constructCtx, sst.DefaultBranch, sst.DefaultTriplexMode)
 		require.NoError(t, err)
 		require.NotNil(t, st)
@@ -1241,10 +1255,10 @@ func TestSyncFrom_Remote(t *testing.T) {
 		require.Len(t, labelObjects, 1)
 		label, ok := labelObjects[0].(sst.String)
 		require.True(t, ok)
-		assert.Equal(t, "Beta", string(label))
+		assert.Equal(t, "Alpha", string(label))
 
-		// Checkout the sourceCommitHash and verify it carries the target content.
-		st2, err := ds.CheckoutCommit(constructCtx, sourceCommitHash, sst.DefaultTriplexMode)
+		// Checkout the old target tip and verify it carries the target content.
+		st2, err := ds.CheckoutCommit(constructCtx, targetCommitHash, sst.DefaultTriplexMode)
 		require.NoError(t, err)
 		require.NotNil(t, st2)
 
@@ -1258,7 +1272,7 @@ func TestSyncFrom_Remote(t *testing.T) {
 		require.Len(t, labelObjects2, 1)
 		label2, ok := labelObjects2[0].(sst.String)
 		require.True(t, ok)
-		assert.Equal(t, "Alpha", string(label2))
+		assert.Equal(t, "Beta", string(label2))
 	})
 
 	t.Run("remote_to_remote_with_dataset_filter", func(t *testing.T) {
@@ -1305,8 +1319,14 @@ func TestSyncFrom_Remote(t *testing.T) {
 		assert.NotNil(t, ds1)
 
 		ds2, err := targetRemote.Dataset(constructCtx, sst.IRI(ngID2.URN()))
-		assert.Error(t, err)
-		assert.Nil(t, ds2)
+		require.NoError(t, err)
+		require.NotNil(t, ds2)
+		branches2, err := ds2.Branches(constructCtx)
+		require.NoError(t, err)
+		assert.NotContains(t, branches2, sst.DefaultBranch)
+		leaves2, err := ds2.LeafCommits(constructCtx)
+		require.NoError(t, err)
+		assert.NotEmpty(t, leaves2)
 	})
 
 	t.Run("remote_to_remote_document", func(t *testing.T) {
@@ -1515,16 +1535,106 @@ func TestLocalFullRepository_SyncFrom_LogEntry_WithImportDependencies(t *testing
 
 	entry := syncLogs[0]
 	assert.Equal(t, "sync-user@test.com", entry.Fields["author"])
-	assert.Equal(t, "3", entry.Fields["affected_count"])
+	assert.Equal(t, "4", entry.Fields["affected_count"])
 
-	loggedDatasets := make([]string, 3)
-	for i := 0; i < 3; i++ {
+	loggedDatasets := make([]string, 4)
+	for i := 0; i < 4; i++ {
 		loggedDatasets[i] = entry.Fields[fmt.Sprintf("dataset_%d", i)]
 	}
 	assert.Contains(t, loggedDatasets, ngIDA.URN())
 	assert.Contains(t, loggedDatasets, ngIDB.URN())
 	assert.Contains(t, loggedDatasets, ngIDC.URN())
-	assert.NotContains(t, loggedDatasets, ngIDD.URN())
+	assert.Contains(t, loggedDatasets, ngIDD.URN())
+}
+
+func TestLocalFullRepository_SyncFrom_Summary_SpecifiedAndImported(t *testing.T) {
+	sourceDir := t.TempDir()
+	targetDir := t.TempDir()
+
+	sourceRepo := createOrOpenLocalRepository(t, sourceDir, "source@test.com", "source")
+	defer sourceRepo.Close()
+
+	ngIDA := uuid.MustParse("c1efcf54-3e8e-4cc7-a7d1-82a9f613a3a1")
+	ngIDB := uuid.MustParse("c1efcf54-3e8e-4cc7-a7d1-82a9f613a3a2")
+	ngIDC := uuid.MustParse("c1efcf54-3e8e-4cc7-a7d1-82a9f613a3a3")
+	ngIDD := uuid.MustParse("c1efcf54-3e8e-4cc7-a7d1-82a9f613a3a4")
+
+	stage := sourceRepo.OpenStage(sst.DefaultTriplexMode)
+
+	ngC := stage.CreateNamedGraph(sst.IRI(ngIDC.URN()))
+	mainC := ngC.CreateIRINode("mainC")
+	mainC.AddStatement(rdf.Type, lci.Organization)
+
+	ngB := stage.CreateNamedGraph(sst.IRI(ngIDB.URN()))
+	ngB.AddImport(ngC)
+	mainB := ngB.CreateIRINode("mainB")
+	mainB.AddStatement(rdf.Type, lci.Organization)
+
+	ngA := stage.CreateNamedGraph(sst.IRI(ngIDA.URN()))
+	ngA.AddImport(ngB)
+	mainA := ngA.CreateIRINode("mainA")
+	mainA.AddStatement(rdf.Type, lci.Organization)
+
+	ngD := stage.CreateNamedGraph(sst.IRI(ngIDD.URN()))
+	mainD := ngD.CreateIRINode("mainD")
+	mainD.AddStatement(rdf.Type, lci.Organization)
+
+	_, _, err := stage.Commit(context.TODO(), "Create datasets with imports", sst.DefaultBranch)
+	require.NoError(t, err)
+
+	// Add two more revisions on A so the specified Dataset has multiple new DSRs.
+	stageA, err := sourceRepo.Dataset(context.TODO(), sst.IRI(ngIDA.URN()))
+	require.NoError(t, err)
+	for i := 0; i < 2; i++ {
+		st, checkoutErr := stageA.CheckoutBranch(context.TODO(), sst.DefaultBranch, sst.DefaultTriplexMode)
+		require.NoError(t, checkoutErr)
+		g := st.NamedGraph(sst.IRI(ngIDA.URN()))
+		require.NotNil(t, g)
+		node := g.CreateIRINode(fmt.Sprintf("extra-%d", i))
+		node.AddStatement(rdf.Type, lci.Person)
+		_, _, commitErr := st.Commit(context.TODO(), fmt.Sprintf("A revision %d", i+2), sst.DefaultBranch)
+		require.NoError(t, commitErr)
+	}
+
+	targetRepo := createOrOpenLocalRepository(t, targetDir, "target@test.com", "target")
+	defer targetRepo.Close()
+
+	var summary sst.SyncFromSummary
+	err = targetRepo.SyncFrom(
+		context.TODO(),
+		sourceRepo,
+		sst.WithDatasetIRIs(sst.IRI(ngIDA.URN())),
+		sst.WithSyncFromSummary(&summary),
+	)
+	require.NoError(t, err)
+
+	require.Len(t, summary.Specified, 1)
+	assert.Equal(t, ngIDA.URN(), summary.Specified[0].DatasetIRI)
+	assert.Equal(t, 3, summary.Specified[0].NewRevisions)
+
+	require.Len(t, summary.Imported, 3)
+	importedIRIs := []string{
+		summary.Imported[0].DatasetIRI,
+		summary.Imported[1].DatasetIRI,
+		summary.Imported[2].DatasetIRI,
+	}
+	assert.Contains(t, importedIRIs, ngIDB.URN())
+	assert.Contains(t, importedIRIs, ngIDC.URN())
+	assert.Contains(t, importedIRIs, ngIDD.URN())
+	for _, entry := range summary.Imported {
+		assert.Equal(t, 1, entry.NewRevisions)
+	}
+
+	var empty sst.SyncFromSummary
+	err = targetRepo.SyncFrom(
+		context.TODO(),
+		sourceRepo,
+		sst.WithDatasetIRIs(sst.IRI(ngIDA.URN())),
+		sst.WithSyncFromSummary(&empty),
+	)
+	require.NoError(t, err)
+	assert.Empty(t, empty.Specified)
+	assert.Empty(t, empty.Imported)
 }
 
 func TestSyncFrom_Remote_LogEntry(t *testing.T) {
@@ -1556,8 +1666,13 @@ func TestSyncFrom_Remote_LogEntry(t *testing.T) {
 		require.NoError(t, err)
 		defer remoteRepo.Close()
 
-		err = remoteRepo.SyncFrom(syncCtx, sourceRepo)
+		var summary sst.SyncFromSummary
+		err = remoteRepo.SyncFrom(syncCtx, sourceRepo, sst.WithSyncFromSummary(&summary))
 		require.NoError(t, err)
+		require.Len(t, summary.Specified, 1)
+		assert.Equal(t, ngID.URN(), summary.Specified[0].DatasetIRI)
+		assert.Equal(t, 1, summary.Specified[0].NewRevisions)
+		assert.Empty(t, summary.Imported)
 
 		logs, err := remoteRepo.Log(syncCtx, nil, nil)
 		require.NoError(t, err)
@@ -1717,15 +1832,32 @@ func TestSyncFrom_Remote_LogEntry(t *testing.T) {
 		require.NotNil(t, dsB)
 		branchesB, err := dsB.Branches(syncCtx)
 		require.NoError(t, err)
-		assert.Contains(t, branchesB, sst.DefaultBranch)
+		assert.NotContains(t, branchesB, sst.DefaultBranch, "imported dataset must not get source master")
+		leavesB, err := dsB.LeafCommits(syncCtx)
+		require.NoError(t, err)
+		assert.NotEmpty(t, leavesB, "imported dataset tip must be a leaf")
 
 		dsC, err := targetRepo.Dataset(syncCtx, sst.IRI(ngIDC.URN()))
 		require.NoError(t, err)
 		require.NotNil(t, dsC)
+		branchesC, err := dsC.Branches(syncCtx)
+		require.NoError(t, err)
+		assert.NotContains(t, branchesC, sst.DefaultBranch)
+		leavesC, err := dsC.LeafCommits(syncCtx)
+		require.NoError(t, err)
+		assert.NotEmpty(t, leavesC)
+
+		dsA, err := targetRepo.Dataset(syncCtx, sst.IRI(ngIDA.URN()))
+		require.NoError(t, err)
+		_, err = dsA.CheckoutBranch(syncCtx, sst.DefaultBranch, sst.DefaultTriplexMode)
+		require.NoError(t, err, "primary checkout must succeed with import DSRs present")
 
 		dsD, err := targetRepo.Dataset(syncCtx, sst.IRI(ngIDD.URN()))
-		assert.Error(t, err)
-		assert.Nil(t, dsD)
+		require.NoError(t, err)
+		require.NotNil(t, dsD)
+		branchesD, err := dsD.Branches(syncCtx)
+		require.NoError(t, err)
+		assert.NotContains(t, branchesD, sst.DefaultBranch)
 
 		logs, err := targetRepo.Log(syncCtx, nil, nil)
 		require.NoError(t, err)
@@ -1738,15 +1870,16 @@ func TestSyncFrom_Remote_LogEntry(t *testing.T) {
 		}
 		require.Len(t, syncLogs, 1)
 		assert.Equal(t, "sync-user@test.com", syncLogs[0].Fields["author"])
-		assert.Equal(t, "3", syncLogs[0].Fields["affected_count"])
+		assert.Equal(t, "4", syncLogs[0].Fields["affected_count"])
 
-		loggedDatasets := make([]string, 3)
-		for i := 0; i < 3; i++ {
+		loggedDatasets := make([]string, 4)
+		for i := 0; i < 4; i++ {
 			loggedDatasets[i] = syncLogs[0].Fields[fmt.Sprintf("dataset_%d", i)]
 		}
 		assert.Contains(t, loggedDatasets, ngIDA.URN())
 		assert.Contains(t, loggedDatasets, ngIDB.URN())
 		assert.Contains(t, loggedDatasets, ngIDC.URN())
+		assert.Contains(t, loggedDatasets, ngIDD.URN())
 	})
 }
 
@@ -1824,4 +1957,877 @@ func TestLocalFullRepository_SyncFrom_CollectImportedDatasets_SkipMissingBranch(
 
 	_, err = targetRepo.Dataset(context.TODO(), sst.IRI(ngIDD.URN()))
 	assert.Error(t, err)
+}
+
+// TestLocalFullRepository_SyncFrom_BranchPolicy covers source-wins (primary) and
+// target-keeps-names (imported) SyncFrom branch merge behavior.
+func TestLocalFullRepository_SyncFrom_BranchPolicy(t *testing.T) {
+	ctx := context.TODO()
+
+	commitLabel := func(t *testing.T, repo sst.Repository, ngID uuid.UUID, label, msg string) sst.Hash {
+		t.Helper()
+		stage := repo.OpenStage(sst.DefaultTriplexMode)
+		graph := stage.CreateNamedGraph(sst.IRI(ngID.URN()))
+		main := graph.CreateIRINode("main")
+		main.AddStatement(rdf.Type, lci.Organization)
+		main.AddStatement(rdfs.Label, sst.String(label))
+		h, _, err := stage.Commit(ctx, msg, sst.DefaultBranch)
+		require.NoError(t, err)
+		return h
+	}
+
+	t.Run("case1_empty_target", func(t *testing.T) {
+		ngID := uuid.MustParse("a0000001-0000-4000-8000-000000000001")
+		sourceRepo := createOrOpenLocalRepository(t, t.TempDir(), "s@test.com", "s")
+		defer sourceRepo.Close()
+		commitA := commitLabel(t, sourceRepo, ngID, "A", "commit A")
+
+		targetRepo := createOrOpenLocalRepository(t, t.TempDir(), "t@test.com", "t")
+		defer targetRepo.Close()
+
+		require.NoError(t, targetRepo.SyncFrom(ctx, sourceRepo, sst.WithBranch("*"), sst.WithDatasetIRIs(sst.IRI(ngID.URN()))))
+
+		ds, err := targetRepo.Dataset(ctx, sst.IRI(ngID.URN()))
+		require.NoError(t, err)
+		tip, err := ds.CommitDetailsByBranch(ctx, sst.DefaultBranch)
+		require.NoError(t, err)
+		assert.Equal(t, commitA, tip.Commit)
+		leaves, err := ds.LeafCommits(ctx)
+		require.NoError(t, err)
+		assert.Empty(t, leaves)
+	})
+
+	t.Run("case2_divergent_masters_source_wins", func(t *testing.T) {
+		ngID := uuid.MustParse("a0000001-0000-4000-8000-000000000002")
+		sourceRepo := createOrOpenLocalRepository(t, t.TempDir(), "s@test.com", "s")
+		defer sourceRepo.Close()
+		commitA := commitLabel(t, sourceRepo, ngID, "A", "commit A")
+
+		targetRepo := createOrOpenLocalRepository(t, t.TempDir(), "t@test.com", "t")
+		defer targetRepo.Close()
+		commitB := commitLabel(t, targetRepo, ngID, "B", "commit B")
+
+		require.NoError(t, targetRepo.SyncFrom(ctx, sourceRepo))
+
+		ds, err := targetRepo.Dataset(ctx, sst.IRI(ngID.URN()))
+		require.NoError(t, err)
+		tip, err := ds.CommitDetailsByBranch(ctx, sst.DefaultBranch)
+		require.NoError(t, err)
+		assert.Equal(t, commitA, tip.Commit)
+		leaves, err := ds.LeafCommits(ctx)
+		require.NoError(t, err)
+		assert.Equal(t, []sst.Hash{commitB}, leaves)
+	})
+
+	t.Run("case3_shared_ancestor", func(t *testing.T) {
+		ngID := uuid.MustParse("a0000001-0000-4000-8000-000000000003")
+		sourceRepo := createOrOpenLocalRepository(t, t.TempDir(), "s@test.com", "s")
+		defer sourceRepo.Close()
+
+		stage := sourceRepo.OpenStage(sst.DefaultTriplexMode)
+		g := stage.CreateNamedGraph(sst.IRI(ngID.URN()))
+		main := g.CreateIRINode("main")
+		main.AddStatement(rdf.Type, lci.Organization)
+		main.AddStatement(rdfs.Label, sst.String("A1"))
+		commitA1, _, err := stage.Commit(ctx, "A1", sst.DefaultBranch)
+		require.NoError(t, err)
+
+		// Seed target from source at A1, then diverge both sides.
+		targetRepo := createOrOpenLocalRepository(t, t.TempDir(), "t@test.com", "t")
+		defer targetRepo.Close()
+		require.NoError(t, targetRepo.SyncFrom(ctx, sourceRepo))
+
+		stage = sourceRepo.OpenStage(sst.DefaultTriplexMode)
+		dsSrc, err := sourceRepo.Dataset(ctx, sst.IRI(ngID.URN()))
+		require.NoError(t, err)
+		stage, err = dsSrc.CheckoutBranch(ctx, sst.DefaultBranch, sst.DefaultTriplexMode)
+		require.NoError(t, err)
+		g = stage.NamedGraph(sst.IRI(ngID.URN()))
+		g.GetIRINodeByFragment("main").AddStatement(rdfs.Comment, sst.String("A2"))
+		commitA2, _, err := stage.Commit(ctx, "A2", sst.DefaultBranch)
+		require.NoError(t, err)
+
+		dsTgt, err := targetRepo.Dataset(ctx, sst.IRI(ngID.URN()))
+		require.NoError(t, err)
+		stage, err = dsTgt.CheckoutBranch(ctx, sst.DefaultBranch, sst.DefaultTriplexMode)
+		require.NoError(t, err)
+		g = stage.NamedGraph(sst.IRI(ngID.URN()))
+		g.GetIRINodeByFragment("main").AddStatement(rdfs.Comment, sst.String("B"))
+		commitB, _, err := stage.Commit(ctx, "B", sst.DefaultBranch)
+		require.NoError(t, err)
+		_ = commitA1
+
+		require.NoError(t, targetRepo.SyncFrom(ctx, sourceRepo))
+
+		dsTgt, err = targetRepo.Dataset(ctx, sst.IRI(ngID.URN()))
+		require.NoError(t, err)
+		tip, err := dsTgt.CommitDetailsByBranch(ctx, sst.DefaultBranch)
+		require.NoError(t, err)
+		assert.Equal(t, commitA2, tip.Commit)
+		leaves, err := dsTgt.LeafCommits(ctx)
+		require.NoError(t, err)
+		assert.Contains(t, leaves, commitB)
+	})
+
+	t.Run("case4_extra_source_branch", func(t *testing.T) {
+		ngID := uuid.MustParse("a0000001-0000-4000-8000-000000000004")
+		sourceRepo := createOrOpenLocalRepository(t, t.TempDir(), "s@test.com", "s")
+		defer sourceRepo.Close()
+		commitA := commitLabel(t, sourceRepo, ngID, "A", "commit A")
+
+		stage := sourceRepo.OpenStage(sst.DefaultTriplexMode)
+		g := stage.CreateNamedGraph(sst.IRI(ngID.URN()))
+		main := g.CreateIRINode("feat")
+		main.AddStatement(rdf.Type, lci.Organization)
+		main.AddStatement(rdfs.Label, sst.String("F"))
+		commitF, _, err := stage.Commit(ctx, "feat F", "feat")
+		require.NoError(t, err)
+		// Keep master at A (feat commit may have moved only feat if blank stage... actually
+		// Commit on feat from empty stage creates independent history). Re-point master.
+		ds, err := sourceRepo.Dataset(ctx, sst.IRI(ngID.URN()))
+		require.NoError(t, err)
+		require.NoError(t, ds.SetBranchCommit(ctx, commitA, sst.DefaultBranch))
+
+		targetRepo := createOrOpenLocalRepository(t, t.TempDir(), "t@test.com", "t")
+		defer targetRepo.Close()
+		commitB := commitLabel(t, targetRepo, ngID, "B", "commit B")
+
+		require.NoError(t, targetRepo.SyncFrom(ctx, sourceRepo))
+
+		ds, err = targetRepo.Dataset(ctx, sst.IRI(ngID.URN()))
+		require.NoError(t, err)
+		tip, err := ds.CommitDetailsByBranch(ctx, sst.DefaultBranch)
+		require.NoError(t, err)
+		assert.Equal(t, commitA, tip.Commit)
+		featTip, err := ds.CommitDetailsByBranch(ctx, "feat")
+		require.NoError(t, err)
+		assert.Equal(t, commitF, featTip.Commit)
+		leaves, err := ds.LeafCommits(ctx)
+		require.NoError(t, err)
+		assert.Contains(t, leaves, commitB)
+	})
+
+	t.Run("case5_import_target_keeps_master", func(t *testing.T) {
+		ng405 := uuid.MustParse("a0000001-0000-4000-8000-000000000405")
+		ng406 := uuid.MustParse("a0000001-0000-4000-8000-000000000406")
+
+		sourceRepo := createOrOpenLocalRepository(t, t.TempDir(), "s@test.com", "s")
+		defer sourceRepo.Close()
+		stage := sourceRepo.OpenStage(sst.DefaultTriplexMode)
+		ngC := stage.CreateNamedGraph(sst.IRI(ng406.URN()))
+		mainC := ngC.CreateIRINode("main")
+		mainC.AddStatement(rdf.Type, lci.Organization)
+		mainC.AddStatement(rdfs.Label, sst.String("C"))
+		ngA := stage.CreateNamedGraph(sst.IRI(ng405.URN()))
+		require.NoError(t, ngA.AddImport(ngC))
+		mainA := ngA.CreateIRINode("main")
+		mainA.AddStatement(rdf.Type, lci.Organization)
+		mainA.AddStatement(rdfs.Label, sst.String("A"))
+		commitSrc, _, err := stage.Commit(ctx, "source A imports C", sst.DefaultBranch)
+		require.NoError(t, err)
+
+		targetRepo := createOrOpenLocalRepository(t, t.TempDir(), "t@test.com", "t")
+		defer targetRepo.Close()
+		stage = targetRepo.OpenStage(sst.DefaultTriplexMode)
+		ngD := stage.CreateNamedGraph(sst.IRI(ng406.URN()))
+		mainD := ngD.CreateIRINode("main")
+		mainD.AddStatement(rdf.Type, lci.Organization)
+		mainD.AddStatement(rdfs.Label, sst.String("D"))
+		ngB := stage.CreateNamedGraph(sst.IRI(ng405.URN()))
+		mainB := ngB.CreateIRINode("main")
+		mainB.AddStatement(rdf.Type, lci.Organization)
+		mainB.AddStatement(rdfs.Label, sst.String("B"))
+		_, _, err = stage.Commit(ctx, "target B and D", sst.DefaultBranch)
+		require.NoError(t, err)
+
+		ds405t, err := targetRepo.Dataset(ctx, sst.IRI(ng405.URN()))
+		require.NoError(t, err)
+		commitB, err := ds405t.CommitDetailsByBranch(ctx, sst.DefaultBranch)
+		require.NoError(t, err)
+		ds406t, err := targetRepo.Dataset(ctx, sst.IRI(ng406.URN()))
+		require.NoError(t, err)
+		commitD, err := ds406t.CommitDetailsByBranch(ctx, sst.DefaultBranch)
+		require.NoError(t, err)
+
+		ds405s, err := sourceRepo.Dataset(ctx, sst.IRI(ng405.URN()))
+		require.NoError(t, err)
+		_ = ds405s
+		ds406s, err := sourceRepo.Dataset(ctx, sst.IRI(ng406.URN()))
+		require.NoError(t, err)
+		commitC, err := ds406s.CommitDetailsByBranch(ctx, sst.DefaultBranch)
+		require.NoError(t, err)
+
+		require.NoError(t, targetRepo.SyncFrom(ctx, sourceRepo, sst.WithBranch("*"), sst.WithDatasetIRIs(sst.IRI(ng405.URN()))))
+
+		ds405t, err = targetRepo.Dataset(ctx, sst.IRI(ng405.URN()))
+		require.NoError(t, err)
+		tip405, err := ds405t.CommitDetailsByBranch(ctx, sst.DefaultBranch)
+		require.NoError(t, err)
+		assert.Equal(t, commitSrc, tip405.Commit)
+		leaves405, err := ds405t.LeafCommits(ctx)
+		require.NoError(t, err)
+		assert.Contains(t, leaves405, commitB.Commit)
+
+		ds406t, err = targetRepo.Dataset(ctx, sst.IRI(ng406.URN()))
+		require.NoError(t, err)
+		tip406, err := ds406t.CommitDetailsByBranch(ctx, sst.DefaultBranch)
+		require.NoError(t, err)
+		assert.Equal(t, commitD.Commit, tip406.Commit, "import keeps target master")
+		leaves406, err := ds406t.LeafCommits(ctx)
+		require.NoError(t, err)
+		assert.Contains(t, leaves406, commitC.Commit, "incoming import tip becomes leaf")
+	})
+
+	t.Run("case6_import_feat_becomes_leaf", func(t *testing.T) {
+		ng405 := uuid.MustParse("a0000001-0000-4000-8000-000000000415")
+		ng406 := uuid.MustParse("a0000001-0000-4000-8000-000000000416")
+
+		sourceRepo := createOrOpenLocalRepository(t, t.TempDir(), "s@test.com", "s")
+		defer sourceRepo.Close()
+
+		// Create 406 on feat only, then 405 master importing it.
+		stage := sourceRepo.OpenStage(sst.DefaultTriplexMode)
+		ngC := stage.CreateNamedGraph(sst.IRI(ng406.URN()))
+		mainC := ngC.CreateIRINode("main")
+		mainC.AddStatement(rdf.Type, lci.Organization)
+		mainC.AddStatement(rdfs.Label, sst.String("C"))
+		commitC, _, err := stage.Commit(ctx, "feat C", "feat")
+		require.NoError(t, err)
+
+		ds406, err := sourceRepo.Dataset(ctx, sst.IRI(ng406.URN()))
+		require.NoError(t, err)
+		require.NoError(t, ds406.SetBranchCommit(ctx, commitC, "feat"))
+
+		stage = sourceRepo.OpenStage(sst.DefaultTriplexMode)
+		ngC = stage.NamedGraph(sst.IRI(ng406.URN()))
+		if ngC == nil {
+			// Open via checkout of feat
+			stage, err = ds406.CheckoutBranch(ctx, "feat", sst.DefaultTriplexMode)
+			require.NoError(t, err)
+			ngC = stage.NamedGraph(sst.IRI(ng406.URN()))
+		}
+		ngA := stage.CreateNamedGraph(sst.IRI(ng405.URN()))
+		require.NoError(t, ngA.AddImport(ngC))
+		mainA := ngA.CreateIRINode("main")
+		mainA.AddStatement(rdf.Type, lci.Organization)
+		mainA.AddStatement(rdfs.Label, sst.String("A"))
+		commitA, _, err := stage.Commit(ctx, "A imports feat C", sst.DefaultBranch)
+		require.NoError(t, err)
+
+		targetRepo := createOrOpenLocalRepository(t, t.TempDir(), "t@test.com", "t")
+		defer targetRepo.Close()
+		stage = targetRepo.OpenStage(sst.DefaultTriplexMode)
+		ngD := stage.CreateNamedGraph(sst.IRI(ng406.URN()))
+		mainD := ngD.CreateIRINode("main")
+		mainD.AddStatement(rdf.Type, lci.Organization)
+		mainD.AddStatement(rdfs.Label, sst.String("D"))
+		ngB := stage.CreateNamedGraph(sst.IRI(ng405.URN()))
+		mainB := ngB.CreateIRINode("main")
+		mainB.AddStatement(rdf.Type, lci.Organization)
+		mainB.AddStatement(rdfs.Label, sst.String("B"))
+		_, _, err = stage.Commit(ctx, "target B and D", sst.DefaultBranch)
+		require.NoError(t, err)
+
+		ds406t, err := targetRepo.Dataset(ctx, sst.IRI(ng406.URN()))
+		require.NoError(t, err)
+		commitD, err := ds406t.CommitDetailsByBranch(ctx, sst.DefaultBranch)
+		require.NoError(t, err)
+		ds405t, err := targetRepo.Dataset(ctx, sst.IRI(ng405.URN()))
+		require.NoError(t, err)
+		commitB, err := ds405t.CommitDetailsByBranch(ctx, sst.DefaultBranch)
+		require.NoError(t, err)
+
+		require.NoError(t, targetRepo.SyncFrom(ctx, sourceRepo, sst.WithBranch("*"), sst.WithDatasetIRIs(sst.IRI(ng405.URN()))))
+
+		ds405t, err = targetRepo.Dataset(ctx, sst.IRI(ng405.URN()))
+		require.NoError(t, err)
+		tip405, err := ds405t.CommitDetailsByBranch(ctx, sst.DefaultBranch)
+		require.NoError(t, err)
+		assert.Equal(t, commitA, tip405.Commit)
+		leaves405, err := ds405t.LeafCommits(ctx)
+		require.NoError(t, err)
+		assert.Contains(t, leaves405, commitB.Commit)
+
+		ds406t, err = targetRepo.Dataset(ctx, sst.IRI(ng406.URN()))
+		require.NoError(t, err)
+		tip406, err := ds406t.CommitDetailsByBranch(ctx, sst.DefaultBranch)
+		require.NoError(t, err)
+		assert.Equal(t, commitD.Commit, tip406.Commit)
+		branches406, err := ds406t.Branches(ctx)
+		require.NoError(t, err)
+		assert.NotContains(t, branches406, "feat", "import must not apply source branch names")
+		leaves406, err := ds406t.LeafCommits(ctx)
+		require.NoError(t, err)
+		assert.Contains(t, leaves406, commitC)
+	})
+
+	t.Run("case7_import_tip_already_master", func(t *testing.T) {
+		ng405 := uuid.MustParse("a0000001-0000-4000-8000-000000000425")
+		ng406 := uuid.MustParse("a0000001-0000-4000-8000-000000000426")
+
+		// Build shared 406 tip C in a seed repo, then sync into source and target.
+		seedRepo := createOrOpenLocalRepository(t, t.TempDir(), "seed@test.com", "seed")
+		defer seedRepo.Close()
+		stage := seedRepo.OpenStage(sst.DefaultTriplexMode)
+		ngC := stage.CreateNamedGraph(sst.IRI(ng406.URN()))
+		mainC := ngC.CreateIRINode("main")
+		mainC.AddStatement(rdf.Type, lci.Organization)
+		mainC.AddStatement(rdfs.Label, sst.String("C"))
+		commitC, _, err := stage.Commit(ctx, "C", sst.DefaultBranch)
+		require.NoError(t, err)
+
+		sourceRepo := createOrOpenLocalRepository(t, t.TempDir(), "s@test.com", "s")
+		defer sourceRepo.Close()
+		require.NoError(t, sourceRepo.SyncFrom(ctx, seedRepo))
+		ds406s, err := sourceRepo.Dataset(ctx, sst.IRI(ng406.URN()))
+		require.NoError(t, err)
+		require.NoError(t, ds406s.SetBranchCommit(ctx, commitC, "feat"))
+		require.NoError(t, ds406s.RemoveBranch(ctx, sst.DefaultBranch))
+
+		stage, err = ds406s.CheckoutBranch(ctx, "feat", sst.DefaultTriplexMode)
+		require.NoError(t, err)
+		ngC = stage.NamedGraph(sst.IRI(ng406.URN()))
+		ngA := stage.CreateNamedGraph(sst.IRI(ng405.URN()))
+		require.NoError(t, ngA.AddImport(ngC))
+		mainA := ngA.CreateIRINode("main")
+		mainA.AddStatement(rdf.Type, lci.Organization)
+		mainA.AddStatement(rdfs.Label, sst.String("A"))
+		commitA, _, err := stage.Commit(ctx, "A imports C", sst.DefaultBranch)
+		require.NoError(t, err)
+
+		targetRepo := createOrOpenLocalRepository(t, t.TempDir(), "t@test.com", "t")
+		defer targetRepo.Close()
+		require.NoError(t, targetRepo.SyncFrom(ctx, seedRepo))
+		stage = targetRepo.OpenStage(sst.DefaultTriplexMode)
+		ngB := stage.CreateNamedGraph(sst.IRI(ng405.URN()))
+		mainB := ngB.CreateIRINode("main")
+		mainB.AddStatement(rdf.Type, lci.Organization)
+		mainB.AddStatement(rdfs.Label, sst.String("B"))
+		_, _, err = stage.Commit(ctx, "B", sst.DefaultBranch)
+		require.NoError(t, err)
+
+		ds405t, err := targetRepo.Dataset(ctx, sst.IRI(ng405.URN()))
+		require.NoError(t, err)
+		commitB, err := ds405t.CommitDetailsByBranch(ctx, sst.DefaultBranch)
+		require.NoError(t, err)
+
+		require.NoError(t, targetRepo.SyncFrom(ctx, sourceRepo, sst.WithBranch("*"), sst.WithDatasetIRIs(sst.IRI(ng405.URN()))))
+
+		ds405t, err = targetRepo.Dataset(ctx, sst.IRI(ng405.URN()))
+		require.NoError(t, err)
+		tip405, err := ds405t.CommitDetailsByBranch(ctx, sst.DefaultBranch)
+		require.NoError(t, err)
+		assert.Equal(t, commitA, tip405.Commit)
+		leaves405, err := ds405t.LeafCommits(ctx)
+		require.NoError(t, err)
+		assert.Contains(t, leaves405, commitB.Commit)
+
+		ds406t, err := targetRepo.Dataset(ctx, sst.IRI(ng406.URN()))
+		require.NoError(t, err)
+		tip406, err := ds406t.CommitDetailsByBranch(ctx, sst.DefaultBranch)
+		require.NoError(t, err)
+		assert.Equal(t, commitC, tip406.Commit)
+		leaves406, err := ds406t.LeafCommits(ctx)
+		require.NoError(t, err)
+		assert.NotContains(t, leaves406, commitC, "already-master tip must not become an extra leaf")
+	})
+
+	t.Run("with_branch_master_source_wins_and_leafs_old", func(t *testing.T) {
+		ngID := uuid.MustParse("a0000001-0000-4000-8000-000000000008")
+		sourceRepo := createOrOpenLocalRepository(t, t.TempDir(), "s@test.com", "s")
+		defer sourceRepo.Close()
+		commitA := commitLabel(t, sourceRepo, ngID, "A", "commit A")
+
+		targetRepo := createOrOpenLocalRepository(t, t.TempDir(), "t@test.com", "t")
+		defer targetRepo.Close()
+		commitB := commitLabel(t, targetRepo, ngID, "B", "commit B")
+
+		require.NoError(t, targetRepo.SyncFrom(ctx, sourceRepo, sst.WithBranch(sst.DefaultBranch)))
+
+		ds, err := targetRepo.Dataset(ctx, sst.IRI(ngID.URN()))
+		require.NoError(t, err)
+		tip, err := ds.CommitDetailsByBranch(ctx, sst.DefaultBranch)
+		require.NoError(t, err)
+		assert.Equal(t, commitA, tip.Commit)
+		leaves, err := ds.LeafCommits(ctx)
+		require.NoError(t, err)
+		assert.Contains(t, leaves, commitB)
+	})
+
+	t.Run("with_branch_master_import_tip_leafed", func(t *testing.T) {
+		ng405 := uuid.MustParse("a0000001-0000-4000-8000-000000000435")
+		ng406 := uuid.MustParse("a0000001-0000-4000-8000-000000000436")
+
+		sourceRepo := createOrOpenLocalRepository(t, t.TempDir(), "s@test.com", "s")
+		defer sourceRepo.Close()
+		stage := sourceRepo.OpenStage(sst.DefaultTriplexMode)
+		ngC := stage.CreateNamedGraph(sst.IRI(ng406.URN()))
+		mainC := ngC.CreateIRINode("main")
+		mainC.AddStatement(rdf.Type, lci.Organization)
+		mainC.AddStatement(rdfs.Label, sst.String("C"))
+		ngA := stage.CreateNamedGraph(sst.IRI(ng405.URN()))
+		require.NoError(t, ngA.AddImport(ngC))
+		mainA := ngA.CreateIRINode("main")
+		mainA.AddStatement(rdf.Type, lci.Organization)
+		mainA.AddStatement(rdfs.Label, sst.String("A"))
+		commitSrc, _, err := stage.Commit(ctx, "source", sst.DefaultBranch)
+		require.NoError(t, err)
+
+		targetRepo := createOrOpenLocalRepository(t, t.TempDir(), "t@test.com", "t")
+		defer targetRepo.Close()
+		stage = targetRepo.OpenStage(sst.DefaultTriplexMode)
+		ngD := stage.CreateNamedGraph(sst.IRI(ng406.URN()))
+		mainD := ngD.CreateIRINode("main")
+		mainD.AddStatement(rdf.Type, lci.Organization)
+		mainD.AddStatement(rdfs.Label, sst.String("D"))
+		ngB := stage.CreateNamedGraph(sst.IRI(ng405.URN()))
+		mainB := ngB.CreateIRINode("main")
+		mainB.AddStatement(rdf.Type, lci.Organization)
+		mainB.AddStatement(rdfs.Label, sst.String("B"))
+		_, _, err = stage.Commit(ctx, "target", sst.DefaultBranch)
+		require.NoError(t, err)
+
+		ds406t, err := targetRepo.Dataset(ctx, sst.IRI(ng406.URN()))
+		require.NoError(t, err)
+		commitD, err := ds406t.CommitDetailsByBranch(ctx, sst.DefaultBranch)
+		require.NoError(t, err)
+		ds406s, err := sourceRepo.Dataset(ctx, sst.IRI(ng406.URN()))
+		require.NoError(t, err)
+		commitC, err := ds406s.CommitDetailsByBranch(ctx, sst.DefaultBranch)
+		require.NoError(t, err)
+		ds405t, err := targetRepo.Dataset(ctx, sst.IRI(ng405.URN()))
+		require.NoError(t, err)
+		commitB, err := ds405t.CommitDetailsByBranch(ctx, sst.DefaultBranch)
+		require.NoError(t, err)
+
+		require.NoError(t, targetRepo.SyncFrom(ctx, sourceRepo, sst.WithBranch(sst.DefaultBranch), sst.WithDatasetIRIs(sst.IRI(ng405.URN()))))
+
+		ds405t, err = targetRepo.Dataset(ctx, sst.IRI(ng405.URN()))
+		require.NoError(t, err)
+		tip405, err := ds405t.CommitDetailsByBranch(ctx, sst.DefaultBranch)
+		require.NoError(t, err)
+		assert.Equal(t, commitSrc, tip405.Commit)
+		leaves405, err := ds405t.LeafCommits(ctx)
+		require.NoError(t, err)
+		assert.Contains(t, leaves405, commitB.Commit)
+
+		ds406t, err = targetRepo.Dataset(ctx, sst.IRI(ng406.URN()))
+		require.NoError(t, err)
+		tip406, err := ds406t.CommitDetailsByBranch(ctx, sst.DefaultBranch)
+		require.NoError(t, err)
+		assert.Equal(t, commitD.Commit, tip406.Commit)
+		leaves406, err := ds406t.LeafCommits(ctx)
+		require.NoError(t, err)
+		assert.Contains(t, leaves406, commitC.Commit)
+	})
+}
+
+// TestLocalFullRepository_SyncFrom_DFS verifies filtered SyncFrom walks tip→imports→parents
+// and does not install master on imported datasets.
+func TestLocalFullRepository_SyncFrom_DFS(t *testing.T) {
+	ctx := context.TODO()
+
+	t.Run("empty_target_import_is_leaf_primary_checkout_ok", func(t *testing.T) {
+		ngA := uuid.MustParse("b1000001-0000-4000-8000-00000000000a")
+		ngB := uuid.MustParse("b1000001-0000-4000-8000-00000000000b")
+
+		sourceRepo := createOrOpenLocalRepository(t, t.TempDir(), "s@test.com", "s")
+		defer sourceRepo.Close()
+		stage := sourceRepo.OpenStage(sst.DefaultTriplexMode)
+		gB := stage.CreateNamedGraph(sst.IRI(ngB.URN()))
+		gB.CreateIRINode("main").AddStatement(rdf.Type, lci.Organization)
+		gA := stage.CreateNamedGraph(sst.IRI(ngA.URN()))
+		require.NoError(t, gA.AddImport(gB))
+		gA.CreateIRINode("main").AddStatement(rdf.Type, lci.Organization)
+		parentHash, _, err := stage.Commit(ctx, "first", sst.DefaultBranch)
+		require.NoError(t, err)
+
+		dsSrc, err := sourceRepo.Dataset(ctx, sst.IRI(ngA.URN()))
+		require.NoError(t, err)
+		st, err := dsSrc.CheckoutBranch(ctx, sst.DefaultBranch, sst.DefaultTriplexMode)
+		require.NoError(t, err)
+		st.NamedGraph(sst.IRI(ngA.URN())).GetIRINodeByFragment("main").AddStatement(rdfs.Label, sst.String("v2"))
+		tipHash, _, err := st.Commit(ctx, "second", sst.DefaultBranch)
+		require.NoError(t, err)
+		require.NotEqual(t, parentHash, tipHash)
+
+		targetRepo := createOrOpenLocalRepository(t, t.TempDir(), "t@test.com", "t")
+		defer targetRepo.Close()
+		require.NoError(t, targetRepo.SyncFrom(ctx, sourceRepo, sst.WithBranch(sst.DefaultBranch), sst.WithDatasetIRIs(sst.IRI(ngA.URN()))))
+
+		dsA, err := targetRepo.Dataset(ctx, sst.IRI(ngA.URN()))
+		require.NoError(t, err)
+		_, err = dsA.CheckoutBranch(ctx, sst.DefaultBranch, sst.DefaultTriplexMode)
+		require.NoError(t, err)
+
+		tipDetails, err := dsA.CommitDetailsByBranch(ctx, sst.DefaultBranch)
+		require.NoError(t, err)
+		assert.Equal(t, tipHash, tipDetails.Commit)
+		parentDetails, err := targetRepo.CommitDetails(ctx, []sst.Hash{parentHash})
+		require.NoError(t, err)
+		require.Len(t, parentDetails, 1)
+		assert.Equal(t, "first", parentDetails[0].Message)
+
+		dsB, err := targetRepo.Dataset(ctx, sst.IRI(ngB.URN()))
+		require.NoError(t, err)
+		branchesB, err := dsB.Branches(ctx)
+		require.NoError(t, err)
+		assert.Empty(t, branchesB)
+		leavesB, err := dsB.LeafCommits(ctx)
+		require.NoError(t, err)
+		assert.Len(t, leavesB, 1)
+		_, err = dsB.CheckoutCommit(ctx, leavesB[0], sst.DefaultTriplexMode)
+		require.NoError(t, err)
+	})
+
+	t.Run("remote_to_remote_filtered_import_leaf", func(t *testing.T) {
+		transportCreds, err := testutil.TestTransportCreds()
+		require.NoError(t, err)
+		constructCtx := sstauth.ContextWithAuthProvider(context.TODO(), testutil.TestProviderInstance)
+
+		ngA := uuid.MustParse("b1000001-0000-4000-8000-00000000001a")
+		ngB := uuid.MustParse("b1000001-0000-4000-8000-00000000001b")
+
+		sourceDir := filepath.Join(t.TempDir(), "source")
+		sourceRepo := createOrOpenLocalRepository(t, sourceDir, "s@test.com", "s")
+		stage := sourceRepo.OpenStage(sst.DefaultTriplexMode)
+		gB := stage.CreateNamedGraph(sst.IRI(ngB.URN()))
+		gB.CreateIRINode("main").AddStatement(rdf.Type, lci.Organization)
+		gA := stage.CreateNamedGraph(sst.IRI(ngA.URN()))
+		require.NoError(t, gA.AddImport(gB))
+		gA.CreateIRINode("main").AddStatement(rdf.Type, lci.Organization)
+		_, _, err = stage.Commit(ctx, "with import", sst.DefaultBranch)
+		require.NoError(t, err)
+		sourceRepo.Close()
+
+		targetDir := filepath.Join(t.TempDir(), "target")
+		targetRepo := createOrOpenLocalRepository(t, targetDir, "t@test.com", "t")
+		targetRepo.Close()
+
+		sourceURL := "passthrough:///" + testutil.ServerServe(t, sourceDir)
+		targetURL := "passthrough:///" + testutil.ServerServe(t, targetDir)
+
+		sourceRemote, err := sst.OpenRemoteRepository(constructCtx, sourceURL, transportCreds)
+		require.NoError(t, err)
+		defer sourceRemote.Close()
+		targetRemote, err := sst.OpenRemoteRepository(constructCtx, targetURL, transportCreds)
+		require.NoError(t, err)
+		defer targetRemote.Close()
+
+		require.NoError(t, targetRemote.SyncFrom(constructCtx, sourceRemote, sst.WithBranch(sst.DefaultBranch), sst.WithDatasetIRIs(sst.IRI(ngA.URN()))))
+
+		dsA, err := targetRemote.Dataset(constructCtx, sst.IRI(ngA.URN()))
+		require.NoError(t, err)
+		_, err = dsA.CheckoutBranch(constructCtx, sst.DefaultBranch, sst.DefaultTriplexMode)
+		require.NoError(t, err)
+
+		dsB, err := targetRemote.Dataset(constructCtx, sst.IRI(ngB.URN()))
+		require.NoError(t, err)
+		branchesB, err := dsB.Branches(constructCtx)
+		require.NoError(t, err)
+		assert.NotContains(t, branchesB, sst.DefaultBranch)
+		leavesB, err := dsB.LeafCommits(constructCtx)
+		require.NoError(t, err)
+		assert.NotEmpty(t, leavesB)
+	})
+}
+
+// Filtered sync materializes every Dataset recorded in an encountered Commit
+// (and those Datasets' parent Commits) so remote CheckoutCommit can load the
+// full Commit. Named branches are updated only for the specified Dataset;
+// siblings are stored as leaves.
+func TestSyncFrom_FilteredSync_SiblingCommitCheckout(t *testing.T) {
+	ctx := context.TODO()
+	ngA := uuid.MustParse("b2000001-0000-4000-8000-00000000000a")
+	ngC := uuid.MustParse("b2000001-0000-4000-8000-00000000000c")
+
+	buildSource := func(t *testing.T, dir string) (oldCommit, tipCommit sst.Hash) {
+		t.Helper()
+		repo := createOrOpenLocalRepository(t, dir, "source@test.com", "source")
+		defer repo.Close()
+
+		stage := repo.OpenStage(sst.DefaultTriplexMode)
+		gA := stage.CreateNamedGraph(sst.IRI(ngA.URN()))
+		gA.CreateIRINode("main").AddStatement(rdf.Type, lci.Organization)
+		gC := stage.CreateNamedGraph(sst.IRI(ngC.URN()))
+		gC.CreateIRINode("main").AddStatement(rdf.Type, lci.Person)
+		var err error
+		oldCommit, _, err = stage.Commit(ctx, "A and C together", sst.DefaultBranch)
+		require.NoError(t, err)
+
+		dsA, err := repo.Dataset(ctx, sst.IRI(ngA.URN()))
+		require.NoError(t, err)
+		st, err := dsA.CheckoutBranch(ctx, sst.DefaultBranch, sst.DefaultTriplexMode)
+		require.NoError(t, err)
+		st.NamedGraph(sst.IRI(ngA.URN())).GetIRINodeByFragment("main").AddStatement(rdfs.Label, sst.String("v2"))
+		tipCommit, _, err = st.Commit(ctx, "only A", sst.DefaultBranch)
+		require.NoError(t, err)
+		require.NotEqual(t, oldCommit, tipCommit)
+		return oldCommit, tipCommit
+	}
+
+	assertCheckouts := func(t *testing.T, checkoutCtx context.Context, ds sst.Dataset, oldCommit, tipCommit sst.Hash) {
+		t.Helper()
+		_, err := ds.CheckoutBranch(checkoutCtx, sst.DefaultBranch, sst.DefaultTriplexMode)
+		require.NoError(t, err, "checkout master")
+		_, err = ds.CheckoutCommit(checkoutCtx, tipCommit, sst.DefaultTriplexMode)
+		require.NoError(t, err, "checkout latest commit")
+		_, err = ds.CheckoutCommit(checkoutCtx, oldCommit, sst.DefaultTriplexMode)
+		require.NoError(t, err, "checkout historical commit that also recorded sibling dataset C")
+	}
+
+	assertSiblingLeaf := func(t *testing.T, checkoutCtx context.Context, repo sst.Repository, oldCommit sst.Hash) {
+		t.Helper()
+		dsC, err := repo.Dataset(checkoutCtx, sst.IRI(ngC.URN()))
+		require.NoError(t, err)
+		branchesC, err := dsC.Branches(checkoutCtx)
+		require.NoError(t, err)
+		assert.NotContains(t, branchesC, sst.DefaultBranch)
+		leavesC, err := dsC.LeafCommits(checkoutCtx)
+		require.NoError(t, err)
+		assert.Contains(t, leavesC, oldCommit)
+		_, err = dsC.CheckoutCommit(checkoutCtx, oldCommit, sst.DefaultTriplexMode)
+		require.NoError(t, err)
+	}
+
+	t.Run("remote_to_local", func(t *testing.T) {
+		sourceDir := filepath.Join(t.TempDir(), "source")
+		oldCommit, tipCommit := buildSource(t, sourceDir)
+
+		transportCreds, err := testutil.TestTransportCreds()
+		require.NoError(t, err)
+		constructCtx := sstauth.ContextWithAuthProvider(ctx, testutil.TestProviderInstance)
+		sourceRemote, err := sst.OpenRemoteRepository(constructCtx, "passthrough:///"+testutil.ServerServe(t, sourceDir), transportCreds)
+		require.NoError(t, err)
+		defer sourceRemote.Close()
+
+		targetRepo := createOrOpenLocalRepository(t, filepath.Join(t.TempDir(), "target"), "target@test.com", "target")
+		defer targetRepo.Close()
+		require.NoError(t, targetRepo.SyncFrom(constructCtx, sourceRemote,
+			sst.WithBranch(sst.DefaultBranch), sst.WithDatasetIRIs(sst.IRI(ngA.URN()))))
+
+		dsA, err := targetRepo.Dataset(ctx, sst.IRI(ngA.URN()))
+		require.NoError(t, err)
+		assertCheckouts(t, constructCtx, dsA, oldCommit, tipCommit)
+		assertSiblingLeaf(t, ctx, targetRepo, oldCommit)
+
+		tipDetails, err := dsA.CommitDetailsByBranch(ctx, sst.DefaultBranch)
+		require.NoError(t, err)
+		assert.Equal(t, tipCommit, tipDetails.Commit)
+	})
+
+	t.Run("remote_to_remote", func(t *testing.T) {
+		sourceDir := filepath.Join(t.TempDir(), "source")
+		oldCommit, tipCommit := buildSource(t, sourceDir)
+
+		targetDir := filepath.Join(t.TempDir(), "target")
+		targetRepo := createOrOpenLocalRepository(t, targetDir, "target@test.com", "target")
+		targetRepo.Close()
+
+		transportCreds, err := testutil.TestTransportCreds()
+		require.NoError(t, err)
+		constructCtx := sstauth.ContextWithAuthProvider(ctx, testutil.TestProviderInstance)
+		sourceRemote, err := sst.OpenRemoteRepository(constructCtx, "passthrough:///"+testutil.ServerServe(t, sourceDir), transportCreds)
+		require.NoError(t, err)
+		defer sourceRemote.Close()
+		targetRemote, err := sst.OpenRemoteRepository(constructCtx, "passthrough:///"+testutil.ServerServe(t, targetDir), transportCreds)
+		require.NoError(t, err)
+		defer targetRemote.Close()
+
+		require.NoError(t, targetRemote.SyncFrom(constructCtx, sourceRemote,
+			sst.WithBranch(sst.DefaultBranch), sst.WithDatasetIRIs(sst.IRI(ngA.URN()))))
+
+		dsA, err := targetRemote.Dataset(constructCtx, sst.IRI(ngA.URN()))
+		require.NoError(t, err)
+		assertCheckouts(t, constructCtx, dsA, oldCommit, tipCommit)
+		assertSiblingLeaf(t, constructCtx, targetRemote, oldCommit)
+	})
+}
+
+func TestSyncFrom_FilteredSync_SiblingParentHistory(t *testing.T) {
+	ctx := context.TODO()
+	ngA := uuid.MustParse("b2000002-0000-4000-8000-00000000000a")
+	ngC := uuid.MustParse("b2000002-0000-4000-8000-00000000000c")
+
+	buildSource := func(t *testing.T, dir string) (cOnly, shared, aTip sst.Hash) {
+		t.Helper()
+		repo := createOrOpenLocalRepository(t, dir, "source@test.com", "source")
+		defer repo.Close()
+
+		stage := repo.OpenStage(sst.DefaultTriplexMode)
+		gC := stage.CreateNamedGraph(sst.IRI(ngC.URN()))
+		gC.CreateIRINode("main").AddStatement(rdf.Type, lci.Person)
+		var err error
+		cOnly, _, err = stage.Commit(ctx, "C only", sst.DefaultBranch)
+		require.NoError(t, err)
+
+		dsC, err := repo.Dataset(ctx, sst.IRI(ngC.URN()))
+		require.NoError(t, err)
+		stC, err := dsC.CheckoutBranch(ctx, sst.DefaultBranch, sst.DefaultTriplexMode)
+		require.NoError(t, err)
+		gA := stC.CreateNamedGraph(sst.IRI(ngA.URN()))
+		gA.CreateIRINode("main").AddStatement(rdf.Type, lci.Organization)
+		stC.NamedGraph(sst.IRI(ngC.URN())).GetIRINodeByFragment("main").AddStatement(rdfs.Label, sst.String("c2"))
+		shared, _, err = stC.Commit(ctx, "A and C together", sst.DefaultBranch)
+		require.NoError(t, err)
+
+		dsA, err := repo.Dataset(ctx, sst.IRI(ngA.URN()))
+		require.NoError(t, err)
+		stA, err := dsA.CheckoutBranch(ctx, sst.DefaultBranch, sst.DefaultTriplexMode)
+		require.NoError(t, err)
+		stA.NamedGraph(sst.IRI(ngA.URN())).GetIRINodeByFragment("main").AddStatement(rdfs.Label, sst.String("a2"))
+		aTip, _, err = stA.Commit(ctx, "only A", sst.DefaultBranch)
+		require.NoError(t, err)
+		require.NotEqual(t, shared, aTip)
+		require.NotEqual(t, cOnly, shared)
+		return cOnly, shared, aTip
+	}
+
+	assertClosure := func(t *testing.T, checkoutCtx context.Context, repo sst.Repository, cOnly, shared, aTip sst.Hash) {
+		t.Helper()
+		dsA, err := repo.Dataset(checkoutCtx, sst.IRI(ngA.URN()))
+		require.NoError(t, err)
+		tipDetails, err := dsA.CommitDetailsByBranch(checkoutCtx, sst.DefaultBranch)
+		require.NoError(t, err)
+		assert.Equal(t, aTip, tipDetails.Commit)
+		_, err = dsA.CheckoutCommit(checkoutCtx, shared, sst.DefaultTriplexMode)
+		require.NoError(t, err, "checkout shared A+C commit")
+
+		dsC, err := repo.Dataset(checkoutCtx, sst.IRI(ngC.URN()))
+		require.NoError(t, err)
+		branchesC, err := dsC.Branches(checkoutCtx)
+		require.NoError(t, err)
+		assert.NotContains(t, branchesC, sst.DefaultBranch)
+		_, err = dsC.CheckoutCommit(checkoutCtx, cOnly, sst.DefaultTriplexMode)
+		require.NoError(t, err, "checkout C parent commit")
+		_, err = dsC.CheckoutCommit(checkoutCtx, shared, sst.DefaultTriplexMode)
+		require.NoError(t, err, "checkout C at shared commit")
+	}
+
+	t.Run("local_to_local", func(t *testing.T) {
+		sourceDir := filepath.Join(t.TempDir(), "source")
+		cOnly, shared, aTip := buildSource(t, sourceDir)
+		sourceRepo, err := sst.OpenLocalRepository(sourceDir, "source@test.com", "source")
+		require.NoError(t, err)
+		defer sourceRepo.Close()
+
+		targetRepo := createOrOpenLocalRepository(t, filepath.Join(t.TempDir(), "target"), "target@test.com", "target")
+		defer targetRepo.Close()
+		require.NoError(t, targetRepo.SyncFrom(ctx, sourceRepo,
+			sst.WithBranch(sst.DefaultBranch), sst.WithDatasetIRIs(sst.IRI(ngA.URN()))))
+		assertClosure(t, ctx, targetRepo, cOnly, shared, aTip)
+	})
+
+	t.Run("remote_to_remote", func(t *testing.T) {
+		sourceDir := filepath.Join(t.TempDir(), "source")
+		cOnly, shared, aTip := buildSource(t, sourceDir)
+
+		targetDir := filepath.Join(t.TempDir(), "target")
+		targetRepo := createOrOpenLocalRepository(t, targetDir, "target@test.com", "target")
+		targetRepo.Close()
+
+		transportCreds, err := testutil.TestTransportCreds()
+		require.NoError(t, err)
+		constructCtx := sstauth.ContextWithAuthProvider(ctx, testutil.TestProviderInstance)
+		sourceRemote, err := sst.OpenRemoteRepository(constructCtx, "passthrough:///"+testutil.ServerServe(t, sourceDir), transportCreds)
+		require.NoError(t, err)
+		defer sourceRemote.Close()
+		targetRemote, err := sst.OpenRemoteRepository(constructCtx, "passthrough:///"+testutil.ServerServe(t, targetDir), transportCreds)
+		require.NoError(t, err)
+		defer targetRemote.Close()
+
+		require.NoError(t, targetRemote.SyncFrom(constructCtx, sourceRemote,
+			sst.WithBranch(sst.DefaultBranch), sst.WithDatasetIRIs(sst.IRI(ngA.URN()))))
+		assertClosure(t, constructCtx, targetRemote, cOnly, shared, aTip)
+	})
+}
+
+func commitOrgDataset(t *testing.T, repo sst.Repository, ctx context.Context, ngID uuid.UUID, label, message string) {
+	t.Helper()
+	stage := repo.OpenStage(sst.DefaultTriplexMode)
+	require.NotNil(t, stage)
+	graph := stage.CreateNamedGraph(sst.IRI(ngID.URN()))
+	main := graph.CreateIRINode("main")
+	main.AddStatement(rdf.Type, lci.Organization)
+	main.AddStatement(rdfs.Label, sst.String(label))
+	_, _, err := stage.Commit(ctx, message, sst.DefaultBranch)
+	require.NoError(t, err)
+}
+
+func assertDatasetCommitMessage(t *testing.T, repo sst.Repository, ctx context.Context, ngID uuid.UUID, message string) {
+	t.Helper()
+	ds, err := repo.Dataset(ctx, sst.IRI(ngID.URN()))
+	require.NoError(t, err)
+	require.NotNil(t, ds)
+	details, err := ds.CommitDetailsByBranch(ctx, sst.DefaultBranch)
+	require.NoError(t, err)
+	assert.Equal(t, message, details.Message)
+}
+
+func assertDatasetAbsent(t *testing.T, repo sst.Repository, ctx context.Context, ngID uuid.UUID) {
+	t.Helper()
+	ds, err := repo.Dataset(ctx, sst.IRI(ngID.URN()))
+	assert.Error(t, err)
+	assert.Nil(t, ds)
+}
+
+// TestSyncFrom_SuperRemote verifies SyncTo carries the source Repository Entry name
+// so Super Remote named entries sync to the intended Entry, not SuperRepository "default".
+func TestSyncFrom_SuperRemote(t *testing.T) {
+	transportCreds, err := testutil.TestTransportCreds()
+	require.NoError(t, err)
+	ctx := sstauth.ContextWithAuthProvider(context.TODO(), testutil.TestProviderInstance)
+
+	ngNamed := uuid.MustParse("c1efcf54-3e8e-4cc7-a7d1-82a9f613a501")
+	ngDefault := uuid.MustParse("c1efcf54-3e8e-4cc7-a7d1-82a9f613a502")
+
+	openSource := func(t *testing.T) (sst.SuperRepository, sst.Repository) {
+		t.Helper()
+		url := testutil.SuperServerServe(t, filepath.Join(t.TempDir(), "source"))
+		super, err := sst.OpenRemoteSuperRepository(ctx, url, transportCreds)
+		require.NoError(t, err)
+		t.Cleanup(func() { _ = super.Close() })
+
+		repoX, err := super.Create(ctx, "repoX")
+		require.NoError(t, err)
+		commitOrgDataset(t, repoX, ctx, ngNamed, "Named Entry Org", "named entry commit")
+
+		defaultRepo, err := super.Get(ctx, "default")
+		require.NoError(t, err)
+		commitOrgDataset(t, defaultRepo, ctx, ngDefault, "Default Entry Org", "default entry commit")
+		return super, repoX
+	}
+
+	t.Run("remote_to_remote_named_entry", func(t *testing.T) {
+		_, repoX := openSource(t)
+
+		targetSuper, err := sst.OpenRemoteSuperRepository(ctx, testutil.SuperServerServe(t, filepath.Join(t.TempDir(), "target")), transportCreds)
+		require.NoError(t, err)
+		t.Cleanup(func() { _ = targetSuper.Close() })
+
+		repoY, err := targetSuper.Create(ctx, "repoY")
+		require.NoError(t, err)
+
+		require.NoError(t, repoY.SyncFrom(ctx, repoX))
+
+		assertDatasetCommitMessage(t, repoY, ctx, ngNamed, "named entry commit")
+		assertDatasetAbsent(t, repoY, ctx, ngDefault)
+
+		targetDefault, err := targetSuper.Get(ctx, "default")
+		require.NoError(t, err)
+		assertDatasetAbsent(t, targetDefault, ctx, ngNamed)
+		assertDatasetAbsent(t, targetDefault, ctx, ngDefault)
+	})
+
+	t.Run("remote_to_local_named_entry", func(t *testing.T) {
+		_, repoX := openSource(t)
+
+		targetRepo := createOrOpenLocalRepository(t, filepath.Join(t.TempDir(), "target"), "target@test.com", "target")
+		defer targetRepo.Close()
+
+		require.NoError(t, targetRepo.SyncFrom(ctx, repoX))
+
+		assertDatasetCommitMessage(t, targetRepo, ctx, ngNamed, "named entry commit")
+		assertDatasetAbsent(t, targetRepo, ctx, ngDefault)
+	})
 }

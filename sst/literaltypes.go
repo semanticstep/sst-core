@@ -3,9 +3,15 @@
 package sst
 
 import (
+	"errors"
 	"fmt"
+	"math"
 	"strconv"
+	"strings"
 )
+
+// ErrInvalidLiteral indicates a lexical form outside the value's datatype.
+var ErrInvalidLiteral = errors.New("invalid literal")
 
 // Literal is an [Term] that represents a literal value.
 // The Literal provides method DataType that returns it's
@@ -37,17 +43,18 @@ func literalToObject(l *literal) Term {
 	switch l.typeOf {
 	case &literalTypeString.ibNode:
 		return String(l.value)
+	case &literalTypeDecimal.ibNode:
+		return Decimal(l.value)
 	case &literalTypeDouble.ibNode:
 		return Double(float64FromBytes(l.value))
 	case &literalTypeFloat.ibNode:
 		return Float(float32FromBytes(l.value))
 	case &literalTypeInteger.ibNode:
-		return Integer(int64FromBytes(l.value))
+		return integerFromStorage(l.value)
 	case &literalTypeBoolean.ibNode:
 		return Boolean(l.value == "t")
 	case &literalTypeLangString.ibNode:
-		// last two bytes are language tag
-		return LangString{Val: l.value[:len(l.value)-2], LangTag: l.value[len(l.value)-2:]}
+		return decodeLangString(l.value)
 	case &literalTypeByte.ibNode:
 		return Byte(int8FromBytes(l.value))
 	case &literalTypeShort.ibNode:
@@ -64,6 +71,11 @@ func literalToObject(l *literal) Term {
 		return UnsignedInt(uint32FromBytes(l.value))
 	case &literalTypeUnsignedLong.ibNode:
 		return UnsignedLong(uint64FromBytes(l.value))
+	case &literalTypeDate.ibNode:
+		return TypedString{Val: l.value, Type: &literalTypeDate.ibNode}
+	case &literalTypePositiveInteger.ibNode, &literalTypeNonNegativeInteger.ibNode,
+		&literalTypeNegativeInteger.ibNode, &literalTypeNonPositiveInteger.ibNode:
+		return TypedString{Val: l.value, Type: l.typeOf}
 	case &literalTypeDateTime.ibNode:
 		return TypedString{Val: l.value, Type: &literalTypeDateTime.ibNode}
 	case &literalTypeDateTimeStamp.ibNode:
@@ -74,17 +86,36 @@ func literalToObject(l *literal) Term {
 }
 
 func literalToString(l Literal) string {
-	switch o := l.(type) {
+	switch o := l.apiValue().(type) {
 	case String:
-		return "\"" + string(o) + "\""
+		return "\"" + escapeLiteral(string(o)) + "\""
+	case Decimal:
+		return "\"" + escapeLiteral(string(o)) + "\"^^xsd:decimal"
 	case LangString:
-		return "\"" + string(o.Val) + "\"" + "@" + string(o.LangTag)
+		return "\"" + escapeLiteral(o.Val) + "\"@" + o.LangTag
+	case TypedString:
+		datatype := o.DataType()
+		name := "<" + datatype.IRI().String() + ">"
+		if prefix, found := NamespaceToPrefix(datatype.OwningGraph().IRI().String()); found {
+			name = prefix + ":" + datatype.Fragment()
+		}
+		return "\"" + escapeLiteral(o.Val) + "\"^^" + name
 	case Double:
-		return strconv.FormatFloat(float64(o), 'f', 2, 64)
+		value := float64(o)
+		if math.IsInf(value, 0) || math.IsNaN(value) {
+			return xsdFloatString(value, 64)
+		}
+		text := strconv.FormatFloat(value, 'f', -1, 64)
+		if dot := strings.IndexByte(text, '.'); dot < 0 {
+			text += ".00"
+		} else if len(text)-dot == 2 {
+			text += "0"
+		}
+		return text
 	case Float:
-		return strconv.FormatFloat(float64(o), 'f', -1, 32)
+		return xsdFloatString(float64(o), 32)
 	case Integer:
-		return strconv.FormatInt(int64(o), 10)
+		return o.String()
 	case Boolean:
 		return strconv.FormatBool(bool(o))
 	case Byte:
@@ -103,8 +134,6 @@ func literalToString(l Literal) string {
 		return strconv.FormatUint(uint64(o), 10)
 	case UnsignedLong:
 		return strconv.FormatUint(uint64(o), 10)
-	case *literal:
-		return literalToString(literalToObject(o).(Literal))
 	default:
 		return fmt.Errorf("unknown literal type %T", o).Error()
 	}

@@ -44,7 +44,7 @@ var Class = classI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{Resource},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -73,7 +73,7 @@ var Container = containerI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{Resource},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -103,7 +103,7 @@ var ContainerMembershipProperty = containerMembershipPropertyI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{rdf.Property},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -133,7 +133,7 @@ var Datatype = datatypeI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{Class},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -162,7 +162,7 @@ var Literal = literalI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{Resource},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -189,7 +189,7 @@ var Resource = resourceI{sst.ElementInfo{
 	Element: sst.Element{Vocabulary: RDFSVocabulary, Name: "Resource"},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -219,7 +219,7 @@ var Comment = commentI{sst.ElementInfo{
 	ARange:            Literal,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -249,7 +249,7 @@ var Domain = domainI{sst.ElementInfo{
 	ARange:            Class,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -281,7 +281,7 @@ var IsDefinedBy = isDefinedByI{sst.ElementInfo{
 	ASubPropertyOf:    SeeAlso,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -311,7 +311,7 @@ var Label = labelI{sst.ElementInfo{
 	ARange:            Literal,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -341,7 +341,7 @@ var Member = memberI{sst.ElementInfo{
 	ARange:            Resource,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -371,7 +371,7 @@ var Range = rangeI{sst.ElementInfo{
 	ARange:            Class,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -401,7 +401,7 @@ var SeeAlso = seeAlsoI{sst.ElementInfo{
 	ARange:            Resource,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -431,7 +431,7 @@ var SubClassOf = subClassOfI{sst.ElementInfo{
 	ARange:            Class,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -461,6 +461,6 @@ var SubPropertyOf = subPropertyOfI{sst.ElementInfo{
 	ARange:            rdf.Property,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}

@@ -19,7 +19,7 @@ var InteractiveCmd = &cobra.Command{
 	Use:   "interactive",
 	Short: "Start an interactive mode for repository operations",
 	Run: func(cmd *cobra.Command, args []string) {
-		fmt.Println("Entering SST CLI tool in interactive mode. Type 'q' to quit, 'help' to see available commands.")
+		fmt.Println("SST-CLI tool started in interactive mode. Type 'q' to quit, 'help' to see available commands.")
 		StartInteractiveMode()
 	},
 }
@@ -101,7 +101,7 @@ func StartInteractiveMode() {
 // startBasicInteractiveMode is a fallback mode without readline features
 func startBasicInteractiveMode() {
 	fmt.Println("Warning: Command history is not available. Using basic input mode.")
-	fmt.Println("Entering SST CLI tool in interactive mode. Type 'q' to quit, 'help' to see available commands.")
+	fmt.Println("SST-CLI tool started in interactive mode. Type 'q' to quit, 'help' to see available commands.")
 
 	reader := bufio.NewReader(os.Stdin)
 	// Simple input loop without history

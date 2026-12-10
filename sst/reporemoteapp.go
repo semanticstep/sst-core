@@ -15,6 +15,7 @@ import (
 	"errors"
 	"fmt"
 	"log"
+	"net"
 	"os"
 	"strings"
 	"sync"
@@ -42,6 +43,12 @@ import (
 // required to invoke them. AccessMode values are ordered so that higher levels
 // imply lower ones: SuperAdmin >= Admin >= ReadWrite >= ReadOnly.
 var repositoryMethodRoles = map[string]sstauth.AccessMode{
+	"/sst.repository.RepositoryInspectionService/ReadBucket":         sstauth.AccessMode_Admin,
+	"/sst.repository.RepositoryInspectionService/ReadValue":          sstauth.AccessMode_Admin,
+	"/sst.repository.RepositoryInspectionService/FindHashReferences": sstauth.AccessMode_Admin,
+	"/sst.repository.RepositoryMaintenanceService/PlanUpgrade":       sstauth.AccessMode_Admin,
+	"/sst.repository.RepositoryMaintenanceService/StartUpgrade":      sstauth.AccessMode_Admin,
+	"/sst.repository.RepositoryMaintenanceService/GetUpgradeStatus":  sstauth.AccessMode_Admin,
 	// ===== package sst.repository =====
 	// RepoManagerService (SuperRepository operations require SuperAdmin)
 	"/sst.repository.RepoManagerService/ListRepos":       sstauth.AccessMode_SuperAdmin,
@@ -69,17 +76,20 @@ var repositoryMethodRoles = map[string]sstauth.AccessMode{
 	"/sst.repository.DatasetService/FindCommonParentRevision":    sstauth.AccessMode_ReadOnly,
 	"/sst.repository.DatasetService/GetCommitForDatasetRevision": sstauth.AccessMode_ReadOnly,
 	"/sst.repository.DatasetService/SyncTo":                      sstauth.AccessMode_ReadOnly,
+	"/sst.repository.DatasetService/CheckIntegrity":              sstauth.AccessMode_Admin,
 
 	// DatasetService (write)
-	"/sst.repository.DatasetService/CreateDataset": sstauth.AccessMode_ReadWrite,
-	"/sst.repository.DatasetService/SetBranch":     sstauth.AccessMode_ReadWrite,
-	"/sst.repository.DatasetService/PushDatasets":  sstauth.AccessMode_ReadWrite,
-	"/sst.repository.DatasetService/DocumentSet":   sstauth.AccessMode_ReadWrite,
-	"/sst.repository.DatasetService/SyncFrom":      sstauth.AccessMode_ReadWrite,
+	"/sst.repository.DatasetService/CreateDataset":   sstauth.AccessMode_ReadWrite,
+	"/sst.repository.DatasetService/SetBranch":       sstauth.AccessMode_ReadWrite,
+	"/sst.repository.DatasetService/PushDatasets":    sstauth.AccessMode_ReadWrite,
+	"/sst.repository.DatasetService/DocumentSet":     sstauth.AccessMode_ReadWrite,
+	"/sst.repository.DatasetService/SyncFrom":        sstauth.AccessMode_ReadWrite,
+	"/sst.repository.DatasetService/SyncFromChunked": sstauth.AccessMode_ReadWrite,
 
 	// DatasetService (high-risk write)
-	"/sst.repository.DatasetService/RemoveBranch":   sstauth.AccessMode_ReadWrite,
-	"/sst.repository.DatasetService/DocumentDelete": sstauth.AccessMode_ReadWrite,
+	"/sst.repository.DatasetService/RemoveBranch":               sstauth.AccessMode_ReadWrite,
+	"/sst.repository.DatasetService/DocumentClassificationsSet": sstauth.AccessMode_ReadWrite,
+	"/sst.repository.DatasetService/DocumentDelete":             sstauth.AccessMode_ReadWrite,
 
 	// RefService (read)
 	"/sst.repository.RefService/ListRefs": sstauth.AccessMode_ReadOnly,
@@ -90,7 +100,9 @@ var repositoryMethodRoles = map[string]sstauth.AccessMode{
 	"/sst.repository.CommitService/GetCommit":             sstauth.AccessMode_ReadOnly,
 	"/sst.repository.CommitService/CompareCommits":        sstauth.AccessMode_ReadOnly,
 	"/sst.repository.CommitService/GetCommitDetailsBatch": sstauth.AccessMode_ReadOnly,
+	"/sst.repository.CommitService/GetDatasetHistoryPage": sstauth.AccessMode_ReadOnly,
 	"/sst.repository.CommitService/CreateCommit":          sstauth.AccessMode_ReadWrite,
+	"/sst.repository.CommitService/CreateCommitStream":    sstauth.AccessMode_ReadWrite,
 
 	// ===== package sst.ssquery =====
 	"/sst.ssquery.IndexService/Search": sstauth.AccessMode_ReadOnly,
@@ -107,6 +119,40 @@ func stagePreCommitConstraints(
 		return nil, nil
 	}
 	return commitDocuments{repositoryIndex: repo.Bleve(), stageIndex: si}, nil
+}
+
+// stagePreCommitChecks enforces the preconditions stagePreCommitConstraints does without building a
+// stage index. Only Datasets the commit changes can conflict; their documents are returned for indexing.
+func stagePreCommitChecks(r *localFullRepository, s Stage) (postCommitNotifier, error) {
+	st, ok := s.(*stage)
+	if !ok || r.Bleve() == nil {
+		return nil, nil
+	}
+	documents := derivedDocuments{}
+	for id := range st.modifiedDatasets() {
+		if id == uuid.Nil {
+			continue
+		}
+		graph := st.NamedGraph(IRI(id.URN()))
+		if graph == nil {
+			continue
+		}
+		// A rebuild derives from stored content, so a graph still as read from it needs no sort.
+		if graph.(*namedGraph).cachedSstContent() == nil {
+			graph.SortTriples()
+		}
+		document, err := deriveDocument(r, graph)
+		if err != nil {
+			return nil, err
+		}
+		for _, q := range document.preConditions {
+			if err := checkPreCondition(r, nil, document.id, q); err != nil {
+				return nil, err
+			}
+		}
+		documents[id] = document
+	}
+	return documents, nil
 }
 
 func updateStageIndex(batchUpdateBatched *sync.Map, repo Repository, stage Stage) (bleve.Index, error) {
@@ -300,11 +346,54 @@ type RepositoryServerConfig struct {
 	Verbose     bool             // verbose log output, the value is a bool value, default false
 	DeriveInfo  *SSTDeriveInfo   `json:"-"` // the bleve configuration(mapping)
 	PerRepoAuth bool             // enable per-repository Keycloak client authorization
+	// superAdminInheritsRepoAdmin is selected internally when creating a SuperRepository server.
+	superAdminInheritsRepoAdmin bool
+	// MaxCommitBytes caps the NamedGraph content one commit may carry, and a value SyncFromChunked joins
+	// from pieces; 0 means 512 MiB.
+	MaxCommitBytes int64
+}
+
+// repoCheckedStreamMethods are the streaming RPCs whose handlers call checkStreamAccess.
+var repoCheckedStreamMethods = []string{
+	"/sst.repository.CommitService/CreateCommitStream",
+	"/sst.repository.DatasetService/CheckIntegrity",
+	"/sst.repository.DatasetService/DownloadNamedGraphRevision",
+	"/sst.repository.DatasetService/FetchDatasets",
+	"/sst.repository.DatasetService/SyncFrom",
+	"/sst.repository.DatasetService/SyncFromChunked",
+	"/sst.repository.DatasetService/SyncTo",
+	"/sst.ssquery.IndexService/Search",
+}
+
+// repoAccess is what a service needs to authorize a request against one Repository Entry.
+type repoAccess struct {
+	clientID                    string
+	perRepoAuth                 bool
+	superAdminInheritsRepoAdmin bool
+	methodRoles                 map[string]sstauth.AccessMode
+}
+
+func newRepoAccess(c *RepositoryServerConfig, perRepoAuth bool) repoAccess {
+	return repoAccess{
+		clientID: c.ClientID, perRepoAuth: perRepoAuth,
+		superAdminInheritsRepoAdmin: perRepoAuth && c.superAdminInheritsRepoAdmin,
+		methodRoles:                 repositoryMethodRoles,
+	}
+}
+
+// checkStreamAccess enforces method's roles for repoName, which a streaming RPC learns only from a message.
+func (a repoAccess) checkStreamAccess(ctx context.Context, repoName, method string) error {
+	if !a.perRepoAuth {
+		return nil
+	}
+	return sstauth.CheckRepoAccess(ctx, sstauth.PerRepoClientID(a.clientID, repoName), method, a.methodRoles, a.clientID, false, a.superAdminInheritsRepoAdmin)
 }
 
 // NewServer creates and initializes a new RepositoryServer instance using the provided configuration.
 // If the repository does not exist at the specified directory, it will be created automatically.
 // If the repository exists, it will be opened.
+// Startup and Bleve progress logs use GlobalLogger; configure SetLogger or
+// EnableDefaultLogger before calling NewServer to enable them.
 // Typical use:
 // // announces on the local network address
 // lis, err := net.Listen("tcp", bindAddress)
@@ -325,13 +414,15 @@ type RepositoryServerConfig struct {
 //	if err := s.Serve(lis); err != nil {
 //		log.Fatalf("failed to serve: %v", err)
 //	}
-func NewServer(c *RepositoryServerConfig) (*RepositoryServer, error) {
+func NewServer(c *RepositoryServerConfig) (server *RepositoryServer, err error) {
+	finish := logServerInitialization("Repository", c.RepoDir)
+	defer func() { finish(err) }()
 	// Single-repository mode does not use per-repository client authorization.
 	c.PerRepoAuth = false
 
 	repo, err := OpenLocalRepository(c.RepoDir, "default@semanticstep.net", "default")
 	if err != nil {
-		if err == ErrRepositoryDoesNotExist {
+		if errors.Is(err, ErrRepositoryDoesNotExist) {
 			repo, err = CreateLocalRepository(c.RepoDir, "default@semanticstep.net", "default", true)
 			if err != nil {
 				return nil, err
@@ -340,6 +431,7 @@ func NewServer(c *RepositoryServerConfig) (*RepositoryServer, error) {
 			return nil, err
 		}
 	}
+	GlobalLogger.Info("Repository opened", zap.String("path", c.RepoDir))
 
 	if err := repo.RegisterIndexHandler(c.DeriveInfo); err != nil {
 		return nil, err
@@ -348,17 +440,45 @@ func NewServer(c *RepositoryServerConfig) (*RepositoryServer, error) {
 	return newRepositoryServer(repo, c)
 }
 
+// Serve starts accepting gRPC requests and logs the listener address and outcome.
+func (s RepositoryServer) Serve(listener net.Listener) error {
+	return serveRepositoryGRPC(s.Server, listener, "Repository")
+}
+
+func logServerInitialization(kind, directory string) func(error) {
+	started := time.Now()
+	GlobalLogger.Info("gRPC server initialization started", zap.String("kind", kind), zap.String("repositoryDir", directory))
+	return func(err error) {
+		fields := []zap.Field{zap.String("kind", kind), zap.String("repositoryDir", directory), zap.Duration("elapsed", time.Since(started))}
+		if err != nil {
+			GlobalLogger.Error("gRPC server initialization failed", append(fields, zap.Error(err))...)
+			return
+		}
+		GlobalLogger.Info("gRPC server initialized", fields...)
+	}
+}
+
+func serveRepositoryGRPC(server *grpc.Server, listener net.Listener, kind string) error {
+	fields := []zap.Field{zap.String("kind", kind), zap.String("network", listener.Addr().Network()), zap.String("address", listener.Addr().String())}
+	GlobalLogger.Info("gRPC server listening", fields...)
+	err := server.Serve(listener)
+	if err != nil && !errors.Is(err, grpc.ErrServerStopped) {
+		GlobalLogger.Error("gRPC server stopped with an error", append(fields, zap.Error(err))...)
+	} else {
+		GlobalLogger.Info("gRPC server stopped", fields...)
+	}
+	return err
+}
+
 type indexServiceServer struct {
-	r             Repository
-	sr            SuperRepository
-	superClientID string
-	perRepoAuth   bool
-	methodRoles   map[string]sstauth.AccessMode
+	r  Repository
+	sr SuperRepository
+	repoAccess
 	bleveproto.UnimplementedIndexServiceServer
 }
 
-func initIndexServiceServer(r Repository, sr SuperRepository, superClientID string, perRepoAuth bool, methodRoles map[string]sstauth.AccessMode) indexServiceServer {
-	return indexServiceServer{r: r, sr: sr, superClientID: superClientID, perRepoAuth: perRepoAuth, methodRoles: methodRoles}
+func initIndexServiceServer(r Repository, sr SuperRepository, access repoAccess) indexServiceServer {
+	return indexServiceServer{r: r, sr: sr, repoAccess: access}
 }
 
 func indexServiceServerToRepository(i *indexServiceServer, ctx context.Context, repoName string) (Repository, error) {
@@ -390,26 +510,19 @@ func (i indexServiceServer) Search(stream bleveproto.IndexService_SearchServer) 
 		return err
 	}
 
-	if i.perRepoAuth {
-		repoURL := sstauth.PerRepoClientID(i.superClientID, sstauth.RepoNameFromRequest(req))
-		if err := sstauth.CheckRepoAccess(
-			stream.Context(),
-			repoURL,
-			"/sst.ssquery.IndexService/Search",
-			i.methodRoles,
-			i.superClientID,
-			false,
-		); err != nil {
-			return err
-		}
+	if err := i.checkStreamAccess(stream.Context(), sstauth.RepoNameFromRequest(req), "/sst.ssquery.IndexService/Search"); err != nil {
+		return err
 	}
 
 	repo, err := indexServiceServerToRepository(&i, stream.Context(), req.RepoName)
 	if err != nil {
 		return err
 	}
-
-	res, err := searchEncoded(stream.Context(), repo.Bleve(), req.Request)
+	index := repo.Bleve()
+	if index == nil {
+		return status.Errorf(codes.Unavailable, "Repository %q has no Bleve index", sstauth.RepoNameFromRequest(req))
+	}
+	res, err := searchEncoded(stream.Context(), index, req.Request)
 	if err != nil {
 		return err
 	}
@@ -427,9 +540,12 @@ func (i indexServiceServer) Search(stream bleveproto.IndexService_SearchServer) 
 }
 
 func newRepositoryServer(r Repository, c *RepositoryServerConfig) (*RepositoryServer, error) {
-	s := newServerWithConfig(c)
+	lookup := maintenanceRepositoryLookup(func(context.Context, string) (Repository, error) { return r, nil })
+	s := newServerWithConfig(c, lookup)
+	bboltproto.RegisterRepositoryMaintenanceServiceServer(s, &repositoryMaintenanceService{lookup: lookup})
+	bboltproto.RegisterRepositoryInspectionServiceServer(s, &repositoryInspectionService{lookup: lookup})
 
-	dsService := datasetServiceServer{r: r, TimeNow: time.Now, clientID: c.ClientID}
+	dsService := datasetServiceServer{r: r, TimeNow: time.Now, repoAccess: newRepoAccess(c, false), maxCommitBytes: c.MaxCommitBytes}
 	bboltproto.RegisterDatasetServiceServer(s, &dsService)
 	GlobalLogger.Info("datasetService has been registered")
 
@@ -437,11 +553,11 @@ func newRepositoryServer(r Repository, c *RepositoryServerConfig) (*RepositorySe
 	bboltproto.RegisterRefServiceServer(s, &refService)
 	GlobalLogger.Info("refService has been registered")
 
-	commitService := commitServiceServer{r: r}
+	commitService := commitServiceServer{r: r, repoAccess: newRepoAccess(c, false), maxCommitBytes: c.MaxCommitBytes}
 	bboltproto.RegisterCommitServiceServer(s, &commitService)
 	GlobalLogger.Info("commitService has been registered")
 
-	bleveproto.RegisterIndexServiceServer(s, initIndexServiceServer(r, nil, c.ClientID, c.PerRepoAuth, repositoryMethodRoles))
+	bleveproto.RegisterIndexServiceServer(s, initIndexServiceServer(r, nil, newRepoAccess(c, c.PerRepoAuth)))
 	GlobalLogger.Info("IndexService has been registered")
 
 	reflection.Register(s)
@@ -453,7 +569,7 @@ func newRepositoryServer(r Repository, c *RepositoryServerConfig) (*RepositorySe
 	return repoServer, nil
 }
 
-func newServerWithConfig(config *RepositoryServerConfig) *grpc.Server {
+func newServerWithConfig(config *RepositoryServerConfig, maintenance ...maintenanceRepositoryLookup) *grpc.Server {
 	// Capacity: status + log + recovery + auth + rbac
 	unaryInterceptors := make([]grpc.UnaryServerInterceptor, 0, 6)
 	streamInterceptors := make([]grpc.StreamServerInterceptor, 0, 6)
@@ -502,15 +618,19 @@ func newServerWithConfig(config *RepositoryServerConfig) *grpc.Server {
 
 			unaryInterceptors = append(
 				unaryInterceptors,
-				sstauth.UnaryRBACInterceptor(verifier, config.ClientID, config.PerRepoAuth, repositoryMethodRoles),
+				sstauth.UnaryRBACInterceptor(verifier, config.ClientID, config.PerRepoAuth, repositoryMethodRoles, config.superAdminInheritsRepoAdmin),
 			)
 			streamInterceptors = append(
 				streamInterceptors,
-				sstauth.StreamRBACInterceptor(verifier, config.ClientID, config.PerRepoAuth, repositoryMethodRoles),
+				sstauth.StreamRBACInterceptor(verifier, config.ClientID, config.PerRepoAuth, repositoryMethodRoles, repoCheckedStreamMethods...),
 			)
 		}
 	}
 
+	if len(maintenance) != 0 {
+		unaryInterceptors = append(unaryInterceptors, maintenanceUnaryInterceptor(maintenance[0]))
+		streamInterceptors = append(streamInterceptors, maintenanceStreamInterceptor(maintenance[0], newRepoAccess(config, config.PerRepoAuth)))
+	}
 	// 2) Server options: build chain ONCE
 	opts := make([]grpc.ServerOption, 0, 6)
 	opts = append(

@@ -3,7 +3,9 @@
 package sst_test
 
 import (
+	"bytes"
 	"context"
+	"io"
 	"path/filepath"
 	"testing"
 
@@ -159,6 +161,19 @@ func Test_PerRepoAuth_AccessControl(t *testing.T) {
 		assert.Equal(t, codes.PermissionDenied, status.Code(err))
 	})
 
+	t.Run("per-repo ReadOnly cannot update document classifications", func(t *testing.T) {
+		token := provider.IssueToken("user@test", []string{clientID + "#repoA"},
+			map[string][]string{clientID + "#repoA": {"ReadOnly"}})
+		userCtx := sstauth.ContextWithAuthProvider(ctx, &testutil.TestProvider{RawToken: token})
+		r, err := superRepo.Get(userCtx, "repoA")
+		require.NoError(t, err)
+		err = r.DocumentClassificationsSet(userCtx, sst.Hash{}, map[string]sst.IRI{
+			"classification1": "urn:example:system#Class",
+		})
+		require.Error(t, err)
+		assert.Equal(t, codes.PermissionDenied, status.Code(err))
+	})
+
 	t.Run("per-repo ReadWrite can write own repo", func(t *testing.T) {
 		token := provider.IssueToken(
 			"user@test",
@@ -171,6 +186,19 @@ func Test_PerRepoAuth_AccessControl(t *testing.T) {
 		require.NoError(t, err)
 		err = writeRepo(t, userCtx, r, "new-data")
 		require.NoError(t, err)
+	})
+
+	t.Run("per-repo ReadWrite writes own repo whatever its super role", func(t *testing.T) {
+		token := provider.IssueToken(
+			"user@test",
+			[]string{clientID, clientID + "#repoA"},
+			map[string][]string{clientID: {"ReadOnly"}, clientID + "#repoA": {"ReadWrite"}},
+		)
+		userCtx := sstauth.ContextWithAuthProvider(ctx, &testutil.TestProvider{RawToken: token})
+
+		r, err := superRepo.Get(userCtx, "repoA")
+		require.NoError(t, err)
+		require.NoError(t, writeRepo(t, userCtx, r, "both-audiences"))
 	})
 
 	t.Run("per-repo ReadWrite cannot write other repo", func(t *testing.T) {
@@ -187,6 +215,92 @@ func Test_PerRepoAuth_AccessControl(t *testing.T) {
 		require.Error(t, err)
 		assert.Equal(t, codes.PermissionDenied, status.Code(err))
 	})
+
+	// FetchDatasets and DownloadNamedGraphRevision learn the Repository Entry from a message.
+	readToken := func(entry string) context.Context {
+		token := provider.IssueToken(
+			"user@test",
+			[]string{clientID + "#" + entry},
+			map[string][]string{clientID + "#" + entry: {"ReadOnly"}},
+		)
+		return sstauth.ContextWithAuthProvider(ctx, &testutil.TestProvider{RawToken: token})
+	}
+	streamedRepoB, err := superRepo.Get(repoBCtx, "repoB")
+	require.NoError(t, err)
+	graphB, commitB, revisionB := commitGraph(repoBCtx, t, streamedRepoB)
+	datasetB, err := streamedRepoB.Dataset(repoBCtx, graphB)
+	require.NoError(t, err)
+
+	t.Run("per-repo ReadOnly checks out own repo", func(t *testing.T) {
+		checkedOut, err := datasetB.CheckoutCommit(readToken("repoB"), commitB, sst.DefaultTriplexMode)
+		require.NoError(t, err)
+		require.NotNil(t, checkedOut.NamedGraph(graphB))
+		var content bytes.Buffer
+		require.NoError(t, streamedRepoB.ExtractSstFile(readToken("repoB"), revisionB, &content))
+		require.NotZero(t, content.Len())
+	})
+
+	t.Run("per-repo ReadOnly cannot check out other repo", func(t *testing.T) {
+		_, err := datasetB.CheckoutCommit(readToken("repoA"), commitB, sst.DefaultTriplexMode)
+		require.Error(t, err)
+		assert.Equal(t, codes.PermissionDenied, status.Code(err))
+	})
+
+	t.Run("per-repo ReadOnly cannot download other repo's revision", func(t *testing.T) {
+		err := streamedRepoB.ExtractSstFile(readToken("repoA"), revisionB, io.Discard)
+		require.Error(t, err)
+		assert.Equal(t, codes.PermissionDenied, status.Code(err))
+	})
+
+	// SyncFromChunked, like SyncFrom, learns the Repository Entry from its metadata message.
+	local, err := sst.CreateLocalRepository(filepath.Join(t.TempDir(), "local"), "default@semanticstep.net", "default", true)
+	require.NoError(t, err)
+	defer local.Close()
+	seedRepo(t, ctx, local, "synced")
+	syncAs := func(t *testing.T, entry string, roles map[string][]string) error {
+		audiences := make([]string, 0, len(roles))
+		for audience := range roles {
+			audiences = append(audiences, audience)
+		}
+		token := provider.IssueToken("user@test", audiences, roles)
+		userCtx := sstauth.ContextWithAuthProvider(ctx, &testutil.TestProvider{RawToken: token})
+		r, err := superRepo.Get(userCtx, entry)
+		require.NoError(t, err)
+		return r.SyncFrom(userCtx, local)
+	}
+
+	t.Run("per-repo ReadWrite syncs into own repo", func(t *testing.T) {
+		require.NoError(t, syncAs(t, "repoA", map[string][]string{clientID + "#repoA": {"ReadWrite"}}))
+	})
+
+	t.Run("per-repo ReadWrite syncs into own repo whatever its super role", func(t *testing.T) {
+		require.NoError(t, syncAs(t, "repoA", map[string][]string{clientID: {"ReadOnly"}, clientID + "#repoA": {"ReadWrite"}}))
+	})
+
+	t.Run("per-repo ReadOnly cannot sync into own repo", func(t *testing.T) {
+		err := syncAs(t, "repoA", map[string][]string{clientID + "#repoA": {"ReadOnly"}})
+		require.Error(t, err)
+		assert.Equal(t, codes.PermissionDenied, status.Code(err), "%v", err)
+	})
+
+	t.Run("per-repo ReadWrite cannot sync into other repo", func(t *testing.T) {
+		err := syncAs(t, "repoB", map[string][]string{clientID + "#repoA": {"ReadWrite"}})
+		require.Error(t, err)
+		assert.Equal(t, codes.PermissionDenied, status.Code(err), "%v", err)
+	})
+}
+
+// commitGraph commits one NamedGraph to repo and returns its IRI, the Commit and its revision.
+func commitGraph(ctx context.Context, t *testing.T, repo sst.Repository) (sst.IRI, sst.Hash, sst.Hash) {
+	t.Helper()
+	st := repo.OpenStage(sst.DefaultTriplexMode)
+	ng := st.CreateNamedGraph(sst.IRI("urn:uuid:" + uuid.New().String()))
+	ng.CreateIRINode("streamed", lci.Person)
+	commit, _, err := st.Commit(ctx, "streamed", sst.DefaultBranch)
+	require.NoError(t, err)
+	details, err := repo.CommitDetails(ctx, []sst.Hash{commit})
+	require.NoError(t, err)
+	return ng.IRI(), commit, details[0].NamedGraphRevisions[ng.IRI()]
 }
 
 // Test_PerRepoAuthBackwardCompatibility verifies that a single RepositoryServer
@@ -237,6 +351,24 @@ func Test_PerRepoAuthBackwardCompatibility(t *testing.T) {
 		err := writeRepo(t, roCtx, repo, "forbidden")
 		require.Error(t, err)
 		assert.Equal(t, codes.PermissionDenied, status.Code(err))
+	})
+
+	t.Run("only super ReadWrite can sync into the repo", func(t *testing.T) {
+		local, err := sst.CreateLocalRepository(filepath.Join(t.TempDir(), "local"), "default@semanticstep.net", "default", true)
+		require.NoError(t, err)
+		defer local.Close()
+		seedRepo(t, ctx, local, "synced")
+		roToken := provider.IssueToken(
+			"user@test",
+			[]string{clientID},
+			map[string][]string{clientID: {"ReadOnly"}},
+		)
+		roCtx := sstauth.ContextWithAuthProvider(ctx, &testutil.TestProvider{RawToken: roToken})
+
+		err = repo.SyncFrom(roCtx, local)
+		require.Error(t, err)
+		assert.Equal(t, codes.PermissionDenied, status.Code(err))
+		require.NoError(t, repo.SyncFrom(rwCtx, local))
 	})
 
 	t.Run("per-repo audience is rejected when PerRepoAuth disabled", func(t *testing.T) {

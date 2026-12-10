@@ -618,44 +618,12 @@ func Test_LocalFullRepository_UUIDNamedGraph(t *testing.T) {
 		datasetRevisionHash, ok := cd.DatasetRevisions[ngCIRI]
 		assert.True(t, ok, "dataset revision should exist in commit details")
 
-		foundCommitHash, err := ds.CommitForRevision(context.TODO(), datasetRevisionHash)
+		foundCommitHashes, err := ds.CommitForRevision(context.TODO(), datasetRevisionHash)
 		assert.NoError(t, err)
-		assert.Equal(t, commitHash, foundCommitHash, "CommitForRevision should return the original commit hash")
+		assert.Contains(t, foundCommitHashes, commitHash, "CommitForRevision should return the containing Commit")
 
 		_, err = ds.CommitForRevision(context.TODO(), sst.BytesToHash([]byte("non-existent-revision")))
 		assert.ErrorIs(t, err, sst.ErrDatasetRevisionNotFound)
-	})
-
-	t.Run("SetBranchRevision", func(t *testing.T) {
-		repo, err := sst.OpenLocalRepository(dir, "default@semanticstep.net", "default")
-		if err != nil {
-			panic(err)
-		}
-		defer repo.Close()
-
-		ds, err := repo.Dataset(context.TODO(), ngCIRI)
-		if err != nil {
-			panic(err)
-		}
-
-		cd, err := ds.CommitDetailsByHash(context.TODO(), commitHash)
-		assert.NoError(t, err)
-		datasetRevisionHash, ok := cd.DatasetRevisions[ngCIRI]
-		assert.True(t, ok, "dataset revision should exist in commit details")
-
-		err = ds.SetBranchRevision(context.TODO(), datasetRevisionHash, "revisionBranch")
-		assert.NoError(t, err)
-
-		branchCommitHashMap, err := ds.Branches(context.TODO())
-		assert.NoError(t, err)
-		assert.Equal(t, commitHash, branchCommitHashMap["revisionBranch"], "branch should point to the commit that created the revision")
-
-		err = ds.SetBranchRevision(context.TODO(), sst.BytesToHash([]byte("non-existent-revision")), "revisionBranch2")
-		assert.ErrorIs(t, err, sst.ErrDatasetRevisionNotFound)
-
-		// Clean up so that subsequent subtests see the expected branch state.
-		err = ds.RemoveBranch(context.TODO(), "revisionBranch")
-		assert.NoError(t, err)
 	})
 
 	t.Run("setBranch", func(t *testing.T) {

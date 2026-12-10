@@ -11,7 +11,6 @@ import (
 	"fmt"
 	"io"
 	"math"
-	"math/bits"
 	"sort"
 	"strings"
 	"unsafe"
@@ -29,21 +28,98 @@ var (
 	errNotaUUID        = errors.New("not a UUID")
 )
 
+const maxSSTStringBytes = 64 << 20
+
 type namedGraphAndIndexedNodes = struct {
 	graph       NamedGraph
 	sortedNodes []IBNode
 }
 
 type graphReadingContext struct {
+	// Non-nil only at explicit migration entry points.
+	migration              *legacySSTReadState
+	nodeCount              uint
+	contentBytes           func(atLeast int) (int, error) // Bytes of content there are, once atLeast or all; nil reads trusted content without bounds.
+	allocated              uint64
 	graphOffsets           []int
 	sortedNodes            []IBNode
 	sortedImportedGraphs   []namedGraphAndIndexedNodes
 	sortedReferencedGraphs []namedGraphAndIndexedNodes
 }
 
-// SstRead reads an SST binary file and returns the contained main NamedGraph.
+// SstRead reads a current-encoding SST binary file and returns its main NamedGraph.
+// Historical Collection Literal slots must be converted through migration first.
 func SstRead(r *bufio.Reader, mode TriplexMode) (NamedGraph, error) {
+	var gc graphReadingContext
+	return readSstGraph(r, mode, &gc)
+}
+
+// sstRead is SstRead, also returning the dictionary as read.
+func sstRead(r *bufio.Reader, mode TriplexMode) (NamedGraph, *graphReadingContext, error) {
+	return sstReadBounded(r, mode, nil)
+}
+
+// sstReadBounded is sstRead for untrusted content: its lists grow only as entries arrive, and its Triplexes are
+// allocated only once contentBytes, which may wait for more to arrive, shows enough content to need them.
+func sstReadBounded(r *bufio.Reader, mode TriplexMode, contentBytes func(atLeast int) (int, error)) (NamedGraph, *graphReadingContext, error) {
+	gc := graphReadingContext{contentBytes: contentBytes}
+	ng, err := readSstGraph(r, mode, &gc)
+	return ng, &gc, err
+}
+
+// capacity is what to reserve for a list content claims n entries for: all of them only where it is trusted.
+func (gc *graphReadingContext) capacity(n uint) int {
+	if gc.contentBytes != nil && n > 1<<16 {
+		return 1 << 16
+	}
+	return int(n)
+}
+
+// allocate counts n more Triplexes claimed, refusing more than a NamedGraph can address.
+func (gc *graphReadingContext) allocate(n uint) error {
+	if gc.contentBytes != nil && (n > math.MaxUint32 || gc.allocated+uint64(n) > math.MaxUint32) {
+		return fmt.Errorf("SST Triplex count exceeds %d", uint64(math.MaxUint32))
+	}
+	gc.allocated += uint64(n)
+	return nil
+}
+
+// reserve refuses the Triplexes claimed so far where content of its size cannot need them: a Triple takes 2 bytes
+// or more and names at most 3 nodes, so content needs at most 2 per byte.
+func (gc *graphReadingContext) reserve() error {
+	if gc.contentBytes == nil {
+		return nil
+	}
+	needed := int((gc.allocated + 1) / 2)
+	size, err := gc.contentBytes(needed)
+	if err != nil {
+		return err
+	}
+	if size < needed {
+		return fmt.Errorf("SST Triplex count %d exceeds what %d bytes of content hold", gc.allocated, size)
+	}
+	return nil
+}
+
+// readSstGraph also exposes transient encoding information to Repository maintenance.
+func readSstGraph(r *bufio.Reader, mode TriplexMode, gc *graphReadingContext) (result NamedGraph, err error) {
 	st := OpenStage(mode)
+	if st == nil {
+		return nil, wrapError(fmt.Errorf("%w: %d", ErrUnsupportedTriplexMode, mode))
+	}
+	defer func() {
+		if p := recover(); p != nil {
+			if cause, ok := p.(error); ok {
+				err = wrapError(fmt.Errorf("%w: %w", ErrInvalidSST, cause))
+			} else {
+				err = wrapError(fmt.Errorf("%w: %v", ErrInvalidSST, p))
+			}
+		}
+		if err != nil {
+			st.Close()
+			result = nil
+		}
+	}()
 	graphID, graphIRI, err := sstReadGraphID(r)
 	if err != nil {
 		return nil, err
@@ -57,20 +133,19 @@ func SstRead(r *bufio.Reader, mode TriplexMode) (NamedGraph, error) {
 		ng = st.CreateNamedGraph(IRI(graphIRI))
 	}
 
-	var gc graphReadingContext
-	err = readHeader(r, st, ng, &gc)
+	err = readHeader(r, st, ng, gc)
 	if err != nil {
-		panic(err)
+		return nil, err
 	}
 	// reads the dictionary section of the binary SST file
-	err = readDictionary(r, ng, &gc)
+	err = readDictionary(r, ng, gc)
 	if err != nil {
-		panic(err)
+		return nil, err
 	}
 	// reads the content section of a binary SST file
-	err = readContent(r, &gc)
+	err = readContent(r, gc)
 	if err != nil {
-		panic(err)
+		return nil, err
 	}
 	_, err = r.ReadByte()
 	if !errors.Is(err, io.EOF) {
@@ -97,9 +172,8 @@ func sstReadGraphImports(r *bufio.Reader) (NamedGraph, error) {
 	return graph, err
 }
 
-// reads header of a binary SST file(includes SST-1.0 AND urn:uuid)
+// Reads the SST header and NamedGraph IRI.
 func sstReadGraphID(r *bufio.Reader) (graphID uuid.UUID, iri string, _ error) {
-	// ensures that the file starts with the string "SST-1.0"
 	err := readHeaderMagic(r)
 	if err != nil {
 		if errors.Is(err, io.EOF) {
@@ -124,7 +198,7 @@ func sstReadGraphID(r *bufio.Reader) (graphID uuid.UUID, iri string, _ error) {
 	if notUUID {
 		graphIRI, err := NewIRI(graphURI)
 		if err != nil {
-			panic(err)
+			return graphID, "", err
 		}
 		graphID = uuid.NewSHA1(uuid.NameSpaceURL, ([]byte)(graphIRI.String()))
 		return graphID, graphURI, nil
@@ -145,7 +219,7 @@ func sstReadGraphURI(r *bufio.Reader) (graphURI string, _ error) {
 	return readString(r)
 }
 
-// check that the file starts with "SST-1.0"
+// readHeaderMagic checks the SST-1.0 file header.
 func readHeaderMagic(r *bufio.Reader) error {
 	header := make([]byte, len(sstFileHeader))
 	_, err := io.ReadFull(r, header)
@@ -171,7 +245,7 @@ func readHeader(
 	if err != nil {
 		return err
 	}
-	gc.sortedReferencedGraphs = make([]namedGraphAndIndexedNodes, referencedGraphCount)
+	gc.sortedReferencedGraphs = make([]namedGraphAndIndexedNodes, 0, gc.capacity(referencedGraphCount))
 	// loop over other referenced NamedGraph, sorted alphabetically:
 	for i := uint(0); i < referencedGraphCount; i++ {
 		// the IRI string of the referenced NamedGraphs
@@ -180,7 +254,7 @@ func readHeader(
 			return err
 		}
 		eg := stage.referencedGraphByURI(referencedGraphIRI)
-		gc.sortedReferencedGraphs[i] = namedGraphAndIndexedNodes{graph: eg}
+		gc.sortedReferencedGraphs = append(gc.sortedReferencedGraphs, namedGraphAndIndexedNodes{graph: eg})
 	}
 	return nil
 }
@@ -194,7 +268,7 @@ func readHeaderImports(
 	if err != nil {
 		return err
 	}
-	gc.sortedImportedGraphs = make([]namedGraphAndIndexedNodes, graphImportCount)
+	gc.sortedImportedGraphs = make([]namedGraphAndIndexedNodes, 0, gc.capacity(graphImportCount))
 	// loop over all imported NamedGraph, sorted alphabetically according the IRI (e.g. a URN-UUID)
 	for i := uint(0); i < graphImportCount; i++ {
 		// the IRI (i.e. URN-UUID for application NamedGraphs or the standard URL/URN) string of the imported NamedGraph;
@@ -205,7 +279,7 @@ func readHeaderImports(
 		}
 		ig := sourceStage.referencedGraphByURI(importURI)
 		graph.AddImport(ig)
-		gc.sortedImportedGraphs[i] = namedGraphAndIndexedNodes{graph: ig}
+		gc.sortedImportedGraphs = append(gc.sortedImportedGraphs, namedGraphAndIndexedNodes{graph: ig})
 	}
 	return nil
 }
@@ -234,10 +308,9 @@ func readDictionary(r *bufio.Reader, graph NamedGraph, gc *graphReadingContext) 
 		panic(err)
 	}
 	GlobalLogger.Debug("readDictionary: ", zap.Uint("blankNodeCount", blankNodeCount))
-	gc.sortedNodes = make([]IBNode, iriNodeCount+blankNodeCount)
-
 	var tripleCount int
-	tripleCount, err = gatherTriplesForReading(r, graph.(*namedGraph), iriNodeCount, gc.sortedNodes)
+	tripleCount, gc.sortedNodes, err = gatherTriplesForReading(r, graph.(*namedGraph), iriNodeCount,
+		make([]IBNode, 0, gc.capacity(iriNodeCount)+gc.capacity(blankNodeCount)), gc)
 	if err != nil {
 		return err
 	}
@@ -252,15 +325,21 @@ func readDictionary(r *bufio.Reader, graph NamedGraph, gc *graphReadingContext) 
 		if err != nil {
 			panic(err)
 		}
+		if err := gc.allocate(allocatedTriplexCnt); err != nil {
+			return err
+		}
 		var d IBNode
 		d, tripleCount = graph.createAllocatedNode("", blankNodeType, tripleCount, int(allocatedTriplexCnt))
 		uuidData := [11]byte{'b'}
-		uuidDataLen := binary.PutUvarint(uuidData[1:], (uint64)(i))
+		uuidDataLen := binary.PutUvarint(uuidData[1:], uint64(i))
 		err = d.asUuidIBNode().setFragment(uuid.NewSHA1(graph.ID(), uuidData[0:uuidDataLen+1]))
 		if err != nil {
 			return err
 		}
-		gc.sortedNodes[iriNodeCount+i] = d
+		gc.sortedNodes = append(gc.sortedNodes, d)
+	}
+	if err := gc.reserve(); err != nil {
+		return err
 	}
 	graph.allocateTriplexes(tripleCount)
 	gc.graphOffsets = make([]int, len(gc.sortedImportedGraphs)+len(gc.sortedReferencedGraphs)+1)
@@ -272,13 +351,17 @@ func readDictionary(r *bufio.Reader, graph NamedGraph, gc *graphReadingContext) 
 		if err != nil {
 			return err
 		}
-		gc.sortedImportedGraphs[i].sortedNodes = make([]IBNode, referencedTreeCount)
 		importedNamedGraph := gc.sortedImportedGraphs[i].graph
-		_, err = gatherTriplesForReading(r, importedNamedGraph.(*namedGraph), referencedTreeCount, gc.sortedImportedGraphs[i].sortedNodes)
+		importedTriplexCount, nodes, err := gatherTriplesForReading(r, importedNamedGraph.(*namedGraph), referencedTreeCount,
+			make([]IBNode, 0, gc.capacity(referencedTreeCount)), gc)
 		if err != nil {
 			return err
 		}
-		importedNamedGraph.allocateTriplexes(tripleCount)
+		gc.sortedImportedGraphs[i].sortedNodes = nodes
+		if err := gc.reserve(); err != nil {
+			return err
+		}
+		importedNamedGraph.allocateTriplexes(importedTriplexCount)
 		gc.graphOffsets[i+1], graphOffsetTop = graphOffsetTop, graphOffsetTop+int(referencedTreeCount)
 	}
 	for i := range gc.sortedReferencedGraphs {
@@ -286,15 +369,19 @@ func readDictionary(r *bufio.Reader, graph NamedGraph, gc *graphReadingContext) 
 		if err != nil {
 			return err
 		}
-		gc.sortedReferencedGraphs[i].sortedNodes = make([]IBNode, referencedTreeCount)
 		ng := gc.sortedReferencedGraphs[i].graph.(*namedGraph)
-		tripleCount, err := gatherTriplesForReading(r, ng, referencedTreeCount, gc.sortedReferencedGraphs[i].sortedNodes)
+		tripleCount, nodes, err := gatherTriplesForReading(r, ng, referencedTreeCount, make([]IBNode, 0, gc.capacity(referencedTreeCount)), gc)
 		if err != nil {
+			return err
+		}
+		gc.sortedReferencedGraphs[i].sortedNodes = nodes
+		if err := gc.reserve(); err != nil {
 			return err
 		}
 		ng.allocateTriplexes(tripleCount)
 		gc.graphOffsets[i+len(gc.sortedImportedGraphs)+1], graphOffsetTop = graphOffsetTop, graphOffsetTop+int(referencedTreeCount)
 	}
+	gc.nodeCount = uint(graphOffsetTop)
 	return nil
 }
 
@@ -303,7 +390,8 @@ func gatherTriplesForReading(
 	ng *namedGraph,
 	nodeCount uint,
 	sortedNodes []IBNode,
-) (tripleCount int, err error) {
+	gc *graphReadingContext,
+) (tripleCount int, _ []IBNode, err error) {
 	if ng != nil {
 		GlobalLogger.Debug("gatherTriplesForReading: ", zap.String("NG BaseIRI", ng.baseIRI))
 	} else {
@@ -319,36 +407,29 @@ func gatherTriplesForReading(
 		if err != nil {
 			panic(err)
 		}
-		GlobalLogger.Debug("gatherTriplesForReading: ", zap.String("fragment", fragment), zap.Uint("allocatedTriplexCnt", allocatedTriplexCnt))
+		if err := gc.allocate(allocatedTriplexCnt); err != nil {
+			return 0, nil, err
+		}
 
-		sortedNodes[i], tripleCount = ng.createAllocatedNode(
+		var node IBNode
+		node, tripleCount = ng.createAllocatedNode(
 			fragment,
 			iriNodeType,
 			tripleCount,
 			int(allocatedTriplexCnt),
 		)
+		sortedNodes = append(sortedNodes, node)
 	}
-	return tripleCount, nil
+	return tripleCount, sortedNodes, nil
 }
 
 // reads the content section of a binary SST file;
 // loop over gc.sortedNodes
 func readContent(r *bufio.Reader, gc *graphReadingContext) error {
 	for _, s := range gc.sortedNodes {
-		nodeTripleCount, err := readUint(r)
+		collection, err := readSstNodeTriples(r, gc, s)
 		if err != nil {
 			return err
-		}
-		for i := uint(0); i < nodeTripleCount; i++ {
-			p, err := readIBNode(r, gc)
-			if err != nil {
-				return err
-			}
-			o, err := readIBNode(r, gc)
-			if err != nil {
-				return err
-			}
-			s.appendUniqueNodeTriple(p, o)
 		}
 		literalTripleCount, err := readUint(r)
 		if err != nil {
@@ -359,26 +440,68 @@ func readContent(r *bufio.Reader, gc *graphReadingContext) error {
 			if err != nil {
 				return err
 			}
-			err = readLiteral(-1, r, true, func(o Literal) {
-				s.appendUniqueLiteralTriple(p, o)
+			err = readLiteral(r, true, func(o Literal) {
+				collection.literal(s, p, o)
 			}, func(l LiteralCollection) {
-				s.appendUniqueLiteralCollectionTriple(p, l)
+				collection.literal(s, p, l)
 			})
 			if err != nil {
 				return err
 			}
 		}
-		if s != nil {
-			s.extractCollectionMembers()
+		if err := collection.finish(s); err != nil {
+			return err
+		}
+		if gc.migration != nil && collection.migration.used {
+			gc.migration.literalSlots = true
 		}
 	}
 	return nil
+}
+
+func readSstNodeTriples(r *bufio.Reader, gc *graphReadingContext, s IBNode) (sstCollectionReadState, error) {
+	var collection sstCollectionReadState
+	if gc.migration != nil {
+		collection.migration = &legacyCollectionReadState{}
+	}
+	nodeTripleCount, err := readUint(r)
+	if err != nil {
+		return collection, err
+	}
+	for range nodeTripleCount {
+		p, err := readIBNode(r, gc)
+		if err != nil {
+			return collection, err
+		}
+		objIndex, err := readUint(r)
+		if err != nil {
+			return collection, err
+		}
+		// N denotes a Literal slot, not a Node to restore. In particular,
+		// the ordinary (F,F) pair may be the actual rdf:first member.
+		var object IBNode
+		if objIndex != gc.nodeCount || !p.Is(rdfFirst) {
+			object, err = gc.nodeAt(objIndex)
+			if err != nil {
+				return collection, err
+			}
+		}
+		collection.node(s, p, object)
+	}
+	return collection, nil
 }
 
 func readIBNode(r *bufio.Reader, gc *graphReadingContext) (IBNode, error) {
 	index, err := readUint(r)
 	if err != nil {
 		return nil, err
+	}
+	return gc.nodeAt(index)
+}
+
+func (gc *graphReadingContext) nodeAt(index uint) (IBNode, error) {
+	if index >= gc.nodeCount {
+		return nil, wrapError(fmt.Errorf("%w: node index %d outside dictionary of %d nodes", ErrInvalidSST, index, gc.nodeCount))
 	}
 	offset := sort.SearchInts(gc.graphOffsets, int(index))
 	if offset >= len(gc.graphOffsets) || gc.graphOffsets[offset] != int(index) {
@@ -396,14 +519,10 @@ func readIBNode(r *bufio.Reader, gc *graphReadingContext) (IBNode, error) {
 	default:
 		returnIB = gc.sortedReferencedGraphs[offset-len(gc.sortedImportedGraphs)-1].sortedNodes[index-uint(gc.graphOffsets[offset])]
 	}
-	GlobalLogger.Debug("readIBNode",
-		zap.Uint("index", index),
-		zap.Int("offset", offset),
-		zap.String("returnIB fragment", returnIB.iriOrID()))
 	return returnIB, nil
 }
 
-func readLiteral(readerSource int, r *bufio.Reader, allowCollection bool, literalCallback func(Literal), literalCollectionCallback func(l LiteralCollection)) error {
+func readLiteral(r *bufio.Reader, allowCollection bool, literalCallback func(Literal), literalCollectionCallback func(l LiteralCollection)) error {
 	lc, cc := literalCallback, literalCollectionCallback
 	if lc == nil {
 		lc = func(Literal) {}
@@ -412,85 +531,6 @@ func readLiteral(readerSource int, r *bufio.Reader, allowCollection bool, litera
 		cc = func(LiteralCollection) {}
 	}
 	kind, err := readUint(r)
-	if readerSource == -1 {
-		switch kind {
-		case uint(writtenLiteralString):
-			GlobalLogger.Debug("readUint from base", zap.String("literal type", "String"))
-		case uint(writtenLiteralLangString):
-			GlobalLogger.Debug("readUint from base", zap.String("literal type", "LangString"))
-		case uint(writtenLiteralBoolean):
-			GlobalLogger.Debug("readUint from base", zap.String("literal type", "LiteralBoolean"))
-		case uint(writtenLiteralInteger):
-			GlobalLogger.Debug("readUint from base", zap.String("literal type", "LiteralInteger"))
-		case uint(writtenLiteralDouble):
-			GlobalLogger.Debug("readUint from base", zap.String("literal type", "LiteralDouble"))
-		case uint(writtenLiteralFloat):
-			GlobalLogger.Debug("readUint from base", zap.String("literal type", "LiteralFloat"))
-		case uint(writtenLiteralByte):
-			GlobalLogger.Debug("readUint from base", zap.String("literal type", "LiteralByte"))
-		case uint(writtenLiteralShort):
-			GlobalLogger.Debug("readUint from base", zap.String("literal type", "LiteralShort"))
-		case uint(writtenLiteralInt):
-			GlobalLogger.Debug("readUint from base", zap.String("literal type", "LiteralInt"))
-		case uint(writtenLiteralLong):
-			GlobalLogger.Debug("readUint from base", zap.String("literal type", "LiteralLong"))
-		case uint(writtenLiteralUnsignedByte):
-			GlobalLogger.Debug("readUint from base", zap.String("literal type", "LiteralUnsignedByte"))
-		case uint(writtenLiteralUnsignedShort):
-			GlobalLogger.Debug("readUint from base", zap.String("literal type", "LiteralUnsignedShort"))
-		case uint(writtenLiteralUnsignedInt):
-			GlobalLogger.Debug("readUint from base", zap.String("literal type", "LiteralUnsignedInt"))
-		case uint(writtenLiteralUnsignedLong):
-			GlobalLogger.Debug("readUint from base", zap.String("literal type", "LiteralUnsignedLong"))
-		case uint(writtenLiteralDateTime):
-			GlobalLogger.Debug("readUint from base", zap.String("literal type", "DateTime"))
-		case uint(writtenLiteralDateTimeStamp):
-			GlobalLogger.Debug("readUint from base", zap.String("literal type", "DateTimeStamp"))
-		case uint(writtenLiteralCollection):
-			GlobalLogger.Debug("readUint from base", zap.String("literal type", "LiteralCollection"))
-		default:
-			panic("not recognized type")
-		}
-	} else {
-		switch kind {
-		case uint(writtenLiteralString):
-			GlobalLogger.Debug("readUint from diff", zap.String("literal type", "String"))
-		case uint(writtenLiteralLangString):
-			GlobalLogger.Debug("readUint from diff", zap.String("literal type", "LangString"))
-		case uint(writtenLiteralBoolean):
-			GlobalLogger.Debug("readUint from diff", zap.String("literal type", "LiteralBoolean"))
-		case uint(writtenLiteralInteger):
-			GlobalLogger.Debug("readUint from diff", zap.String("literal type", "LiteralInteger"))
-		case uint(writtenLiteralByte):
-			GlobalLogger.Debug("readUint from diff", zap.String("literal type", "LiteralByte"))
-		case uint(writtenLiteralShort):
-			GlobalLogger.Debug("readUint from diff", zap.String("literal type", "LiteralShort"))
-		case uint(writtenLiteralInt):
-			GlobalLogger.Debug("readUint from diff", zap.String("literal type", "LiteralInt"))
-		case uint(writtenLiteralLong):
-			GlobalLogger.Debug("readUint from diff", zap.String("literal type", "LiteralLong"))
-		case uint(writtenLiteralUnsignedByte):
-			GlobalLogger.Debug("readUint from diff", zap.String("literal type", "LiteralUnsignedByte"))
-		case uint(writtenLiteralUnsignedShort):
-			GlobalLogger.Debug("readUint from diff", zap.String("literal type", "LiteralUnsignedShort"))
-		case uint(writtenLiteralUnsignedInt):
-			GlobalLogger.Debug("readUint from diff", zap.String("literal type", "LiteralUnsignedInt"))
-		case uint(writtenLiteralUnsignedLong):
-			GlobalLogger.Debug("readUint from diff", zap.String("literal type", "LiteralUnsignedLong"))
-		case uint(writtenLiteralDouble):
-			GlobalLogger.Debug("readUint from diff", zap.String("literal type", "LiteralDouble"))
-		case uint(writtenLiteralFloat):
-			GlobalLogger.Debug("readUint from diff", zap.String("literal type", "LiteralFloat"))
-		case uint(writtenLiteralDateTime):
-			GlobalLogger.Debug("readUint from diff", zap.String("literal type", "DateTime"))
-		case uint(writtenLiteralDateTimeStamp):
-			GlobalLogger.Debug("readUint from diff", zap.String("literal type", "DateTimeStamp"))
-		case uint(writtenLiteralCollection):
-			GlobalLogger.Debug("readUint from diff", zap.String("literal type", "LiteralCollection"))
-		default:
-			panic("not recognized type")
-		}
-	}
 	if err != nil {
 		return err
 	}
@@ -500,11 +540,6 @@ func readLiteral(readerSource int, r *bufio.Reader, allowCollection bool, litera
 		if err != nil {
 			return err
 		}
-		if readerSource == -1 {
-			GlobalLogger.Debug("readUint from base", zap.String("value", value))
-		} else {
-			GlobalLogger.Debug("readUint from diff", zap.String("value", value))
-		}
 		lc(String(value))
 
 	case writtenLiteralByte:
@@ -512,21 +547,11 @@ func readLiteral(readerSource int, r *bufio.Reader, allowCollection bool, litera
 		if err != nil {
 			return err
 		}
-		if readerSource == -1 {
-			GlobalLogger.Debug("readUint from base", zap.Int8("value", value))
-		} else {
-			GlobalLogger.Debug("readUint from diff", zap.Int8("value", value))
-		}
 		lc(Byte(value))
 	case writtenLiteralShort:
 		value, err := readShort(r)
 		if err != nil {
 			return err
-		}
-		if readerSource == -1 {
-			GlobalLogger.Debug("readUint from base", zap.Int16("value", value))
-		} else {
-			GlobalLogger.Debug("readUint from diff", zap.Int16("value", value))
 		}
 		lc(Short(value))
 	case writtenLiteralInt:
@@ -534,21 +559,11 @@ func readLiteral(readerSource int, r *bufio.Reader, allowCollection bool, litera
 		if err != nil {
 			return err
 		}
-		if readerSource == -1 {
-			GlobalLogger.Debug("readUint from base", zap.Int32("value", value))
-		} else {
-			GlobalLogger.Debug("readUint from diff", zap.Int32("value", value))
-		}
 		lc(Int(value))
 	case writtenLiteralLong:
 		value, err := readLong(r)
 		if err != nil {
 			return err
-		}
-		if readerSource == -1 {
-			GlobalLogger.Debug("readUint from base", zap.Int64("value", value))
-		} else {
-			GlobalLogger.Debug("readUint from diff", zap.Int64("value", value))
 		}
 		lc(Long(value))
 	case writtenLiteralUnsignedByte:
@@ -556,21 +571,11 @@ func readLiteral(readerSource int, r *bufio.Reader, allowCollection bool, litera
 		if err != nil {
 			return err
 		}
-		if readerSource == -1 {
-			GlobalLogger.Debug("readUint from base", zap.Uint8("value", value))
-		} else {
-			GlobalLogger.Debug("readUint from diff", zap.Uint8("value", value))
-		}
 		lc(UnsignedByte(value))
 	case writtenLiteralUnsignedShort:
 		value, err := readUnsignedShort(r)
 		if err != nil {
 			return err
-		}
-		if readerSource == -1 {
-			GlobalLogger.Debug("readUint from base", zap.Uint16("value", value))
-		} else {
-			GlobalLogger.Debug("readUint from diff", zap.Uint16("value", value))
 		}
 		lc(UnsignedShort(value))
 	case writtenLiteralUnsignedInt:
@@ -578,21 +583,11 @@ func readLiteral(readerSource int, r *bufio.Reader, allowCollection bool, litera
 		if err != nil {
 			return err
 		}
-		if readerSource == -1 {
-			GlobalLogger.Debug("readUint from base", zap.Uint32("value", value))
-		} else {
-			GlobalLogger.Debug("readUint from diff", zap.Uint32("value", value))
-		}
 		lc(UnsignedInt(value))
 	case writtenLiteralUnsignedLong:
 		value, err := readUnsignedLong(r)
 		if err != nil {
 			return err
-		}
-		if readerSource == -1 {
-			GlobalLogger.Debug("readUint from base", zap.Uint64("value", value))
-		} else {
-			GlobalLogger.Debug("readUint from diff", zap.Uint64("value", value))
 		}
 		lc(UnsignedLong(value))
 	case writtenLiteralLangString:
@@ -604,10 +599,8 @@ func readLiteral(readerSource int, r *bufio.Reader, allowCollection bool, litera
 		if err != nil {
 			return err
 		}
-		if readerSource == -1 {
-			GlobalLogger.Debug("readUint from base", zap.String("langTag", lang), zap.String("value", value))
-		} else {
-			GlobalLogger.Debug("readUint from diff", zap.String("langTag", lang), zap.String("value", value))
+		if !IsValidLangTag(lang) {
+			return wrapError(fmt.Errorf("invalid language tag: %q", lang))
 		}
 		lc(LangString{Val: value, LangTag: lang})
 	case writtenLiteralInteger:
@@ -615,32 +608,47 @@ func readLiteral(readerSource int, r *bufio.Reader, allowCollection bool, litera
 		if err != nil {
 			return err
 		}
-		if readerSource == -1 {
-			GlobalLogger.Debug("readUint from base", zap.Int64("value", value))
-		} else {
-			GlobalLogger.Debug("readUint from diff", zap.Int64("value", value))
+		lc(IntegerOf(value))
+	case writtenLiteralIntegerText:
+		value, err := readString(r)
+		if err != nil {
+			return err
 		}
-		lc(Integer(value))
+		integer, err := NewInteger(value)
+		if err != nil {
+			return err
+		}
+		lc(integer)
+	case writtenLiteralPositiveInteger, writtenLiteralNonNegativeInteger, writtenLiteralNegativeInteger, writtenLiteralNonPositiveInteger:
+		value, err := readString(r)
+		if err != nil {
+			return err
+		}
+		integer, err := NewTypedString(value, restrictedIntegerDataType(k))
+		if err != nil {
+			return err
+		}
+		lc(integer)
 	case writtenLiteralDouble:
 		value, err := readFloat64(r)
 		if err != nil {
 			return err
 		}
-		if readerSource == -1 {
-			GlobalLogger.Debug("readUint from base", zap.Float64("value", value))
-		} else {
-			GlobalLogger.Debug("readUint from diff", zap.Float64("value", value))
-		}
 		lc(Double(value))
+	case writtenLiteralDecimal:
+		value, err := readString(r)
+		if err != nil {
+			return err
+		}
+		decimal, err := NewDecimal(value)
+		if err != nil {
+			return err
+		}
+		lc(decimal)
 	case writtenLiteralFloat:
 		value, err := readFloat32(r)
 		if err != nil {
 			return err
-		}
-		if readerSource == -1 {
-			GlobalLogger.Debug("readUint from base", zap.Float32("value", value))
-		} else {
-			GlobalLogger.Debug("readUint from diff", zap.Float32("value", value))
 		}
 		lc(Float(value))
 	case writtenLiteralBoolean:
@@ -652,32 +660,23 @@ func readLiteral(readerSource int, r *bufio.Reader, allowCollection bool, litera
 		if value != 0 {
 			b = true
 		}
-		if readerSource == -1 {
-			GlobalLogger.Debug("readUint from base", zap.Bool("value", b))
-		} else {
-			GlobalLogger.Debug("readUint from diff", zap.Bool("value", b))
-		}
 		lc(Boolean(b))
-	case writtenLiteralDateTime:
+	case writtenLiteralDate:
 		value, err := readString(r)
 		if err != nil {
 			return err
 		}
-		if readerSource == -1 {
-			GlobalLogger.Debug("readUint from base", zap.String("value", value))
-		} else {
-			GlobalLogger.Debug("readUint from diff", zap.String("value", value))
+		lc(TypedString{Val: value, Type: &literalTypeDate.ibNode})
+	case writtenLiteralDateTime:
+		value, err := readString(r)
+		if err != nil {
+			return err
 		}
 		lc(TypedString{Val: value, Type: &literalTypeDateTime.ibNode})
 	case writtenLiteralDateTimeStamp:
 		value, err := readString(r)
 		if err != nil {
 			return err
-		}
-		if readerSource == -1 {
-			GlobalLogger.Debug("readUint from base", zap.String("value", value))
-		} else {
-			GlobalLogger.Debug("readUint from diff", zap.String("value", value))
 		}
 		lc(TypedString{Val: value, Type: &literalTypeDateTimeStamp.ibNode})
 	case writtenLiteralCollection:
@@ -686,17 +685,15 @@ func readLiteral(readerSource int, r *bufio.Reader, allowCollection bool, litera
 			if err != nil {
 				return err
 			}
-			if readerSource == -1 {
-				GlobalLogger.Debug("readUint from base", zap.Uint("memberCount", memberCount))
-			} else {
-				GlobalLogger.Debug("readUint from diff", zap.Uint("memberCount", memberCount))
-			}
-			members := make([]Literal, memberCount)
-			for i := uint(0); i < memberCount; i++ {
-				err := readLiteral(readerSource, r, false, func(m Literal) { members[i] = m }, nil)
-				if err != nil {
+			// Members grow as read, so a count the content cannot back fails at its end instead of allocating up front.
+			var members []Literal
+			for range memberCount {
+				if err := readLiteral(r, false, func(m Literal) { members = append(members, m) }, nil); err != nil {
 					return err
 				}
+			}
+			if len(members) == 0 {
+				return wrapError(errors.New("empty LiteralCollection"))
 			}
 			list := NewLiteralCollection(members[0], members[1:]...)
 			cc(list)
@@ -715,14 +712,12 @@ func readString(r *bufio.Reader) (string, error) {
 	if err != nil {
 		panic(err)
 	}
+	if strLen > maxSSTStringBytes {
+		return "", fmt.Errorf("SST string length %d exceeds limit %d", strLen, maxSSTStringBytes)
+	}
 	strBytes := make([]byte, int(strLen))
 	_, err = io.ReadFull(r, strBytes)
-	if err == io.EOF {
-		// io.EOF means read 0 byte
-		// this is normal when handling NG Node
-		// because NG Node fragment is an empty string
-		err = nil
-	} else if err != nil {
+	if err != nil {
 		panic(err)
 	}
 	// fmt.Println("readString: ", string(strBytes))
@@ -817,20 +812,6 @@ func readFloat64(r io.Reader) (float64, error) {
 	return math.Float64frombits(u), nil
 }
 
-func readFloat64Old(r io.ByteReader) (float64, error) {
-	i, err := binary.ReadUvarint(r)
-	if err != nil {
-		return 0, err
-	}
-	return bitsToFloat64(i), nil
-}
-
-// copied from encoding/gob/float64FromBits
-func bitsToFloat64(u uint64) float64 {
-	v := bits.ReverseBytes64(u)
-	return math.Float64frombits(v)
-}
-
 func readFloat32(r io.Reader) (float32, error) {
 	// Read 4 bytes as big-endian IEEE 754
 	var buf [4]byte
@@ -851,383 +832,42 @@ func readUint(r io.ByteReader) (uint, error) {
 
 // ReadStageFromSstFiles read sst binary SST files in a provided file system directory into a new Stage and returns it.
 func ReadStageFromSstFiles(stageDir fs.FS, mode TriplexMode) (Stage, error) {
-	stage := OpenStage(DefaultTriplexMode)
+	st := OpenStage(mode)
+	if st == nil {
+		return nil, wrapError(fmt.Errorf("%w: %d", ErrUnsupportedTriplexMode, mode))
+	}
+	var merged bool
 	err := fs.WalkDir(stageDir, ".", func(path string, d fs.DirEntry, err error) error {
 		if err != nil {
 			return err
 		}
 
 		if d.IsDir() {
-			// do something if d is a directory
-		} else {
-			dgFile, err := stageDir.Open(path)
-			if err != nil {
-				panic(err)
-			}
-			defer dgFile.Close()
-
-			ng, err := SstRead(bufio.NewReader(dgFile), DefaultTriplexMode)
-			if err != nil {
-				panic(err)
-			}
-			// merge temp info into main stage
-			_, err = stage.MoveAndMerge(context.TODO(), ng.Stage())
-			if err != nil {
-				panic(err)
-			}
+			return nil
 		}
+
+		dgFile, err := stageDir.Open(path)
+		if err != nil {
+			return fmt.Errorf("failed to open SST file %s: %w", path, err)
+		}
+
+		ng, readErr := SstRead(bufio.NewReader(dgFile), mode)
+		closeErr := dgFile.Close()
+		if readErr != nil {
+			return fmt.Errorf("failed to read SST file %s: %w", path, readErr)
+		}
+		if closeErr != nil {
+			return fmt.Errorf("failed to close SST file %s: %w", path, closeErr)
+		}
+
+		if _, err := st.(*stage).moveAndMerge(context.TODO(), ng.Stage(), false); err != nil {
+			return fmt.Errorf("failed to merge SST file %s: %w", path, err)
+		}
+		merged = true
 		return nil
 	})
-
-	return stage, err
-}
-
-// SstReadOld reads an SST binary file using the old float64 format (Uvarint encoded).
-// This is useful for reading legacy SST files that were written before the format change.
-// It is identical to SstRead except it uses readFloat64Old instead of readFloat64.
-func SstReadOld(r *bufio.Reader, mode TriplexMode) (NamedGraph, error) {
-	st := OpenStage(mode)
-	graphID, graphIRI, err := sstReadGraphID(r)
-	if err != nil {
-		return nil, err
+	if err == nil && merged {
+		err = st.(*stage).rebuildDerivedTriplexes()
 	}
-	GlobalLogger.Debug("SstReadOld", zap.String("graphIRI", graphIRI))
-
-	var ng NamedGraph
-	if graphIRI == "" {
-		ng = st.CreateNamedGraph(IRI(graphID.URN()))
-	} else {
-		ng = st.CreateNamedGraph(IRI(graphIRI))
-	}
-
-	var gc graphReadingContext
-	err = readHeader(r, st, ng, &gc)
-	if err != nil {
-		panic(err)
-	}
-	// reads the dictionary section of the binary SST file
-	err = readDictionary(r, ng, &gc)
-	if err != nil {
-		panic(err)
-	}
-	// reads the content section of a binary SST file (using old float64 format)
-	err = readContentOld(r, &gc)
-	if err != nil {
-		panic(err)
-	}
-	_, err = r.ReadByte()
-	if !errors.Is(err, io.EOF) {
-		return ng, ErrEOFExpected
-	}
-	return ng, nil
-}
-
-// readContentOld is identical to readContent but uses readLiteralOld instead of readLiteral.
-// This is used for reading legacy SST files that used the old float64 encoding.
-func readContentOld(r *bufio.Reader, gc *graphReadingContext) error {
-	for _, s := range gc.sortedNodes {
-		nodeTripleCount, err := readUint(r)
-		if err != nil {
-			return err
-		}
-		for i := uint(0); i < nodeTripleCount; i++ {
-			p, err := readIBNode(r, gc)
-			if err != nil {
-				return err
-			}
-			o, err := readIBNode(r, gc)
-			if err != nil {
-				return err
-			}
-			s.appendUniqueNodeTriple(p, o)
-		}
-		literalTripleCount, err := readUint(r)
-		if err != nil {
-			return err
-		}
-		for i := uint(0); i < literalTripleCount; i++ {
-			p, err := readIBNode(r, gc)
-			if err != nil {
-				return err
-			}
-			err = readLiteralOld(-1, r, true, func(o Literal) {
-				s.appendUniqueLiteralTriple(p, o)
-			}, func(l LiteralCollection) {
-				s.appendUniqueLiteralCollectionTriple(p, l)
-			})
-			if err != nil {
-				return err
-			}
-		}
-		if s != nil {
-			s.extractCollectionMembers()
-		}
-	}
-	return nil
-}
-
-// readLiteralOld is identical to readLiteral but uses readFloat64Old instead of readFloat64.
-// This is used for reading legacy SST files that used the old float64 encoding.
-func readLiteralOld(readerSource int, r *bufio.Reader, allowCollection bool, literalCallback func(Literal), literalCollectionCallback func(l LiteralCollection)) error {
-	lc, cc := literalCallback, literalCollectionCallback
-	if lc == nil {
-		lc = func(Literal) {}
-	}
-	if cc == nil {
-		cc = func(LiteralCollection) {}
-	}
-	kind, err := readUint(r)
-	if readerSource == -1 {
-		switch kind {
-		case uint(writtenLiteralString):
-			GlobalLogger.Debug("readUint from base", zap.String("literal type", "String"))
-		case uint(writtenLiteralLangString):
-			GlobalLogger.Debug("readUint from base", zap.String("literal type", "LangString"))
-		case uint(writtenLiteralBoolean):
-			GlobalLogger.Debug("readUint from base", zap.String("literal type", "LiteralBoolean"))
-		case uint(writtenLiteralInteger):
-			GlobalLogger.Debug("readUint from base", zap.String("literal type", "LiteralInteger"))
-		case uint(writtenLiteralDouble):
-			GlobalLogger.Debug("readUint from base", zap.String("literal type", "LiteralDouble"))
-		case uint(writtenLiteralShort):
-			GlobalLogger.Debug("readUint from base", zap.String("literal type", "LiteralShort"))
-		case uint(writtenLiteralDateTime):
-			GlobalLogger.Debug("readUint from base", zap.String("literal type", "DateTime"))
-		case uint(writtenLiteralDateTimeStamp):
-			GlobalLogger.Debug("readUint from base", zap.String("literal type", "DateTimeStamp"))
-		case uint(writtenLiteralCollection):
-			GlobalLogger.Debug("readUint from base", zap.String("literal type", "LiteralCollection"))
-		default:
-			panic("not recognized type")
-		}
-	} else {
-		switch kind {
-		case uint(writtenLiteralString):
-			GlobalLogger.Debug("readUint from diff", zap.String("literal type", "String"))
-		case uint(writtenLiteralLangString):
-			GlobalLogger.Debug("readUint from diff", zap.String("literal type", "LangString"))
-		case uint(writtenLiteralBoolean):
-			GlobalLogger.Debug("readUint from diff", zap.String("literal type", "LiteralBoolean"))
-		case uint(writtenLiteralInteger):
-			GlobalLogger.Debug("readUint from diff", zap.String("literal type", "LiteralInteger"))
-		case uint(writtenLiteralShort):
-			GlobalLogger.Debug("readUint from diff", zap.String("literal type", "LiteralShort"))
-		case uint(writtenLiteralDouble):
-			GlobalLogger.Debug("readUint from diff", zap.String("literal type", "LiteralDouble"))
-		case uint(writtenLiteralDateTime):
-			GlobalLogger.Debug("readUint from diff", zap.String("literal type", "DateTime"))
-		case uint(writtenLiteralDateTimeStamp):
-			GlobalLogger.Debug("readUint from diff", zap.String("literal type", "DateTimeStamp"))
-		case uint(writtenLiteralCollection):
-			GlobalLogger.Debug("readUint from diff", zap.String("literal type", "LiteralCollection"))
-		default:
-			panic("not recognized type")
-		}
-	}
-	if err != nil {
-		return err
-	}
-	switch k := writtenLiteralKind(kind); k {
-	case writtenLiteralString:
-		value, err := readString(r)
-		if err != nil {
-			return err
-		}
-		if readerSource == -1 {
-			GlobalLogger.Debug("readUint from base", zap.String("value", value))
-		} else {
-			GlobalLogger.Debug("readUint from diff", zap.String("value", value))
-		}
-		lc(String(value))
-
-	case writtenLiteralByte:
-		value, err := readByte(r)
-		if err != nil {
-			return err
-		}
-		if readerSource == -1 {
-			GlobalLogger.Debug("readUint from base", zap.Int8("value", value))
-		} else {
-			GlobalLogger.Debug("readUint from diff", zap.Int8("value", value))
-		}
-		lc(Byte(value))
-	case writtenLiteralShort:
-		value, err := readShort(r)
-		if err != nil {
-			return err
-		}
-		if readerSource == -1 {
-			GlobalLogger.Debug("readUint from base", zap.Int16("value", value))
-		} else {
-			GlobalLogger.Debug("readUint from diff", zap.Int16("value", value))
-		}
-		lc(Short(value))
-	case writtenLiteralInt:
-		value, err := readInt(r)
-		if err != nil {
-			return err
-		}
-		if readerSource == -1 {
-			GlobalLogger.Debug("readUint from base", zap.Int32("value", value))
-		} else {
-			GlobalLogger.Debug("readUint from diff", zap.Int32("value", value))
-		}
-		lc(Int(value))
-	case writtenLiteralLong:
-		value, err := readLong(r)
-		if err != nil {
-			return err
-		}
-		if readerSource == -1 {
-			GlobalLogger.Debug("readUint from base", zap.Int64("value", value))
-		} else {
-			GlobalLogger.Debug("readUint from diff", zap.Int64("value", value))
-		}
-		lc(Long(value))
-	case writtenLiteralUnsignedByte:
-		value, err := readUnsignedByte(r)
-		if err != nil {
-			return err
-		}
-		if readerSource == -1 {
-			GlobalLogger.Debug("readUint from base", zap.Uint8("value", value))
-		} else {
-			GlobalLogger.Debug("readUint from diff", zap.Uint8("value", value))
-		}
-		lc(UnsignedByte(value))
-	case writtenLiteralUnsignedShort:
-		value, err := readUnsignedShort(r)
-		if err != nil {
-			return err
-		}
-		if readerSource == -1 {
-			GlobalLogger.Debug("readUint from base", zap.Uint16("value", value))
-		} else {
-			GlobalLogger.Debug("readUint from diff", zap.Uint16("value", value))
-		}
-		lc(UnsignedShort(value))
-	case writtenLiteralUnsignedInt:
-		value, err := readUnsignedInt(r)
-		if err != nil {
-			return err
-		}
-		if readerSource == -1 {
-			GlobalLogger.Debug("readUint from base", zap.Uint32("value", value))
-		} else {
-			GlobalLogger.Debug("readUint from diff", zap.Uint32("value", value))
-		}
-		lc(UnsignedInt(value))
-	case writtenLiteralUnsignedLong:
-		value, err := readUnsignedLong(r)
-		if err != nil {
-			return err
-		}
-		if readerSource == -1 {
-			GlobalLogger.Debug("readUint from base", zap.Uint64("value", value))
-		} else {
-			GlobalLogger.Debug("readUint from diff", zap.Uint64("value", value))
-		}
-		lc(UnsignedLong(value))
-	case writtenLiteralLangString:
-		value, err := readString(r)
-		if err != nil {
-			return err
-		}
-		lang, err := readString(r)
-		if err != nil {
-			return err
-		}
-		if readerSource == -1 {
-			GlobalLogger.Debug("readUint from base", zap.String("langTag", lang), zap.String("value", value))
-		} else {
-			GlobalLogger.Debug("readUint from diff", zap.String("langTag", lang), zap.String("value", value))
-		}
-		lc(LangString{Val: value, LangTag: lang})
-	case writtenLiteralInteger:
-		value, err := readInt64(r)
-		if err != nil {
-			return err
-		}
-		if readerSource == -1 {
-			GlobalLogger.Debug("readUint from base", zap.Int64("value", value))
-		} else {
-			GlobalLogger.Debug("readUint from diff", zap.Int64("value", value))
-		}
-		lc(Integer(value))
-	case writtenLiteralDouble:
-		// This is the key difference: use readFloat64Old instead of readFloat64
-		value, err := readFloat64Old(r)
-		if err != nil {
-			return err
-		}
-		if readerSource == -1 {
-			GlobalLogger.Debug("readUint from base", zap.Float64("value", value))
-		} else {
-			GlobalLogger.Debug("readUint from diff", zap.Float64("value", value))
-		}
-		lc(Double(value))
-	case writtenLiteralBoolean:
-		value, err := readUint(r)
-		if err != nil {
-			return err
-		}
-		var b bool
-		if value != 0 {
-			b = true
-		}
-		if readerSource == -1 {
-			GlobalLogger.Debug("readUint from base", zap.Bool("value", b))
-		} else {
-			GlobalLogger.Debug("readUint from diff", zap.Bool("value", b))
-		}
-		lc(Boolean(b))
-	case writtenLiteralDateTime:
-		value, err := readString(r)
-		if err != nil {
-			return err
-		}
-		if readerSource == -1 {
-			GlobalLogger.Debug("readUint from base", zap.String("value", value))
-		} else {
-			GlobalLogger.Debug("readUint from diff", zap.String("value", value))
-		}
-		lc(TypedString{Val: value, Type: &literalTypeDateTime.ibNode})
-	case writtenLiteralDateTimeStamp:
-		value, err := readString(r)
-		if err != nil {
-			return err
-		}
-		if readerSource == -1 {
-			GlobalLogger.Debug("readUint from base", zap.String("value", value))
-		} else {
-			GlobalLogger.Debug("readUint from diff", zap.String("value", value))
-		}
-		lc(TypedString{Val: value, Type: &literalTypeDateTimeStamp.ibNode})
-	case writtenLiteralCollection:
-		if allowCollection {
-			memberCount, err := readUint(r)
-			if err != nil {
-				return err
-			}
-			if readerSource == -1 {
-				GlobalLogger.Debug("readUint from base", zap.Uint("memberCount", memberCount))
-			} else {
-				GlobalLogger.Debug("readUint from diff", zap.Uint("memberCount", memberCount))
-			}
-			members := make([]Literal, memberCount)
-			for i := uint(0); i < memberCount; i++ {
-				err := readLiteralOld(readerSource, r, false, func(m Literal) { members[i] = m }, nil)
-				if err != nil {
-					return err
-				}
-			}
-			list := NewLiteralCollection(members[0], members[1:]...)
-			cc(list)
-			break
-		}
-		fallthrough
-	default:
-		panic(fmt.Sprintf("unsupported literal kind %v", k))
-	}
-	return nil
+	return st, err
 }

@@ -449,6 +449,24 @@ two
 			},
 		},
 		{
+			"( +5\t-.5 +.125e-2 -5.E+2 6e3\r\n7.0#comment\n)", []testToken{
+				{tokenCollectionStart, ""},
+				{tokenLiteralInteger, "+5"},
+				{tokenLiteralDecimal, "-.5"},
+				{tokenLiteralDouble, "+.125e-2"},
+				{tokenLiteralDouble, "-5.E+2"},
+				{tokenLiteralDouble, "6e3"},
+				{tokenLiteralDecimal, "7.0"},
+				{tokenCollectionEnd, ""},
+				{tokenEOF, ""},
+			},
+		},
+		{
+			`123e+`, []testToken{
+				{tokenError, "bad literal: illegal number syntax: missing exponent"},
+			},
+		},
+		{
 			`123e`, []testToken{
 				{tokenError, "bad literal: illegal number syntax: missing exponent"},
 			},

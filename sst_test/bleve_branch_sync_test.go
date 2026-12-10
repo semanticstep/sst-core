@@ -634,9 +634,8 @@ func Test_RemoteRepository_BleveIndex_SyncFrom(t *testing.T) {
 		waitForSearchLabel(t, index, ctx, "Gamma", uint64(1), 5*time.Second, "target remote index should contain the newly synced dataset label")
 	})
 
-	// Note: remote-to-remote sync currently uses a simplified merge that keeps
-	// existing branch values when they differ, so updating an existing master
-	// branch is not covered here. That scenario is tested for local-to-local sync.
+	// Source-wins policy updates master on remote-to-remote sync; covered by
+	// remote_to_remote_same_dataset_different_content and local-to-local bleve tests.
 }
 
 // Test_RemoteToLocal_BleveIndex_SyncFrom verifies that SyncFrom a RemoteRepository into a
@@ -675,7 +674,6 @@ func Test_RemoteToLocal_BleveIndex_SyncFrom(t *testing.T) {
 		waitForSearchLabel(t, index, ctx, "Epsilon", uint64(1), 5*time.Second, "local index should contain Epsilon after sync from remote")
 	})
 
-	// Note: remote-to-local sync currently uses a simplified merge that keeps
-	// existing branch values when they differ, so updating an existing master
-	// branch is not covered here. That scenario is tested for local-to-local sync.
+	// Source-wins policy updates master on remote-to-local sync; covered by
+	// local-to-local SyncFrom branch policy tests.
 }

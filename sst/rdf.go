@@ -40,6 +40,8 @@ package sst
 import (
 	"errors"
 	"fmt"
+	"math"
+	"regexp"
 	"strconv"
 	"strings"
 	"time"
@@ -60,8 +62,8 @@ var (
 
 	xsdString  = IRI("http://www.w3.org/2001/XMLSchema#string") // string
 	xsdBoolean = IRI("http://www.w3.org/2001/XMLSchema#boolean")
-	xsdDecimal = IRI("http://www.w3.org/2001/XMLSchema#decimal") // float64
-	xsdInteger = IRI("http://www.w3.org/2001/XMLSchema#integer") // int
+	xsdDecimal = IRI("http://www.w3.org/2001/XMLSchema#decimal") // exact Decimal
+	xsdInteger = IRI("http://www.w3.org/2001/XMLSchema#integer") // Integer
 	xsdShort   = IRI("http://www.w3.org/2001/XMLSchema#short")   // int16
 
 	// IEEE floating-point numbers:
@@ -71,7 +73,7 @@ var (
 
 	// Time and date:
 
-	// xsdDate = IRI("http://www.w3.org/2001/XMLSchema#date")
+	xsdDate = IRI("http://www.w3.org/2001/XMLSchema#date")
 	// xsdTime          = IRI("http://www.w3.org/2001/XMLSchema#time")
 	xsdDateTime = IRI("http://www.w3.org/2001/XMLSchema#dateTime") // time.Time
 	// xsdDateTimeStamp = IRI("http://www.w3.org/2001/XMLSchema#dateTimeStamp")
@@ -88,10 +90,14 @@ var (
 
 	// Limited-range integer numbers
 
-	xsdByte = IRI("http://www.w3.org/2001/XMLSchema#byte") // []byte
+	xsdByte = IRI("http://www.w3.org/2001/XMLSchema#byte") // int8
 	// xsdShort = IRI("http://www.w3.org/2001/XMLSchema#short") // int16
-	xsdInt = IRI("http://www.w3.org/2001/XMLSchema#int") // int32
-	// xsdLong  = IRI("http://www.w3.org/2001/XMLSchema#long")  // int64
+	xsdInt           = IRI("http://www.w3.org/2001/XMLSchema#int")  // int32
+	xsdLong          = IRI("http://www.w3.org/2001/XMLSchema#long") // int64
+	xsdUnsignedByte  = IRI("http://www.w3.org/2001/XMLSchema#unsignedByte")
+	xsdUnsignedShort = IRI("http://www.w3.org/2001/XMLSchema#unsignedShort")
+	xsdUnsignedInt   = IRI("http://www.w3.org/2001/XMLSchema#unsignedInt")
+	xsdUnsignedLong  = IRI("http://www.w3.org/2001/XMLSchema#unsignedLong")
 
 	// Various
 
@@ -138,9 +144,19 @@ const (
 	rdfTermLiteral
 )
 
-// rdfTypeBlank represents a RDF blank node; an unqualified RdfIRI with identified by a label.
+// rdfTypeBlank identifies a parsed RDF blank node independently of Stage IBNodes.
 type rdfTypeBlank struct {
-	id string
+	id        string // RDF label including "_:"; serialization retains this text.
+	generated bool   // Always true for anonymous parser nodes, distinct from explicit labels with the same id.
+}
+
+// key separates anonymous parser nodes from explicitly labelled blank nodes.
+// An input label such as _:b1 cannot identify the first anonymous list cell.
+func (b rdfTypeBlank) key() string {
+	if b.generated {
+		return "!" + b.String()
+	}
+	return b.String()
 }
 
 // validAsSubject denotes that a Blank node is valid as a Triple's Subject.
@@ -320,10 +336,11 @@ func (l rdfTypeLiteral) rdfSerialize(f RdfFormat) string {
 			return l.str
 		case RdfFormatTurtle, RdfFormatTriG:
 			switch l.DataType {
-			case xsdInteger, xsdDecimal, xsdBoolean, xsdDouble:
+			case xsdInteger, xsdBoolean:
 				return l.str
-			case xsdDateTime:
-				return fmt.Sprintf("\"%s\"^^%s", l.str, l.DataType.rdfSerialize(f))
+			case xsdDateTime, xsdDouble:
+				// A Double without an exponent would be a decimal when written bare.
+				return fmt.Sprintf("\"%s\"^^%s", escapeLiteral(l.str), l.DataType.rdfSerialize(f))
 			default:
 				return fmt.Sprintf("\"%s\"^^%s", escapeLiteral(l.str), l.DataType.rdfSerialize(f))
 			}
@@ -352,45 +369,83 @@ func (l rdfTypeLiteral) String() string {
 // Typed tries to parse the RdfTypeLiteral's value into a Go type, according to the
 // the DataType.
 func (l rdfTypeLiteral) Typed() (interface{}, error) {
-	if l.val == nil {
-		switch l.DataType {
-		case xsdInteger, xsdInt:
-			i, err := strconv.Atoi(l.str)
-			if err != nil {
-				return nil, err
-			}
-			l.val = i
-			return i, nil
-		case xsdDouble, xsdDecimal:
-			f, err := strconv.ParseFloat(l.str, 64)
-			if err != nil {
-				return nil, err
-			}
-			l.val = f
-			return f, nil
-		case xsdBoolean:
-			b, err := strconv.ParseBool(l.str)
-			if err != nil {
-				return nil, err
-			}
-			l.val = b
-			return b, nil
-		case xsdShort:
-			i, err := strconv.ParseInt(l.str, 10, 16)
-			if err != nil {
-				return nil, err
-			}
-			l.val = int16(i)
-			return int16(i), nil
-		case xsdByte:
-			return []byte(l.str), nil
-			// TODO xsdDateTime etc
-		default:
-			return l.str, nil
+	value := strings.Trim(l.str, " \t\r\n") // XSD whiteSpace=collapse; internal whitespace is invalid here.
+	switch l.DataType {
+	case xsdInteger:
+		return NewInteger(l.str)
+	case xsdByte, xsdShort, xsdInt, xsdLong:
+		if !xsdIntegerLexical.MatchString(value) {
+			return nil, wrapError(&strconv.NumError{Func: "XSD integer", Num: l.str, Err: strconv.ErrSyntax})
 		}
+		bits := 64
+		switch l.DataType {
+		case xsdByte:
+			bits = 8
+		case xsdShort:
+			bits = 16
+		case xsdInt:
+			bits = 32
+		}
+		return strconv.ParseInt(value, 10, bits)
+	case xsdUnsignedByte, xsdUnsignedShort, xsdUnsignedInt, xsdUnsignedLong:
+		if !xsdIntegerLexical.MatchString(value) {
+			return nil, wrapError(&strconv.NumError{Func: "XSD unsigned integer", Num: l.str, Err: strconv.ErrSyntax})
+		}
+		bits := 64
+		switch l.DataType {
+		case xsdUnsignedByte:
+			bits = 8
+		case xsdUnsignedShort:
+			bits = 16
+		case xsdUnsignedInt:
+			bits = 32
+		}
+		// Unsigned XSD types restrict the value, not the sign in its lexical form.
+		negative := strings.HasPrefix(value, "-")
+		integer, err := strconv.ParseUint(strings.TrimLeft(value, "+-"), 10, bits)
+		if err == nil && negative && integer != 0 {
+			err = wrapError(&strconv.NumError{Func: "XSD unsigned integer", Num: l.str, Err: strconv.ErrRange})
+		}
+		return integer, err
+	case xsdFloat, xsdDouble:
+		if !xsdFloatLexical.MatchString(value) {
+			return nil, wrapError(&strconv.NumError{Func: "XSD floating point", Num: l.str, Err: strconv.ErrSyntax})
+		}
+		bits := 64
+		if l.DataType == xsdFloat {
+			bits = 32
+		}
+		number, err := strconv.ParseFloat(value, bits)
+		// XSD maps overflowing finite numerals to the corresponding infinity.
+		if errors.Is(err, strconv.ErrRange) && math.IsInf(number, 0) {
+			err = nil
+		}
+		return number, err
+	case xsdDecimal:
+		return NewDecimal(l.str)
+	case xsdBoolean:
+		switch value {
+		case "true", "1":
+			return true, nil
+		case "false", "0":
+			return false, nil
+		default:
+			return nil, wrapError(&strconv.NumError{Func: "XSD boolean", Num: l.str, Err: strconv.ErrSyntax})
+		}
+	default:
+		if l.val != nil {
+			return l.val, nil
+		}
+		return l.str, nil
 	}
-	return l.val, nil
 }
+
+// XSD 1.1 lexical productions use ASCII digits and case-sensitive special values.
+var (
+	xsdIntegerLexical = regexp.MustCompile(`^[+-]?[0-9]+$`)
+	xsdDecimalLexical = regexp.MustCompile(`^[+-]?([0-9]+(\.[0-9]*)?|\.[0-9]+)$`)
+	xsdFloatLexical   = regexp.MustCompile(`^([+-]?([0-9]+(\.[0-9]*)?|\.[0-9]+)([eE][+-]?[0-9]+)?|[+-]?INF|NaN)$`)
+)
 
 // validAsObject denotes that a RdfTypeLiteral is valid as a Triple's Object.
 func (l rdfTypeLiteral) validAsObject() {}
@@ -416,35 +471,10 @@ func newLiteral(v interface{}) (rdfTypeLiteral, error) {
 	}
 }
 
-// rdfNewLangLiteral creates a RDF literal with a given language tag, or fails
-// if the language tag is not well-formed.
-//
-// The literal will have the datatype RdfIRI xsd:String.
+// rdfNewLangLiteral creates an rdf:langString with a well-formed BCP 47 tag.
 func rdfNewLangLiteral(v, lang string) (rdfTypeLiteral, error) {
-	afterDash := false
-	if len(lang) >= 1 && lang[0] == '-' {
-		return rdfTypeLiteral{}, errors.New("invalid language tag: must start with a letter")
-	}
-	for _, r := range lang {
-		switch {
-		case (r >= 'A' && r <= 'Z') || (r >= 'a' && r <= 'z'):
-			continue
-		case r == '-':
-			if afterDash {
-				return rdfTypeLiteral{}, errors.New("invalid language tag: only one '-' allowed")
-			}
-			afterDash = true
-		case r >= '0' && r <= '9':
-			if afterDash {
-				continue
-			}
-			fallthrough
-		default:
-			return rdfTypeLiteral{}, fmt.Errorf("invalid language tag: unexpected character: %q", r)
-		}
-	}
-	if lang[len(lang)-1] == '-' {
-		return rdfTypeLiteral{}, errors.New("invalid language tag: trailing '-' disallowed")
+	if !IsValidLangTag(lang) {
+		return rdfTypeLiteral{}, wrapError(fmt.Errorf("invalid language tag: %q", lang))
 	}
 	return rdfTypeLiteral{str: v, lang: lang, DataType: rdfLangString}, nil
 }
@@ -479,11 +509,12 @@ type rdfContext interface {
 	validAsSubject()
 }
 
-// rdfTriple represents a RDF triple.
+// rdfTriple represents parsed RDF terms before Stage insertion. NamedGraph
+// context is carried separately by the reader and per-graph collector.
 type rdfTriple struct {
-	Subj rdfTypeSubject
-	Pred rdfTypePredicate
-	Obj  rdfTypeObject
+	Subj rdfTypeSubject   // Parsed IRI or blank identity, not yet a Stage IBNode.
+	Pred rdfTypePredicate // Parsed Predicate IRI.
+	Obj  rdfTypeObject    // Parsed IRI, blank identity or Literal.
 }
 
 // Serialize returns a string representation of a Triple in the specified format.

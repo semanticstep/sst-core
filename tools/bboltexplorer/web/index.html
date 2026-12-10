@@ -1,0 +1,1365 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SST Repository Explorer</title>
+  <style>
+    :root { color-scheme: dark; font-family: Inter, "Segoe UI", sans-serif; background: #0a0f1c; color: #e6edf7; }
+    * { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+    body { margin: 0; min-height: 100vh; background: radial-gradient(circle at 15% 0%, #17264a 0, transparent 32rem), #0a0f1c; }
+    header { padding: 28px 32px 18px; border-bottom: 1px solid #25304a; }
+    h1 { margin: 0 0 7px; font-size: 24px; letter-spacing: .02em; }
+    .subtle { color: #93a4bf; font-size: 13px; overflow-wrap: anywhere; }
+    main { padding: 22px 32px 40px; max-width: 1500px; margin: auto; }
+    .cards { display: grid; grid-template-columns: repeat(4, minmax(150px, 1fr)); gap: 12px; margin-bottom: 22px; }
+    .card { background: #121a2bce; border: 1px solid #26334f; border-radius: 12px; padding: 15px; box-shadow: 0 12px 30px #0004; }
+    .card b { display: block; font-size: 21px; margin-top: 7px; color: #70d7c7; }
+    .toolbar { display: flex; align-items: center; gap: 9px; margin: 14px 0; min-height: 34px; flex-wrap: wrap; }
+    #remoteInspection .toolbar { align-items: flex-end; }
+    #remoteInspection .toolbar > label:first-child { width: min(420px, 100%); }
+    #remoteInspection .toolbar > label:nth-child(2) { width: min(260px, 100%); }
+    #remoteInspection .toolbar > button { min-height: 39px; }
+    button { color: #dfe9f8; background: #18243a; border: 1px solid #31415f; border-radius: 7px; padding: 7px 11px; cursor: pointer; }
+    button:hover { background: #213352; border-color: #4d6795; }
+    button:disabled { opacity: .45; cursor: default; }
+    button.reference { display: block; max-width: 360px; margin: 0 0 5px; padding: 5px 8px; color: #79dfc7; text-align: left; overflow-wrap: anywhere; }
+    button.reference:last-child { margin-bottom: 0; }
+    .record-key { display: flex; align-items: flex-start; gap: 5px; }
+    .record-key > code { min-width: 0; }
+    .record-value { display: inline-flex; align-items: center; gap: 5px; white-space: nowrap; }
+    button.find-entry-references, button.read-raw-value { flex: 0 0 20px; width: 20px; height: 20px; padding: 2px; border: 0; background: transparent; color: #8498b5; line-height: 1; }
+    button.find-entry-references:hover, button.read-raw-value:hover { color: #79dfc7; background: #1c3040; }
+    button.find-entry-references:focus-visible, button.read-raw-value:focus-visible { outline: 2px solid #79dfc7; outline-offset: 2px; }
+    .crumb { color: #9eb3d1; }
+    .crumb.active { color: #f0f5ff; }
+    .bucket-navigation { display: flex; align-items: center; gap: 12px; margin: 14px 0; }
+    .bucket-navigation > .toolbar { flex: 1; min-width: 0; margin: 0; }
+    #bucketStatus { flex-shrink: 0; white-space: nowrap; }
+    #bucketInspector[aria-busy="true"] #bucketStatus::before { content: ""; display: inline-block; width: 12px; height: 12px; margin-right: 7px; border: 2px solid #34435f; border-top-color: #79dfc7; border-radius: 50%; vertical-align: -2px; animation: waiting-spin .8s linear infinite; }
+    @keyframes waiting-spin { to { transform: rotate(360deg); } }
+    @media (prefers-reduced-motion: reduce) { #bucketInspector[aria-busy="true"] #bucketStatus::before { animation: none; } }
+    #entryTable.object-list { table-layout: fixed; width: 100%; }
+    #entryTable.object-list td { height: 40px; vertical-align: middle; }
+    .summary-cell { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    #entryTable.object-list th:last-child { width: 74px; }
+    .record-actions { display: inline-flex; align-items: center; gap: 5px; }
+    .hash-cell .summary-cell, code.hash-value { font-family: "Cascadia Code", monospace; font-size: 12px; white-space: nowrap; overflow: visible; text-overflow: clip; overflow-wrap: normal; }
+    #entries button.reference { max-width: none; white-space: nowrap; }
+    .inline-reference { display: flex; align-items: center; gap: 6px; margin: 3px 0; }
+    .reference-label { min-width: 0; overflow-wrap: anywhere; }
+    .reference-caption { color: #93a4bf; margin-right: 7px; }
+    .reference-value { font-family: "Cascadia Code", monospace; font-size: 12px; }
+    button.reference.reference-icon { display: inline-flex; flex: 0 0 20px; align-items: center; justify-content: center; width: 20px; height: 20px; margin: 0; padding: 2px; border: 0; background: transparent; color: #8498b5; }
+    button.reference.reference-icon:hover { color: #79dfc7; background: #1c3040; }
+    button.reference.reference-icon:focus-visible { outline: 2px solid #79dfc7; outline-offset: 2px; }
+    #entryTable.dsr-details th:first-child { width: 32%; }
+    #entryTable.dsr-details .summary-cell { white-space: normal; overflow-wrap: anywhere; }
+    #entryTable .dataset-iri { white-space: normal; overflow: visible; text-overflow: clip; overflow-wrap: anywhere; }
+    .commit-values { display: flex; flex-wrap: wrap; gap: 8px 16px; }
+    .commit-message { white-space: pre-wrap; overflow-wrap: anywhere; }
+    #inspectionValuePanel { margin: 16px 0; }
+    #inspectionValuePanel h3 { margin: 0; }
+    #inspectionValuePanel pre { max-height: 520px; overflow: auto; padding: 14px; border-radius: 7px; background: #0a111f; }
+    #inspectionValuePanel pre code { white-space: pre; overflow-wrap: normal; }
+    .preview-header { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .preview-status[aria-busy="true"]::before { content: ""; display: inline-block; width: 12px; height: 12px; margin-right: 7px; border: 2px solid #34435f; border-top-color: #79dfc7; border-radius: 50%; animation: waiting-spin .8s linear infinite; }
+    @media (prefers-reduced-motion: reduce) { .preview-status[aria-busy="true"]::before { animation: none; } }
+    .preview-controls { display: flex; align-items: flex-end; justify-content: space-between; flex-wrap: wrap; gap: 8px 20px; margin: 14px 0; border-bottom: 1px solid #31415f; }
+    .preview-tabs { display: flex; align-self: stretch; gap: 4px; }
+    .preview-tabs button { border: 0; border-bottom: 2px solid transparent; border-radius: 0; padding: 10px 16px; background: transparent; color: #93a4bf; }
+    .preview-tabs button:hover { background: #18243a; color: #dfe9f8; }
+    .preview-tabs button[aria-selected="true"] { color: #79dfc7; border-bottom-color: #79dfc7; }
+    .preview-tabs button:focus-visible { outline: 2px solid #79dfc7; outline-offset: -3px; }
+    .preview-actions { margin: 0 0 8px auto; }
+    .preview-download { display: inline-flex; align-items: center; justify-content: center; min-height: 34px; padding: 7px 11px; border: 1px solid #31415f; border-radius: 7px; background: #18243a; color: #dfe9f8; font: inherit; font-size: 13px; line-height: 18px; text-decoration: none; cursor: pointer; }
+    .preview-download:hover { background: #213352; border-color: #4d6795; }
+    #branchDiffPanel { margin: 14px 0; }
+    #branchDiffPanel table { min-width: 640px; }
+    #branchDiffPanel td { overflow-wrap: anywhere; }
+    #branchDiffPanel .hash-value { white-space: nowrap; }
+    #branchDiffPanel .diff-added { color: #83e1b7; }
+    #branchDiffPanel .diff-removed { color: #ffbdc6; }
+    .diff-subject { margin: 12px 0; border: 1px solid #2a3851; border-radius: 9px; overflow: hidden; background: #0c1423; }
+    .diff-subject-header { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; padding: 10px 14px; border-bottom: 1px solid #25324a; background: #151f31; }
+    .diff-subject-header > code { color: #d5e3f5; font-weight: 600; }
+    .diff-subject-added { border-left: 3px solid #54b98c; }
+    .diff-subject-removed { border-left: 3px solid #cc7881; }
+    .diff-subject-status { padding: 2px 7px; border-radius: 4px; font-size: 11px; font-weight: 600; }
+    .diff-subject-status.added { background: #16372b; color: #9ae6bf; }
+    .diff-subject-status.removed { background: #3b252e; color: #ffc0c6; }
+    .diff-property { display: grid; grid-template-columns: minmax(160px, 30%) minmax(0, 1fr); align-items: start; gap: 12px; padding: 9px 14px; }
+    .diff-property + .diff-property { border-top: 1px solid #1c293e; }
+    .diff-predicate { color: #93a9c8; padding-top: 4px; }
+    .diff-values { display: flex; flex-direction: column; align-items: flex-start; gap: 5px; min-width: 0; }
+    .diff-values.paired { flex-direction: row; align-items: center; flex-wrap: wrap; gap: 7px; }
+    .diff-value { display: inline-flex; align-items: baseline; gap: 8px; min-width: 0; max-width: 100%; padding: 4px 8px; border-radius: 4px; }
+    .diff-value code { min-width: 0; color: inherit; white-space: pre-wrap; overflow-wrap: anywhere; }
+    .diff-value.added { color: #a1e8c5; background: #14352b; }
+    .diff-value.removed { color: #ffc1c8; background: #3b222d; }
+    .diff-marker { flex-shrink: 0; font-weight: 700; user-select: none; }
+    .diff-arrow { color: #93a4bf; user-select: none; }
+    .diff-continuation { padding: 6px 14px; margin: 0; color: #93a4bf; font-size: 12px; }
+    @media (max-width: 700px) { .diff-property { grid-template-columns: minmax(0, 1fr); gap: 6px; } .diff-values { margin-left: 8px; } }
+    #branchDiffGraphs tr { cursor: pointer; }
+    #branchDiffGraphs tr[aria-selected="true"] { background: #20334b; }
+    #branchDiffPanel .diff-snapshots { display: grid; gap: 8px; margin: 12px 0; }
+    #branchDiffPanel .diff-snapshots code { margin-left: 8px; }
+    #branchDiffDetail { margin-top: 18px; }
+    .table-wrap { overflow: auto; border: 1px solid #26334f; border-radius: 12px; background: #101727d9; }
+    .batch-profiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 10px; margin: 14px 0; }
+    .batch-profile { padding: 12px; border: 1px solid #31415f; border-radius: 8px; background: #111a2b; }
+    .batch-profile .subtle { margin: 5px 0 0 23px; }
+    .batch-targets table { min-width: 760px; }
+    .batch-targets td { max-width: 420px; overflow-wrap: anywhere; }
+    .batch-targets details { margin-top: 8px; }
+    .batch-targets pre { white-space: pre-wrap; max-height: 300px; overflow: auto; }
+    .batch-targets .error { margin: 8px 0 0; }
+    table { width: 100%; border-collapse: collapse; min-width: 1100px; }
+    th, td { padding: 11px 13px; border-bottom: 1px solid #202b42; text-align: left; vertical-align: top; }
+    th { position: sticky; top: 0; background: #151f33; color: #8fa7c8; font-size: 12px; text-transform: uppercase; letter-spacing: .06em; }
+    td { font-size: 13px; }
+    tr.clickable:hover { background: #19263c; cursor: pointer; }
+    code { color: #b8c9e2; white-space: pre-wrap; overflow-wrap: anywhere; font-family: "Cascadia Code", monospace; font-size: 12px; }
+    .kind { display: inline-block; padding: 3px 7px; border-radius: 999px; font-size: 11px; background: #263652; color: #a9c9ef; }
+    .kind.bucket { background: #123e3a; color: #79dfc7; }
+    .meaning { color: #e0b972; }
+    .pager { display: flex; justify-content: flex-end; gap: 8px; margin-top: 12px; }
+    .error { margin: 16px 0; padding: 12px; border: 1px solid #7d3943; border-radius: 8px; background: #351c25; color: #ffbdc6; white-space: pre-wrap; }
+    .migration-page { min-height:100vh; padding:28px 32px 48px; }
+    .migration-shell { width:min(1500px, 100%); margin:auto; }
+    .migration-page-header { position:sticky; top:0; z-index:4; margin:-28px -32px 24px; padding:22px 32px; border-bottom:1px solid #25304a; background:#0b1220f2; backdrop-filter:blur(10px); }
+    .migration-settings { display:grid; grid-template-columns:minmax(280px, 2fr) minmax(180px, 1fr); gap:14px; padding:18px; border:1px solid #2d3b58; border-radius:12px; background:#111a2b; }
+    .migration-conflict { display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:12px; margin-top:16px; padding:16px; border:1px solid #7d6424; border-radius:12px; background:#2d2616; }
+    .migration-conflict > b, .migration-conflict > div { grid-column:1 / -1; }
+    .revision-choice { display:block; min-width:0; padding:14px; border:1px solid #354866; border-radius:10px; background:#101a2c; cursor:pointer; }
+    .revision-choice:has(input:checked) { border-color:#52bdd9; background:#173044; }
+    .revision-choice input { width:auto; margin-right:8px; }
+    .revision-sources { max-height:280px; margin:8px 0 0 25px; padding-right:8px; overflow:auto; color:#9db0cc; font-size:13px; }
+    .revision-source { margin-bottom:8px; }
+    .revision-commit { display:block; margin-top:2px; color:#71d2c2; }
+    .revision-comparison { margin:12px 0 0; padding:10px; border:1px solid #2b3b58; border-radius:8px; background:#0b1423; }
+    .diff-summary { display:flex; gap:8px; align-items:center; flex-wrap:wrap; }
+    .diff-count { padding:2px 7px; border-radius:999px; font-size:11px; }
+    .diff-count.added { color:#83e1b7; background:#163b31; }
+    .diff-count.removed { color:#ffadb7; background:#4a222c; }
+    .triple-differences { margin-top:9px; }
+    .triple-differences summary { color:#9fb4d1; cursor:pointer; }
+    .triple-diff { display:grid; grid-template-columns:20px minmax(0, 1fr); gap:5px; margin-top:7px; padding:7px; border-radius:6px; background:#101b2d; }
+    .triple-diff.added > span { color:#75ddb2; }
+    .triple-diff.removed > span { color:#ff9fad; }
+    .migration-progress { margin:16px 0; padding:14px 16px; border:1px solid #31506a; border-radius:10px; background:#101c2d; }
+    .migration-progress progress { display:block; width:100%; height:11px; margin-top:10px; accent-color:#52bdd9; }
+    .migration-progress progress::-webkit-progress-value { transition:width .18s ease-out; }
+    .migration-actions { position:sticky; bottom:0; z-index:3; display:flex; justify-content:flex-end; margin-top:20px; padding:14px 0; background:linear-gradient(transparent, #0a0f1c 28%); }
+    .warning { margin: 16px 0; padding: 12px; border: 1px solid #85672d; border-radius: 8px; background: #332a17; color: #f1d28b; overflow-wrap: anywhere; }
+    .header-row { display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+    .connect-screen { position: fixed; inset: 0; z-index: 20; display: grid; place-items: center; padding: 20px; background: #080d18ed; backdrop-filter: blur(8px); }
+    .connect-screen[hidden] { display: none; }
+    .connect-panel { width: min(620px, 100%); padding: 24px; border: 1px solid #31415f; border-radius: 16px; background: #111a2b; box-shadow: 0 24px 70px #0009; }
+    .connect-panel h2 { margin: 0 0 8px; }
+    .mode-tabs { display: flex; gap: 8px; margin: 20px 0; }
+    .mode-tabs button.active { background: #265569; border-color: #52a6bd; }
+    .form-grid { display: grid; gap: 13px; }
+    label { display: grid; gap: 6px; color: #aebdd2; font-size: 13px; }
+    input[type="text"], input[type="number"], select { width: 100%; padding: 10px 11px; color: #eaf1fb; background: #0b1220; border: 1px solid #34435f; border-radius: 8px; }
+    .checkbox { display: flex; align-items: center; gap: 8px; }
+    .connect-actions { display: flex; justify-content: flex-end; margin-top: 18px; }
+    .header-actions { display: flex; gap: 8px; }
+    .integrity-summary { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 18px 0; }
+    .integrity-summary div { padding: 11px; border: 1px solid #293753; border-radius: 8px; background: #0c1423; }
+    .integrity-summary b { display: block; margin-top: 4px; color: #75d8c7; font-size: 18px; }
+    .integrity-result { width: min(1500px, calc(100vw - 32px)); height: calc(100vh - 32px); max-height: none; overflow: auto; box-sizing: border-box; }
+    .integrity-valid { color: #75d8c7; } .integrity-invalid { color: #ff9aa8; }
+    .issue { margin: 8px 0; padding: 10px; border-left: 3px solid #b95868; background: #241721; }
+    .integrity-toolbar { position: sticky; top: 0; z-index: 2; display: grid; grid-template-columns: minmax(210px, 300px) minmax(260px, 1fr) auto; gap: 10px; align-items: end; margin: 14px 0; padding: 12px; border: 1px solid #33415d; border-radius: 9px; background: #111a2bf2; backdrop-filter: blur(8px); }
+    .integrity-filter-count { padding: 10px 0; color: #93a4bf; white-space: nowrap; }
+    .issue-groups { display: grid; gap: 10px; }
+    .issue-group { border: 1px solid #33415d; border-radius: 9px; background: #0d1525; overflow: hidden; }
+    .issue-group > summary { display: flex; align-items: center; gap: 10px; padding: 11px 13px; cursor: pointer; background: #141e31; }
+    .issue-group > summary:hover { background: #1a2940; }
+    .issue-group > summary b { flex: 1; }
+    .issue-count { min-width: 30px; padding: 2px 8px; border-radius: 999px; color: #ffd1d7; background: #552633; text-align: center; font-size: 12px; }
+    .issue-group-description { padding: 9px 13px 0; color: #93a4bf; font-size: 12px; }
+    .issue-group-content { padding: 0 10px 8px; }
+    .issue-code-group { margin: 10px 0; border: 1px solid #293753; border-radius: 7px; overflow: hidden; background: #111827; }
+    .issue-code-group > summary { display: flex; align-items: center; gap: 10px; padding: 9px 11px; cursor: pointer; color: #dce7f7; background: #182337; }
+    .issue-code-group > summary:hover { background: #21304a; }
+    .issue-code-group > summary code { flex: 1; color: #9fc5ef; }
+    .issue-code-content { padding: 0 8px 4px; }
+    .section-title { display: flex; align-items: baseline; justify-content: space-between; gap: 15px; margin: 24px 0 10px; }
+    .section-title h2 { margin: 0; font-size: 17px; }
+    .graph-wrap { max-height: 68vh; overflow: auto; border: 1px solid #26334f; border-radius: 12px; background: #0d1423e8; }
+    .repository-browser { display: grid; grid-template-columns: 290px minmax(0, 1fr); gap: 14px; }
+    .dataset-panel { border: 1px solid #26334f; border-radius: 12px; background: #101727d9; padding: 12px; align-self: start; }
+    .dataset-list { display: grid; gap: 7px; margin: 10px 0; max-height: 62vh; overflow: auto; }
+    .dataset-item { text-align: left; padding: 9px; overflow-wrap: anywhere; }
+    .dataset-item.active { background:#265569; border-color:#52a6bd; }
+    .dataset-item small { display:block; margin-top:4px; color:#93a4bf; }
+    #relationshipGraph { display: block; width: 100%; min-width: 1120px; }
+    .graph-node rect { stroke-width: 1.5; rx: 8; cursor: pointer; }
+    .graph-node:hover rect { filter: brightness(1.3); stroke-width: 2.5; }
+    .graph-node text { fill: #eaf1fb; pointer-events: none; font-family: "Cascadia Code", monospace; font-size: 11px; }
+    .graph-node .node-detail { fill: #aebdd2; font-size: 10px; }
+    .node-Dataset text { font-size: 9px; }
+    .node-Dataset rect { fill: #17354a; stroke: #4289b5; }
+    .node-Commit rect { fill: #3c2d50; stroke: #9167bd; }
+    .node-DatasetRevision rect { fill: #3d3420; stroke: #b28a3f; }
+    .node-NamedGraphRevision rect { fill: #153c35; stroke: #3e9c87; }
+    .graph-edge { fill: none; stroke: #7185a5; stroke-width: 1.4; opacity: .72; marker-end: url(#arrowhead); }
+    .graph-trunk { marker-end: none; }
+    .edge-label { fill: #94a9c8; font-size: 9px; paint-order: stroke; stroke: #0d1423; stroke-width: 4px; stroke-linejoin: round; }
+    .column-label { fill: #9db0cc; font-size: 12px; font-weight: 600; letter-spacing: .05em; }
+    @media (max-width: 900px) { .repository-browser { grid-template-columns: 1fr; } .dataset-list { max-height:260px; } }
+    @media (max-width: 760px) { header, main, .migration-page { padding-left: 16px; padding-right: 16px; } .cards { grid-template-columns: repeat(2, 1fr); } .integrity-toolbar, .integrity-summary, .migration-settings, .migration-conflict { grid-template-columns: 1fr; } .header-row, .header-actions { flex-wrap:wrap; } .migration-page-header { margin-left:-16px; margin-right:-16px; padding-left:16px; padding-right:16px; } }
+  </style>
+</head>
+<body>
+  <header id="explorerHeader"><div class="header-row"><div><h1>SST Repository Explorer</h1><div id="dbPath" class="subtle">No Repository open</div></div><div class="header-actions"><button id="batchUpgradeRepositories">Batch Upgrade</button><button id="upgradeRepository" hidden>Upgrade Repository</button><button id="migrateRepository" hidden>Migrate Snapshot</button><button id="checkIntegrity" hidden>Check Integrity</button><button id="changeRepository" hidden>Change Repository</button></div></div></header>
+  <div id="connectScreen" class="connect-screen">
+    <form id="connectForm" class="connect-panel">
+      <h2>Open Repository</h2><div class="subtle">Choose a local or remote SST Repository.</div>
+      <div class="mode-tabs"><button type="button" data-mode="local" class="active">Local Repository</button><button type="button" data-mode="remote">Remote Repository</button></div>
+      <div id="localFields" class="form-grid"><label>Repository directory<input id="localPath" type="text" placeholder="D:\path\to\repository"></label></div>
+      <div id="remoteFields" class="form-grid" hidden>
+        <label>Configured Remote Repository<select id="remoteProfile"><option value="">Loading configurations...</option></select></label>
+        <label id="remoteEntryField" hidden>Repository Entry<select id="remoteEntry"></select></label>
+        <div class="subtle">Targets are loaded from .env.sst-test. Authentication is loaded securely from .env.sst-cli.</div>
+      </div>
+      <div id="connectError"></div><div class="connect-actions"><button id="manageBatchUpgrade" type="button" hidden>Batch Upgrade</button><button id="manageUpgrade" type="button">Upgrade Repository</button><button id="connectButton" type="submit">Open Repository</button></div>
+    </form>
+  </div>
+  <div id="integrityScreen" class="connect-screen" hidden>
+    <section class="connect-panel integrity-result"><div class="header-row"><div><h2>Repository Integrity</h2><div class="subtle">Full BBolt, SST history, Bleve, and Document Vault validation</div></div><button id="closeIntegrity">Close</button></div><div id="integrityContent"></div></section>
+  </div>
+  <section id="migrationScreen" class="migration-page" hidden>
+    <form id="migrationForm" class="migration-shell"><div class="migration-page-header"><div class="header-row"><div><h1>Migrate Repository Snapshot</h1><div class="subtle">Create a new current-format Local Full Repository. The source is never modified.</div></div><button id="closeMigration" type="button">Back to Explorer</button></div></div>
+      <div class="migration-settings"><label>Destination directory<input id="migrationDestination" type="text" placeholder="D:\path\to\new-repository" required></label><label>Branch<input id="migrationBranch" type="text" value="master" required></label></div>
+      <div class="warning">The destination must not already exist. Each Dataset on the selected Branch retains its own data and import versions; Commit history, other Branches, Repository Logs, indexes, and Documents are not included.</div>
+	  <div id="migrationSourceNote" class="subtle"></div>
+	  <label id="migrationLossConfirmation" class="checkbox" hidden><input id="migrationAcceptLoss" type="checkbox">I accept these losses in the new Repository. Keep the original Repository for its history and Documents.</label>
+      <div id="migrationProgress" class="migration-progress" hidden><div class="header-row"><b id="migrationProgressLabel">Working…</b><span id="migrationProgressDetail" class="subtle"></span></div><progress id="migrationProgressBar" max="100" value="0"></progress></div>
+      <div id="migrationChoices"></div>
+      <div id="migrationResult"></div><div class="migration-actions"><button id="runMigration" type="submit">Create Migrated Repository</button></div>
+    </form>
+  </section>
+  <section id="upgradeScreen" class="migration-page" hidden>
+    <div class="migration-shell">
+      <div class="migration-page-header"><div class="header-row"><div><h1>Repository Upgrade</h1><div id="upgradeTarget" class="subtle"></div></div><button id="closeUpgrade" type="button">Back</button></div></div>
+      <p id="upgradeSummary">Check whether full history can be preserved. If its format is unsupported, review the Snapshot alternative.</p>
+      <div class="warning"><span id="upgradeOwnershipNote"></span> Revision and Commit Hashes change; clients must Checkout again. A database backup and Hash mapping are retained alongside the Repository.</div>
+      <details><summary>Upgrade limits</summary><div class="migration-settings" style="margin-top:12px"><label>Maximum serialized rewrite (MiB)<input id="upgradeLimit" type="number" min="1" step="1" value="512"></label><label>Drain timeout (seconds)<input id="upgradeDrain" type="number" min="1" max="86400" step="1" value="30"></label></div><p class="subtle">The rewrite limit does not bound memory usage or disk space.</p></details>
+      <div class="toolbar"><button id="planUpgrade" type="button">Check Upgrade</button><button id="startUpgrade" type="button" disabled>Start Upgrade</button><span id="upgradeActionNote" class="subtle">Check the Repository before starting.</span></div>
+      <div id="upgradeError" role="alert"></div>
+	  <section id="upgradeSnapshot" class="warning" hidden><b>History-preserving upgrade is unavailable</b><p id="upgradeSnapshotNote"></p><button id="chooseSnapshot" type="button">Use Snapshot Migration</button>
+	    <div id="remoteSnapshotActivation" hidden><div id="remoteSnapshotChoices"></div><label class="checkbox"><input id="remoteSnapshotAccept" type="checkbox">I accept the listed losses and switching this Repository to the verified Branch Snapshot. Retain a complete database backup.</label><button id="startRemoteSnapshot" type="button" disabled>Migrate Snapshot and Switch</button></div>
+	  </section>
+	  <label style="margin-top:12px">Branch for Snapshot fallback<input id="upgradeBranch" type="text" value="master"></label>
+      <section id="upgradeScope" hidden><h2 id="upgradeScopeTitle">Pre-check</h2><div id="upgradeScopeNote" class="subtle"></div><div id="upgradeCounts" class="integrity-summary"></div></section>
+      <section class="card" style="margin-top:20px">
+        <h2 style="margin-top:0">Upgrade Job</h2>
+        <label>Job ID (leave blank for the latest job)<input id="upgradeJobId" type="text" autocomplete="off"></label>
+        <div class="toolbar"><button id="refreshUpgrade" type="button">Refresh Status</button><button id="latestUpgrade" type="button">Latest Job</button></div>
+        <div id="upgradeJobNote" class="subtle">Loading the latest job…</div>
+        <div id="upgradeJobProgress" class="migration-progress" hidden><div class="header-row"><b id="upgradePhase"></b><span id="upgradeProcessed" class="subtle"></span></div><progress id="upgradeProgressBar" aria-label="Upgrade progress"></progress></div>
+        <div id="upgradeJobResult"></div>
+      </section>
+    </div>
+  </section>
+  <section id="batchUpgradeScreen" class="migration-page" hidden>
+    <div class="migration-shell">
+      <div class="migration-page-header"><div class="header-row"><div><h1>Batch Repository Upgrade</h1><div class="subtle">Upgrade configured deployments and their Repository Entries together.</div></div><button id="closeBatchUpgrade" type="button">Back</button></div></div>
+      <p>Choose deployments, check every Repository, then upgrade all ready targets in one sequential queue. History is preserved where supported. Review and confirm Snapshot losses before including Snapshot targets. Each target requires Admin permission; listing a SuperRepository requires SuperAdmin.</p>
+      <p class="subtle" id="batchMaintenanceNote">Maintenance metadata migration requires updated SST servers. After deploying and restarting them, Check All opens each target and triggers migration of its legacy sst_maintenance Bucket into .sst-maintenance/state.db. Encoding current reports the SST format. The server protocol provides no separate confirmation of Bucket removal.</p>
+      <div class="warning">Only the target being upgraded pauses business access. Keep the Explorer process running until the queue finishes; closing this page only stops monitoring. Revision and Commit Hashes change, so clients must Checkout again. Snapshot activation replaces the active RDF history with the selected Branch Snapshot and retains the original database in a backup.</div>
+      <div class="header-row"><h2>Deployments</h2><label class="checkbox"><input id="batchSelectAll" type="checkbox" checked>Select all</label></div>
+      <div id="batchProfiles" class="batch-profiles"></div>
+      <label>Branch for Snapshot migration<input id="batchBranch" type="text" value="master"></label>
+      <details><summary>Upgrade limits per Repository</summary><div class="migration-settings" style="margin-top:12px"><label>Maximum serialized rewrite (MiB)<input id="batchLimit" type="number" min="1" step="1" value="512"></label><label>Drain timeout (seconds)<input id="batchDrain" type="number" min="1" max="86400" step="1" value="30"></label></div><p class="subtle">The rewrite limit does not bound memory usage or disk space.</p></details>
+      <div class="toolbar"><button id="checkBatchUpgrade" type="button">Check All</button><button id="startBatchUpgrade" type="button" disabled>Upgrade All Ready</button><button id="refreshBatchUpgrade" type="button">Latest Batch</button><button id="exportBatchUpgrade" type="button" disabled>Download Report</button></div>
+      <div id="batchError" role="alert"></div>
+      <div id="batchNote" class="subtle" role="status" aria-live="polite">Select deployments and check their Repositories.</div>
+      <div id="batchLastUpdate" class="subtle"></div>
+      <div id="batchSnapshotReview" class="warning" hidden><b>Choose Repositories for Snapshot migration</b><p>Select the Snapshot targets to include. Old RDF Commit history, other Branches, and previous Repository Logs will be omitted from active data. Full database backups are retained on the servers; Documents and Repository addresses are preserved.</p><div class="toolbar"><button id="batchSnapshotSelectAll" type="button">Select all Snapshot targets</button><button id="batchSnapshotClear" type="button">Clear selection</button></div><div id="batchSnapshotChoices" class="batch-profiles"></div><label class="checkbox"><input id="batchSnapshotAccept" type="checkbox">I accept the listed losses and switching the selected Snapshot targets to their reviewed Branch Snapshots.</label></div>
+      <section id="batchSnapshotResults" class="card" style="margin-top:16px" hidden><h2>Snapshot results</h2><p id="batchSnapshotResultNote" class="subtle"></p><div id="batchSnapshotResultList"></div></section>
+      <div id="batchSummary" class="integrity-summary" style="margin:16px 0"></div>
+      <div id="batchProgress" class="migration-progress" hidden><div id="batchProgressLabel"></div><progress id="batchProgressBar" aria-label="Batch upgrade progress"></progress></div>
+      <div class="toolbar"><label>Show targets<select id="batchTargetFilter"><option value="all">All Repositories</option><option value="snapshot">Snapshot targets and results</option><option value="attention">Needs attention</option><option value="active">Running or queued</option></select></label></div>
+      <div class="table-wrap batch-targets"><table><thead><tr><th>Deployment / Repository</th><th>State</th><th>Strategy / scope</th><th>Progress and results</th></tr></thead><tbody id="batchTargets"><tr><td colspan="4">No batch checked yet.</td></tr></tbody></table></div>
+    </div>
+  </section>
+  <main id="explorerMain">
+    <section class="cards">
+      <div class="card"><span class="subtle">Database size</span><b id="size">—</b></div>
+      <div class="card"><span class="subtle">Top-level Buckets</span><b id="bucketCount">—</b></div>
+      <div class="card"><span class="subtle">Free pages</span><b id="freePages">—</b></div>
+      <div class="card"><span class="subtle">Page size</span><b id="pageSize">—</b></div>
+    </section>
+    <div id="error"></div>
+    <div id="relationshipTitle" class="section-title"><h2>Repository relationship map</h2><span id="graphSummary" class="subtle">Select a Dataset</span></div>
+    <div id="relationshipBrowser" class="repository-browser"><aside class="dataset-panel"><input id="datasetSearch" type="text" placeholder="Search Dataset UUID"><div id="datasetList" class="dataset-list"></div><button id="moreDatasets" hidden>Load more Datasets</button></aside><div><div class="graph-wrap"><svg id="relationshipGraph" role="img" aria-label="Repository relationship map"></svg></div><div class="pager"><button id="moreCommits" hidden>Load older Commits</button></div></div></div>
+    <section id="bucketInspector">
+    <div class="section-title"><h2>Raw Bucket inspector</h2><span class="subtle">Select a node above or browse the storage hierarchy below.</span></div>
+    <section id="remoteInspection" class="card" hidden>
+      <p>Read-only access to the server's main BBolt database requires Admin permission. Each page uses a read transaction. Continued pages and value downloads require the same transaction number.</p>
+      <form id="inspectionKeyForm" class="toolbar"><label>Exact key<input id="inspectionKey" type="text" placeholder="Hash, UUID, hex, Base64, or text"></label><label>Format<select id="inspectionKeyFormat"><option value="hash">Base58 Hash</option><option value="uuid">UUID</option><option value="hex">Hex bytes</option><option value="base64">Base64 bytes</option><option value="text">UTF-8 text</option></select></label><button type="submit">Find key</button><button id="exportBucketPage" type="button">Export page JSON</button></form>
+      <p id="inspectionKeyHint" class="subtle"></p>
+      <p id="inspectionTransaction" class="subtle"></p>
+      <form id="inspectionHashForm" class="toolbar"><label>Find Hash references<input id="inspectionHash" type="text" placeholder="Full Base58 Hash" required></label><label>Scope<select id="inspectionHashScope"><option value="metadata">History metadata (c, ds, dsr, log)</option><option value="current">Current Bucket</option></select></label><button id="findInspectionHash" type="submit">Find references</button><button id="continueInspectionHash" type="button" disabled>Continue scan</button><button id="exportInspectionHash" type="button" disabled>Export matches JSON</button></form>
+      <p class="subtle">Results match raw binary or Base58 Hashes in stored values. Each request scans a bounded page; Continue scan resumes the search.</p>
+      <div id="inspectionHashStatus" class="subtle" role="status"></div><div id="inspectionHashResults"></div>
+    </section>
+    <div id="inspectionError" role="alert"></div>
+    <section id="inspectionValuePanel" class="card" hidden>
+      <div class="preview-header"><h3 id="inspectionValueTitle">Raw value</h3><button id="closeInspectionValue" type="button" aria-label="Close value preview" title="Close preview">×</button></div>
+      <p id="inspectionValueLocation" class="subtle"></p><p id="inspectionValueSize" class="subtle"></p>
+      <div class="preview-controls">
+        <div id="inspectionValueTabs" class="preview-tabs" role="tablist" aria-label="Preview format"><button id="inspectionTurtleTab" type="button" role="tab" aria-selected="true" aria-controls="inspectionTurtlePanel">Turtle (TTL)</button><button id="inspectionRawTab" type="button" role="tab" aria-selected="false" aria-controls="inspectionRawPanel" tabindex="-1">Raw</button></div>
+        <div class="toolbar preview-actions"><a id="downloadInspectionValue" class="preview-download">Download full raw value</a><button id="downloadInspectionTTL" class="preview-download" type="button" hidden>Download As TTL</button><button id="cancelInspectionTTL" type="button" disabled>Cancel</button></div>
+      </div>
+      <section id="inspectionTurtlePanel" role="tabpanel" aria-labelledby="inspectionTurtleTab" hidden><p id="inspectionTTLStatus" class="subtle preview-status" role="status" aria-live="polite"></p><p id="inspectionTTLNotice" class="subtle"></p><button id="retryInspectionTTL" type="button" hidden>Retry preview</button><pre><code id="inspectionTTLText"></code></pre></section>
+      <section id="inspectionRawPanel"><details><summary>Hex preview</summary><pre><code id="inspectionValueHex"></code></pre></details><details><summary>UTF-8 preview</summary><pre><code id="inspectionValueText"></code></pre></details></section>
+    </section>
+    <div class="bucket-navigation">
+      <div class="toolbar" id="breadcrumbs"></div>
+      <span id="bucketSummaryNotice" class="subtle"></span>
+      <span id="bucketStatus" class="subtle" role="status" aria-live="polite"></span>
+    </div>
+    <p id="bucketIdentity" class="subtle" hidden></p>
+    <div id="branchDiffEntry" class="toolbar" hidden><button id="openBranchDiff" type="button">Compare Branches</button></div>
+    <section id="branchDiffPanel" class="card" hidden>
+      <div class="preview-header"><h3>Compare Dataset Branches</h3><button id="closeBranchDiff" type="button" aria-label="Close Branch comparison">×</button></div>
+      <p id="branchDiffDataset" class="subtle"></p>
+      <form id="branchDiffForm" class="toolbar"><label>From <select id="branchDiffFrom" aria-label="From Branch"></select></label><label>To <select id="branchDiffTo" aria-label="To Branch"></select></label><button id="swapBranchDiff" type="button">Swap</button><button id="runBranchDiff" type="submit" disabled>Compare</button><button id="cancelBranchDiff" type="button" disabled>Cancel</button><button id="reloadBranchDiff" type="button">Reload Dataset</button></form>
+      <p id="branchDiffStatus" class="subtle preview-status" role="status" aria-live="polite"></p>
+      <div id="branchDiffError" class="error" role="alert" hidden></div>
+      <div id="branchDiffOverview" hidden>
+        <div id="branchDiffSnapshots" class="diff-snapshots"></div>
+        <div class="toolbar"><span id="branchDiffCounts" class="subtle"></span><label class="checkbox"><input id="branchDiffUnchanged" type="checkbox"> Show unchanged</label><button id="exportBranchDiffOverview" type="button">Export overview</button></div>
+        <div class="table-wrap"><table><thead><tr><th>NamedGraph IRI</th><th>Role</th><th>Change</th></tr></thead><tbody id="branchDiffGraphs"></tbody></table></div>
+      </div>
+      <section id="branchDiffDetail" hidden>
+        <h3 id="branchDiffGraphTitle"></h3><div id="branchDiffGraphVersions" class="diff-snapshots"></div>
+        <div class="toolbar"><button id="branchDiffPreviewA" type="button">Preview A (TTL)</button><button id="branchDiffPreviewB" type="button">Preview B (TTL)</button><a id="exportBranchDiffDetail" class="preview-download" hidden>Download Diff JSON</a></div>
+        <div id="branchDiffImports"></div>
+        <p id="branchDiffTripleStatus" class="subtle"></p>
+        <div id="branchDiffTripleControls" class="toolbar" hidden><label>Triples <select id="branchDiffFilter"><option value="">All changes</option><option value="added">Added</option><option value="removed">Removed</option></select></label><span id="branchDiffTripleCounts" class="subtle"></span></div>
+        <div id="branchDiffTripleTable" hidden><div id="branchDiffTriples" aria-label="Changed Triples grouped by Subject"></div></div>
+        <div class="pager"><button id="branchDiffPrevious" type="button" hidden>Previous</button><button id="branchDiffNext" type="button" hidden>Next</button></div>
+      </section>
+    </section>
+    <div class="table-wrap">
+      <table id="entryTable">
+        <thead><tr id="entryHeaders"><th>Type</th><th>Key</th><th>SST meaning</th><th>References</th><th>Value preview</th><th>Bytes / read</th></tr></thead>
+        <tbody id="entries"></tbody>
+      </table>
+    </div>
+    <div class="pager"><button id="previous">Previous</button><button id="next">Next</button></div>
+    </section>
+  </main>
+  <script>
+    const state = { path: [], pageCursors: [''], page: 0, next: '', mode: 'local', connectMode: 'local', profiles: [], datasets: [], datasetCursor: '', selectedDataset: '', commitLimit: 20 };
+    const el = id => document.getElementById(id);
+    const formatBytes = n => n < 1024 ? `${n} B` : n < 1048576 ? `${(n / 1024).toFixed(1)} KiB` : `${(n / 1048576).toFixed(1)} MiB`;
+    const escapeHTML = value => String(value ?? '').replace(/[&<>'"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;',"'":'&#39;','"':'&quot;'}[c]));
+
+    async function getJSON(url, options) {
+      const response = await fetch(url, options);
+      const data = await response.json();
+      if (!response.ok) throw new Error(data.error || response.statusText);
+      return data;
+    }
+
+    function showError(error) { el('error').innerHTML = error ? `<div class="error">${escapeHTML(error.message)}</div>` : ''; }
+
+    function setConnectMode(mode) {
+      state.connectMode = mode;
+      document.querySelectorAll('.mode-tabs button').forEach(button => button.classList.toggle('active', button.dataset.mode === mode));
+      el('localFields').hidden = mode !== 'local'; el('remoteFields').hidden = mode !== 'remote'; el('connectError').innerHTML = '';
+      el('manageUpgrade').hidden = false;
+      el('manageBatchUpgrade').hidden = mode !== 'remote';
+      if (mode === 'remote' && !state.profiles.length) loadRemoteProfiles();
+    }
+
+    async function loadRemoteProfiles() {
+      try {
+        state.profiles = await getJSON('/api/remote-profiles');
+        el('remoteProfile').innerHTML = '<option value="">Select a Remote Repository</option>' + state.profiles.map(profile => `<option value="${escapeHTML(profile.name)}">${escapeHTML(profile.name)} — ${escapeHTML(profile.type)}</option>`).join('');
+      } catch (error) { el('remoteProfile').innerHTML = '<option value="">Configuration unavailable</option>'; el('connectError').innerHTML = `<div class="error">${escapeHTML(error.message)}</div>`; }
+    }
+
+    async function remoteProfileChanged() {
+      const profile = state.profiles.find(item => item.name === el('remoteProfile').value);
+      el('remoteEntryField').hidden = !profile || profile.type !== 'super';
+      el('remoteEntry').innerHTML = '';
+      if (!profile || profile.type !== 'super') return;
+      el('remoteEntry').innerHTML = '<option value="">Loading Repository Entries...</option>';
+      try {
+        const response = await fetch('/api/remote-entries', {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({profile:profile.name})});
+        const data = await response.json();
+        if (!response.ok) throw new Error(data.error || response.statusText);
+        el('remoteEntry').innerHTML = '<option value="">Select a Repository Entry</option>' + data.map(name => `<option value="${escapeHTML(name)}">${escapeHTML(name)}</option>`).join('');
+      } catch (error) { el('remoteEntry').innerHTML = '<option value="">Entries unavailable</option>'; el('connectError').innerHTML = `<div class="error">${escapeHTML(error.message)}</div>`; }
+    }
+
+    async function connectRepository(event) {
+      event.preventDefault();
+      const payload = state.connectMode === 'local'
+        ? { mode: 'local', path: el('localPath').value }
+        : { mode: 'remote', profile: el('remoteProfile').value, entry: el('remoteEntry').value };
+      el('connectButton').disabled = true; el('connectButton').textContent = 'Opening...'; el('connectError').innerHTML = '';
+      try {
+        const response = await fetch('/api/source', {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(payload)});
+        const data = await response.json();
+        if (!response.ok) throw new Error(data.error || response.statusText);
+        state.currentSource = {...payload, connected:true}; el('upgradeRepository').hidden = false;
+		el('explorerHeader').hidden = false; el('explorerMain').hidden = false;
+        el('connectScreen').hidden = true; el('changeRepository').hidden = false; await loadOverview();
+      } catch (error) { el('connectError').innerHTML = `<div class="error">${escapeHTML(error.message)}</div>`; }
+      finally { el('connectButton').disabled = false; el('connectButton').textContent = 'Open Repository'; }
+    }
+
+    async function showRepositoryChooser() {
+      state.bucketReadID = (state.bucketReadID || 0) + 1;
+      if (typeof resetInspection === 'function') resetInspection();
+      await fetch('/api/source', {method:'DELETE'});
+      state.currentSource = null; el('upgradeRepository').hidden = true;
+      el('connectScreen').hidden = false; el('changeRepository').hidden = true; el('checkIntegrity').hidden = true; el('migrateRepository').hidden = true; el('bucketInspector').hidden = false;
+    }
+
+    async function checkIntegrity() {
+      el('integrityScreen').hidden = false;
+      el('integrityContent').innerHTML = '<p class="subtle">Checking the Repository...</p>';
+      try {
+        const response = await fetch('/api/integrity', {method:'POST'});
+        const report = await response.json();
+        if (!response.ok) throw new Error(report.error || response.statusText);
+        const issues = report.Issues || [];
+        const renderIssue = issue => {
+          if (issue.Code === 'COMMIT_HASH_MISMATCH') {
+            const calculated = issue.Message.match(/content hashes to (\S+)/)?.[1] || issue.Message;
+            return `<div class="issue"><b>Commit Hash mismatch</b><div>The stored identifier and the current Commit content do not agree. The check cannot determine which one was corrupted.</div><div><span class="subtle">Stored Commit Hash</span><br><code>${escapeHTML(issue.Key)}</code></div><div><span class="subtle">Hash calculated from current content</span><br><code>${escapeHTML(calculated)}</code></div></div>`;
+          }
+          if (issue.Code === 'BRANCH_INVALID_REFERENCE') {
+            const match = issue.Message.match(/^(.*?) points to missing Commit (\S+)$/);
+            const reference = match?.[1] || 'Branch reference';
+            const missingCommit = match?.[2] || issue.Message.match(/Commit (\S+) is missing/)?.[1] || issue.Message;
+            return `<div class="issue"><b>Branch points to a missing Commit</b><div>The Dataset reference is broken because its target is not present in the Commit Bucket.</div><div><span class="subtle">Dataset</span><br><code>${escapeHTML(issue.Key)}</code></div><div><span class="subtle">Reference</span><br>${escapeHTML(reference)}</div><div><span class="subtle">Missing Commit</span><br><code>${escapeHTML(missingCommit)}</code></div></div>`;
+          }
+          return `<div class="issue"><b>${escapeHTML(issue.Code)}</b><div><span class="subtle">Location</span><br><code>${escapeHTML([issue.Bucket, issue.Key].filter(Boolean).join(' / '))}</code></div><div>${escapeHTML(issue.Message)}</div></div>`;
+        };
+        const issueCategories = [
+          {id:'bbolt', label:'BBolt Storage', description:'Database structure, required Buckets, keys, and stored values.'},
+          {id:'namedGraph', label:'NamedGraph Revisions', description:'NamedGraphRevision content, decoding, and Hash validation.'},
+          {id:'datasetRevision', label:'Dataset Revisions', description:'DatasetRevision imports, references, cycles, and Hash validation.'},
+          {id:'commitBranch', label:'Commits and Branches', description:'Commit content, parent references, and Dataset Branch targets.'},
+          {id:'dataset', label:'Datasets', description:'Dataset identifiers and Dataset-level metadata.'},
+          {id:'bleve', label:'Bleve Index', description:'Index availability and consistency with master Branches.'},
+          {id:'document', label:'Document Vault', description:'Document metadata, files, and content Hashes.'},
+          {id:'other', label:'Other', description:'Issues that do not match a known integrity category.'},
+        ];
+        const categoryForIssue = issue => {
+          const code = issue.Code || '';
+          if (code.startsWith('DOCUMENT_')) return 'document';
+          if (code.startsWith('BLEVE_')) return 'bleve';
+          if (code.startsWith('NGR_')) return 'namedGraph';
+          if (code.startsWith('DSR_')) return 'datasetRevision';
+          if (code.startsWith('COMMIT_') || code.startsWith('BRANCH_')) return 'commitBranch';
+          if (code.startsWith('DATASET_')) return 'dataset';
+          if (code === 'BBOLT_INTEGRITY' || code === 'MISSING_BUCKET') return 'bbolt';
+          if (code === 'INVALID_KEY' || code === 'INVALID_VALUE') {
+            if (issue.Bucket === 'ngr') return 'namedGraph';
+            if (issue.Bucket === 'dsr') return 'datasetRevision';
+            if (issue.Bucket === 'c') return 'commitBranch';
+            if (issue.Bucket === 'ds') return 'dataset';
+            return 'bbolt';
+          }
+          return 'other';
+        };
+        const categoryCounts = new Map(issueCategories.map(category => [category.id, 0]));
+        issues.forEach(issue => categoryCounts.set(categoryForIssue(issue), categoryCounts.get(categoryForIssue(issue)) + 1));
+        const populatedCategories = issueCategories.filter(category => categoryCounts.get(category.id));
+        const renderIssueGroups = filteredIssues => {
+          const groupedIssues = new Map(issueCategories.map(category => [category.id, []]));
+          filteredIssues.forEach(issue => groupedIssues.get(categoryForIssue(issue)).push(issue));
+          const visibleCategories = issueCategories.filter(category => groupedIssues.get(category.id).length);
+          if (!visibleCategories.length) return '<div class="warning">No integrity issues match the current filters.</div>';
+          return visibleCategories.map((category, categoryIndex) => {
+            const categoryIssues = groupedIssues.get(category.id);
+            const issuesByCode = new Map();
+            categoryIssues.forEach(issue => {
+              const code = issue.Code || 'UNKNOWN';
+              if (!issuesByCode.has(code)) issuesByCode.set(code, []);
+              issuesByCode.get(code).push(issue);
+            });
+            const codeGroups = [...issuesByCode.entries()]
+              .sort((left, right) => right[1].length - left[1].length || left[0].localeCompare(right[0]))
+              .map(([code, codeIssues]) => `<details class="issue-code-group">
+                <summary><code>${escapeHTML(code)}</code><span class="issue-count">${codeIssues.length}</span></summary>
+                <div class="issue-code-content">${codeIssues.map(renderIssue).join('')}</div>
+              </details>`).join('');
+            return `<details class="issue-group" ${categoryIndex === 0 ? 'open' : ''}>
+              <summary><b>${category.label}</b><span class="issue-count">${categoryIssues.length}</span></summary>
+              <div class="issue-group-description">${category.description}</div>
+              <div class="issue-group-content">${codeGroups}</div>
+            </details>`;
+          }).join('');
+        };
+        const integrityTitle = report.Valid
+          ? (report.Degraded ? 'Core integrity check passed' : 'Repository is valid')
+          : `Repository has ${issues.length} reported issue${issues.length === 1 ? '' : 's'}`;
+        const scopeWarning = report.Degraded
+          ? `<div class="warning"><b>Core check only</b><div>${escapeHTML(report.Warning)}</div></div>`
+          : '';
+        el('integrityContent').innerHTML = `<h3 class="${report.Valid ? 'integrity-valid' : 'integrity-invalid'}">${integrityTitle}</h3>
+          ${scopeWarning}
+          <div class="integrity-summary"><div>Datasets<b>${report.Datasets}</b></div><div>Commits<b>${report.Commits}</b></div><div>Dataset Revisions<b>${report.DatasetRevisions}</b></div><div>NamedGraph Revisions<b>${report.NamedGraphRevisions}</b></div><div>Documents<b>${report.Documents}</b></div><div>Issues<b>${issues.length}</b></div></div>
+          <div class="integrity-toolbar">
+            <label>Category<select id="integrityCategoryFilter"><option value="all">All categories (${issues.length})</option>${populatedCategories.map(category => `<option value="${category.id}">${category.label} (${categoryCounts.get(category.id)})</option>`).join('')}</select></label>
+            <label>Search issues<input id="integrityIssueSearch" type="text" placeholder="Code, Bucket, Hash, Dataset, or message"></label>
+            <div id="integrityFilterCount" class="integrity-filter-count">Showing ${issues.length} of ${issues.length}</div>
+          </div>
+          <div id="integrityIssueGroups" class="issue-groups">${renderIssueGroups(issues)}</div>`;
+        const applyIssueFilters = () => {
+          const category = el('integrityCategoryFilter').value;
+          const query = el('integrityIssueSearch').value.trim().toLowerCase();
+          const filtered = issues.filter(issue => {
+            if (category !== 'all' && categoryForIssue(issue) !== category) return false;
+            if (!query) return true;
+            return [issue.Code, issue.Bucket, issue.Key, issue.Message].some(value => String(value || '').toLowerCase().includes(query));
+          });
+          el('integrityFilterCount').textContent = `Showing ${filtered.length} of ${issues.length}`;
+          el('integrityIssueGroups').innerHTML = renderIssueGroups(filtered);
+        };
+        el('integrityCategoryFilter').onchange = applyIssueFilters;
+        el('integrityIssueSearch').oninput = applyIssueFilters;
+      } catch (error) { el('integrityContent').innerHTML = `<div class="error">${escapeHTML(error.message)}</div>`; }
+    }
+
+    let upgradeView = null;
+    const upgradeRequestTimeoutMs = 15000;
+    const upgradePhases = {queued:'Waiting for active requests', planning:'Checking history', backup:'Saving database backup', preparing:'Preparing revisions and Hash mappings', applying:'Publishing history', verifying:'Verifying history', indexing:'Rebuilding search index', completed:'Completed'};
+
+    function selectedUpgradeTarget() {
+      if (state.connectMode === 'local') {
+        const path = el('localPath').value.trim();
+        if (!path) throw new Error('Enter a Local Repository directory first.');
+        return {mode:'local', path};
+      }
+      const profile = state.profiles.find(item => item.name === el('remoteProfile').value);
+      if (!profile) throw new Error('Select a Remote Repository profile first.');
+      const entry = profile.type === 'super' ? el('remoteEntry').value : '';
+      if (profile.type === 'super' && !entry) throw new Error('Select a Repository Entry first.');
+      return {mode:'remote', profile:profile.name, entry};
+    }
+
+    function updateUpgradeActions(view) {
+      if (view !== upgradeView) return;
+      const running = view.job?.state === 'running';
+      const pending = !!view.maybeActive;
+      const retry = view.job?.state === 'failed' && (view.job.plan?.strategy !== 'snapshot' || view.job.committed);
+      el('planUpgrade').disabled = view.busy || running || pending;
+      el('startUpgrade').disabled = view.busy || running || pending || view.historyUnsupported || !(retry || view.plan?.needsUpgrade);
+      el('startUpgrade').textContent = retry ? 'Retry Upgrade' : 'Start Upgrade';
+      ['refreshUpgrade','latestUpgrade','upgradeJobId'].forEach(id => el(id).disabled = view.busy);
+      el('upgradeJobId').disabled = view.busy || pending;
+      ['upgradeLimit','upgradeDrain','upgradeBranch'].forEach(id => el(id).disabled = view.busy || running || pending);
+	  el('chooseSnapshot').disabled = view.busy || running || pending;
+	  el('startRemoteSnapshot').disabled = view.busy || running || pending || !view.snapshotPlan || view.snapshotPlan.conflicts.length > 0 || !el('remoteSnapshotAccept').checked;
+      el('upgradeActionNote').textContent = view.busy ? 'Working…' : running ? view.target.mode === 'local' ? 'Keep the Explorer running; the local job continues when this page is closed.' : 'The job continues on the server; status refreshes automatically.' : retry ? 'Review the failure details, then retry when ready.' : view.plan ? view.plan.needsUpgrade ? 'Pre-check complete. Ready to upgrade this Repository.' : 'No encoding conversion is needed.' : view.job?.state === 'completed' ? 'This job has completed.' : 'Check the Repository before starting.';
+	  if (!view.busy && view.historyUnsupported) el('upgradeActionNote').textContent = view.snapshotPlan ? 'Review the Snapshot migration option below.' : 'Update the server to support remote Snapshot migration.';
+      if (pending) el('upgradeActionNote').textContent = 'The Start result is uncertain. Checking the latest job before another upgrade can be submitted.';
+    }
+
+	function renderSnapshotUpgradeChoice(view, plan, guidance) {
+	  const remote = view.target.mode === 'remote';
+	  if (plan && remote) plan = {...plan, branch:plan.snapshotBranch, losses:plan.snapshotLosses || [], conflicts:(plan.snapshotConflicts || []).map(conflict => ({namedGraphIRI:conflict.namedGraphIri,revisions:conflict.revisions.map(revision => ({hash:revision.hash,sources:revision.sources.map(source => ({datasetIRI:source.datasetIri,commitHash:source.commitHash,relation:source.relation}))}))}))};
+	  view.plan = null; view.historyUnsupported = true; view.snapshotPlan = plan;
+	  el('upgradeSummary').textContent = remote ? 'Migrate the selected Branch data, verify it, then switch the active Repository. Previous RDF history is retained in the database backup.' : 'Migrate the selected Branch data into a new Repository. The original Repository retains its history.';
+	  renderUpgradeScope(null); el('upgradeSnapshot').hidden = false;
+	  el('chooseSnapshot').hidden = !plan || remote;
+	  el('remoteSnapshotActivation').hidden = !plan || !remote;
+	  el('remoteSnapshotAccept').checked = false;
+	  el('remoteSnapshotChoices').innerHTML = plan && remote && plan.conflicts.length ? '<div class="error">This server requires global revision choices. Update the server to preserve each Dataset independently before migrating.</div>' : '';
+	  el('upgradeSnapshotNote').textContent = plan ? `Branch ${plan.branch} is readable. Datasets: ${plan.datasets}; NamedGraphRevisions: ${plan.namedGraphRevisions}. Snapshot migration omits ${plan.losses.join(', ')}. ${plan.conflicts.length ? 'Update the server to preserve independent Dataset revisions.' : 'Each Dataset retains its own NamedGraph and import revisions; different versions can coexist.'} ${remote ? 'The server saves a complete database backup, prepares and validates the Snapshot, then atomically activates it. The Repository address and existing Documents are preserved.' : 'A new Repository is created and the original is retained. Switch only after validation.'}` : guidance;
+	}
+
+    function renderUpgradeScope(plan, jobScope = false) {
+      el('upgradeScope').hidden = !plan;
+      if (!plan) return;
+      el('upgradeScopeTitle').textContent = jobScope ? 'Job Scope' : 'Pre-check';
+      el('upgradeScopeNote').textContent = plan.strategy === 'snapshot' ? `Snapshot scope: Branch ${plan.snapshotBranch}. Previous history is retained in the database backup.` : jobScope ? 'Historical objects inspected for this job.' : plan.needsUpgrade ? 'Legacy Literal slots were found in the history.' : 'The stored SST encoding is already current.';
+      const counts = [['NamedGraphRevisions',plan.namedGraphRevisions], ['Legacy SST revisions',plan.legacyNamedGraphRevisions], ['DatasetRevisions',plan.datasetRevisions], ['Commits',plan.commits], ['Datasets',plan.datasets], ['Estimated serialized rewrite',formatBytes(Number(plan.estimatedRewriteBytes || 0))]];
+      el('upgradeCounts').innerHTML = counts.map(([label,value]) => `<div>${escapeHTML(label)}<b>${escapeHTML(value ?? 0)}</b></div>`).join('');
+    }
+
+    function renderUpgradeJob(view) {
+      const job = view.job;
+      if (!job) return;
+	  if (job.plan?.strategy === 'snapshot') el('upgradeSummary').textContent = 'Migrate the selected Branch data, verify it, then switch the active Repository. Previous RDF history is retained in the database backup.';
+      if (document.activeElement !== el('upgradeJobId')) el('upgradeJobId').value = job.jobId;
+      el('upgradeJobNote').textContent = `${job.state} · Job ${job.jobId}${job.updatedAt ? ' · Updated ' + new Date(job.updatedAt).toLocaleString() : ''}`;
+      el('upgradeJobProgress').hidden = false;
+      el('upgradePhase').textContent = upgradePhases[job.phase] || job.phase || job.state;
+      const processed = Number(job.processed || 0);
+      const total = Number(job.plan?.namedGraphRevisions || 0) + Number(job.plan?.datasetRevisions || 0) + Number(job.plan?.commits || 0);
+      const bar = el('upgradeProgressBar');
+      bar.removeAttribute('value');
+      el('upgradeProcessed').textContent = job.phase === 'preparing' && total ? `${processed} / ${total} objects` : '';
+      if (job.state === 'completed') { bar.max = 1; bar.value = 1; }
+      else if (job.phase === 'preparing' && total) { bar.max = total; bar.value = processed; }
+      else if (job.state === 'failed') { bar.max = 1; bar.value = 0; }
+      let result = '';
+      if (job.state === 'completed') result += `<p class="integrity-valid">${job.committed ? job.plan?.strategy === 'snapshot' ? 'Snapshot migration verified and activated. The Repository address is unchanged; clients must Checkout again.' : 'Upgrade completed. History was published successfully; clients must Checkout again.' : 'Job completed. No history rewrite was required.'}</p>`;
+      if (job.state === 'completed' && job.indexRebuildRequired) result += '<div class="warning">Repository upgrade is complete. The search index will be rebuilt when the application registers its configured index handler.</div>';
+      if (job.state === 'failed') result += `<div class="error">${escapeHTML(job.error || 'Upgrade failed.')}</div><p>${job.committed ? 'History changes were published. Retry to finish verification and index recovery.' : 'This job did not publish history changes.'}${job.indexRebuildRequired ? ' Index recovery is still required.' : ''}</p>`;
+      if (job.backupPath || job.hashMappingPath) result += `<p class="subtle">${view.target.mode === 'local' ? 'File paths on this computer' : 'File paths on the server'}</p>${job.backupPath ? `<p>Database backup<br><code>${escapeHTML(job.backupPath)}</code></p>` : ''}${job.hashMappingPath ? `<p>Old → new Hash mapping<br><code>${escapeHTML(job.hashMappingPath)}</code></p>` : ''}`;
+      if (job.backupPath) result += '<p class="subtle">Keep the complete maintenance task directory. If it contains state-backup.db, restore that file together with backup.db.</p>';
+	  if (job.snapshotPath) result += `<p>Validated Snapshot<br><code>${escapeHTML(job.snapshotPath)}</code></p>`;
+      el('upgradeJobResult').innerHTML = result;
+      if (!view.plan && job.plan && !['queued','planning'].includes(job.phase)) renderUpgradeScope(job.plan, true);
+    }
+
+    async function postUpgrade(view, action, extra = {}) {
+      const controller = new AbortController();
+      const abort = () => controller.abort();
+      if (view.controller.signal.aborted) abort();
+      else view.controller.signal.addEventListener('abort', abort, {once:true});
+      let timedOut = false;
+      const timeout = setTimeout(() => { timedOut = true; controller.abort(); }, action === 'plan' ? 150000 : upgradeRequestTimeoutMs);
+      try {
+        const response = await fetch(`/api/upgrade/${action}`, {
+          method: 'POST',
+          headers: {'Content-Type': 'application/json'},
+          signal: controller.signal,
+          body: JSON.stringify({...view.target, ...extra})
+        });
+        const data = await response.json();
+        if (!response.ok) {
+          const error = new Error(data.error || response.statusText);
+          error.status = response.status;
+          error.snapshotUpgradeRequired = data.snapshotUpgradeRequired;
+          error.guidance = data.guidance;
+          throw error;
+        }
+        return data;
+      } catch (error) {
+        if (timedOut) throw new Error('The Repository request timed out.');
+        throw error;
+      } finally {
+        clearTimeout(timeout);
+        view.controller.signal.removeEventListener('abort', abort);
+      }
+    }
+
+    function scheduleUpgradePoll(view, delay = 1500) {
+      clearTimeout(view.timer);
+      if (view === upgradeView && (view.maybeActive || view.job?.state === 'running')) {
+        view.timer = setTimeout(() => refreshUpgradeStatus(false, view.maybeActive ? '' : view.job.jobId), delay);
+      }
+    }
+
+    async function refreshUpgradeStatus(quiet = false, jobId) {
+      const view = upgradeView;
+      if (!view || view.busy) return;
+      clearTimeout(view.timer); view.busy = true; updateUpgradeActions(view);
+      el('upgradeError').innerHTML = '';
+      try {
+        const job = await postUpgrade(view, 'status', {jobId:view.maybeActive ? '' : jobId ?? el('upgradeJobId').value.trim()});
+        if (view !== upgradeView) return;
+        if (!job.jobId || !['running','completed','failed'].includes(job.state)) throw new Error('The server returned an invalid job status. Refresh the latest job before retrying.');
+        if (view.maybeActive && job.jobId === view.startJobID) {
+          el('upgradeError').innerHTML = '<div class="warning">The latest report is still the previous job. The new Start outcome remains uncertain. Keep checking its status.</div>';
+          scheduleUpgradePoll(view, 5000);
+          return;
+        }
+        view.maybeActive = false;
+        view.job = job;
+        if (job.state === 'running' || job.state === 'completed') view.plan = null;
+        renderUpgradeJob(view); scheduleUpgradePoll(view);
+      } catch (error) {
+        if (view !== upgradeView) return;
+        if (quiet && error.snapshotUpgradeRequired) el('upgradeJobNote').textContent = 'History upgrade is unavailable. Check Upgrade to review the Snapshot migration option.';
+        else if (quiet && error.status === 404) el('upgradeJobNote').textContent = 'No upgrade job has been recorded for this Repository.';
+        else el('upgradeError').innerHTML = `<div class="error">${escapeHTML(error.message)}</div>`;
+        if (view.maybeActive || error.status !== 501 && (!error.status || error.status >= 500)) scheduleUpgradePoll(view, 5000);
+      } finally { if (view === upgradeView) { view.busy = false; updateUpgradeActions(view); } }
+    }
+
+    function upgradeOptions() {
+      const maxRewriteBytes = Number(el('upgradeLimit').value) * 1048576;
+      const drainTimeoutSeconds = Number(el('upgradeDrain').value);
+      if (!Number.isSafeInteger(maxRewriteBytes) || maxRewriteBytes <= 0 || !Number.isInteger(drainTimeoutSeconds) || drainTimeoutSeconds < 1 || drainTimeoutSeconds > 86400) throw new Error('Enter a positive rewrite limit and a drain timeout between 1 and 86400 seconds.');
+      return {maxRewriteBytes, drainTimeoutSeconds, branch:el('upgradeBranch').value.trim() || 'master'};
+    }
+
+    async function runUpgradeAction(action, extra = {}) {
+      const view = upgradeView;
+      if (!view || view.busy || view.maybeActive) return;
+      clearTimeout(view.timer); view.busy = true; updateUpgradeActions(view); el('upgradeError').innerHTML = '';
+      let startAttempted = false;
+      try {
+        const options = {...upgradeOptions(),...extra};
+        if (action === 'start') {
+          startAttempted = true;
+          view.startJobID = view.job?.jobId || '';
+          view.maybeActive = true;
+        }
+        const report = await postUpgrade(view, action, options);
+        if (view !== upgradeView) return;
+        if (action === 'plan' && report.strategy === 'snapshot') renderSnapshotUpgradeChoice(view, report);
+        else if (action === 'plan') { view.historyUnsupported = false; view.snapshotPlan = null; el('upgradeSnapshot').hidden = true; view.plan = report; el('upgradeSummary').textContent = 'Upgrade the complete history in the existing Repository. Authors, timestamps, messages, and Branch relationships are preserved.'; renderUpgradeScope(report); }
+        else {
+          if (!report.jobId || !['running','completed','failed'].includes(report.state)) {
+            throw new Error('The server did not return a usable job report. Check the latest job before retrying.');
+          }
+          view.maybeActive = false;
+          view.plan = null;
+          view.snapshotPlan = null;
+          view.historyUnsupported = false;
+          el('upgradeSnapshot').hidden = true;
+          view.job = report;
+          renderUpgradeJob(view);
+          scheduleUpgradePoll(view);
+        }
+      } catch (error) {
+        if (view !== upgradeView) return;
+        view.maybeActive = startAttempted && (!error.status || error.status >= 500 && error.status !== 501);
+        view.plan = null;
+        renderUpgradeScope(null);
+        el('upgradeError').innerHTML = `<div class="error">${escapeHTML(error.message)}${view.maybeActive ? ' Checking the latest job status before another Start.' : ''}</div>`;
+        if (error.snapshotUpgradeRequired) renderSnapshotUpgradeChoice(view, null, error.guidance);
+        else {
+          view.historyUnsupported = false;
+          view.snapshotPlan = null;
+          el('upgradeSnapshot').hidden = true;
+        }
+        if (view.maybeActive) scheduleUpgradePoll(view);
+      } finally {
+        if (view === upgradeView) {
+          view.busy = false;
+          updateUpgradeActions(view);
+        }
+      }
+    }
+
+    function showUpgradePage(target) {
+      const local = target?.mode === 'local' || target?.mode === 'local-bbolt';
+      if (local ? !target.path : !target?.profile) { showError(new Error('Select a Repository first.')); return; }
+      if (upgradeView) { clearTimeout(upgradeView.timer); upgradeView.controller.abort(); }
+      upgradeView = {target:local ? {mode:'local',path:target.path} : {mode:'remote', profile:target.profile, entry:target.entry || ''}, controller:new AbortController(), plan:null, job:null, busy:false, maybeActive:false, timer:null};
+      el('upgradeTarget').textContent = local ? `Local Repository: ${target.path}` : `Remote profile: ${target.profile}${target.entry ? ' · Repository Entry: ' + target.entry : ''}`;
+      el('upgradeOwnershipNote').textContent = local ? 'The local database requires exclusive access. Close other programs using it and keep the Explorer process running until the job finishes.' : 'The target Repository pauses business access during the upgrade.';
+      el('upgradeLimit').value = 512; el('upgradeDrain').value = 30; el('upgradeJobId').value = '';
+	  el('upgradeBranch').value = 'master'; el('upgradeSnapshot').hidden = true;
+	  el('upgradeSummary').textContent = 'Check whether full history can be preserved. If its format is unsupported, review the Snapshot alternative.';
+      el('upgradeError').innerHTML = ''; el('upgradeJobResult').innerHTML = ''; el('upgradeJobNote').textContent = 'Loading the latest job…';
+      el('upgradeJobProgress').hidden = true; renderUpgradeScope(null);
+      el('connectScreen').hidden = true; el('explorerHeader').hidden = true; el('explorerMain').hidden = true; el('upgradeScreen').hidden = false;
+      window.scrollTo(0, 0); updateUpgradeActions(upgradeView); refreshUpgradeStatus(true);
+    }
+
+    async function closeUpgradePage() {
+      const view = upgradeView;
+      if (!view) return;
+      clearTimeout(view.timer); view.controller.abort(); upgradeView = null;
+      el('upgradeScreen').hidden = true; el('explorerHeader').hidden = false; el('explorerMain').hidden = false;
+      const unavailable = view.maybeActive || view.job?.state === 'running' || view.target.mode === 'remote' && view.job?.state === 'failed' && (view.job.committed || view.job.indexRebuildRequired);
+      if (!state.currentSource?.connected || unavailable) await showRepositoryChooser();
+      else await loadOverview();
+      window.scrollTo(0, 0);
+    }
+
+    function setMigrationProgress(percent, label, current = 0, total = 0, unit = '') {
+      el('migrationProgress').hidden = false;
+      el('migrationProgressLabel').textContent = label;
+      el('migrationProgressDetail').textContent = total ? `${percent}% · ${current} / ${total} ${unit}` : `${percent}%`;
+      el('migrationProgressBar').value = percent;
+    }
+
+    async function paintMigrationProgress(event) {
+      setMigrationProgress(event.percent, event.message, event.current, event.total, event.unit);
+      await new Promise(resolve => requestAnimationFrame(resolve));
+    }
+
+    function finishMigrationProgress(label, detail) {
+      el('migrationProgress').hidden = false; el('migrationProgressLabel').textContent = label;
+      el('migrationProgressDetail').textContent = detail; el('migrationProgressBar').value = 100;
+    }
+
+    async function postMigrationStream(url, body) {
+      const response = await fetch(url, {method:'POST', headers:{'Content-Type':'application/json', Accept:'application/x-ndjson'}, body:JSON.stringify(body)});
+      if (!response.ok) { const error = await response.json(); throw new Error(error.error || response.statusText); }
+      const reader = response.body.getReader(), decoder = new TextDecoder();
+      let buffered = '', result;
+      while (true) {
+        const {value, done} = await reader.read();
+        buffered += decoder.decode(value || new Uint8Array(), {stream:!done});
+        const lines = buffered.split('\n'); buffered = lines.pop();
+        for (const line of lines) {
+          if (!line.trim()) continue;
+          const event = JSON.parse(line);
+          if (event.type === 'progress') await paintMigrationProgress(event);
+          if (event.type === 'error') throw new Error(event.error || 'Migration operation failed');
+          if (event.type === 'result') result = event.result;
+        }
+        if (done) break;
+      }
+      if (result === undefined) throw new Error('Migration operation ended without a result');
+      return result;
+    }
+
+    async function migrateRepository(event) {
+      event.preventDefault();
+      const button = el('runMigration'); button.disabled = true; el('migrationResult').innerHTML = '';
+      try {
+        const branch = el('migrationBranch').value;
+        button.textContent = 'Migrating...';
+        setMigrationProgress(0, 'Preparing migration');
+        const migrationStarted = performance.now();
+		if (state.migrationFallback && !el('migrationAcceptLoss').checked) throw new Error('Accept the Snapshot data losses before migration.');
+		const destination = el('migrationDestination').value.trim();
+        const result = await postMigrationStream('/api/migrate', {...state.migrationFallback, destination, branch, acceptSnapshotLoss:el('migrationAcceptLoss').checked});
+        const elapsed = `${((performance.now() - migrationStarted) / 1000).toFixed(3)}s`;
+        result.output = result.output.replace(/^\s*Duration:\s+.*$/m, `  Duration:    ${elapsed}`);
+        finishMigrationProgress('Migration completed', 'Snapshot written and validation finished');
+        el('migrationResult').innerHTML = `<div class="warning" style="border-color:#367d68;background:#173129;color:#8fe1c7"><b>Migration completed</b><pre><code>${escapeHTML(result.output)}</code></pre></div>`;
+		const openButton = document.createElement('button'); openButton.type = 'button'; openButton.textContent = 'Open Validated Repository';
+		openButton.onclick = async () => {
+		  state.migrationReturnTarget = null; state.migrationFallback = null;
+		  el('migrationScreen').hidden = true;
+		  await showRepositoryChooser(); setConnectMode('local'); el('localPath').value = destination;
+		  await connectRepository({preventDefault(){}});
+		};
+		el('migrationResult').append(openButton);
+      } catch (error) { el('migrationProgressLabel').textContent = 'Operation failed'; el('migrationProgressDetail').textContent = `Stopped at ${el('migrationProgressBar').value}%`; el('migrationResult').innerHTML = `<div class="error">${escapeHTML(error.message)}</div>`; }
+      finally { button.disabled = false; button.textContent = 'Create Migrated Repository'; }
+    }
+
+
+    function renderGraph(data) {
+      const svg = el('relationshipGraph');
+      const kinds = ['Dataset', 'Commit', 'DatasetRevision', 'NamedGraphRevision'];
+      const xByKind = { Dataset: 35, Commit: 345, DatasetRevision: 625, NamedGraphRevision: 905 };
+      const grouped = Object.fromEntries(kinds.map(kind => [kind, data.nodes.filter(node => node.kind === kind).sort((a, b) => a.label.localeCompare(b.label))]));
+      const parentByChild = new Map();
+      data.edges.filter(edge => edge.label === 'Parent').forEach(edge => parentByChild.set(edge.from, [...(parentByChild.get(edge.from) || []), edge.to]));
+      const commitRank = (id, visiting = new Set()) => {
+        if (visiting.has(id)) return 0;
+        const parents = parentByChild.get(id) || [];
+        if (!parents.length) return 0;
+        visiting.add(id);
+        return Math.max(...parents.map(parent => commitRank(parent, new Set(visiting)))) + 1;
+      };
+      grouped.Commit.sort((a, b) => commitRank(a.id) - commitRank(b.id) || a.label.localeCompare(b.label));
+      const sortByIncomingSource = (nodes, sourceNodes, labels) => {
+        const sourceOrder = new Map(sourceNodes.map((node, index) => [node.id, index]));
+        const targetOrder = new Map();
+        data.edges.filter(edge => labels.includes(edge.label) && sourceOrder.has(edge.from)).forEach(edge => {
+          const order = sourceOrder.get(edge.from);
+          targetOrder.set(edge.to, Math.min(targetOrder.get(edge.to) ?? Number.MAX_SAFE_INTEGER, order));
+        });
+        nodes.sort((a, b) => (targetOrder.get(a.id) ?? Number.MAX_SAFE_INTEGER) - (targetOrder.get(b.id) ?? Number.MAX_SAFE_INTEGER) || a.label.localeCompare(b.label));
+      };
+      sortByIncomingSource(grouped.DatasetRevision, grouped.Commit, ['Revision']);
+      const datasetRevisionByID = new Map(grouped.DatasetRevision.map(node => [node.id, node]));
+      const revisionsByCommit = new Map();
+      const importsByRevision = new Map();
+      data.edges.forEach(edge => {
+        if (edge.label === 'Revision') revisionsByCommit.set(edge.from, [...(revisionsByCommit.get(edge.from) || []), edge.to]);
+        if (edge.label === 'Imports Dataset') importsByRevision.set(edge.from, [...(importsByRevision.get(edge.from) || []), edge.to]);
+      });
+      const orderedDatasetRevisions = [], placedDatasetRevisions = new Set();
+      const placeDatasetRevision = (id, visiting = new Set()) => {
+        if (placedDatasetRevisions.has(id) || visiting.has(id)) return;
+        const node = datasetRevisionByID.get(id);
+        if (!node) return;
+        placedDatasetRevisions.add(id);
+        orderedDatasetRevisions.push(node);
+        const nextVisiting = new Set(visiting); nextVisiting.add(id);
+        (importsByRevision.get(id) || []).sort().forEach(imported => placeDatasetRevision(imported, nextVisiting));
+      };
+      grouped.Commit.forEach(commit => (revisionsByCommit.get(commit.id) || []).forEach(id => placeDatasetRevision(id)));
+      grouped.DatasetRevision.forEach(node => placeDatasetRevision(node.id));
+      grouped.DatasetRevision = orderedDatasetRevisions;
+      sortByIncomingSource(grouped.NamedGraphRevision, grouped.DatasetRevision, ['Default']);
+      const positions = {};
+      const rowGap = 68, nodeWidth = 220, nodeHeight = 48;
+      const maxRows = Math.max(1, ...kinds.map(kind => grouped[kind].length));
+      const height = Math.max(155, maxRows * rowGap + 65);
+      grouped.DatasetRevision.forEach((node, index) => positions[node.id] = { x: xByKind.DatasetRevision, y: 45 + index * rowGap });
+      grouped.Commit.forEach((node, index) => {
+        const revision = (revisionsByCommit.get(node.id) || []).find(id => positions[id]);
+        positions[node.id] = { x: xByKind.Commit, y: revision ? positions[revision].y : 45 + index * rowGap };
+      });
+      const defaultSourceByRevision = new Map();
+      data.edges.filter(edge => edge.label === 'Default').forEach(edge => defaultSourceByRevision.set(edge.to, edge.from));
+      grouped.NamedGraphRevision.forEach((node, index) => {
+        const source = defaultSourceByRevision.get(node.id);
+        positions[node.id] = { x: xByKind.NamedGraphRevision, y: source && positions[source] ? positions[source].y : 45 + index * rowGap };
+      });
+      grouped.Dataset.forEach((node, index) => positions[node.id] = { x: xByKind.Dataset, y: 45 + index * rowGap });
+
+      const importedEdgesBySource = new Map();
+      data.edges.filter(edge => edge.label === 'Imports Dataset').forEach(edge =>
+        importedEdgesBySource.set(edge.from, [...(importedEdgesBySource.get(edge.from) || []), edge]));
+      const edgeMarkup = data.edges.map(edge => {
+        const from = positions[edge.from], to = positions[edge.to];
+        if (!from || !to) return '';
+        if (edge.label === 'Parent') {
+          const startX = from.x + nodeWidth / 2, startY = from.y;
+          const endX = to.x + nodeWidth / 2, endY = to.y + nodeHeight;
+          const bend = Math.max(24, Math.abs(startY - endY) * .45);
+          const path = `M ${startX} ${startY} C ${startX} ${startY - bend}, ${endX} ${endY + bend}, ${endX} ${endY}`;
+          const labelY = (startY + endY) / 2;
+          return `<path class="graph-edge" d="${path}"/><text class="edge-label" x="${startX + 12}" y="${labelY}" text-anchor="start">Parent</text>`;
+        }
+        if (edge.label === 'Imports Dataset') {
+          const siblings = (importedEdgesBySource.get(edge.from) || []).filter(candidate => positions[candidate.to]);
+          if (siblings.length === 1) {
+            const downward = to.y > from.y;
+            const startX = from.x + nodeWidth / 2, endX = to.x + nodeWidth / 2;
+            const startY = downward ? from.y + nodeHeight : from.y;
+            const endY = downward ? to.y : to.y + nodeHeight;
+            const bend = Math.max(18, Math.abs(endY - startY) * .45);
+            const control1Y = downward ? startY + bend : startY - bend;
+            const control2Y = downward ? endY - bend : endY + bend;
+            const path = `M ${startX} ${startY} C ${startX} ${control1Y}, ${endX} ${control2Y}, ${endX} ${endY}`;
+            const labelY = (startY + endY) / 2;
+            return `<path class="graph-edge" d="${path}"/><text class="edge-label" x="${startX + 12}" y="${labelY}" text-anchor="start">Imported</text>`;
+          }
+          const targetYs = siblings.map(candidate => positions[candidate.to].y + nodeHeight / 2);
+          const sourceCenterY = from.y + nodeHeight / 2;
+          const downward = targetYs.reduce((sum, value) => sum + value, 0) / targetYs.length > sourceCenterY;
+          const direction = downward ? 1 : -1;
+          const startX = from.x + nodeWidth / 2;
+          const startY = downward ? from.y + nodeHeight : from.y;
+          const joinY = startY + direction * 14;
+          const trunkX = from.x - 18;
+          const targetY = to.y + nodeHeight / 2;
+          const minY = Math.min(joinY, ...targetYs), maxY = Math.max(joinY, ...targetYs);
+          const connector = edge === siblings[0]
+            ? `<path class="graph-edge graph-trunk" d="M ${startX} ${startY} L ${startX} ${joinY} Q ${startX} ${joinY}, ${trunkX} ${joinY} M ${trunkX} ${minY} L ${trunkX} ${maxY}"/><text class="edge-label" x="${startX + 12}" y="${joinY + direction * 4}" text-anchor="start">Imported</text>`
+            : '';
+          const branch = `M ${trunkX} ${targetY} C ${trunkX + 8} ${targetY}, ${to.x - 8} ${targetY}, ${to.x} ${targetY}`;
+          return `${connector}<path class="graph-edge" d="${branch}"/>`;
+        }
+        const forward = to.x > from.x;
+        const startX = forward ? from.x + nodeWidth : from.x;
+        const endX = forward ? to.x : to.x + nodeWidth;
+        const startY = from.y + nodeHeight / 2, endY = to.y + nodeHeight / 2;
+        const bend = Math.max(35, Math.abs(endX - startX) * .42);
+        const control1 = forward ? startX + bend : startX - bend;
+        const control2 = forward ? endX - bend : endX + bend;
+        const path = `M ${startX} ${startY} C ${control1} ${startY}, ${control2} ${endY}, ${endX} ${endY}`;
+        const labelX = (startX + endX) / 2, labelY = (startY + endY) / 2 - 4;
+        if (edge.label.startsWith('Branch ' ) || edge.label.startsWith('Branches ')) {
+          const heading = edge.label.startsWith('Branches ') ? 'Branches' : 'Branch';
+          const names = edge.label.slice(heading.length + 1);
+          return `<path class="graph-edge" d="${path}"/><text class="edge-label" x="${labelX}" y="${labelY - 5}" text-anchor="middle"><tspan x="${labelX}">${heading}</tspan><tspan x="${labelX}" dy="11">${escapeHTML(names)}</tspan></text>`;
+        }
+        return `<path class="graph-edge" d="${path}"/><text class="edge-label" x="${labelX}" y="${labelY}" text-anchor="middle">${escapeHTML(edge.label)}</text>`;
+      }).join('');
+
+      const nodeMarkup = data.nodes.map(node => {
+        const position = positions[node.id];
+        const detail = node.detail ? `<text class="node-detail" x="10" y="36">${escapeHTML(node.detail.length > 30 ? node.detail.slice(0, 29) + '…' : node.detail)}</text>` : '';
+        return `<g class="graph-node node-${node.kind}" data-node-id="${escapeHTML(node.id)}" transform="translate(${position.x} ${position.y})">
+          <title>${escapeHTML(node.detail || node.label)}</title><rect width="${nodeWidth}" height="${nodeHeight}"/><text x="10" y="${node.detail ? 19 : 29}">${escapeHTML(node.label)}</text>${detail}
+        </g>`;
+      }).join('');
+
+      const headers = kinds.map(kind => `<text class="column-label" x="${xByKind[kind]}" y="25">${kind.replace('Revision', ' Revision')}</text>`).join('');
+      svg.setAttribute('viewBox', `0 0 1130 ${height}`);
+      svg.style.height = `${height}px`;
+      svg.innerHTML = `<defs><marker id="arrowhead" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L0,6 L7,3 z" fill="#879bb9"/></marker></defs>${headers}${edgeMarkup}${nodeMarkup}`;
+      svg.querySelectorAll('.graph-node').forEach(node => node.onclick = () => {
+        if (!state.rawBuckets) return;
+        const graphNode = data.nodes.find(item => item.id === node.dataset.nodeId);
+        openBucket(graphNode.path, 0, graphNode.focus || '');
+      });
+      el('graphSummary').textContent = `${data.nodes.length} objects, ${data.edges.length} references${data.truncated ? ' (node limit reached)' : ''}`;
+    }
+
+    function renderDatasetList() {
+      el('datasetList').innerHTML = state.datasets.map(dataset => `<button class="dataset-item ${dataset.id === state.selectedDataset ? 'active' : ''}" data-id="${escapeHTML(dataset.id)}">${escapeHTML(dataset.id)}<small>${escapeHTML(dataset.branchesKnown ? (dataset.branches?.length ? `Branches: ${dataset.branches.join(', ')}` : 'No Branches') : 'Select to load Branches')}</small></button>`).join('') || '<div class="subtle">No matching Datasets.</div>';
+      el('datasetList').querySelectorAll('.dataset-item').forEach(button => button.onclick = () => selectDataset(button.dataset.id));
+    }
+
+    async function loadDatasets(append = false) {
+      try {
+        const query = new URLSearchParams({limit:'30', query:el('datasetSearch').value});
+        if (append && state.datasetCursor) query.set('cursor', state.datasetCursor);
+        const data = await getJSON(`/api/datasets?${query}`);
+        state.datasets = append ? [...state.datasets, ...data.items] : data.items;
+        state.datasetCursor = data.nextCursor || '';
+        el('moreDatasets').hidden = !state.datasetCursor;
+        if (!append && !state.datasets.some(item => item.id === state.selectedDataset)) state.selectedDataset = state.datasets[0]?.id || '';
+        renderDatasetList();
+        if (state.selectedDataset) loadGraph(); else { el('relationshipGraph').innerHTML = ''; el('graphSummary').textContent = 'No Dataset selected'; }
+      } catch (error) { showError(error); }
+    }
+
+    function selectDataset(id) {
+      state.selectedDataset = id; state.commitLimit = 20; renderDatasetList(); loadGraph();
+    }
+
+    async function loadGraph() {
+      if (!state.selectedDataset) return;
+      try {
+        el('graphSummary').textContent = 'Loading selected Dataset...';
+        const query = new URLSearchParams({limit:'180', dataset:state.selectedDataset, commitLimit:String(state.commitLimit)});
+        const graph = await getJSON(`/api/graph?${query}`);
+        const selected = state.datasets.find(dataset => dataset.id === state.selectedDataset);
+        if (selected) {
+          selected.branches = [...new Set(graph.edges.filter(edge => edge.label.startsWith('Branch ') || edge.label.startsWith('Branches ')).flatMap(edge => edge.label.replace(/^Branches? /, '').split(',').map(name => name.trim())).filter(Boolean))].sort();
+          selected.branchesKnown = true;
+          renderDatasetList();
+        }
+        renderGraph(graph);
+        el('moreCommits').hidden = !graph.truncated;
+      }
+      catch (error) { showError(error); }
+    }
+
+    function renderReferences(references, compact = false) {
+      if (!references?.length) return '<span class="subtle">—</span>';
+      if (compact) return references.map(reference => `<span class="inline-reference"><span class="reference-label"><span class="reference-caption">${escapeHTML(reference.title || '')}</span><span class="reference-value" data-copy-value>${escapeHTML(reference.value || reference.label)}</span></span><button class="reference reference-icon" type="button" data-ref="${encodeURIComponent(JSON.stringify(reference))}" title="${escapeHTML('Open ' + reference.label)}" aria-label="${escapeHTML('Open ' + reference.label)}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M14 3h7v7m0-7L10 14M10 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-5"/></svg></button></span>`).join('');
+      return references.map(reference => `<button class="reference" data-ref="${encodeURIComponent(JSON.stringify(reference))}">${escapeHTML(reference.label)} ↗</button>`).join('');
+    }
+
+    function renderRows(entries) {
+      clearTimeout(state.rowNavigationTimer);
+      const renderedPath = state.path.map(part => ({...part}));
+      const renderedTransaction = state.transactionId;
+      const renderedSource = state.inspectionSource;
+      state.inspectionEntries = entries;
+      state.inspectionPath = renderedPath;
+      state.inspectionPageSource = renderedSource;
+      state.inspectionPageTransaction = renderedTransaction;
+      if (typeof syncBranchDiff === 'function') syncBranchDiff();
+      const datasetDetails = renderedPath.length === 2 && renderedPath[0].display === 'ds' && !state.summaryNotice;
+      const revisionDetails = renderedPath.length === 2 && renderedPath[0].display === 'dsr';
+      const commitDetails = renderedPath.length === 2 && renderedPath[0].display === 'c';
+      const semanticDetails = revisionDetails || commitDetails;
+      const visibleEntries = datasetDetails ? entries.filter(entry => entry.summary?.reference_type !== 'dataset_iri') : entries;
+      const kind = semanticDetails ? 'revision' : datasetDetails ? 'dataset' : renderedPath.length === 1 ? renderedPath[0].display : '';
+      const identityVisible = renderedPath.length === 2 && ['ds', 'dsr'].includes(renderedPath[0].display);
+      el('bucketIdentity').hidden = !identityVisible;
+      el('bucketIdentity').innerHTML = identityVisible ? '<span class="reference-caption">Dataset IRI</span><span id="datasetIRIValue" data-copy-value></span>' : '';
+      if (identityVisible) el('datasetIRIValue').textContent = state.datasetIRI || 'Unavailable';
+      const layouts = {
+        c: ['Commit Hash', 'Message', 'Author', 'Time', 'Actions'],
+        ds: ['Dataset UUID', 'Dataset IRI', 'Branches', 'Actions'],
+        dsr: ['Revision Hash', 'Dataset IRI', 'Default NamedGraphRevision', 'Direct imports', 'Actions'],
+        dataset: ['Type', 'Name', 'Commit message', 'Author', 'Time', 'Actions'],
+        revision: ['SST meaning', 'Details', 'Actions'],
+        log: ['Record', 'Time', 'Operation', 'Details', 'Actions'],
+        ngr: ['Revision Hash', 'NamedGraph IRI', 'File size', 'Actions']
+      };
+      const columns = layouts[kind];
+      const hashColumn = label => label.includes('Hash') || label === 'Default NamedGraphRevision';
+      el('entryTable').className = columns ? `object-list${semanticDetails ? ' dsr-details' : ''}` : '';
+      const hashColumns = columns ? columns.filter(hashColumn).length : 0;
+      el('entryTable').style.minWidth = columns ? `${kind === 'dsr' ? 1300 : Math.max(900, hashColumns * 370 + (columns.length - hashColumns - 1) * 200 + 74)}px` : '';
+      el('entryHeaders').innerHTML = (columns || ['Type', 'Key', 'SST meaning', 'References', 'Value preview', 'Bytes / read']).map(label => `<th${hashColumn(label) ? ' style="width:370px"' : kind === 'dsr' && label === 'Direct imports' ? ' style="width:110px"' : ''}>${escapeHTML(label)}</th>`).join('');
+      const notice = state.summaryNotice || (entries.some(entry => entry.summary?.truncated) ? 'Some summaries are partial. Open the record to inspect all fields.' : '');
+      el('bucketSummaryNotice').textContent = notice ? 'ⓘ' : '';
+      el('bucketSummaryNotice').title = notice;
+      const cell = (value, hash = false) => {
+        const text = value === undefined || value === null || value === '' ? '—' : String(value);
+        return `<td${hash ? ' class="hash-cell"' : ''}><span class="summary-cell" title="${escapeHTML(text)}">${escapeHTML(text)}</span></td>`;
+      };
+      const timestamp = value => {
+        if (!value) return '';
+        const date = new Date(value);
+        return Number.isNaN(date.getTime()) ? value : date.toLocaleString('sv-SE', {timeZoneName:'shortOffset'});
+      };
+      const referenceAction = entry => state.mode === 'remote' && (entry.fullHash || entry.summary?.referencedCommit) ? '<button class="find-entry-references" type="button" title="Find records that reference this Hash" aria-label="Find references to this Hash"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="5" cy="5" r="2.5"/><circle cx="5" cy="19" r="2.5"/><circle cx="19" cy="12" r="2.5"/><path d="m7.3 6.2 9.4 4.6M7.3 17.8l9.4-4.6"/></svg></button>' : '';
+      const graphValues = renderedPath.length === 1 && renderedPath[0].display === 'ngr';
+      const valueAction = entry => (state.mode === 'remote' || graphValues) && entry.kind === 'value' ? `<button class="read-raw-value" type="button" title="${graphValues ? 'Preview NamedGraph' : 'View raw value'}" aria-label="${graphValues ? 'Preview NamedGraph' : 'Read raw value'}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg></button>` : '';
+      state.visibleEntryCount = visibleEntries.length;
+      el('entries').innerHTML = visibleEntries.map(entry => {
+        const key = entry.fullHash || entry.key;
+        let content;
+        if (semanticDetails) {
+          const identifier = entry.identifier && !entry.references?.some(reference => reference.value === entry.identifier) ? `<span class="inline-reference"><span class="reference-value" data-copy-value>${escapeHTML(entry.identifier)}</span></span>` : '';
+          const summary = entry.summary;
+          let details = identifier + renderReferences(entry.references, true);
+          if (commitDetails && summary) {
+            if (summary.message !== undefined) details = `<span class="commit-message" data-copy-value>${escapeHTML(summary.message)}</span>`;
+            else if (summary.author !== undefined || summary.timestamp !== undefined) details = `<span class="commit-values"><span data-copy-value>${escapeHTML(summary.author || '—')}</span><span data-copy-value>${escapeHTML(timestamp(summary.timestamp))}</span></span>`;
+            else if (summary.details) details = `<span data-copy-value>${escapeHTML(summary.details)}</span>`;
+          }
+          content = `<td class="meaning"><span class="summary-cell">${escapeHTML(entry.meaning || 'Unknown record')}</span></td><td>${details}</td><td><span class="record-actions">${referenceAction(entry)}${valueAction(entry)}</span></td>`;
+        } else if (columns) {
+          const summary = entry.summary;
+          const count = value => summary ? `${summary.counts_complete ? '' : '≥ '}${value || 0}` : '';
+          let values;
+          switch (kind) {
+            case 'c': values = [key, summary?.message, summary?.author, timestamp(summary?.timestamp)]; break;
+            case 'ds': values = [key, summary?.dataset_iri, (summary?.branches || []).join(', ') + (summary?.truncated ? ' …' : '')]; break;
+            case 'dsr': values = [key, entry.resolvedDatasetIRI || summary?.dataset_iri, summary?.defaultRevision, count(summary?.direct_import_count)]; break;
+            case 'dataset': values = [{branch:'Branch',unnamed:'Unnamed Commit reference',unknown:'Unknown record'}[summary?.reference_type] || 'Unknown record', summary?.reference_name, summary?.message, summary?.author, timestamp(summary?.timestamp)]; break;
+            case 'log': values = [key, timestamp(summary?.timestamp), summary?.operation, summary?.details]; break;
+            case 'ngr': values = [key, entry.namedGraphIRI, formatBytes(entry.valueSize)]; break;
+          }
+          content = values.map((value, index) => {
+            if (kind === 'dsr' && index === 1) return `<td><span class="summary-cell dataset-iri" data-revision="${entry.raw}" data-copy-value title="${escapeHTML(value || '')}">${escapeHTML(value || '—')}</span></td>`;
+            if (kind === 'dataset' && index >= 2) return `<td><span class="summary-cell" data-dataset-record="${entry.raw}" data-field="${['message','author','timestamp'][index - 2]}" title="${escapeHTML(value || '')}">${escapeHTML(value || '—')}</span></td>`;
+            return cell(value, hashColumn(columns[index]));
+          }).join('') + `<td><span class="record-actions">${referenceAction(entry)}${valueAction(entry)}</span></td>`;
+        } else {
+          content = `
+        <td><span class="kind ${entry.kind}">${entry.kind === 'bucket' ? 'Bucket' : 'Value'}</span></td>
+        <td><span class="record-key"><code>${escapeHTML(key)}</code>${referenceAction(entry)}</span></td>
+        <td class="meaning"><span class="summary-cell" title="${escapeHTML(entry.interpretation)}">${escapeHTML(entry.interpretation)}</span></td>
+        <td>${renderReferences(entry.references)}</td>
+        <td><code${entry.valueHash ? ' class="hash-value"' : ''}>${escapeHTML(entry.valuePreview)}</code></td>
+        <td>${entry.kind === 'value' ? `<span class="record-value">${formatBytes(entry.valueSize)}${valueAction(entry)}</span>` : '—'}</td>`;
+        }
+        return `<tr class="${entry.kind === 'bucket' || datasetDetails && entry.references?.length ? 'clickable' : ''}" data-key="${entry.raw}">${content}</tr>`;
+      }).join('') || `<tr><td colspan="${columns ? columns.length : 6}" class="subtle">${datasetDetails && entries.length ? 'This Dataset has no Branch or unnamed Commit references.' : 'This Bucket is empty.'}</td></tr>`;
+      const entriesByKey = new Map(visibleEntries.map(entry => [entry.raw, entry]));
+      el('entries').onclick = event => {
+        const referenceButton = event.target.closest('button.reference');
+        if (event.target.closest('button,a') && !referenceButton) return;
+        clearTimeout(state.rowNavigationTimer);
+        if (event.detail > 1) return;
+        let target;
+        if (referenceButton) target = JSON.parse(decodeURIComponent(referenceButton.dataset.ref));
+        else {
+          const row = event.target.closest('tr[data-key]');
+          const entry = row && entriesByKey.get(row.dataset.key);
+          if (entry?.kind === 'bucket') target = {path:[...renderedPath,{raw:entry.raw,display:entry.fullHash || entry.key}]};
+          else if (datasetDetails) target = entry?.references?.[0];
+        }
+        if (target) state.rowNavigationTimer = setTimeout(() => {
+          if (state.inspectionSource === renderedSource) openBucket(target.path, 0, target.focus || '');
+        }, 250);
+      };
+      const selectValue = event => {
+        if (event.target.closest('button,a')) return;
+        clearTimeout(state.rowNavigationTimer);
+        const value = event.target.closest('[data-copy-value]');
+        const cell = event.target.closest('td');
+        if (!value && !cell) return;
+        event.preventDefault();
+        const range = document.createRange();
+        range.selectNodeContents(value || cell.querySelector('.summary-cell,code') || cell);
+        const selection = window.getSelection();
+        selection.removeAllRanges();
+        selection.addRange(range);
+      };
+      el('entries').ondblclick = selectValue;
+      el('bucketIdentity').ondblclick = selectValue;
+      const values = visibleEntries.filter(entry => entry.kind === 'value');
+      el('entries').querySelectorAll('.read-raw-value').forEach((button, index) => {
+        button.onclick = event => { event.stopPropagation(); showInspectionValue(renderedPath, values[index], renderedTransaction, renderedSource); };
+      });
+      const hashes = visibleEntries.filter(entry => entry.fullHash || entry.summary?.referencedCommit);
+      el('entries').querySelectorAll('.find-entry-references').forEach((button, index) => {
+        button.onclick = event => {
+          event.stopPropagation();
+          if (state.inspectionSource !== renderedSource) return;
+          el('inspectionHash').value = hashes[index].fullHash || hashes[index].summary.referencedCommit;
+          el('inspectionHashScope').value = 'metadata';
+          findInspectionHash({preventDefault(){}});
+        };
+      });
+      if (typeof updateInspectionTransaction === 'function') updateInspectionTransaction();
+    }
+
+    function renderBreadcrumbs() {
+      const parts = ['<button data-depth="0">Database root</button>'];
+      state.path.forEach((part, index) => parts.push(`<span class="crumb">›</span><button class="crumb ${index === state.path.length - 1 ? 'active' : ''}" data-depth="${index + 1}">${escapeHTML(part.display)}</button>`));
+      el('breadcrumbs').innerHTML = parts.join('');
+      el('breadcrumbs').querySelectorAll('button').forEach(button => button.onclick = () => {
+        const depth = Number(button.dataset.depth);
+        depth === 0 ? loadOverview() : openBucket(state.path.slice(0, depth));
+      });
+    }
+
+    async function loadOverview() {
+      const readID = state.bucketReadID = (state.bucketReadID || 0) + 1;
+      if (typeof resetInspection === 'function') resetInspection();
+      el('bucketInspector').ariaBusy = 'true';
+      el('bucketStatus').textContent = 'Loading database root…';
+      try {
+        showError();
+        const data = await getJSON('/api/overview');
+        if (state.bucketReadID !== readID) return;
+        if (data.warnings?.length) el('error').innerHTML = data.warnings.map(warning => `<div class="warning">${escapeHTML(warning)}</div>`).join('');
+        state.mode = data.mode || 'local';
+        el('upgradeRepository').hidden = false;
+        state.rawBuckets = Boolean(data.rawBuckets);
+        state.path = []; state.page = 0; state.pageCursors = ['']; state.next = data.nextAfter || '';
+        state.inspectionSource = data.path;
+        state.transactionId = data.transactionId || '';
+        state.summaryNotice = '';
+        state.datasetIRI = '';
+        if (state.next) state.pageCursors[1] = state.next;
+        el('remoteInspection').hidden = state.mode !== 'remote' || !state.rawBuckets;
+        if (typeof resetInspection === 'function') resetInspection();
+        el('dbPath').textContent = data.path;
+        el('size').textContent = formatBytes(data.size);
+        if (!state.rawBuckets) {
+          document.querySelector('.cards .card:nth-child(2) .subtle').textContent = 'Datasets';
+          document.querySelector('.cards .card:nth-child(3) .subtle').textContent = 'Commits';
+          document.querySelector('.cards .card:nth-child(4) .subtle').textContent = 'Dataset Revisions';
+          el('bucketCount').textContent = data.datasets;
+          el('freePages').textContent = data.commits;
+          el('pageSize').textContent = data.revisions;
+          el('bucketInspector').hidden = true;
+          el('checkIntegrity').hidden = false;
+          el('migrateRepository').hidden = true;
+        } else {
+          el('bucketInspector').hidden = false;
+          document.querySelector('.cards .card:nth-child(2) .subtle').textContent = 'Top-level Buckets';
+          document.querySelector('.cards .card:nth-child(3) .subtle').textContent = 'Free pages';
+          document.querySelector('.cards .card:nth-child(4) .subtle').textContent = 'Page size';
+          el('bucketCount').textContent = data.buckets.length;
+          el('freePages').textContent = `${data.freePages} (+${data.pendingPages} pending)`;
+          el('pageSize').textContent = formatBytes(data.pageSize);
+          renderBreadcrumbs(); renderRows(data.buckets); updatePager();
+          el('checkIntegrity').hidden = false;
+          el('migrateRepository').hidden = state.mode === 'remote';
+        }
+        el('relationshipTitle').hidden = !!data.rawOnly;
+        el('relationshipBrowser').hidden = !!data.rawOnly;
+        el('checkIntegrity').hidden = !!data.rawOnly;
+        state.datasets = []; state.datasetCursor = ''; state.selectedDataset = ''; state.commitLimit = 20;
+        if (!data.rawOnly) loadDatasets();
+      } catch (error) { if (state.bucketReadID === readID) showError(error); }
+      finally {
+        if (state.bucketReadID === readID) {
+          el('bucketInspector').ariaBusy = 'false';
+          el('bucketStatus').textContent = '';
+        }
+      }
+    }
+
+    async function openBucket(path, page = 0, focus = '', transactionId = '') {
+      if (typeof resetBranchDiff === 'function') resetBranchDiff();
+      if (typeof closeInspectionValue === 'function') closeInspectionValue();
+      clearTimeout(state.rowNavigationTimer);
+      if (typeof abortRevisionIdentities === 'function') abortRevisionIdentities();
+      if (typeof abortDatasetDetails === 'function') abortDatasetDetails();
+      const readID = state.bucketReadID = (state.bucketReadID || 0) + 1;
+      const source = state.inspectionSource;
+      state.bucketController?.abort();
+      const controller = new AbortController();
+      state.bucketController = controller;
+      const started = Date.now();
+      let timedOut = false;
+      const timeout = setTimeout(() => { timedOut = true; controller.abort(); }, 20000);
+      el('bucketInspector').ariaBusy = 'true';
+      el('bucketStatus').textContent = `Loading ${path.map(part => part.display).join(' / ') || 'database root'}…`;
+      try {
+        showError();
+        const cursors = JSON.stringify(path) !== JSON.stringify(state.path) || focus ? [''] : state.pageCursors;
+        if (cursors !== state.pageCursors) page = 0;
+        const query = new URLSearchParams();
+        path.forEach(part => query.append('path', part.raw));
+        if (state.mode === 'remote') {
+          query.set('source', state.inspectionSource);
+          const expected = transactionId || (page > 0 ? state.transactionId : '');
+          if (expected) query.set('tx', expected);
+        }
+        if (focus) query.set('focus', focus);
+        const after = cursors[page];
+        if (after) query.set('after', after);
+        const data = await getJSON(`/api/bucket?${query}`, {signal:controller.signal});
+        if (state.bucketReadID !== readID || state.inspectionSource !== source) return;
+        state.path = path; state.page = page; state.pageCursors = cursors;
+        state.summaryNotice = data.summaryNotice || '';
+        state.datasetIRI = data.datasetIRI || '';
+        state.transactionId = data.transactionId || '';
+        state.next = data.nextAfter || '';
+        if (state.next) state.pageCursors[page + 1] = state.next;
+        renderBreadcrumbs(); renderRows(data.entries); updatePager();
+        if (typeof resolveRevisionIdentities === 'function') resolveRevisionIdentities(data.entries, path, data.transactionId, source, readID);
+        if (typeof resolveDatasetDetails === 'function') resolveDatasetDetails(data.entries, path, data.transactionId, source, readID);
+        el('bucketStatus').textContent = `Loaded ${state.visibleEntryCount} records in ${((Date.now() - started) / 1000).toFixed(1)} s.`;
+      } catch (error) {
+        if (state.bucketReadID === readID) {
+          el('bucketStatus').textContent = 'Bucket loading stopped. Select the Bucket to retry.';
+          if (timedOut) showError(new Error('Bucket loading timed out. Retry the read when the server is available.'));
+          else if (error.name !== 'AbortError') showError(error);
+        }
+      } finally {
+        clearTimeout(timeout);
+        if (state.bucketReadID === readID) {
+          el('bucketInspector').ariaBusy = 'false';
+          state.bucketController = null;
+        }
+      }
+    }
+
+    function updatePager() {
+      const rootUnavailable = state.path.length === 0 && state.mode !== 'remote';
+      el('previous').disabled = rootUnavailable || state.page === 0;
+      el('next').disabled = rootUnavailable || !state.next;
+    }
+    el('previous').onclick = () => openBucket(state.path, state.page - 1);
+    el('next').onclick = () => openBucket(state.path, state.page + 1);
+    document.querySelectorAll('.mode-tabs button').forEach(button => button.onclick = () => setConnectMode(button.dataset.mode));
+    el('remoteProfile').onchange = remoteProfileChanged;
+    el('connectForm').onsubmit = connectRepository; el('changeRepository').onclick = showRepositoryChooser;
+    el('manageUpgrade').onclick = () => { try { showUpgradePage(selectedUpgradeTarget()); } catch (error) { el('connectError').innerHTML = `<div class="error">${escapeHTML(error.message)}</div>`; } };
+    el('upgradeRepository').onclick = () => showUpgradePage(state.currentSource);
+    el('closeUpgrade').onclick = closeUpgradePage;
+    el('planUpgrade').onclick = () => runUpgradeAction('plan'); el('startUpgrade').onclick = () => runUpgradeAction('start');
+    el('refreshUpgrade').onclick = () => refreshUpgradeStatus();
+    el('latestUpgrade').onclick = () => { el('upgradeJobId').value = ''; refreshUpgradeStatus(); };
+    ['upgradeLimit','upgradeDrain','upgradeBranch'].forEach(id => el(id).oninput = () => { if (upgradeView) { upgradeView.plan = null; upgradeView.snapshotPlan = null; upgradeView.historyUnsupported = false; el('upgradeSnapshot').hidden = true; renderUpgradeScope(null); updateUpgradeActions(upgradeView); } });
+	el('chooseSnapshot').onclick = () => {
+	  const view = upgradeView; if (!view?.snapshotPlan || view.busy) return;
+	  const plan = view.snapshotPlan; clearTimeout(view.timer); view.controller.abort(); upgradeView = null;
+	  el('upgradeScreen').hidden = true; el('connectScreen').hidden = true;
+	  showMigrationPage({source:plan.source, upgradeFallback:true, returnTarget:view.target, plan});
+	};
+	el('remoteSnapshotAccept').onchange = () => { if (upgradeView) updateUpgradeActions(upgradeView); };
+	el('startRemoteSnapshot').onclick = () => {
+	  const view = upgradeView;
+	  if (!view?.snapshotPlan || view.target.mode !== 'remote' || !el('remoteSnapshotAccept').checked || view.busy) return;
+	  if (view.snapshotPlan.conflicts.length) return;
+	  runUpgradeAction('start', {allowSnapshot:true, snapshotPlanHash:view.snapshotPlan.snapshotPlanHash, branch:view.snapshotPlan.branch});
+	};
+    el('checkIntegrity').onclick = checkIntegrity; el('closeIntegrity').onclick = () => el('integrityScreen').hidden = true;
+    const resetMigrationForm = () => { el('migrationChoices').innerHTML = ''; el('migrationProgress').hidden = true; el('migrationResult').innerHTML = ''; el('runMigration').textContent = 'Create Migrated Repository'; };
+    const showMigrationPage = (fallback = null) => {
+	  state.migrationFallback = fallback ? {source:fallback.source, upgradeFallback:true} : null;
+	  state.migrationReturnTarget = fallback?.returnTarget || null;
+	  el('migrationSourceNote').textContent = fallback ? `Source: ${fallback.source}. The original Repository will be retained.` : '';
+	  el('migrationLossConfirmation').hidden = !fallback; el('migrationAcceptLoss').checked = false;
+	  el('migrationAcceptLoss').required = Boolean(fallback);
+      el('explorerHeader').hidden = true; el('explorerMain').hidden = true; el('migrationScreen').hidden = false;
+      el('migrationResult').innerHTML = ''; resetMigrationForm(); window.scrollTo(0, 0);
+	  if (fallback?.plan) el('migrationBranch').value = fallback.plan.branch;
+    };
+    const closeMigrationPage = () => {
+	  if (state.migrationReturnTarget) { const target = state.migrationReturnTarget; state.migrationReturnTarget = null; state.migrationFallback = null; el('migrationScreen').hidden = true; showUpgradePage(target); return; }
+      el('migrationScreen').hidden = true; el('explorerHeader').hidden = false; el('explorerMain').hidden = false; window.scrollTo(0, 0);
+    };
+    el('migrationBranch').oninput = resetMigrationForm;
+    el('migrateRepository').onclick = () => showMigrationPage();
+    el('closeMigration').onclick = closeMigrationPage; el('migrationForm').onsubmit = migrateRepository;
+    let datasetSearchTimer; el('datasetSearch').oninput = () => { clearTimeout(datasetSearchTimer); datasetSearchTimer = setTimeout(() => loadDatasets(false), 250); };
+    el('moreDatasets').onclick = () => loadDatasets(true);
+    el('moreCommits').onclick = () => { state.commitLimit = Math.min(200, state.commitLimit + 20); loadGraph(); };
+    getJSON('/api/source').then(status => {
+      state.currentSource = status;
+      if (status.connected) {
+        el('connectScreen').hidden = true; el('changeRepository').hidden = false; el('upgradeRepository').hidden = false;
+        if (status.upgradePending && (status.profile || status.path)) showUpgradePage(status); else loadOverview();
+      }
+    }).catch(showError);
+  </script>
+  <script src="/batchupgrade.js"></script>
+  <script src="/inspection.js"></script>
+  <script src="/ttl.js"></script>
+  <script src="/branchdiff.js"></script>
+</body>
+</html>

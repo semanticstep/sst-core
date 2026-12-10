@@ -90,7 +90,7 @@ func (sp *simplifiedData) handleConversion(graph sst.NamedGraph) (sst.NamedGraph
 
 				geometricContext := graph.CreateIRINode("", rep.GeometricRepresentationContext)
 
-				geometricContext.AddStatement(rep.CoordinateSpaceDimension, sst.Integer(1))
+				geometricContext.AddStatement(rep.CoordinateSpaceDimension, sst.IntegerOf(1))
 
 				edgeBasedTopology := graph.CreateIRINode("", rep.EdgeBasedTopologicalRepresentationWithLengthConstraint)
 

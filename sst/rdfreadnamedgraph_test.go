@@ -164,7 +164,10 @@ func Test_FromReaderToNamedGraph_TurtleFiles(t *testing.T) {
 				expectedIRI, err := NewIRI("http://www.w3.org/2002/07/owl")
 				assert.NoError(t, err)
 				assert.Equal(t, expectedIRI, graph.IRI())
-				assert.Equal(t, 5, graph.IRINodeCount())
+				// Imports are stored as NamedGraph metadata; reading them no
+				// longer creates an unused local owl:imports predicate node.
+				assert.Equal(t, 4, graph.IRINodeCount())
+				assert.Nil(t, graph.GetIRINodeByFragment("imports"))
 				importedGraphs := graph.DirectImports()
 				if assert.Len(t, importedGraphs, 1) {
 					ig := importedGraphs[0]
@@ -254,7 +257,7 @@ func Test_FromReaderToNamedGraph_TurtleFiles(t *testing.T) {
 			if tt.args.decoder == nil {
 				t.Skip()
 			}
-			st, err := fromReaderToStage(tt.args.decoder, tt.args.parseError)
+			st, err := fromReaderToStage(tt.args.decoder, DefaultTriplexMode, tt.args.parseError)
 			if tt.errorAssertion(t, err) {
 				tt.graphAssertion(t, st.NamedGraphs()[0])
 			}

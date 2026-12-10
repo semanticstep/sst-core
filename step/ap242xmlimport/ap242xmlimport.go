@@ -989,7 +989,7 @@ func FromXMLReader(fromXML io.Reader) (sst.NamedGraph, error) {
 		}
 		rcIB := graph.CreateIRINode("", dt)
 		if dimensionCount != nil {
-			rcIB.AddStatement(rep.CoordinateSpaceDimension, sst.Integer(*dimensionCount))
+			rcIB.AddStatement(rep.CoordinateSpaceDimension, sst.IntegerOf(int64(*dimensionCount)))
 		}
 		cp.representationContextMap[rc.UID] = rcIB
 		// logger.Printf("RepresentationContext: %v = %v\n", rc.UID, rcIB)

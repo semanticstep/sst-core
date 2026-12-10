@@ -8,8 +8,8 @@ import (
 	"log"
 	"os"
 	"path/filepath"
-	"text/tabwriter"
 	"testing"
+	"text/tabwriter"
 
 	"github.com/semanticstep/sst-core/sst"
 	"github.com/semanticstep/sst-core/vocabularies/qau"
@@ -132,12 +132,12 @@ func TestWriteDiffRdfReadV1V2(t *testing.T) {
 		assert.Equal(t, sst.DiffTripleFlag(-1), diffTriples[1].Flag)
 		assert.Equal(t, "_:b0", diffTriples[1].Sub)
 		assert.Equal(t, "qau:metre", diffTriples[1].Pred)
-		assert.Equal(t, "5.00", diffTriples[1].Obj)
+		assert.Equal(t, `"5.0"^^xsd:decimal`, diffTriples[1].Obj)
 
 		assert.Equal(t, sst.DiffTripleFlag(1), diffTriples[2].Flag)
 		assert.Equal(t, "", diffTriples[2].Sub)
 		assert.Equal(t, "", diffTriples[2].Pred)
-		assert.Equal(t, "7.00", diffTriples[2].Obj)
+		assert.Equal(t, `"7.0"^^xsd:decimal`, diffTriples[2].Obj)
 
 		assert.Equal(t, 3, len(diffTriples))
 	})
@@ -156,7 +156,7 @@ func TestWriteDiffRdfReadV1V2(t *testing.T) {
 		for _, obj := range objects {
 			if obj.(sst.IBNode).IsBlankNode() {
 				blankObjects := obj.(sst.IBNode).GetObjects(qau.Metre)
-				assert.Equal(t, sst.Double(7.00), blankObjects[0])
+				assert.Equal(t, sst.Decimal("7.0"), blankObjects[0])
 				found = true
 				break
 			}
@@ -225,7 +225,7 @@ func TestWriteDiffRdfReadV1V3(t *testing.T) {
 		for _, obj := range objects {
 			if obj.(sst.IBNode).IsBlankNode() {
 				blankObjects := obj.(sst.IBNode).GetObjects(qau.Metre)
-				assert.Equal(t, sst.Double(5.00), blankObjects[0])
+				assert.Equal(t, sst.Decimal("5.0"), blankObjects[0])
 				found = true
 				assert.Equal(t, qau.Length.IRI(), obj.(sst.IBNode).GetObjects(rdf.Type)[0].(sst.IBNode).IRI())
 
@@ -293,7 +293,7 @@ func TestWriteDiffRdfReadV1V4(t *testing.T) {
 		for _, obj := range objects {
 			if obj.(sst.IBNode).IsBlankNode() {
 				blankObjects := obj.(sst.IBNode).GetObjects(qau.Metre)
-				assert.Equal(t, sst.Double(7.00), blankObjects[0])
+				assert.Equal(t, sst.Decimal("7.0"), blankObjects[0])
 				found = true
 				break
 			}

@@ -5,12 +5,14 @@ helloworldwrite.sst
 .DS_Store
 Makefile
 cli/sst
-mcp/sst-mcp
-mcp/sst-mcp.exe
 cli/testfile
 sst_test/testdata/exampleBboltTextOutput.yaml
+.go-cache/
 
 # Transient test outputs
+tools/validate/testdata/examples/w3c-section-1.4/actual-report.json
+tools/validate/testdata/examples/w3c-section-1.4/actual-report.ttl
+tools/validate/testdata/examples/w3c-section-1.4/parsed-shapes.ttl
 sst_test/testdata/Test*
 sst_test/testdata/aw*.ttl
 sst_test/repositoryCommitDetailsTest/testdata/

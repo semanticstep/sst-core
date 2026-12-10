@@ -81,11 +81,11 @@ func testFullKindsNodes(t *testing.T, testGraphUUID uuid.UUID, _ ...uuid.UUID) s
 	expStrings := exp.CreateIRINode("strings")
 
 	ngNode := graph.GetIRINodeByFragment("")
-	ngNode.AddStatement(lci.IntegerAsLiteral, sst.Integer(13))
+	ngNode.AddStatement(lci.IntegerAsLiteral, sst.IntegerOf(13))
 	john := graph.CreateIRINode("John", lci.Person)
 	linda := graph.CreateIRINode("Linda", lci.Person)
 	bl := graph.CreateBlankNode(lci.Organization)
-	bl.AddStatement(lci.IntegerAsLiteral, sst.Integer(14))
+	bl.AddStatement(lci.IntegerAsLiteral, sst.IntegerOf(14))
 
 	comp1 := graph.CreateIRINode("Comp1", lci.Organization)
 	col := graph.CreateCollection(john, linda)
@@ -172,7 +172,7 @@ func fullKindsNodesCheck(t *testing.T, ng sst.NamedGraph) {
 			assert.True(t, ok)
 			assert.Equal(t, "Organization", bl.TypeOf().Fragment())
 			assert.True(t, bl.CheckTriple(rdfType, lciOrganization))
-			assert.True(t, bl.CheckTriple(lciIntegerAsLiteral, sst.Integer(14)))
+			assert.True(t, bl.CheckTriple(lciIntegerAsLiteral, sst.IntegerOf(14)))
 
 		}
 		return nil
@@ -298,7 +298,6 @@ func Test_CreateEphemeralStage_IsKind(t *testing.T) {
 		ng := readSSTFile(testName + ".sst")
 		ng.Dump()
 	})
-
 }
 
 func Test_CreateEphemeralStage_IBNodeFromObject(t *testing.T) {
@@ -357,7 +356,6 @@ func Test_CreateEphemeralStage_uuidIRINode(t *testing.T) {
 		ng := readSSTFile(testName + ".sst")
 		ng.Dump()
 	})
-
 }
 
 func Test_CreateEphemeralStage_IBNodeTTL(t *testing.T) {
@@ -391,14 +389,14 @@ func Test_CreateEphemeralStage_IBNodeTTL(t *testing.T) {
 		mainA.AddStatement(rdfs.Label, sst.String("mainA"))
 		mainA.AddStatement(rdfs.Label, sst.LangString{Val: "Hello", LangTag: "en"})
 		mainA.AddStatement(rdfs.Label, sst.Double(3.14))
-		mainA.AddStatement(rdfs.Label, sst.Integer(42))
+		mainA.AddStatement(rdfs.Label, sst.IntegerOf(42))
 		mainA.AddStatement(rdfs.Label, sst.Boolean(true))
 
 		// Literal Collection
 		mainA.AddStatement(rdfs.Label, sst.NewLiteralCollection(sst.String("ABC"), sst.String("DEF")))
 		mainA.AddStatement(rdfs.Label, sst.NewLiteralCollection(sst.LangString{Val: "Hello", LangTag: "en"}, sst.LangString{Val: "你好", LangTag: "cn"}))
 		mainA.AddStatement(rdfs.Label, sst.NewLiteralCollection(sst.Double(3.14), sst.Double(3.15)))
-		mainA.AddStatement(rdfs.Label, sst.NewLiteralCollection(sst.Integer(42), sst.Integer(43)))
+		mainA.AddStatement(rdfs.Label, sst.NewLiteralCollection(sst.IntegerOf(42), sst.IntegerOf(43)))
 		mainA.AddStatement(rdfs.Label, sst.NewLiteralCollection(sst.Boolean(true), sst.Boolean(false)))
 
 		// Blank Node
@@ -435,12 +433,10 @@ func Test_CreateEphemeralStage_IBNodeTTL(t *testing.T) {
 		defer f.Close()
 
 		err = ng.RdfWrite(f, sst.RdfFormatTurtle)
-
 		if err != nil {
 			log.Panic(err)
 		}
 	})
-
 }
 
 func Test_CreateEphemeralStage_TTL(t *testing.T) {
@@ -480,12 +476,10 @@ func Test_CreateEphemeralStage_TTL(t *testing.T) {
 		defer f.Close()
 
 		err = ng.RdfWrite(f, sst.RdfFormatTurtle)
-
 		if err != nil {
 			log.Panic(err)
 		}
 	})
-
 }
 
 func Test_CreateEphemeralStage_UUIDNamedGraph(t *testing.T) {
@@ -515,7 +509,6 @@ func Test_CreateEphemeralStage_UUIDNamedGraph(t *testing.T) {
 
 		compareFiles(t, generatedFiles)
 	})
-
 }
 
 func Test_CreateEphemeralStage_NodeWithoutTriples(t *testing.T) {
@@ -588,8 +581,6 @@ func Test_CreateEphemeralStage_IRINamedGraph(t *testing.T) {
 		}
 		compareFiles(t, generatedFiles)
 	})
-
-
 }
 
 func Test_CreateEphemeralStage_NGAImportNGB(t *testing.T) {
@@ -625,7 +616,6 @@ func Test_CreateEphemeralStage_NGAImportNGB(t *testing.T) {
 
 		compareFiles(t, generatedFiles)
 	})
-
 }
 
 func Test_CreateEphemeralStage_DimportsAimportsB(t *testing.T) {
@@ -674,7 +664,6 @@ func Test_CreateEphemeralStage_DimportsAimportsB(t *testing.T) {
 
 		compareFiles(t, generatedFiles)
 	})
-
 }
 
 func Test_CreateEphemeralStage_DiamondCase(t *testing.T) {
@@ -741,7 +730,6 @@ func Test_CreateEphemeralStage_DiamondCase(t *testing.T) {
 		}
 		compareFiles(t, generatedFiles)
 	})
-
 }
 
 func writeToFile(ng sst.NamedGraph, fileName string) {
@@ -801,7 +789,6 @@ func compare(t *testing.T, standardFile string, generatedFile string) bool {
 	standardFileP, err := os.Open(standardFile)
 	if err != nil {
 		t.Fatalf("can not open: %v", err)
-
 	}
 	defer standardFileP.Close()
 	var standardContent string
@@ -815,7 +802,6 @@ func compare(t *testing.T, standardFile string, generatedFile string) bool {
 	generatedFileP, err := os.Open(generatedFile)
 	if err != nil {
 		t.Fatalf("can not open: %v", err)
-
 	}
 	defer generatedFileP.Close()
 	var generatedContent string

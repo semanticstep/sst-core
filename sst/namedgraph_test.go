@@ -3,8 +3,12 @@
 package sst
 
 import (
+	"bufio"
+	"bytes"
 	"context"
+	"crypto/sha256"
 	"path/filepath"
+	"sync"
 	"testing"
 
 	"github.com/google/uuid"
@@ -55,7 +59,7 @@ func TestNewLocalNamedGraph(t *testing.T) {
 	}
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
-			got := newNamedGraphIRI(tt.args.stage, IRI(tt.args.baseURI), false, false)
+			got := newNamedGraphIRI(tt.args.stage, IRI(tt.args.baseURI), false)
 			assert.Equal(t, tt.want, got)
 		})
 	}
@@ -104,7 +108,7 @@ func TestNewReferencedGraph(t *testing.T) {
 	}
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
-			got := newNamedGraphIRI(tt.args.stage, IRI(tt.args.baseURI), true, false)
+			got := newNamedGraphIRI(tt.args.stage, IRI(tt.args.baseURI), true)
 			assert.Equal(t, tt.want, got)
 		})
 	}
@@ -329,4 +333,96 @@ func TestReferencedGraph_createSubject(t *testing.T) {
 			assert.Equal(t, tt.want, got)
 		})
 	}
+}
+
+func TestNamedGraphInfo_CachedRevisionFollowsChangesInOtherGraphs(t *testing.T) {
+	st := OpenStage(DefaultTriplexMode).(*stage)
+	defer st.Close()
+	a := st.CreateNamedGraph(IRI(uuid.MustParse("10000000-0000-4000-8000-000000000021").URN())).(*namedGraph)
+	b := st.CreateNamedGraph(IRI(uuid.MustParse("10000000-0000-4000-8000-000000000022").URN())).(*namedGraph)
+	c := st.CreateNamedGraph(IRI(uuid.MustParse("10000000-0000-4000-8000-000000000023").URN())).(*namedGraph)
+	c.CreateIRINode("own").AddStatement(c.CreateIRINode("p"), String("c"))
+	shared := b.CreateIRINode("shared")
+	a.CreateIRINode("user").AddStatement(a.CreateIRINode("uses"), shared)
+	require.NoError(t, a.AddImport(b))
+	require.NoError(t, a.AddImport(c))
+
+	serialised := func(g *namedGraph) Hash {
+		var buf bytes.Buffer
+		require.NoError(t, g.SstWrite(&buf))
+		return sha256.Sum256(buf.Bytes())
+	}
+	requireCurrent := func() {
+		t.Helper()
+		for _, g := range []*namedGraph{a, b, c} {
+			require.Equal(t, serialised(g), g.Info().NamedGraphRevision, g.IRI())
+		}
+	}
+
+	requireCurrent()
+	cached, _ := a.currentNGRevisionCache.Load().(*ngRevisionCacheEntry)
+	require.NotNil(t, cached)
+	_ = a.Info()
+	require.Same(t, cached, a.currentNGRevisionCache.Load().(*ngRevisionCacheEntry), "an unchanged Stage reuses the revision")
+
+	before := serialised(a)
+	c.MoveIBNode(shared, "shared")
+	require.NotEqual(t, before, serialised(a), "A serialises the moved node under its new NamedGraph")
+	requireCurrent()
+
+	a.GetIRINodeByFragment("user").AddStatement(a.CreateIRINode("note"), String("changed"))
+	var wg sync.WaitGroup
+	for range 8 {
+		wg.Go(func() {
+			for _, g := range []*namedGraph{a, b, c} {
+				_ = g.Info()
+			}
+		})
+	}
+	wg.Wait()
+	requireCurrent()
+
+	a.GetIRINodeByFragment("user").ForDelete(func(_ int, _, predicate IBNode, _ Term) bool {
+		_ = a.Info()
+		return predicate.Fragment() == "note"
+	})
+	requireCurrent()
+}
+
+func TestNamedGraphInfo_CachedRevisionBelongsToItsStage(t *testing.T) {
+	from := OpenStage(DefaultTriplexMode).(*stage)
+	g := from.CreateNamedGraph(IRI(uuid.MustParse("10000000-0000-4000-8000-000000000031").URN())).(*namedGraph)
+	g.CreateIRINode("s").AddStatement(g.CreateIRINode("p"), String("o"))
+	_ = g.Info()
+	cached, _ := g.currentNGRevisionCache.Load().(*ngRevisionCacheEntry)
+	require.NotNil(t, cached)
+
+	to := OpenStage(DefaultTriplexMode).(*stage)
+	defer to.Close()
+	_, err := to.MoveAndMerge(context.TODO(), from)
+	require.NoError(t, err)
+	require.Same(t, g, to.NamedGraph(g.IRI()))
+	require.True(t, g.IsModified())
+	to.modificationCount = cached.modificationCount
+
+	_ = g.Info()
+	require.NotSame(t, cached, g.currentNGRevisionCache.Load().(*ngRevisionCacheEntry), "an equal count in another Stage does not validate the entry")
+}
+
+func TestNamedGraphInfo_CachedSstContentLastsUntilAChange(t *testing.T) {
+	written := OpenStage(DefaultTriplexMode).CreateNamedGraph(IRI(uuid.MustParse("10000000-0000-4000-8000-000000000032").URN()))
+	written.CreateIRINode("s").AddStatement(written.CreateIRINode("p"), String("o"))
+	var content bytes.Buffer
+	require.NoError(t, written.SstWrite(&content))
+	read, err := SstRead(bufio.NewReader(bytes.NewReader(content.Bytes())), DefaultTriplexMode)
+	require.NoError(t, err)
+	g := read.(*namedGraph)
+
+	g.cacheSstContent(content.Bytes())
+	require.Equal(t, content.Bytes(), g.cachedSstContent())
+	require.Equal(t, Hash(sha256.Sum256(content.Bytes())), g.currentNGRevision())
+
+	g.CreateIRINode("t").AddStatement(g.GetIRINodeByFragment("p"), String("changed"))
+	require.Nil(t, g.cachedSstContent(), "a change ends the cached content")
+	require.NotEqual(t, Hash(sha256.Sum256(content.Bytes())), g.currentNGRevision())
 }

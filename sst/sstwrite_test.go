@@ -143,7 +143,7 @@ func TestSstWrite(t *testing.T) {
 			name:         "writeGraphWithTermCollectionMembers",
 			graphUUID:    []uuid.UUID{uuid.MustParse("0c20d026-3fda-4e35-ab7d-88ba6cc0c5fc")},
 			graphCreator: testGraphWithTermCollectionMembers,
-			wantOutput:   "SST-1.0\x00-urn:uuid:0c20d026-3fda-4e35-ab7d-88ba6cc0c5fc\x00\x02\x1ehttp://semanticstep.net/schema*http://www.w3.org/1999/02/22-rdf-syntax-ns\x03\x01\x00\x00\x02s1\x01\x02s2\x02\x04\x01\x02p1\x01\x01\x05first\x03\x00\x00\x01\x04\x03\x00\x00\x00\x03\x05\x02\x05\x05\x05\x02\x01\x05\x00\x04val2",
+			wantOutput:   "SST-1.0\x00-urn:uuid:0c20d026-3fda-4e35-ab7d-88ba6cc0c5fc\x00\x02\x1ehttp://semanticstep.net/schema*http://www.w3.org/1999/02/22-rdf-syntax-ns\x03\x01\x00\x00\x02s1\x01\x02s2\x02\x04\x01\x02p1\x01\x01\x05first\x03\x00\x00\x01\x04\x03\x00\x00\x00\x03\x05\x02\x05\x06\x05\x02\x01\x05\x00\x04val2",
 			assertion:    assert.NoError,
 		},
 		{
@@ -221,7 +221,7 @@ func testGraphWithLiterals(t *testing.T, testGraphUUID uuid.UUID, _ ...uuid.UUID
 	p3 := schema.CreateIRINode("p3")
 	s1 := graph.CreateIRINode("s1")
 	s1.AddStatement(p1, String("str1"))
-	s1.AddStatement(p2, Integer(-4456789123))
+	s1.AddStatement(p2, IntegerOf(-4456789123))
 	s1.AddStatement(p3, Double(1.2))
 	return graph
 }
@@ -235,7 +235,7 @@ func testGraphWithLiteralAndLiteralCollection(t *testing.T, testGraphUUID uuid.U
 	p3 := schema.CreateIRINode("p3")
 	s1 := graph.CreateIRINode("s1")
 	s2 := graph.CreateIRINode("s2")
-	s1.AddStatement(p1, Integer(10))
+	s1.AddStatement(p1, IntegerOf(10))
 	l := NewLiteralCollection(String("cl1"), String("cl2"))
 	s1.AddStatement(p2, l)
 	s1.AddStatement(p3, s2)
@@ -304,11 +304,11 @@ func testFullKindsNodes(t *testing.T, testGraphUUID uuid.UUID, _ ...uuid.UUID) N
 	expStrings := expGraph.CreateIRINode("strings")
 
 	ngNode := graph.GetIRINodeByFragment("")
-	ngNode.AddStatement(lciIntergerAsLiteral, Integer(13))
+	ngNode.AddStatement(lciIntergerAsLiteral, IntegerOf(13))
 	john := graph.CreateIRINode("John", lciPerson)
 	linda := graph.CreateIRINode("Linda", lciPerson)
 	bl := graph.CreateBlankNode(lciOrganization)
-	bl.AddStatement(lciIntergerAsLiteral, Integer(14))
+	bl.AddStatement(lciIntergerAsLiteral, IntegerOf(14))
 
 	comp1 := graph.CreateIRINode("Comp1", lciOrganization)
 	col := graph.CreateCollection(john, linda)
@@ -421,7 +421,7 @@ func fullKindsNodesCheck(t *testing.T, ng NamedGraph) {
 			assert.True(t, ok)
 			// assert.Equal(t, "Organization", bl.TypeOf().Fragment())
 			assert.True(t, bl.CheckTriple(rdfType, lciOrganization))
-			assert.True(t, bl.CheckTriple(lciIntergerAsLiteral, Integer(14)))
+			assert.True(t, bl.CheckTriple(lciIntergerAsLiteral, IntegerOf(14)))
 
 		}
 		return nil

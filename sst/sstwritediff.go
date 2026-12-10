@@ -5,9 +5,11 @@ package sst
 import (
 	"bufio"
 	"bytes"
+	"cmp"
 	"errors"
 	"fmt"
 	"io"
+	"math"
 	"sort"
 	"strings"
 
@@ -310,9 +312,38 @@ type DiffTriple struct {
 // Returns:
 // A slice of DiffTriple (if writeDiffTriple is true), otherwise nil.
 // An error if the operation fails.
+//
+// Deprecated: Use SstDiffWrite, which writes the versioned, reversible Diff format.
 func SstWriteDiff(rFrom, rTo *bufio.Reader, w io.Writer, writeDiffTriple bool) ([]DiffTriple, error) {
+	// The header stays SST-1.0. Collection Literals and actual rdf:first members
+	// use the corrected Literal codec, including inputs with legacy slots.
+	fromData, err := io.ReadAll(rFrom)
+	if err != nil {
+		return nil, err
+	}
+	toData, err := io.ReadAll(rTo)
+	if err != nil {
+		return nil, err
+	}
+	rFrom.Reset(bytes.NewReader(fromData))
+	rTo.Reset(bytes.NewReader(toData))
+	fromNeedsCodec, err := sstSnapshotNeedsCollectionCodec(fromData)
+	if err != nil {
+		return nil, err
+	}
+	toNeedsCodec, err := sstSnapshotNeedsCollectionCodec(toData)
+	if err != nil {
+		return nil, err
+	}
+	if fromNeedsCodec || toNeedsCodec {
+		_, err := writeSstDiffPayload(rFrom, rTo, w, false, nil, nil)
+		if err != nil || !writeDiffTriple {
+			return nil, err
+		}
+		return diffViewTriplesForSnapshots(fromData, toData)
+	}
 	GlobalLogger.Debug("SstWriteDiff started", zap.Bool("writeDiffTriple", writeDiffTriple))
-	err := readHeaderMagic(rFrom)
+	err = readHeaderMagic(rFrom)
 	if err != nil {
 		GlobalLogger.Debug("SstWriteDiff failed to read header magic from rFrom", zap.Error(err))
 		return nil, err
@@ -559,6 +590,7 @@ func (a *agg) addOld(item string) {
 	a.seenOld[item] = struct{}{}
 	a.old = append(a.old, item)
 }
+
 func (a *agg) addNew(item string) {
 	if a.seenNew == nil {
 		a.seenNew = make(map[string]struct{})
@@ -1860,259 +1892,27 @@ func diffWriteNodeTriples(fragment string, removed, added uint, d *diffWriteCont
 }
 
 func diffComputeNodeLiteralTriples(from, to *bufio.Reader, d *diffWriteContext) (removed, added uint, err error) {
-	GlobalLogger.Debug("diffComputeNodeLiteralTriples started")
-	fromTripleCnt, toTripleCnt := uint(0), uint(0)
-	if from != nil {
-		fromTripleCnt, err = readUint(from)
-		GlobalLogger.Debug("read from from", zap.Uint("Literal fromTripleCnt", fromTripleCnt))
-		if err != nil {
-			return
-		}
+	// Match in source order so unchanged spans consume the original SST stream.
+	matching := sstDiffWriteContext{
+		fromTranslations:  d.fromTranslations,
+		toTranslations:    d.toTranslations,
+		combinedToFrom:    d.combinedToFrom,
+		combinedToto:      d.combinedToto,
+		fromRdfFirstIndex: d.fromRdfFirstIndex,
+		toRdfFirstIndex:   d.toRdfFirstIndex,
 	}
-	if to != nil {
-		toTripleCnt, err = readUint(to)
-		GlobalLogger.Debug("read from to", zap.Uint("Literal toTripleCnt", toTripleCnt))
-		if err != nil {
-			return
-		}
+	removed, added, err = sstDiffComputeNodeLiteralTriples(from, to, &matching)
+	if err != nil {
+		return removed, added, err
 	}
-	GlobalLogger.Debug("diffComputeNodeLiteralTriples counts", zap.Uint("fromTripleCnt", fromTripleCnt), zap.Uint("toTripleCnt", toTripleCnt))
-	fromTriples := make([]predicateIndexWithLiteralT, 0, fromTripleCnt)
-	toTriples := make([]predicateIndexWithLiteralT, 0, toTripleCnt)
-	for i := uint(0); i < fromTripleCnt; i++ {
-		var t predicateIndexWithLiteralT
-		t, err = diffNextLiteralTriple(from, 0, d.fromTranslations)
-		if err != nil {
-			return
-		}
-		fromTriples = append(fromTriples, t)
-	}
-	for i := uint(0); i < toTripleCnt; i++ {
-		var t predicateIndexWithLiteralT
-		t, err = diffNextLiteralTriple(to, 1, d.toTranslations)
-		if err != nil {
-			return
-		}
-		toTriples = append(toTriples, t)
-	}
-	sort.Slice(fromTriples, func(i, j int) bool {
-		if fromTriples[i].pred != fromTriples[j].pred {
-			return fromTriples[i].pred < fromTriples[j].pred
-		}
-		if fromTriples[i].kind != fromTriples[j].kind {
-			return fromTriples[i].kind < fromTriples[j].kind
-		}
-		cmp, _ := diffCompareLiteralValue(fromTriples[i].value, fromTriples[j].value)
-		return cmp < 0
-	})
-	sort.Slice(toTriples, func(i, j int) bool {
-		if toTriples[i].pred != toTriples[j].pred {
-			return toTriples[i].pred < toTriples[j].pred
-		}
-		if toTriples[i].kind != toTriples[j].kind {
-			return toTriples[i].kind < toTriples[j].kind
-		}
-		cmp, _ := diffCompareLiteralValue(toTriples[i].value, toTriples[j].value)
-		return cmp < 0
-	})
-
 	d.literalTripleBuf = d.literalTripleBuf[:0]
-	sameCnt := uint(0)
-	i, j := 0, 0
-	for i < len(fromTriples) && j < len(toTriples) {
-		ft := fromTriples[i]
-		tt := toTriples[j]
-		GlobalLogger.Debug("diffComputeNodeLiteralTriples compare", zap.Uint("fromPred", ft.pred), zap.Uint("toPred", tt.pred), zap.Uint("fromKind", uint(ft.kind)), zap.Uint("toKind", uint(tt.kind)), zap.String("fromValue", fmt.Sprintf("%v", ft.value)), zap.String("toValue", fmt.Sprintf("%v", tt.value)))
-		if ft.pred < tt.pred {
-			GlobalLogger.Debug("diffComputeNodeLiteralTriples decision: from removed (pred <)")
-			maybeDiffSameLiteralTriple(&sameCnt, d)
-			diffRemovedLiteralTriple(ft, d)
-			removed++
-			i++
-		} else if ft.pred > tt.pred {
-			GlobalLogger.Debug("diffComputeNodeLiteralTriples decision: to added (pred >)")
-			maybeDiffSameLiteralTriple(&sameCnt, d)
-			diffAddedLiteralTriple(tt, d)
-			added++
-			j++
-		} else { // pred equal
-			if ft.kind < tt.kind {
-				GlobalLogger.Debug("diffComputeNodeLiteralTriples decision: from removed (kind <)")
-				maybeDiffSameLiteralTriple(&sameCnt, d)
-				diffRemovedLiteralTriple(ft, d)
-				removed++
-				i++
-			} else if ft.kind > tt.kind {
-				GlobalLogger.Debug("diffComputeNodeLiteralTriples decision: to added (kind >)")
-				maybeDiffSameLiteralTriple(&sameCnt, d)
-				diffAddedLiteralTriple(tt, d)
-				added++
-				j++
-			} else { // kind equal
-				cmp, cmpErr := diffCompareLiteralValue(ft.value, tt.value)
-				if cmpErr != nil {
-					err = cmpErr
-					return
-				}
-				if cmp < 0 {
-					GlobalLogger.Debug("diffComputeNodeLiteralTriples decision: from removed (value <)")
-					maybeDiffSameLiteralTriple(&sameCnt, d)
-					diffRemovedLiteralTriple(ft, d)
-					removed++
-					i++
-				} else if cmp > 0 {
-					GlobalLogger.Debug("diffComputeNodeLiteralTriples decision: to added (value >)")
-					maybeDiffSameLiteralTriple(&sameCnt, d)
-					diffAddedLiteralTriple(tt, d)
-					added++
-					j++
-				} else { // value equal
-					GlobalLogger.Debug("diffComputeNodeLiteralTriples decision: same")
-					sameCnt++
-					i++
-					j++
-				}
-			}
-		}
+	for _, triple := range matching.literalTripleBuf {
+		d.literalTripleBuf = append(d.literalTripleBuf, predicateIndexWithLiteralT{
+			pred:         triple.pred,
+			diffLiteralT: triple.sstDiffLiteralT,
+		})
 	}
-	for ; i < len(fromTriples); i++ {
-		maybeDiffSameLiteralTriple(&sameCnt, d)
-		diffRemovedLiteralTriple(fromTriples[i], d)
-		removed++
-	}
-	for ; j < len(toTriples); j++ {
-		maybeDiffSameLiteralTriple(&sameCnt, d)
-		diffAddedLiteralTriple(toTriples[j], d)
-		added++
-	}
-	maybeDiffSameLiteralTriple(&sameCnt, d)
-	GlobalLogger.Debug("diffComputeNodeLiteralTriples finished", zap.Uint("removed", removed), zap.Uint("added", added))
-	return
-}
-
-func diffNextLiteralTriple(r *bufio.Reader, readerSource int, t []originToTranslated) (n predicateIndexWithLiteralT, err error) {
-	n.pred, err = readUint(r)
-	if err != nil {
-		return
-	}
-	origPred := n.pred
-	n.pred = diffTranslateNode(n.pred, t)
-	if readerSource == 0 {
-		GlobalLogger.Debug("read from from", zap.Uint("origPred", origPred), zap.Uint("translatedPred", n.pred))
-	} else {
-		GlobalLogger.Debug("read from to", zap.Uint("origPred", origPred), zap.Uint("translatedPred", n.pred))
-	}
-
-	n.diffLiteralT, err = diffLiteral(r, readerSource)
-	return
-}
-
-func diffLiteral(r *bufio.Reader, readerSource int) (n diffLiteralT, err error) {
-	k, err := readUint(r)
-	if err != nil {
-		return
-	}
-	if readerSource == 0 {
-		GlobalLogger.Debug("read from from", zap.Uint("literal kind", k))
-	} else {
-		GlobalLogger.Debug("read from to", zap.Uint("literal kind", k))
-	}
-
-	n.kind = writtenLiteralKind(k)
-	switch n.kind {
-	case writtenLiteralString:
-		n.value, err = readString(r)
-		if err != nil {
-			return
-		}
-		if readerSource == 0 {
-			GlobalLogger.Debug("read from from", zap.String("string", n.value.(string)))
-		} else {
-			GlobalLogger.Debug("read from to", zap.String("string", n.value.(string)))
-		}
-	case writtenLiteralLangString:
-		var value, lang string
-		value, err = readString(r)
-		if err != nil {
-			return
-		}
-		lang, err = readString(r)
-		if err != nil {
-			return
-		}
-		n.value = LangString{Val: value, LangTag: lang}
-	case writtenLiteralInteger:
-		n.value, err = readInt64(r)
-		if err != nil {
-			return
-		}
-	case writtenLiteralDouble:
-		n.value, err = readFloat64(r)
-		if err != nil {
-			return
-		}
-
-	case writtenLiteralByte:
-		n.value, err = readByte(r)
-		if err != nil {
-			return
-		}
-	case writtenLiteralShort:
-		n.value, err = readShort(r)
-		if err != nil {
-			return
-		}
-	case writtenLiteralInt:
-		n.value, err = readInt(r)
-		if err != nil {
-			return
-		}
-	case writtenLiteralLong:
-		n.value, err = readLong(r)
-		if err != nil {
-			return
-		}
-	case writtenLiteralUnsignedByte:
-		n.value, err = readUnsignedByte(r)
-		if err != nil {
-			return
-		}
-	case writtenLiteralUnsignedShort:
-		n.value, err = readUnsignedShort(r)
-		if err != nil {
-			return
-		}
-	case writtenLiteralUnsignedInt:
-		n.value, err = readUnsignedInt(r)
-		if err != nil {
-			return
-		}
-	case writtenLiteralUnsignedLong:
-		n.value, err = readUnsignedLong(r)
-		if err != nil {
-			return
-		}
-	case writtenLiteralBoolean:
-		n.value, err = readUint(r)
-		if err != nil {
-			return
-		}
-	case writtenLiteralCollection:
-		var memberCnt uint
-		memberCnt, err = readUint(r)
-		if err != nil {
-			return
-		}
-		lc := make([]diffLiteralT, memberCnt)
-		for i := uint(0); i < memberCnt; i++ {
-			lc[i], err = diffLiteral(r, readerSource)
-		}
-		n.value = lc
-	default:
-		err = fmt.Errorf("unsupported literal kind: %d", n.kind)
-		return
-	}
-	return
+	return removed, added, nil
 }
 
 // diffTranslateNode calculates the translated index of a node based on a mapping
@@ -2146,34 +1946,6 @@ func diffTranslateNode(index uint, t []originToTranslated) uint {
 	return index - t[found].original + t[found].translated
 }
 
-func maybeDiffSameLiteralTriple(sameCnt *uint, d *diffWriteContext) {
-	if *sameCnt == 0 {
-		return
-	}
-	d.literalTripleBuf = append(d.literalTripleBuf, predicateIndexWithLiteralT{pred: *sameCnt << diffSameRemovedOrAddedOffset})
-	*sameCnt = 0
-}
-
-func diffRemovedLiteralTriple(lTriple predicateIndexWithLiteralT, d *diffWriteContext) {
-	d.literalTripleBuf = append(d.literalTripleBuf, predicateIndexWithLiteralT{
-		pred: (lTriple.pred << diffSameRemovedOrAddedOffset) | diffRemovedFlag,
-		diffLiteralT: diffLiteralT{
-			kind:  lTriple.kind,
-			value: lTriple.value,
-		},
-	})
-}
-
-func diffAddedLiteralTriple(lTriple predicateIndexWithLiteralT, d *diffWriteContext) {
-	d.literalTripleBuf = append(d.literalTripleBuf, predicateIndexWithLiteralT{
-		pred: (lTriple.pred << diffSameRemovedOrAddedOffset) | diffAddedFlag,
-		diffLiteralT: diffLiteralT{
-			kind:  lTriple.kind,
-			value: lTriple.value,
-		},
-	})
-}
-
 func diffWriteLiteralTriples(fragment string, removed, added uint, d *diffWriteContext, w io.Writer) error {
 	err := writeUint((removed<<diffIdenticalOrModifiedOffset)|diffModifiedFlag, &d.varintBuf, w)
 	if err != nil {
@@ -2194,54 +1966,11 @@ func diffWriteLiteralTriples(fragment string, removed, added uint, d *diffWriteC
 				return err
 			}
 		} else {
-			var li Term
-			switch value := lt.value.(type) {
-			case string:
-				li = String(value)
-			case LangString:
-				li = LangString{Val: value.Val, LangTag: value.LangTag}
-			case int64:
-				li = Integer(value)
-			case float64:
-				li = Double(value)
-			case uint:
-				if value == 0 {
-					li = Boolean(false)
-				} else {
-					li = Boolean(true)
-				}
-			case []diffLiteralT:
-				var literals []Literal
-				for _, differLiteral := range value {
-					var memberLiteral Literal
-					switch value := differLiteral.value.(type) {
-					case string:
-						memberLiteral = String(value)
-					case LangString:
-						memberLiteral = LangString{Val: value.Val, LangTag: value.LangTag}
-					case int64:
-						memberLiteral = Integer(value)
-					case float64:
-						memberLiteral = Double(value)
-					case uint:
-						if value == 0 {
-							memberLiteral = Boolean(false)
-						} else {
-							memberLiteral = Boolean(true)
-						}
-					}
-					literals = append(literals, memberLiteral)
-					if len(literals) > 1 {
-						li = NewLiteralCollection(literals[0], literals[1:]...)
-					} else {
-						li = NewLiteralCollection(literals[0])
-					}
-				}
-
-			default:
-				return fmt.Errorf("unsupported literal value in diffWriteLiteralTriples: %T", value)
+			li, err := diffLiteralTerm(lt.diffLiteralT)
+			if err != nil {
+				return err
 			}
-			err := writeUint(lt.pred, &d.varintBuf, w)
+			err = writeUint(lt.pred, &d.varintBuf, w)
 			GlobalLogger.Debug("writeDiff literal triple", zap.Uint("pred index", lt.pred>>diffSameRemovedOrAddedOffset), zap.Uint("shifted", lt.pred))
 			if err != nil {
 				return err
@@ -2491,24 +2220,10 @@ func diffCompareLiteralValue(v1, v2 interface{}) (int, error) {
 		}
 	case float32:
 		v2 := v2.(float32)
-		switch {
-		case v1 < v2:
-			return -1, nil
-		case v1 == v2:
-			return 0, nil
-		default:
-			return 1, nil
-		}
+		return cmp.Compare(math.Float32bits(v1), math.Float32bits(v2)), nil
 	case float64:
 		v2 := v2.(float64)
-		switch {
-		case v1 < v2:
-			return -1, nil
-		case v1 == v2:
-			return 0, nil
-		default:
-			return 1, nil
-		}
+		return cmp.Compare(math.Float64bits(v1), math.Float64bits(v2)), nil
 	case []diffLiteralT:
 		v2 := v2.([]diffLiteralT)
 		if len(v1) <= len(v2) {

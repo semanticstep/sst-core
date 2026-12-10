@@ -726,46 +726,12 @@ func Test_RemoteRepository_UUIDNamedGraph(t *testing.T) {
 		datasetRevisionHash, ok := cd.DatasetRevisions[ngCIRI]
 		assert.True(t, ok, "dataset revision should exist in commit details")
 
-		foundCommitHash, err := ds.CommitForRevision(constructCtx, datasetRevisionHash)
+		foundCommitHashes, err := ds.CommitForRevision(constructCtx, datasetRevisionHash)
 		assert.NoError(t, err)
-		assert.Equal(t, returnedCommitHash, foundCommitHash, "CommitForRevision should return the original commit hash")
+		assert.Contains(t, foundCommitHashes, returnedCommitHash, "CommitForRevision should return the containing Commit")
 
 		_, err = ds.CommitForRevision(constructCtx, sst.BytesToHash([]byte("non-existent-revision")))
 		assert.ErrorIs(t, err, sst.ErrDatasetRevisionNotFound)
-	})
-
-	t.Run("SetBranchRevision", func(t *testing.T) {
-		url := testutil.ServerServe(t, dir)
-		constructCtx := sstauth.ContextWithAuthProvider(context.TODO(), testutil.TestProviderInstance)
-		repo, err := sst.OpenRemoteRepository(constructCtx, url, transportCreds)
-		if err != nil {
-			panic(err)
-		}
-		defer repo.Close()
-
-		ds, err := repo.Dataset(constructCtx, ngCIRI)
-		if err != nil {
-			panic(err)
-		}
-
-		cd, err := ds.CommitDetailsByHash(constructCtx, returnedCommitHash)
-		assert.NoError(t, err)
-		datasetRevisionHash, ok := cd.DatasetRevisions[ngCIRI]
-		assert.True(t, ok, "dataset revision should exist in commit details")
-
-		err = ds.SetBranchRevision(constructCtx, datasetRevisionHash, "revisionBranch")
-		assert.NoError(t, err)
-
-		branchCommitHashMap, err := ds.Branches(constructCtx)
-		assert.NoError(t, err)
-		assert.Equal(t, returnedCommitHash, branchCommitHashMap["revisionBranch"], "branch should point to the commit that created the revision")
-
-		err = ds.SetBranchRevision(constructCtx, sst.BytesToHash([]byte("non-existent-revision")), "revisionBranch2")
-		assert.ErrorIs(t, err, sst.ErrDatasetRevisionNotFound)
-
-		// Clean up so that subsequent subtests see the expected branch state.
-		err = ds.RemoveBranch(constructCtx, "revisionBranch")
-		assert.NoError(t, err)
 	})
 
 	t.Run("setBranchAndBranches", func(t *testing.T) {

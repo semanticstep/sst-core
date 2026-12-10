@@ -8,6 +8,7 @@ import (
 	"errors"
 	"fmt"
 	"io/fs"
+	"slices"
 	"strings"
 	"sync"
 	"sync/atomic"
@@ -78,18 +79,17 @@ type bleveIndexUpdaterI interface {
 // It queues Bleve operations on a dedicated background goroutine so that
 // BBolt writes never block on index I/O.
 type defaultBleveIndexUpdater struct {
-	queue chan func()
-	stop  chan struct{}
-	once  sync.Once
-	wg    sync.WaitGroup
-	idx   *healthAwareIndex
+	queue  chan func()
+	mu     sync.RWMutex // read-held while queueing, so queueing never blocks on another queueing
+	closed bool
+	wg     sync.WaitGroup // initialized to 1 for the background worker
+	idx    *healthAwareIndex
 }
 
 // newDefaultBleveIndexUpdater creates and starts a new asynchronous updater.
 func newDefaultBleveIndexUpdater(idx *healthAwareIndex) *defaultBleveIndexUpdater {
 	d := &defaultBleveIndexUpdater{
 		queue: make(chan func(), 4096),
-		stop:  make(chan struct{}),
 		idx:   idx,
 	}
 	d.wg.Add(1)
@@ -98,50 +98,64 @@ func newDefaultBleveIndexUpdater(idx *healthAwareIndex) *defaultBleveIndexUpdate
 }
 
 func (d *defaultBleveIndexUpdater) run() {
-	defer d.wg.Done()
-	for {
-		select {
-		case fn, ok := <-d.queue:
-			if !ok {
-				return
-			}
-			fn()
-		case <-d.stop:
-			for {
-				select {
-				case fn := <-d.queue:
-					fn()
-				default:
-					return
-				}
-			}
-		}
+	defer d.wg.Done() // signal that the background worker has exited
+	for fn := range d.queue {
+		fn()
 	}
 }
 
 // flush blocks until all work that has been submitted up to this point has
 // been processed by the background worker.
 func (d *defaultBleveIndexUpdater) flush() {
+	_ = d.flushContext(context.Background())
+}
+
+func (d *defaultBleveIndexUpdater) flushContext(ctx context.Context) error {
 	done := make(chan struct{})
-	select {
-	case <-d.stop:
-		return
-	case d.queue <- func() { close(done) }:
+	queued, err := d.submitContext(ctx, func() { close(done) })
+	if err != nil {
+		return err
 	}
-	<-done
+	if !queued {
+		d.wg.Wait() // wait for the background worker to exit if the updater is closed
+		return nil
+	}
+	select {
+	case <-done:
+		return nil
+	case <-ctx.Done():
+		return ctx.Err()
+	}
 }
 
 // close drains pending work and stops the background worker.
 func (d *defaultBleveIndexUpdater) close() {
-	d.once.Do(func() { close(d.stop) })
+	d.mu.Lock()
+	if !d.closed {
+		d.closed = true
+		close(d.queue)
+	}
+	d.mu.Unlock()
 	d.wg.Wait()
 }
 
-func (d *defaultBleveIndexUpdater) submit(fn func()) {
+// submit queues fn for the worker and reports false if the updater is closed and drops it.
+func (d *defaultBleveIndexUpdater) submit(fn func()) bool {
+	queued, _ := d.submitContext(context.Background(), fn)
+	return queued
+}
+
+func (d *defaultBleveIndexUpdater) submitContext(ctx context.Context, fn func()) (bool, error) {
+	d.mu.RLock()
+	defer d.mu.RUnlock()
+	if d.closed {
+		return false, nil
+	}
 	select {
-	case <-d.stop:
-		return
 	case d.queue <- fn:
+		return true, nil
+	case <-ctx.Done():
+		return false, ctx.Err()
 	}
 }
 
@@ -159,8 +173,9 @@ func (d *defaultBleveIndexUpdater) recordSuccess() {
 
 // updateAfterCommit implements BleveIndexUpdater.
 // pcNotifier.postCommitNotify() runs synchronously (LocalBasic needs this).
-// The in-memory stage is read synchronously to build a Bleve batch; the batch
-// commit and pre-condition checks run on the background worker.
+// The in-memory stage is read synchronously to build Bleve batches; committing
+// them, those over maxBatchDocSize included, and the pre-condition checks run on
+// the background worker.
 func (d *defaultBleveIndexUpdater) updateAfterCommit(
 	_ context.Context,
 	repo Repository,
@@ -201,6 +216,13 @@ func (d *defaultBleveIndexUpdater) updateAfterCommit(
 	}
 
 	batch := &indexBatch{index: bleveIdx, repo: repo, batch: bleveIdx.NewBatch()}
+	derived, _ := pcNotifier.(derivedDocuments)
+	// The worker runs one task at a time, so a failed batch stops the later ones of this commit.
+	var failed bool
+	// At most one oversized batch waits for the worker, so a commit holds two batches in memory, not all.
+	waiting := make(chan struct{}, 1)
+	// Documents derived before the commit need no Stage, so the worker maps them.
+	var deferred []derivedDocument
 	for _, ngID := range graphIDs {
 		if ngID == uuid.Nil {
 			continue
@@ -210,33 +232,67 @@ func (d *defaultBleveIndexUpdater) updateAfterCommit(
 			GlobalLogger.Warn("named graph not found in stage during index update", zap.String("graph", ngID.String()))
 			continue
 		}
+		if document, found := derived[ngID]; found {
+			deferred = append(deferred, document)
+			continue
+		}
 		if err := updateIndexForGraph(graph, batch, true, commitInfo); err != nil {
 			GlobalLogger.Error("failed to update index for graph", zap.String("graph", ngID.String()), zap.Error(err))
 			d.recordError(err)
 			return
 		}
-		if err := indexBatchIfOverThreshold(batch); err != nil {
-			GlobalLogger.Error("failed to flush intermediate index batch", zap.Error(err))
-			d.recordError(err)
-			return
+		if batch.batch.TotalDocsSize()+batch.advancedSize > maxBatchDocSize {
+			full := batch.batch
+			waiting <- struct{}{}
+			if !d.submit(func() {
+				defer func() { <-waiting }()
+				if failed {
+					return
+				}
+				if err := bleveIdx.Batch(full); err != nil {
+					GlobalLogger.Error("failed to flush intermediate index batch", zap.Error(err))
+					d.recordError(err)
+					failed = true
+				}
+			}) {
+				<-waiting
+			}
+			batch.batch = bleveIdx.NewBatch()
+			batch.advancedSize = 0
 		}
 	}
 
-	// Capture everything the worker needs; stage must not be accessed later.
-	capturedRepo := repo
-	capturedIdx := bleveIdx
-	capturedBatch := batch.batch
-	capturedPreConditions := append([]batchPreCondition(nil), batch.preConditions...)
+	// The worker owns batch from here on; stage must not be accessed later.
+	capturedRepo := onIndexWorker(repo)
 
 	d.submit(func() {
-		if err := capturedIdx.Batch(capturedBatch); err != nil {
+		if failed {
+			return
+		}
+		for _, document := range deferred {
+			if err := addDocument(batch, document, true, commitInfo); err != nil {
+				GlobalLogger.Error("failed to update index for graph", zap.String("graph", document.id), zap.Error(err))
+				d.recordError(err)
+				return
+			}
+			if batch.batch.TotalDocsSize()+batch.advancedSize > maxBatchDocSize {
+				if err := bleveIdx.Batch(batch.batch); err != nil {
+					GlobalLogger.Error("failed to flush intermediate index batch", zap.Error(err))
+					d.recordError(err)
+					return
+				}
+				batch.batch = bleveIdx.NewBatch()
+				batch.advancedSize = 0
+			}
+		}
+		if err := bleveIdx.Batch(batch.batch); err != nil {
 			GlobalLogger.Warn("failed to commit bleve batch after commit", zap.Error(err))
 			d.recordError(err)
 			return
 		}
 		d.recordSuccess()
 		if capturedRepo.Bleve() != nil {
-			for _, c := range capturedPreConditions {
+			for _, c := range batch.preConditions {
 				// Pass nil as overrideIndex because the batch has already been
 				// committed to the live index; we only need to search the live index.
 				if err := checkPreCondition(capturedRepo, nil, c.id, c.query); err != nil {
@@ -258,7 +314,7 @@ func (d *defaultBleveIndexUpdater) updateAfterSetBranch(
 	if branch != DefaultBranch {
 		return
 	}
-	capturedRepo := repo
+	capturedRepo := onIndexWorker(repo)
 	capturedID := dsID
 	d.submit(func() {
 		// Fetch commit info so the re-indexed document has up-to-date metadata.
@@ -320,7 +376,7 @@ func (d *defaultBleveIndexUpdater) updateAfterSync(
 	if branch != DefaultBranch {
 		return
 	}
-	capturedRepo := repo
+	capturedRepo := onIndexWorker(repo)
 	capturedID := dsID
 	d.submit(func() {
 		var ci commitInfo
@@ -341,6 +397,24 @@ func (d *defaultBleveIndexUpdater) updateAfterSync(
 			d.recordSuccess()
 		}
 	})
+}
+
+// onIndexWorker is repo as index worker tasks use it: a search that waited for the queue would wait for itself.
+func onIndexWorker(repo Repository) Repository {
+	if r, ok := repo.(*localFullRepository); ok {
+		return localFullOnIndexWorker{r}
+	}
+	return repo
+}
+
+type localFullOnIndexWorker struct{ *localFullRepository }
+
+func (r localFullOnIndexWorker) Bleve() bleve.Index {
+	if err := r.enter(); err != nil {
+		return nil
+	}
+	defer r.leave()
+	return r.bleveIndex
 }
 
 type batchPreCondition struct {
@@ -364,7 +438,13 @@ type commitInfo struct {
 }
 
 func rebuildIndex(ctx context.Context, r Repository, idx bleve.Index, repFS fs.FS) error {
+	started := time.Now()
+	processed := 0
+	lastProgress := started
 	batch := indexBatch{index: idx, repo: r, batch: idx.NewBatch()}
+	// A Snapshot Commit can contain thousands of Datasets. Reuse its small
+	// metadata record instead of reading all CommitDetails for every Dataset.
+	commits := make(map[Hash]commitInfo)
 	walkErr := fs.WalkDir(repFS, ".", func(p string, d fs.DirEntry, err error) error {
 		if err != nil {
 			return err
@@ -379,38 +459,17 @@ func rebuildIndex(ctx context.Context, r Repository, idx bleve.Index, repFS fs.F
 		if err != nil {
 			return nil
 		}
-		ds, err := r.Dataset(ctx, IRI(id.URN()))
-		if err != nil {
-			return err
-		}
-		st, err := ds.CheckoutBranch(ctx, DefaultBranch, DefaultTriplexMode)
-		if err != nil {
-			if strings.Contains(err.Error(), ErrBranchNotFound.Error()) {
-				return nil
-			}
-			return err
-		}
-		graph := st.NamedGraph(IRI(id.URN()))
-		if graph == nil {
-			return nil
-		}
-
-		// get commit info from ds
-		var ci commitInfo
-		if commitDetails, err := ds.CommitDetailsByBranch(ctx, DefaultBranch); err == nil {
-			ci = commitInfo{
-				CommitHash:    commitDetails.Commit.String(),
-				CommitAuthor:  commitDetails.Author,
-				CommitTime:    commitDetails.AuthorDate.UTC().Format(time.RFC3339),
-				CommitMessage: commitDetails.Message,
-			}
-		}
-
-		if err := updateIndexForGraph(graph, &batch, false, ci); err != nil {
+		if indexed, err := indexDatasetMaster(ctx, r, id, &batch, commits); err != nil || !indexed {
 			return err
 		}
 		if err := indexBatchIfOverThreshold(&batch); err != nil {
 			return err
+		}
+		processed++
+		if processed%5000 == 0 || time.Since(lastProgress) >= 10*time.Second {
+			GlobalLogger.Info("bleve index rebuild progress", zap.String("path", idx.Name()),
+				zap.Int("datasetsProcessed", processed), zap.Duration("elapsed", time.Since(started)))
+			lastProgress = time.Now()
 		}
 
 		return nil
@@ -418,7 +477,167 @@ func rebuildIndex(ctx context.Context, r Repository, idx bleve.Index, repFS fs.F
 	if walkErr != nil {
 		return walkErr
 	}
-	return indexAndCheckPreConditions(r, &batch)
+	GlobalLogger.Info("bleve index documents indexed", zap.String("path", idx.Name()),
+		zap.Int("datasetsProcessed", processed), zap.Duration("elapsed", time.Since(started)))
+	// Existing Repository data must remain searchable even when its identifiers
+	// violate current constraints. New Commits still enforce them strictly.
+	return indexAndCheckPreConditionsWithPolicy(r, &batch, true)
+}
+
+// indexDatasetMaster adds the master Branch of Dataset id to batch; it reports false for a
+// Dataset with no master Branch. commits caches the commit info shared by many Datasets.
+func indexDatasetMaster(
+	ctx context.Context, r Repository, id uuid.UUID, batch *indexBatch, commits map[Hash]commitInfo,
+) (bool, error) {
+	ds, err := r.Dataset(ctx, IRI(id.URN()))
+	if err != nil {
+		return false, err
+	}
+	st, err := ds.CheckoutBranch(ctx, DefaultBranch, DefaultTriplexMode)
+	if err != nil {
+		if strings.Contains(err.Error(), ErrBranchNotFound.Error()) {
+			return false, nil
+		}
+		return false, err
+	}
+	graph := st.NamedGraph(IRI(id.URN()))
+	if graph == nil {
+		return false, nil
+	}
+
+	var ci commitInfo
+	var checkedOutCommit Hash
+	if localGraph, ok := graph.(*namedGraph); ok && len(localGraph.checkedOutCommits) == 1 {
+		checkedOutCommit = localGraph.checkedOutCommits[0]
+	}
+	if cached, ok := commits[checkedOutCommit]; ok {
+		ci = cached
+	} else if commitDetails, err := ds.CommitDetailsByBranch(ctx, DefaultBranch); err == nil {
+		ci = commitInfo{
+			CommitHash:    commitDetails.Commit.String(),
+			CommitAuthor:  commitDetails.Author,
+			CommitTime:    commitDetails.AuthorDate.UTC().Format(time.RFC3339),
+			CommitMessage: commitDetails.Message,
+		}
+		if checkedOutCommit != emptyHash {
+			commits[checkedOutCommit] = ci
+		}
+	} else if checkedOutCommit != emptyHash {
+		// Without its details the Commit alone still lets repairIndex see the document as current.
+		ci.CommitHash = checkedOutCommit.String()
+	}
+	return true, updateIndexForGraph(graph, batch, false, ci)
+}
+
+// repairIndex brings an index opened from disk in line with the master Branches: updates still
+// queued when the process stopped are lost with it. Each document's id is its Dataset's UUID.
+func repairIndex(ctx context.Context, r *localFullRepository, idx bleve.Index) error {
+	expected, err := expectedBleveDocuments(ctx, r.db)
+	if err != nil {
+		return err
+	}
+	indexed, err := searchIDs(ctx, idx, bleve.NewMatchAllQuery())
+	if err != nil {
+		return err
+	}
+	current, err := documentsAtCommit(ctx, idx, expected)
+	if err != nil {
+		return err
+	}
+	batch := indexBatch{index: idx, repo: r, batch: idx.NewBatch()}
+	commits := make(map[Hash]commitInfo)
+	var reindexed, deleted int
+	for id := range expected {
+		_, isIndexed := indexed[id]
+		_, isCurrent := current[id]
+		if isIndexed && (current == nil || isCurrent) {
+			continue
+		}
+		dsID, err := uuid.Parse(id)
+		if err != nil {
+			return err
+		}
+		reindex, err := indexDatasetMaster(ctx, r, dsID, &batch, commits)
+		if err != nil {
+			return err
+		}
+		if !reindex {
+			if isIndexed {
+				batch.batch.Delete(id)
+				deleted++
+			}
+			continue
+		}
+		if err := indexBatchIfOverThreshold(&batch); err != nil {
+			return err
+		}
+		reindexed++
+	}
+	for id := range indexed {
+		if _, ok := expected[id]; !ok {
+			batch.batch.Delete(id)
+			deleted++
+		}
+	}
+	if reindexed == 0 && deleted == 0 {
+		return nil
+	}
+	GlobalLogger.Info("bleve index repaired", zap.String("path", idx.Name()),
+		zap.Int("datasetsReindexed", reindexed), zap.Int("documentsDeleted", deleted))
+	return indexAndCheckPreConditionsWithPolicy(r, &batch, true)
+}
+
+// documentsAtCommit returns the ids of expected whose document references their Commit, or nil
+// when idx indexes no commitHash. It queries once per Commit, as one Commit spans many Datasets.
+func documentsAtCommit(ctx context.Context, idx bleve.Index, expected map[string]string) (map[string]struct{}, error) {
+	fields, err := idx.Fields()
+	if err != nil || !slices.Contains(fields, "commitHash") {
+		return nil, err
+	}
+	byCommit := make(map[string]struct{})
+	for _, commit := range expected {
+		byCommit[commit] = struct{}{}
+	}
+	current := make(map[string]struct{}, len(expected))
+	for commit := range byCommit {
+		// A mapping may index commitHash as a keyword or lower-case it through the standard analyzer.
+		exact, folded := bleve.NewTermQuery(commit), bleve.NewTermQuery(strings.ToLower(commit))
+		exact.SetField("commitHash")
+		folded.SetField("commitHash")
+		ids, err := searchIDs(ctx, idx, bleve.NewDisjunctionQuery(exact, folded))
+		if err != nil {
+			return nil, err
+		}
+		for id := range ids {
+			if expected[id] == commit {
+				current[id] = struct{}{}
+			}
+		}
+	}
+	return current, nil
+}
+
+// searchIDs returns the ids of every document matching q, without loading stored fields.
+func searchIDs(ctx context.Context, idx bleve.Index, q query.Query) (map[string]struct{}, error) {
+	const pageSize = 1000
+	ids := make(map[string]struct{})
+	var after []string
+	for {
+		request := bleve.NewSearchRequestOptions(q, pageSize, 0, false)
+		request.SortBy([]string{"_id"})
+		request.SearchAfter = after
+		result, err := idx.SearchInContext(ctx, request)
+		if err != nil {
+			return nil, err
+		}
+		for _, hit := range result.Hits {
+			ids[hit.ID] = struct{}{}
+		}
+		if len(result.Hits) < pageSize {
+			return ids, nil
+		}
+		after = []string{result.Hits[len(result.Hits)-1].ID}
+	}
 }
 
 func indexBatchIfOverThreshold(batch *indexBatch) error {
@@ -433,26 +652,47 @@ func indexBatchIfOverThreshold(batch *indexBatch) error {
 	return nil
 }
 
-func updateIndexForGraph(graph NamedGraph, batch *indexBatch, withOriginal bool, commitInfo ...commitInfo) error {
-	var id string
-	var data map[string]interface{}
-	var preConditionQueries []query.Query
+type derivedDocument struct {
+	id            string
+	data          map[string]interface{}
+	preConditions []query.Query
+}
+
+// derivedDocuments hands the documents the pre-commit check derived, by Dataset, to the indexing
+// after the commit, which would otherwise derive them again.
+type derivedDocuments map[uuid.UUID]derivedDocument
+
+func (derivedDocuments) postCommitNotify() {}
+
+func deriveDocument(repo Repository, graph NamedGraph) (derivedDocument, error) {
+	var d derivedDocument
 	var err error
-
-	switch v := batch.repo.(type) {
+	switch v := repo.(type) {
 	case *localFullRepository:
-		id, data, preConditionQueries, err = v.config.deriveInfo.DeriveDocuments(batch.repo, graph)
+		d.id, d.data, d.preConditions, err = v.config.deriveInfo.DeriveDocuments(repo, graph)
+	case localFullOnIndexWorker:
+		d.id, d.data, d.preConditions, err = v.config.deriveInfo.DeriveDocuments(repo, graph)
 	case *localBasicRepository:
-		id, data, preConditionQueries, err = v.config.deriveInfo.DeriveDocuments(batch.repo, graph)
+		d.id, d.data, d.preConditions, err = v.config.deriveInfo.DeriveDocuments(repo, graph)
 	default:
-		return fmt.Errorf("unknown repository type %T", batch.repo)
+		return d, fmt.Errorf("unknown repository type %T", repo)
 	}
-
 	if err != nil {
 		GlobalLogger.Error("", zap.Error(err))
+	}
+	return d, err
+}
+
+func updateIndexForGraph(graph NamedGraph, batch *indexBatch, withOriginal bool, commitInfo ...commitInfo) error {
+	d, err := deriveDocument(batch.repo, graph)
+	if err != nil {
 		return err
 	}
+	return addDocument(batch, d, withOriginal, commitInfo...)
+}
 
+func addDocument(batch *indexBatch, d derivedDocument, withOriginal bool, commitInfo ...commitInfo) error {
+	id, data, preConditionQueries := d.id, d.data, d.preConditions
 	if len(commitInfo) > 0 {
 		data["commitHash"] = commitInfo[0].CommitHash
 		data["commitAuthor"] = commitInfo[0].CommitAuthor
@@ -461,7 +701,7 @@ func updateIndexForGraph(graph NamedGraph, batch *indexBatch, withOriginal bool,
 	}
 
 	doc := document.NewDocument(id)
-	err = batch.index.Mapping().MapDocument(doc, data)
+	err := batch.index.Mapping().MapDocument(doc, data)
 	if err != nil {
 		return err
 	}
@@ -484,26 +724,78 @@ func updateIndexForGraph(graph NamedGraph, batch *indexBatch, withOriginal bool,
 }
 
 func indexAndCheckPreConditions(repo Repository, batch *indexBatch) error {
+	return indexAndCheckPreConditionsWithPolicy(repo, batch, false)
+}
+
+func indexAndCheckPreConditionsWithPolicy(repo Repository, batch *indexBatch, warnOnConflict bool) error {
 	err := batch.index.Batch(batch.batch)
 	if err != nil {
 		return err
 	}
 	if repo.Bleve() != nil {
+		started := time.Now()
+		conflicts := 0
+		if warnOnConflict {
+			GlobalLogger.Info("bleve index uniqueness check started", zap.String("path", batch.index.Name()), zap.Int("conditions", len(batch.preConditions)))
+		}
 		for _, c := range batch.preConditions {
 			// Pass nil as overrideIndex because the batch has already been
 			// committed to the live index; we only need to search the live index.
 			err := checkPreCondition(repo, nil, c.id, c.query)
 			if err != nil {
+				if warnOnConflict && errors.Is(err, errUnsatisfiedConstraint) {
+					conflicts++
+					GlobalLogger.Warn("uniqueness conflict while rebuilding index; existing Dataset retained",
+						zap.String("dataset", c.id), zap.Error(err))
+					continue
+				}
 				return err
 			}
+		}
+		if warnOnConflict {
+			GlobalLogger.Info("bleve index uniqueness check completed", zap.String("path", batch.index.Name()),
+				zap.Int("conditions", len(batch.preConditions)), zap.Int("warnings", conflicts), zap.Duration("elapsed", time.Since(started)))
 		}
 	}
 	return nil
 }
 
+func logBleveIndexRebuild(path string) func(error) {
+	started := time.Now()
+	GlobalLogger.Info("bleve index rebuild started", zap.String("path", path))
+	return func(err error) {
+		fields := []zap.Field{zap.String("path", path), zap.Duration("elapsed", time.Since(started))}
+		if err != nil {
+			GlobalLogger.Error("bleve index rebuild failed", append(fields, zap.Error(err))...)
+			return
+		}
+		GlobalLogger.Info("bleve index rebuild completed", fields...)
+	}
+}
+
+func logLoadedBleveIndex(idx bleve.Index, path string) {
+	fields := []zap.Field{zap.String("path", path)}
+	count, err := idx.DocCount()
+	if err != nil {
+		GlobalLogger.Warn("failed to read bleve index document count", append(fields, zap.Error(err))...)
+	} else {
+		fields = append(fields, zap.Uint64("documents", count))
+	}
+	GlobalLogger.Info("bleve index loaded", fields...)
+}
+
 func checkPreCondition(repo Repository, overrideIndex bleve.Index, selfID string, q query.Query) (err error) {
 	request := bleve.NewSearchRequest(q)
-	result, err := repo.Bleve().Search(request)
+	// Bleve returns nil once the Repository is closing, possibly after the caller found it non-nil.
+	live := repo.Bleve()
+	// Callers have already waited for the queue.
+	if handedOut, ok := live.(searchAfterIndexing); ok {
+		live = handedOut.indexBase
+	}
+	if live == nil {
+		return fmt.Errorf("check constraint of Dataset %s: bleve index %w", selfID, ErrNotAvailable)
+	}
+	result, err := live.Search(request)
 	if err != nil {
 		return err
 	}
@@ -630,6 +922,33 @@ func updateBleveIndexForDatasetBranch(
 	return indexAndCheckPreConditions(repo, batch)
 }
 
+// flushIndexContext waits until the index work r has queued so far has run, or ctx ends.
+func flushIndexContext(ctx context.Context, r *localFullRepository) error {
+	return flushUpdaterContext(ctx, r.config.bleveIndexUpdater)
+}
+
+func flushUpdaterContext(ctx context.Context, updater bleveIndexUpdaterI) error {
+	switch u := updater.(type) {
+	case nil:
+		return nil
+	case interface{ flushContext(context.Context) error }:
+		return u.flushContext(ctx)
+	default:
+		u.flush()
+		return nil
+	}
+}
+
+func (i searchAfterIndexing) DocCount() (uint64, error) {
+	_ = flushUpdaterContext(context.Background(), i.updater)
+	return i.indexBase.DocCount()
+}
+
+func (i searchAfterIndexing) Document(id string) (index.Document, error) {
+	_ = flushUpdaterContext(context.Background(), i.updater)
+	return i.indexBase.Document(id)
+}
+
 // FlushBleveIndex blocks until the repository's Bleve index updater has
 // processed all work that was queued prior to the call. It is primarily
 // intended for tests that need to observe asynchronous index updates.
@@ -727,7 +1046,7 @@ func (h *healthAwareIndex) SearchInContext(ctx context.Context, req *bleve.Searc
 	// successful result together with a warning that carries the error count.
 	if err == nil && !health.healthy {
 		return res, fmt.Errorf(
-			"bleve search succeeded but index is unhealthy (errorCount=%d lastError=%v)",
+			"bleve search succeeded but index is unhealthy (errorCount=%d lastError=%w)",
 			health.errorCount, health.lastError,
 		)
 	}
@@ -787,11 +1106,13 @@ func (h *healthAwareIndex) Mapping() mapping.IndexMapping          { return h.in
 func (h *healthAwareIndex) Stats() *bleve.IndexStat                { return h.inner.Stats() }
 func (h *healthAwareIndex) StatsMap() map[string]interface{}       { return h.inner.StatsMap() }
 func (h *healthAwareIndex) GetInternal(key []byte) ([]byte, error) { return h.inner.GetInternal(key) }
-func (h *healthAwareIndex) SetInternal(key, val []byte) error      { return h.inner.SetInternal(key, val) }
-func (h *healthAwareIndex) DeleteInternal(key []byte) error        { return h.inner.DeleteInternal(key) }
-func (h *healthAwareIndex) Name() string                           { return h.inner.Name() }
-func (h *healthAwareIndex) SetName(name string)                    { h.inner.SetName(name) }
-func (h *healthAwareIndex) Advanced() (index.Index, error)         { return h.inner.Advanced() }
+
+func (h *healthAwareIndex) SetInternal(key, val []byte) error { return h.inner.SetInternal(key, val) }
+
+func (h *healthAwareIndex) DeleteInternal(key []byte) error { return h.inner.DeleteInternal(key) }
+func (h *healthAwareIndex) Name() string                    { return h.inner.Name() }
+func (h *healthAwareIndex) SetName(name string)             { h.inner.SetName(name) }
+func (h *healthAwareIndex) Advanced() (index.Index, error)  { return h.inner.Advanced() }
 
 func isRetryableBleveError(err error) bool {
 	if err == nil {

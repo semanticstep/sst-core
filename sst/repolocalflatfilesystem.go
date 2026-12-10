@@ -43,12 +43,7 @@ func (r *localFlatFileSystemRepository) RebuildBleveIndex() error {
 }
 
 func (r *localFlatFileSystemRepository) OpenStage(mode TriplexMode) Stage {
-	return &stage{
-		repo:                     r,
-		localGraphs:              map[uuid.UUID]*namedGraph{},
-		referencedGraphs:         map[string]*namedGraph{},
-		assignedNamedGraphNumber: 1,
-	}
+	return newStage(r, mode)
 }
 
 func (r *localFlatFileSystemRepository) Datasets(ctx context.Context) ([]IRI, error) {
@@ -133,12 +128,15 @@ func (r *localFlatFileSystemRepository) datasetByID(ctx context.Context, id uuid
 
 func (r *localFlatFileSystemRepository) Dataset(ctx context.Context, iri IRI) (di Dataset, err error) {
 	datasetFileName := sstFileNameFromIRI(iri)
-	_, err = r.fs.Open(datasetFileName)
+	datasetFile, err := r.fs.Open(datasetFileName)
 	if err != nil {
 		if errors.Is(err, fs.ErrNotExist) {
 			return nil, ErrDatasetNotFound
 		}
 		return nil, err
+	}
+	if err := datasetFile.Close(); err != nil {
+		return nil, wrapError(fmt.Errorf("failed to close dataset file %s: %w", datasetFileName, err))
 	}
 	return &localFlatFileSystemDataset{r: r, iri: iri}, nil
 }
@@ -147,7 +145,7 @@ func (r *localFlatFileSystemRepository) CommitDetails(ctx context.Context, hashe
 	return nil, fmt.Errorf("CommitDetails not supported in localFlatFileSystemRepository")
 }
 
-func (r *localFlatFileSystemRepository) CheckoutCommit(ctx context.Context, commitID Hash, mode TriplexMode) (Stage, error) {
+func (r *localFlatFileSystemRepository) CheckoutCommit(ctx context.Context, commitID Hash, mode TriplexMode, _ ...CheckoutOption) (Stage, error) {
 	return nil, wrapError(ErrNotSupported)
 }
 
@@ -176,10 +174,6 @@ func (d *localFlatFileSystemDataset) SetBranchCommit(ctx context.Context, commit
 	return wrapError(fmt.Errorf("SetBranch not supported in localFlatFileSystemRepository"))
 }
 
-func (d *localFlatFileSystemDataset) SetBranchRevision(ctx context.Context, datasetRevision Hash, branch string) error {
-	return wrapError(fmt.Errorf("SetBranchRevision not supported in localFlatFileSystemRepository"))
-}
-
 func (d *localFlatFileSystemDataset) RemoveBranch(ctx context.Context, branch string) error {
 	return wrapError(fmt.Errorf("RemoveBranch not supported in localFlatFileSystemRepository"))
 }
@@ -196,11 +190,15 @@ func (d *localFlatFileSystemDataset) Branches(ctx context.Context) (map[string]H
 	return nil, wrapError(fmt.Errorf("Branches not supported in localFlatFileSystemRepository"))
 }
 
-func (d *localFlatFileSystemDataset) LeafCommits(ctx context.Context) ([]Hash, error) {
+func (d *localFlatFileSystemDataset) UnnamedCommitRefs(ctx context.Context) ([]Hash, error) {
 	return nil, nil
 }
 
-func (d *localFlatFileSystemDataset) CheckoutBranch(ctx context.Context, b string, mode TriplexMode) (Stage, error) {
+func (d *localFlatFileSystemDataset) LeafCommits(ctx context.Context) ([]Hash, error) {
+	return d.UnnamedCommitRefs(ctx)
+}
+
+func (d *localFlatFileSystemDataset) CheckoutBranch(ctx context.Context, b string, mode TriplexMode, _ ...CheckoutOption) (Stage, error) {
 	datasetFileName := sstFileNameFromIRI(d.IRI())
 	datasetFile, err := d.r.fs.Open(datasetFileName)
 	if err != nil {
@@ -208,7 +206,7 @@ func (d *localFlatFileSystemDataset) CheckoutBranch(ctx context.Context, b strin
 	}
 	defer datasetFile.Close()
 
-	ng, err := SstRead(bufio.NewReader(datasetFile), DefaultTriplexMode)
+	ng, err := SstRead(bufio.NewReader(datasetFile), mode)
 	if err != nil {
 		return nil, wrapError(fmt.Errorf("failed to read SST file %s: %w", datasetFileName, err))
 	}
@@ -217,9 +215,12 @@ func (d *localFlatFileSystemDataset) CheckoutBranch(ctx context.Context, b strin
 	// set the repo
 	st.(*stage).repo = d.r
 
-	alreadyLoaded := make(map[uuid.UUID]struct{})
+	alreadyLoaded := map[uuid.UUID]struct{}{ng.ID(): {}}
 
 	if err := getAllImportsForLocalFlatFileSystemRepo(d.r.fs, ng, st, alreadyLoaded); err != nil {
+		return nil, err
+	}
+	if err := rebuildAfterImports(st.(*stage), alreadyLoaded); err != nil {
 		return nil, err
 	}
 
@@ -228,24 +229,29 @@ func (d *localFlatFileSystemDataset) CheckoutBranch(ctx context.Context, b strin
 
 func getAllImportsForLocalFlatFileSystemRepo(fsys fs.FS, ng NamedGraph, s Stage, alreadyLoaded map[uuid.UUID]struct{}) error {
 	for _, di := range ng.DirectImports() {
+		if _, found := alreadyLoaded[di.ID()]; found {
+			continue
+		}
+
 		fp := sstFileNameFromIRI(di.IRI())
 		dgFile, err := fsys.Open(fp)
 		if err != nil {
 			return wrapError(fmt.Errorf("failed to open import file %s: %w", fp, err))
 		}
 
-		ng, err := SstRead(bufio.NewReader(dgFile), DefaultTriplexMode)
-		if err != nil {
-			return wrapError(fmt.Errorf("failed to read import file %s: %w", fp, err))
+		importedGraph, readErr := SstRead(bufio.NewReader(dgFile), s.(*stage).mode)
+		closeErr := dgFile.Close()
+		if readErr != nil {
+			return wrapError(fmt.Errorf("failed to read import file %s: %w", fp, readErr))
+		}
+		if closeErr != nil {
+			return wrapError(fmt.Errorf("failed to close import file %s: %w", fp, closeErr))
 		}
 
-		// merge temp info into main
-		if _, found := alreadyLoaded[di.ID()]; !found {
-			if _, err := s.MoveAndMerge(context.TODO(), ng.Stage()); err != nil {
-				return wrapError(fmt.Errorf("failed to merge import %s: %w", di.ID().String(), err))
-			}
-			alreadyLoaded[di.ID()] = struct{}{}
+		if _, err := s.(*stage).moveAndMerge(context.TODO(), importedGraph.Stage(), false); err != nil {
+			return wrapError(fmt.Errorf("failed to merge import %s: %w", di.ID().String(), err))
 		}
+		alreadyLoaded[di.ID()] = struct{}{}
 
 		// run this recursively
 		if err := getAllImportsForLocalFlatFileSystemRepo(fsys, s.NamedGraph(di.IRI()), s, alreadyLoaded); err != nil {
@@ -259,12 +265,8 @@ func (d *localFlatFileSystemDataset) Repository() Repository {
 	return d.r
 }
 
-func (d *localFlatFileSystemDataset) CheckoutCommit(ctx context.Context, commitID Hash, mode TriplexMode) (Stage, error) {
+func (d *localFlatFileSystemDataset) CheckoutCommit(ctx context.Context, commitID Hash, mode TriplexMode, _ ...CheckoutOption) (Stage, error) {
 	return nil, wrapError(fmt.Errorf("CheckoutCommit not supported in localFlatFileSystemRepository"))
-}
-
-func (d *localFlatFileSystemDataset) CheckoutRevision(ctx context.Context, datasetRevision Hash, mode TriplexMode) (Stage, error) {
-	return nil, wrapError(fmt.Errorf("CheckoutRevision not supported in localFlatFileSystemRepository"))
 }
 
 func (d *localFlatFileSystemDataset) CommitDetailsByHash(
@@ -284,8 +286,8 @@ func (d *localFlatFileSystemDataset) CommitDetailsByBranch(
 func (d *localFlatFileSystemDataset) CommitForRevision(
 	ctx context.Context,
 	datasetRevision Hash,
-) (Hash, error) {
-	return HashNil(), wrapError(fmt.Errorf("CommitForRevision not supported in localFlatFileSystemRepository"))
+) ([]Hash, error) {
+	return nil, wrapError(fmt.Errorf("CommitForRevision not supported in localFlatFileSystemRepository"))
 }
 
 func (r *localFlatFileSystemRepository) commitNewVersion(ctx context.Context, stage *stage, message string, branch string) (Hash, []uuid.UUID, error) {
@@ -409,4 +411,8 @@ func (r *localFlatFileSystemRepository) SyncFrom(ctx context.Context, from Repos
 func sstFileNameFromIRI(iri IRI) string {
 	baseURL, _ := iri.Split()
 	return encodeBaseURL(baseURL) + ".sst"
+}
+
+func (r localFlatFileSystemRepository) DocumentClassificationsSet(ctx context.Context, hash Hash, updates map[string]IRI) error {
+	return notSupported("DocumentClassificationsSet")
 }

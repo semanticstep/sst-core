@@ -13,6 +13,11 @@ import (
 
 var ErrDirectoryExpectedAsBasePath = errors.New("directory expected as base path")
 
+// contentAdopter is a written file that can take complete content without copying it.
+type contentAdopter interface {
+	adoptContent(content []byte) error
+}
+
 // writeToSstFilesWithID writes this Stage data to the specified directory using the graph UUID as filename.
 // It is an internal implementation used by repository code paths that require UUID-based file storage.
 //
@@ -42,9 +47,8 @@ func encodeBaseURL(baseURL string) string {
 //     files will be created.
 //
 // Returns:
-//   - err: nil on success, or ErrDirectoryExpectedAsBasePath if stageDir
-//     does not denote a directory. I/O failures during graph writing are
-//     reported via panic.
+//   - err: nil on success, or an error if the directory cannot be used or a
+//     graph cannot be written.
 func (to *stage) WriteSstFilesDirectory(stageFS fs.FS) (err error) {
 	var sfs stageSstFS
 	if temp, ok := stageFS.(stageSstFS); ok {
@@ -55,7 +59,7 @@ func (to *stage) WriteSstFilesDirectory(stageFS fs.FS) (err error) {
 
 	stagePathInfo, err := fs.Stat(stageFS, ".")
 	if err != nil {
-		panic(err)
+		return err
 	}
 	if !stagePathInfo.IsDir() {
 		return ErrDirectoryExpectedAsBasePath
@@ -84,29 +88,23 @@ func (to *stage) WriteSstFilesDirectory(stageFS fs.FS) (err error) {
 			var graphW fs.WriteFile
 			graphW, err = fs.Create(sfs, filename)
 			if err != nil {
-				panic(err)
+				return err
 			}
 			bufW := bufio.NewWriter(graphW)
 			defer func() {
 				e := bufW.Flush()
-				if e != nil {
-					if err == nil {
-						err = e
-					}
-					return
+				if err == nil {
+					err = e
 				}
 				e = graphW.Close()
-				if e != nil {
-					if err == nil {
-						err = e
-					}
-					return
+				if err == nil {
+					err = e
 				}
 			}()
 			return graph.SstWrite(bufW)
 		}()
 		if err != nil {
-			panic(err)
+			return err
 		}
 	}
 	return nil
@@ -122,7 +120,7 @@ func (to *stage) writeStageToSstFilesWithIDMatched(stageFS fs.FS, match func(ngI
 
 	stagePathInfo, err := fs.Stat(stageFS, ".")
 	if err != nil {
-		panic(err)
+		return err
 	}
 	if !stagePathInfo.IsDir() {
 		return ErrDirectoryExpectedAsBasePath
@@ -151,29 +149,30 @@ func (to *stage) writeStageToSstFilesWithIDMatched(stageFS fs.FS, match func(ngI
 			var graphW fs.WriteFile
 			graphW, err = fs.Create(sfs, graphID.String())
 			if err != nil {
-				panic(err)
+				return err
 			}
 			bufW := bufio.NewWriter(graphW)
 			defer func() {
 				e := bufW.Flush()
-				if e != nil {
-					if err == nil {
-						err = e
-					}
-					return
+				if err == nil {
+					err = e
 				}
 				e = graphW.Close()
-				if e != nil {
-					if err == nil {
-						err = e
-					}
-					return
+				if err == nil {
+					err = e
 				}
 			}()
+			if content := graph.(*namedGraph).cachedSstContent(); content != nil {
+				if adopter, ok := graphW.(contentAdopter); ok {
+					return adopter.adoptContent(content)
+				}
+				_, err = bufW.Write(content)
+				return err
+			}
 			return graph.SstWrite(bufW)
 		}()
 		if err != nil {
-			panic(err)
+			return err
 		}
 	}
 	return nil

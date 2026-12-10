@@ -1,0 +1,17 @@
+# Copyright © 2017 W3C® (MIT, ERCIM, Keio, Beihang).
+# Source: https://www.w3.org/TR/2017/REC-shacl-20170720/#shacl-example
+# W3C document use rules: https://www.w3.org/Consortium/Legal/copyright-documents
+# Only namespace declarations and Triple-per-line formatting were added.
+@prefix ex: <http://example.com/ns#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+ex:Alice a ex:Person .
+ex:Alice ex:ssn "987-65-432A" .
+
+ex:Bob a ex:Person .
+ex:Bob ex:ssn "123-45-6789" .
+ex:Bob ex:ssn "124-35-6789" .
+
+ex:Calvin a ex:Person .
+ex:Calvin ex:birthDate "1971-07-07"^^xsd:date .
+ex:Calvin ex:worksFor ex:UntypedCompany .

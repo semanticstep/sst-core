@@ -105,7 +105,7 @@ func TestValidateGeometricSetWithCartesianPoint(t *testing.T) {
 
 :point-left a rep:CartesianPoint ;
     rdfs:label "terminator pointLEFT" ;
-    rep:coordinates ( -16.9371183559714 -53.8 -21.3387537506001 ) .
+    rep:coordinates ( -16.9371183559714e0 -53.8e0 -21.3387537506001e0 ) .
 `
 
 	data := []byte(strings.ReplaceAll(ttl, "\r\n", "\n"))

@@ -113,7 +113,7 @@ const (
 
 	// 1: rdf:langString
 	// Public API: sst.LangString struct { Val string; LangTag string }
-	// Internal storage: string (value + 2-byte language tag suffix, no separator)
+	// Internal storage: text + NUL + language tag; file encoding remains two length-prefixed strings.
 	writtenLiteralLangString
 
 	// 2: xsd:boolean
@@ -121,14 +121,12 @@ const (
 	// Internal storage: string ("t" for true, empty string for false)
 	writtenLiteralBoolean
 
-	// 3: xsd:decimal (TBD - currently uses string representation)
-	// Public API: sst.String
-	// Internal storage: string (arbitrary-precision decimal number)
-	_
+	// 3: xsd:decimal, encoded as an exact lexical string.
+	writtenLiteralDecimal
 
 	// 4: xsd:integer
-	// Public API: sst.Integer (alias for int64)
-	// Internal storage: string (arbitrary-size integer number as string)
+	// Public API: sst.Integer (arbitrary-precision structure)
+	// Internal storage: 8-byte int64 value, written as a signed varint.
 	writtenLiteralInteger
 
 	// 5: xsd:double (64-bit IEEE 754 floating point)
@@ -141,9 +139,8 @@ const (
 	// Internal storage: 4 bytes (big-endian IEEE 754 binary32), supports ±Inf, ±0, NaN
 	writtenLiteralFloat
 
-	// 7: xsd:date (SKIPPED - not supported)
-	// Would be: string storage for date (yyyy-mm-dd) with/without timezone
-	_
+	// 7: xsd:date, encoded as a lexical string.
+	writtenLiteralDate
 
 	// 8: xsd:time (SKIPPED - not supported)
 	// Would be: string storage for time (hh:mm:ss.sss…) with/without timezone
@@ -211,15 +208,18 @@ const (
 	// Internal storage: 8 bytes (big-endian uint64)
 	writtenLiteralUnsignedLong
 
-	// 27-30: Derived integer types (SKIPPED - not supported, use xsd:integer instead)
-	_ // xsd:positiveInteger (>0)
-	_ // xsd:nonNegativeInteger (≥0)
-	_ // xsd:negativeInteger (<0)
-	_ // xsd:nonPositiveInteger (≤0)
+	// 27-30: Sign-restricted Integer datatypes, encoded as legal lexical strings.
+	writtenLiteralPositiveInteger
+	writtenLiteralNonNegativeInteger
+	writtenLiteralNegativeInteger
+	writtenLiteralNonPositiveInteger
 
 	// 31-32: Binary types (SKIPPED - not supported)
 	_ // xsd:hexBinary
 	_ // xsd:base64Binary
+
+	// 33: xsd:integer outside int64, encoded as canonical decimal text.
+	writtenLiteralIntegerText
 
 	// 127: rdf:List (LiteralCollection)
 	// Public API: sst.LiteralCollection interface
@@ -231,12 +231,26 @@ func literalKindUintToString(k writtenLiteralKind) string {
 	switch k {
 	case writtenLiteralString:
 		return "String"
+	case writtenLiteralDecimal:
+		return "Decimal"
+	case writtenLiteralDate:
+		return "Date"
 	case writtenLiteralLangString:
 		return "LangString"
 	case writtenLiteralBoolean:
 		return "Bool"
 	case writtenLiteralInteger:
 		return "Integer"
+	case writtenLiteralIntegerText:
+		return "Integer"
+	case writtenLiteralPositiveInteger:
+		return "PositiveInteger"
+	case writtenLiteralNonNegativeInteger:
+		return "NonNegativeInteger"
+	case writtenLiteralNegativeInteger:
+		return "NegativeInteger"
+	case writtenLiteralNonPositiveInteger:
+		return "NonPositiveInteger"
 	case writtenLiteralDouble:
 		return "Double"
 	case writtenLiteralFloat:

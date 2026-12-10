@@ -31,7 +31,7 @@ func SstDiffTriples(ctx context.Context, repo sst.Repository, oldH, newH sst.Has
 	if err != nil {
 		return nil, fmt.Errorf("load new SST: %w", err)
 	}
-	tris, err := sst.SstWriteDiff(
+	tris, err := sst.SstDiffWrite(
 		bufio.NewReader(bytes.NewReader(oldBytes)),
 		bufio.NewReader(bytes.NewReader(newBytes)),
 		io.Discard,
@@ -50,7 +50,8 @@ func PrintDiffTriples(tris []sst.DiffTriple) {
 		return
 	}
 	for _, dt := range tris {
-		fmt.Printf("  - %s %s %s %s\n",
+		fmt.Printf(
+			"  - %s %s %s %s\n",
 			FlagToSymbol(dt.Flag), dt.Sub, dt.Pred, dt.Obj,
 		)
 	}

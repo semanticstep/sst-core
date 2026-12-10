@@ -36,6 +36,7 @@ func main() {
 		return
 	}
 
+	sst.EnableDefaultLogger()
 	indexBleveDir := "index.bleve"
 	if app.rebuildIndex {
 		blevePath := filepath.Join(app.repoDir, indexBleveDir)
@@ -77,7 +78,7 @@ func main() {
 	// create SST RemoteRepository server
 	s, err := sst.NewServer(&config)
 	if err != nil {
-		return
+		log.Fatalf("failed to initialize Repository server: %v", err)
 	}
 
 	// if verbose, print server configuration

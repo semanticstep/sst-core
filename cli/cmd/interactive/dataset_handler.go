@@ -162,61 +162,6 @@ func handleCheckoutCommit(datasetAlias string, args []string) {
 	fmt.Printf("Stage '%s' (commit %s) opened successfully.\n", stageAlias, commitID)
 }
 
-func handleCheckoutRevision(datasetAlias string, args []string) {
-	dataset, exists := interactiveConfig.Datasets[datasetAlias]
-	if !exists {
-		fmt.Printf("Error: Dataset alias '%s' not found.\n", datasetAlias)
-		return
-	}
-
-	if len(args) < 1 {
-		fmt.Println("Error: Missing arguments. Use '<dataset-alias>.checkoutrevision <dataset-revision-hash>'.")
-		return
-	}
-
-	revisionID := args[0]
-	aliasResult, err := utils.GetAlias(args, "stage")
-	if err != nil {
-		fmt.Println(err)
-		return
-	}
-	stageAlias := aliasResult.Alias
-
-	success := false
-	defer func() {
-		if success {
-			aliasResult.Confirm()
-		}
-	}()
-
-	hash, err := sst.StringToHash(revisionID)
-	if err != nil {
-		fmt.Println(utils.FormatCLIProblem("parse revision hash", "invalid revision hash"))
-		return
-	}
-
-	if _, exists := interactiveConfig.Stages[stageAlias]; exists {
-		fmt.Printf("Error: Stage alias '%s' already exists.\n", stageAlias)
-		return
-	}
-
-	authCtx := utils.GetAuthContext(dataset.Repository(), interactiveConfig.AuthContexts)
-
-	stage, err := dataset.CheckoutRevision(authCtx, hash, sst.DefaultTriplexMode)
-	if err != nil {
-		utils.PrintCLIProblem("checkout revision", err)
-		return
-	}
-
-	success = true
-
-	interactiveConfig.Stages[stageAlias] = stage
-	interactiveConfig.StageAliases = append(interactiveConfig.StageAliases, stageAlias)
-	interactiveConfig.StageRevisions[stageAlias] = hash
-
-	fmt.Printf("Stage '%s' (revision %s) opened successfully.\n", stageAlias, revisionID)
-}
-
 func handleCheckoutBranch(datasetAlias string, args []string) {
 	dataset, exists := interactiveConfig.Datasets[datasetAlias]
 	if !exists {
@@ -299,37 +244,6 @@ func handleSetBranchCommit(datasetAlias string, args []string) {
 	}
 
 	fmt.Printf("SetBranchCommit successful. Branch '%s' now points to commit %s.\n", branchName, hash)
-}
-
-func handleSetBranchRevision(datasetAlias string, args []string) {
-	dataset, exists := interactiveConfig.Datasets[datasetAlias]
-	if !exists {
-		fmt.Printf("Error: Dataset alias '%s' not found.\n", datasetAlias)
-		return
-	}
-
-	if len(args) < 2 {
-		fmt.Println("Usage: <dataset-alias>.setbranchrevision <dataset-revision-hash> <branch-name>")
-		return
-	}
-
-	revisionInput := args[0]
-	branchName := args[1]
-
-	hash, err := sst.StringToHash(revisionInput)
-	if err != nil {
-		fmt.Println(utils.FormatCLIProblem("parse revision hash", "invalid revision hash"))
-		return
-	}
-
-	authCtx := utils.GetAuthContext(dataset.Repository(), interactiveConfig.AuthContexts)
-
-	if err := dataset.SetBranchRevision(authCtx, hash, branchName); err != nil {
-		utils.PrintCLIProblem("set branch revision", err)
-		return
-	}
-
-	fmt.Printf("SetBranchRevision successful. Branch '%s' now points to revision %s.\n", branchName, hash)
 }
 
 func handleRemoveBranch(datasetAlias string, args []string) {
@@ -453,9 +367,9 @@ func handleHistory(datasetAlias string, args []string) {
 	}
 
 	ctx := utils.GetAuthContext(repo, interactiveConfig.AuthContexts)
-	ngIRI := dataset.IRI()
-
-	_ = queryHistoryBranches(ngIRI, repo, ctx)
+	if _, err := queryHistoryBranches(dataset, ctx); err != nil {
+		utils.PrintCLIProblem("show history", err)
+	}
 }
 
 // handleBranches shows all branches for the given dataset alias.

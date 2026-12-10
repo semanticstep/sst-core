@@ -18,6 +18,7 @@ const (
 	dsLogModDsPrefix                      = byte(0x00)
 	dsLogSyncDsPrefix                     = byte(0x10)
 	commitDsPrefix                        = byte(0x0)
+	commitImportedNGPrefix                = byte(0x1)
 	dsLogRefDeletedOffset                 = byte(0x08)
 	dsLogFirstRefFlag                     = byte(0x00)
 	dsLogNoParentRefFlag                  = byte(0x01)
@@ -30,13 +31,13 @@ const (
 	dsIRIPrefix = byte(0x03)
 )
 
-// this is entry in bbolt commit structure indicating a commit revision by branch, tag or Hash for other leaf commits.
+// refPrefix identifies named and unnamed Commit references in a Dataset bucket.
 type refPrefix byte
 
 const (
 	refBranchPrefix = refPrefix(iota)
 	_               // RefTagPrefix, not implemented
-	refLeafPrefix
+	refUnnamedCommitPrefix
 )
 
 var (
@@ -100,10 +101,6 @@ type postCommitNotificationGetter interface {
 // 	3. all (both direct and transitive) DS NGs (one by one) (cardinality 1 to *):
 // 		- key is byte '\x01' concatenated with _NG-UUID_
 // 		- value is _NamedGraph-Revision-Hash_
-//  4. commitHash that created this Dataset Revision
-//      - key is "\x02"
-//      - value is commitHash
-
 // 		Note. (1) and (2) are the core information while (3) is derived flat list of
 // 		_NG-Hashes_ for performance optimization
 
@@ -121,7 +118,7 @@ type postCommitNotificationGetter interface {
 //       change the value to DatasetRevisionHash together with either the commit Hash or otherwise
 //       identification(How?) of SetBranch or RemoveBranch invocation.
 //
-//  Note. Key (3) type entries exist only for the leaf commits (the ones that are not used in any
+//  Note. Key (3) type entries exist only for unnamed Commit refs (the ones that are not used in any
 // 		commit as parent commits) and the ones that do not exist with keys (1) or (2)
 
 // - bucket "Commits"->*c* contains commit objects
@@ -131,16 +128,24 @@ type postCommitNotificationGetter interface {
 // 		- key is byte '\x00' concatenated with _DS-UUID_
 // 		- value is _DS-Revision-Hash_; see bucket "DatasetRevisions"
 // 			concatenated with parent _Commit-Hash_ hash(es) of this Dataset revision (cardinality 0 to *)
-// 	2. Commit author (cardinality 1)
+// 	2. Imported Dataset Commit references for imported Datasets not included in item 1 (cardinality 0 to *)
+// 		- key is byte '\x01' concatenated with the imported _DS-UUID_
+// 		- value is one or more concatenated _Commit-Hash_ values
+// 		Each referenced Commit contains a 0x00 entry for the imported Dataset and identifies the historical
+// 		source from which its NamedGraphRevision was checked out. These references distinguish identical
+// 		content selected from different histories. They are stored only when the imported Dataset has no
+// 		0x00 entry in this Commit. If the imported Dataset is included in this Commit, this Commit itself is
+// 		its checkout Commit and no 0x01 self-reference is stored. These references participate in the Commit Hash.
+// 	3. Commit author (cardinality 1)
 // 		- key is "author"
 // 		- value is author URI string followed by author date unix time seconds in UTC as big endian encoded 64 bit integer (8 bytes)
-// 	3. (reserved, not used yet) Commit committer (cardinality 0 to 1)
+// 	4. (reserved, not used yet) Commit committer (cardinality 0 to 1)
 // 		- key is "committer"
 // 		- value is committer URI string followed by committer date unix time seconds in UTC as big endian encoded 64 bit integer (8 bytes)
-// 	4. Commit message (cardinality 1)
+// 	5. Commit message (cardinality 1)
 // 		- key is "message"
 // 		- value is commit message (non empty value)
-//  5. (reserved, not used yet) Signature of the commit hash(cardinality 0 to many)
+//  6. (reserved, not used yet) Signature of the commit hash(cardinality 0 to many)
 //      - key is the signing person
 //      - value is the signature concatenating with date
 
@@ -178,16 +183,18 @@ type postCommitNotificationGetter interface {
 //     - "timestamp":  indicating operation time (for upload-document/set branch/remove branch/admin)
 
 // - bucket "document_info" stores metadata for each uploaded document.
-//   The metadata describes file identity, type, and authorship.
+//   The metadata describes file identity, type, authorship, and user-defined classifications.
 //
-//   * Key: 32-byte SHA-256 hash of the document content, encoded as lowercase hex string (64 chars)
+//   * Key: document content Hash encoded by Hash.String() (Base58)
 //
 //   * Value: a sub-bucket containing the following fields:
 //
-//     - "file_name":   Original file name (string)
 //     - "mime_type":   MIME type (string), e.g., "application/pdf"
 //     - "author":      Uploader's email address (string)
 //     - "timestamp":   indicating load time
+//     - "classification1", "classification2", ...: each value is a class IRI stored as a string.
+//       Classification keys use positive integer suffixes starting at 1 and remain stable after deletion.
+//       Classifications belong to the document Hash and are shared across its Dataset uses.
 
 // What this iDToPrefixedKey function does is combine a UUID with a prefix byte
 // to produce a slice of bytes that starts with a specific prefix.
@@ -196,6 +203,33 @@ func iDToPrefixedKey(id uuid.UUID, prefix byte) []byte {
 	key[0] = prefix
 	copy(key[1:], id[:])
 	return key
+}
+
+func encodeCommitHashes(hashes []Hash) []byte {
+	encoded := make([]byte, 0, len(hashes)*len(Hash{}))
+	seen := make(map[Hash]struct{}, len(hashes))
+	for _, hash := range hashes {
+		if hash == emptyHash {
+			continue
+		}
+		if _, exists := seen[hash]; exists {
+			continue
+		}
+		seen[hash] = struct{}{}
+		encoded = append(encoded, hash[:]...)
+	}
+	return encoded
+}
+
+func decodeCommitHashes(encoded []byte) []Hash {
+	if len(encoded) == 0 || len(encoded)%len(Hash{}) != 0 {
+		return nil
+	}
+	hashes := make([]Hash, 0, len(encoded)/len(Hash{}))
+	for offset := 0; offset < len(encoded); offset += len(Hash{}) {
+		hashes = append(hashes, BytesToHash(encoded[offset:offset+len(Hash{})]))
+	}
+	return hashes
 }
 
 func bytesToRefKey(b []byte, prefix refPrefix) []byte {

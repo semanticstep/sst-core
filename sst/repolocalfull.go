@@ -15,6 +15,7 @@ import (
 	"net/url"
 	"os"
 	"path/filepath"
+	"slices"
 	"sort"
 	"strconv"
 	"strings"
@@ -51,15 +52,15 @@ var (
 	bleveInfoName = "bleveInfo.json"
 )
 
-// createLeafCommitRef creates a leaf commit reference in the dataset bucket.
-// Key: refLeafPrefix (0x02) + commitHash, Value: commitHash.
-func createLeafCommitRef(dsBucket *bbolt.Bucket, commitHash []byte) error {
-	leafKey := bytesToRefKey(commitHash, refLeafPrefix)
-	return dsBucket.Put(leafKey, commitHash)
+// createUnnamedCommitRef creates an unnamed Commit reference in the Dataset bucket.
+// Key: refUnnamedCommitPrefix (0x02) + commitHash, Value: commitHash.
+func createUnnamedCommitRef(dsBucket *bbolt.Bucket, commitHash []byte) error {
+	refKey := bytesToRefKey(commitHash, refUnnamedCommitPrefix)
+	return dsBucket.Put(refKey, commitHash)
 }
 
 // datasetCommitAlreadyReferenced reports whether commitHash is already a branch tip
-// or leaf commit ref in the dataset bucket.
+// or unnamed Commit ref in the Dataset bucket.
 func datasetCommitAlreadyReferenced(dsBucket *bbolt.Bucket, commitHash []byte) bool {
 	if dsBucket == nil || len(commitHash) == 0 {
 		return false
@@ -72,7 +73,7 @@ func datasetCommitAlreadyReferenced(dsBucket *bbolt.Bucket, commitHash []byte) b
 		if len(k) == 0 {
 			return nil
 		}
-		if (k[0] == byte(refBranchPrefix) || k[0] == byte(refLeafPrefix)) && bytes.Equal(v, commitHash) {
+		if (k[0] == byte(refBranchPrefix) || k[0] == byte(refUnnamedCommitPrefix)) && bytes.Equal(v, commitHash) {
 			found = true
 		}
 		return nil
@@ -80,74 +81,116 @@ func datasetCommitAlreadyReferenced(dsBucket *bbolt.Bucket, commitHash []byte) b
 	return found
 }
 
-// mergeDatasetRefsFromSource merges dataset ref entries from source into target.
-// On divergent branch tips, keeps the target tip and records the source tip as a leaf
-// commit so it remains reachable via LeafCommits / listcommits / history.
-func mergeDatasetRefsFromSource(toSub, fromSub *bbolt.Bucket) error {
-	if toSub == nil || fromSub == nil {
+// primaryDatasetSet returns the set of explicitly requested (primary) dataset IDs.
+// A nil return means full-repo sync: every dataset is primary (source names win).
+func primaryDatasetSet(datasetIDs []uuid.UUID) map[uuid.UUID]struct{} {
+	if len(datasetIDs) == 0 {
 		return nil
 	}
-	return fromSub.ForEach(func(k, v []byte) error {
-		if len(k) == 0 {
-			return nil
+	m := make(map[uuid.UUID]struct{}, len(datasetIDs))
+	for _, id := range datasetIDs {
+		m[id] = struct{}{}
+	}
+	return m
+}
+
+// primaryDatasetSetFromBytes builds a primary set from protobuf dataset ID bytes.
+func primaryDatasetSetFromBytes(datasetIDs [][]byte) map[uuid.UUID]struct{} {
+	if len(datasetIDs) == 0 {
+		return nil
+	}
+	ids := make([]uuid.UUID, 0, len(datasetIDs))
+	for _, b := range datasetIDs {
+		if len(b) == len(uuid.UUID{}) {
+			ids = append(ids, uuid.UUID(b))
 		}
-		existing := toSub.Get(k)
-		switch k[0] {
-		case byte(refBranchPrefix):
-			if existing == nil {
-				return toSub.Put(k, v)
-			}
-			if bytes.Equal(existing, v) {
-				return nil
-			}
-			if !datasetCommitAlreadyReferenced(toSub, v) {
-				return createLeafCommitRef(toSub, v)
-			}
-			return nil
-		case byte(refLeafPrefix):
-			if existing == nil {
-				return toSub.Put(k, v)
-			}
-			return nil
-		default:
-			// IRI and other keys: copy if missing, keep target on conflict.
-			if existing == nil {
-				return toSub.Put(k, v)
-			}
-			return nil
-		}
-	})
+	}
+	return primaryDatasetSet(ids)
+}
+
+// isPrimaryDataset reports whether dsID should use source-wins branch merge policy.
+// primarySet == nil means full-repo sync (all datasets are primary).
+func isPrimaryDataset(dsID uuid.UUID, primarySet map[uuid.UUID]struct{}) bool {
+	if primarySet == nil {
+		return true
+	}
+	_, ok := primarySet[dsID]
+	return ok
 }
 
 // mergeIncomingDatasetRef applies a single streamed dataset ref from source into target.
-// Returns true when a new master branch tip was written (caller may reindex Bleve).
-func mergeIncomingDatasetRef(dsBucket *bbolt.Bucket, subKey, subValue []byte) (masterUpdated bool, err error) {
+// sourceWins selects primary vs import merge policy (see mergeDatasetRefsFromSource).
+// Returns true when a master branch tip was written (caller may reindex Bleve).
+func mergeIncomingDatasetRef(dsBucket *bbolt.Bucket, subKey, subValue []byte, sourceWins bool) (masterUpdated bool, err error) {
 	if dsBucket == nil || len(subKey) == 0 {
 		return false, nil
 	}
 	existing := dsBucket.Get(subKey)
-	if existing == nil {
+
+	if subKey[0] == byte(refBranchPrefix) {
+		if !sourceWins {
+			if existing != nil && bytes.Equal(existing, subValue) {
+				return false, nil
+			}
+			if !datasetCommitAlreadyReferenced(dsBucket, subValue) {
+				if err := createUnnamedCommitRef(dsBucket, subValue); err != nil {
+					return false, err
+				}
+			}
+			return false, nil
+		}
+		if existing == nil {
+			if err := dsBucket.Put(subKey, subValue); err != nil {
+				return false, err
+			}
+			_ = deleteUnnamedCommitRef(dsBucket, subValue)
+			return isMasterBranchRefKey(subKey), nil
+		}
+		if bytes.Equal(existing, subValue) {
+			return false, nil
+		}
 		if err := dsBucket.Put(subKey, subValue); err != nil {
 			return false, err
 		}
+		_ = deleteUnnamedCommitRef(dsBucket, subValue)
+		if !datasetCommitAlreadyReferenced(dsBucket, existing) {
+			if err := createUnnamedCommitRef(dsBucket, existing); err != nil {
+				return false, err
+			}
+		}
 		return isMasterBranchRefKey(subKey), nil
 	}
-	if bytes.Equal(existing, subValue) {
-		return false, nil
-	}
-	// Divergent branch tip: keep target tip, leaf the source tip.
-	if subKey[0] == byte(refBranchPrefix) && !datasetCommitAlreadyReferenced(dsBucket, subValue) {
-		if err := createLeafCommitRef(dsBucket, subValue); err != nil {
+
+	if existing == nil {
+		if subKey[0] == byte(refUnnamedCommitPrefix) && datasetCommitAlreadyReferenced(dsBucket, subValue) {
+			return false, nil
+		}
+		if err := dsBucket.Put(subKey, subValue); err != nil {
 			return false, err
 		}
 	}
 	return false, nil
 }
 
-// deleteLeafCommitRef deletes a leaf commit reference from the dataset bucket.
-func deleteLeafCommitRef(dsBucket *bbolt.Bucket, commitHash []byte) error {
-	leafKey := bytesToRefKey(commitHash, refLeafPrefix)
-	return dsBucket.Delete(leafKey)
+// putNewDatasetRef writes a ref into a newly created dataset bucket.
+// For imported datasets under single-branch sync, branch tips are stored as leaves.
+func putNewDatasetRef(dsBucket *bbolt.Bucket, subKey, subValue []byte, sourceWins bool, branchName string) error {
+	if len(subKey) == 0 {
+		return nil
+	}
+	if !sourceWins && !isAllBranches(branchName) && subKey[0] == byte(refBranchPrefix) {
+		if datasetCommitAlreadyReferenced(dsBucket, subValue) {
+			return nil
+		}
+		return createUnnamedCommitRef(dsBucket, subValue)
+	}
+	return dsBucket.Put(subKey, subValue)
+}
+
+// deleteUnnamedCommitRef deletes an unnamed Commit reference from the Dataset bucket.
+func deleteUnnamedCommitRef(dsBucket *bbolt.Bucket, commitHash []byte) error {
+	refKey := bytesToRefKey(commitHash, refUnnamedCommitPrefix)
+	return dsBucket.Delete(refKey)
 }
 
 // getBranchCommitRef gets the commit hash that a branch points to.
@@ -169,14 +212,12 @@ func deleteBranchCommitRef(dsBucket *bbolt.Bucket, branchName string) error {
 	return dsBucket.Delete(branchKey)
 }
 
-// convertBranchCommitToLeaf converts a branch commit to a leaf commit.
-// It creates a leaf commit reference for the given commit and deletes the branch reference.
+// convertBranchCommitToUnnamedRef replaces a Branch ref with an unnamed Commit ref.
 // This is used for:
 // 1. Converting old commit to leaf when new commit has no parent (normal commit)
 // 2. Converting new commit to leaf for deleted NamedGraph.
-func convertBranchCommitToLeaf(dsBucket *bbolt.Bucket, branchName string, commitHash []byte) error {
-	// Create leaf commit reference
-	if err := createLeafCommitRef(dsBucket, commitHash); err != nil {
+func convertBranchCommitToUnnamedRef(dsBucket *bbolt.Bucket, branchName string, commitHash []byte) error {
+	if err := createUnnamedCommitRef(dsBucket, commitHash); err != nil {
 		return err
 	}
 	// Delete the branch reference
@@ -219,6 +260,7 @@ type quotaState struct {
 // See [storageDB] for bbolt database layout.
 type localFullRepository struct {
 	stateControl
+	upgrade     repositoryUpgradeControl
 	quota       *quotaState // nil when the repository is not part of a SuperRepository
 	sr          SuperRepository
 	url         *url.URL
@@ -227,6 +269,19 @@ type localFullRepository struct {
 	bleveIndex  bleve.Index // getter method Bleve()
 	db          *bbolt.DB
 	accessRight sstauth.AccessMode // fixed at open/create time from filesystem probe
+	commitFault func(string) error // optional fault injection for transaction tests
+	commitSlot  chan struct{}      // one token, held while a commit checks uniqueness and writes, so each sees all earlier ones
+	// Set only on a private migration view used to restore an index after rollback.
+	migrationGraphReader func(*bufio.Reader, TriplexMode) (NamedGraph, error)
+}
+
+func (r *localFullRepository) lockCommit(ctx context.Context) (unlock func(), err error) {
+	select {
+	case r.commitSlot <- struct{}{}:
+		return func() { <-r.commitSlot }, nil
+	case <-ctx.Done():
+		return nil, ctx.Err()
+	}
 }
 
 func (r *localFullRepository) SuperRepository() SuperRepository {
@@ -248,19 +303,19 @@ func (r *localFullRepository) OpenStage(mode TriplexMode) Stage {
 	}
 	defer r.leave()
 
-	return &stage{
-		repo:                     r,
-		localGraphs:              map[uuid.UUID]*namedGraph{},
-		referencedGraphs:         map[string]*namedGraph{},
-		assignedNamedGraphNumber: 1,
-	}
+	return newStage(r, mode)
 }
 
-func (r *localFullRepository) RegisterIndexHandler(sdi *SSTDeriveInfo) error {
+func (r *localFullRepository) RegisterIndexHandler(sdi *SSTDeriveInfo) (returnErr error) {
 	if err := r.enter(); err != nil {
 		return err
 	}
 	defer r.leave()
+	defer func() {
+		if returnErr == nil {
+			returnErr = r.finishUpgradeIndexRecovery()
+		}
+	}()
 
 	blevePath := filepath.Join(r.config.repositoryDir, indexBleveDir)
 	bleveInfoPath := filepath.Join(blevePath, bleveInfoName)
@@ -309,20 +364,22 @@ func (r *localFullRepository) RegisterIndexHandler(sdi *SSTDeriveInfo) error {
 		if same {
 			// set PreCommitCondition for update
 			// PreCommitCondition checks for the combination of mainType + ID + IDOwner is unique for the whole repository
-			var batchUpdateBatched sync.Map
 			r.config.preCommitCondition = func(stage Stage) (postCommitNotifier, error) {
-				pcn, err := stagePreCommitConstraints(r, bleve, &batchUpdateBatched, stage)
-				if err != nil {
-					return nil, err
-				}
-				if pcn != nil {
-					return pcn, nil
-				}
-				return nil, nil
+				return stagePreCommitChecks(r, stage)
 			}
-			r.bleveIndex = newHealthAwareIndex(bleve)
-			r.config.bleveIndexUpdater = newDefaultBleveIndexUpdater(r.bleveIndex.(*healthAwareIndex))
+			healthIndex := newHealthAwareIndex(bleve)
+			r.bleveIndex = healthIndex
+			r.config.bleveIndexUpdater = newDefaultBleveIndexUpdater(healthIndex)
+			logLoadedBleveIndex(bleve, blevePath)
+			// Not recorded as unhealthy, which would fail the next search; the integrity check finds what is left unrepaired.
+			unlock, _ := r.lockCommit(context.Background())
+			if err := repairIndex(context.Background(), r, bleve); err != nil {
+				GlobalLogger.Error("failed to repair bleve index", zap.String("path", blevePath), zap.Error(err))
+			}
+			unlock()
 		} else {
+			GlobalLogger.Info("bleve index version changed, rebuilding", zap.String("path", blevePath),
+				zap.String("previousVersion", p.DerivePackageVersion), zap.String("version", sdi.DerivePackageVersion))
 			// if same is false, it will recreate all in index.bleve
 			bleve.Close()
 			if err := r.buildBleveIndex(); err != nil {
@@ -332,6 +389,7 @@ func (r *localFullRepository) RegisterIndexHandler(sdi *SSTDeriveInfo) error {
 		}
 	} else {
 		// If there is no index folder before, create a new one
+		GlobalLogger.Info("bleve index unavailable, rebuilding", zap.String("path", blevePath), zap.Error(err))
 		if err := r.buildBleveIndex(); err != nil {
 			GlobalLogger.Error("failed to create bleve index", zap.Error(err))
 			return fmt.Errorf("failed to create bleve index: %w", err)
@@ -342,9 +400,11 @@ func (r *localFullRepository) RegisterIndexHandler(sdi *SSTDeriveInfo) error {
 
 // After register, the building index work should be taken care of by caching().
 // This will do all the Index work and caching it.
-func (r *localFullRepository) buildBleveIndex() error {
+func (r *localFullRepository) buildBleveIndex() (returnErr error) {
 	indexDir := filepath.Join(r.config.repositoryDir, indexBleveDir)
 	bleveInfoPath := filepath.Join(indexDir, bleveInfoName)
+	finish := logBleveIndexRebuild(indexDir)
+	defer func() { finish(returnErr) }()
 
 	if r.bleveIndex != nil {
 		r.bleveIndex.Close()
@@ -404,9 +464,8 @@ func (r *localFullRepository) buildBleveIndex() error {
 	}
 
 	// set PreCommitCondition for update
-	var batchUpdateBatched sync.Map
 	r.config.preCommitCondition = func(stage Stage) (postCommitNotifier, error) {
-		return stagePreCommitConstraints(r, bi, &batchUpdateBatched, stage)
+		return stagePreCommitChecks(r, stage)
 	}
 
 	r.bleveIndex = newHealthAwareIndex(bi)
@@ -432,7 +491,31 @@ func (r *localFullRepository) Bleve() bleve.Index {
 	}
 	defer r.leave()
 
-	return r.bleveIndex
+	if r.bleveIndex == nil {
+		return nil
+	}
+	return searchAfterIndexing{indexBase: r.bleveIndex, updater: r.config.bleveIndexUpdater}
+}
+
+// searchAfterIndexing is the index a LocalFullRepository hands out: a commit returns before its index
+// work runs, so a read first waits for the work queued so far and sees every commit that returned.
+type searchAfterIndexing struct {
+	indexBase
+	updater bleveIndexUpdaterI
+}
+
+// indexBase names the embedded bleve.Index, whose own Index method rules out the default field name.
+type indexBase = bleve.Index
+
+func (i searchAfterIndexing) Search(req *bleve.SearchRequest) (*bleve.SearchResult, error) {
+	return i.SearchInContext(context.Background(), req)
+}
+
+func (i searchAfterIndexing) SearchInContext(ctx context.Context, req *bleve.SearchRequest) (*bleve.SearchResult, error) {
+	if err := flushUpdaterContext(ctx, i.updater); err != nil {
+		return nil, err
+	}
+	return i.indexBase.SearchInContext(ctx, req)
 }
 
 // RebuildBleveIndex closes the current index, removes the index directory,
@@ -443,6 +526,9 @@ func (r *localFullRepository) RebuildBleveIndex() error {
 		return err
 	}
 	defer r.leave()
+	// A commit during the rebuild would index into the index being replaced.
+	unlock, _ := r.lockCommit(context.Background())
+	defer unlock()
 
 	if r.config.bleveIndexUpdater != nil {
 		r.config.bleveIndexUpdater.close()
@@ -601,116 +687,9 @@ func (r *localFullRepository) CommitDetails(ctx context.Context, hashes []Hash) 
 	var results []*CommitDetails
 
 	err := r.db.View(func(tx *bbolt.Tx) error {
-		commitsBucket := tx.Bucket(keyCommits)
-		if commitsBucket == nil {
-			return fmt.Errorf("commits bucket not found")
-		}
-
-		for _, hash := range hashes {
-			commitBucket := commitsBucket.Bucket(hash[:])
-			if commitBucket == nil {
-				// If commit not found, skip
-				continue
-			}
-
-			details := &CommitDetails{
-				Commit:              hash,
-				Author:              "",
-				AuthorDate:          time.Time{},
-				Message:             "",
-				ParentCommits:       map[IRI][]Hash{},
-				DatasetRevisions:    map[IRI]Hash{},
-				NamedGraphRevisions: map[IRI]Hash{},
-			}
-			datasets := tx.Bucket(keyDatasets)
-
-			// 1. Author
-			if authorData := commitBucket.Get(commitKeyAuthor); len(authorData) > 8 {
-				details.Author = string(authorData[:len(authorData)-8])
-				ts := binary.BigEndian.Uint64(authorData[len(authorData)-8:])
-				details.AuthorDate = time.Unix(int64(ts), 0).UTC()
-			}
-
-			// 2. Message
-			if msg := commitBucket.Get(commitKeyMessage); msg != nil {
-				details.Message = string(msg)
-			}
-
-			// 3. DatasetRevisions and ParentCommits
-			_ = commitBucket.ForEach(func(k, v []byte) error {
-				if len(k) != 17 || k[0] != commitDsPrefix || len(v) < 32 {
-					return nil
-				}
-				var dsID uuid.UUID
-				copy(dsID[:], k[1:])
-				// Get IRI for this dataset
-				dsIRI := IRI(dsID.URN())
-				if datasets != nil {
-					if dsBucket := datasets.Bucket(k[1:]); dsBucket != nil {
-						dsIRI = IRI(getDatasetIRI(dsBucket, dsID))
-					}
-				}
-
-				var dsHash Hash
-				copy(dsHash[:], v[:32])
-				details.DatasetRevisions[dsIRI] = dsHash
-
-				// parse all parent commits (if any)
-				extra := v[32:]
-				for i := 0; i+32 <= len(extra); i += 32 {
-					var parent Hash
-					copy(parent[:], extra[i:i+32])
-					details.ParentCommits[dsIRI] = append(details.ParentCommits[dsIRI], parent)
-				}
-				return nil
-			})
-
-			// 4. NamedGraphRevisions
-			dsrTop := tx.Bucket(keyDatasetRevisions)
-			if dsrTop != nil {
-				for dsIRI, dsrHash := range details.DatasetRevisions {
-					dsrBucket := dsrTop.Bucket(dsrHash[:])
-					if dsrBucket == nil {
-						continue
-					}
-
-					// 4.1 Default Named Graph (key = 0x00)
-					// The default Named Graph UUID is the same as the Dataset UUID
-					if v := dsrBucket.Get([]byte{0x00}); len(v) == 32 {
-						var ngr Hash
-						copy(ngr[:], v)
-						if ngr != (Hash{}) {
-							details.NamedGraphRevisions[dsIRI] = ngr
-						}
-					}
-
-					// 4.2 Imported Named Graphs (key = ngPrefix + NG_UUID)
-					_ = dsrBucket.ForEach(func(k, v []byte) error {
-						if len(k) == 17 && k[0] == ngPrefix && len(v) == 32 {
-							var ngID uuid.UUID
-							copy(ngID[:], k[1:])
-							ngIRI := IRI(ngID.URN())
-							if datasets != nil {
-								if ngBucket := datasets.Bucket(k[1:]); ngBucket != nil {
-									ngIRI = IRI(getDatasetIRI(ngBucket, ngID))
-								}
-							}
-							var ngr Hash
-							copy(ngr[:], v)
-							if ngr != (Hash{}) {
-								details.NamedGraphRevisions[ngIRI] = ngr
-							}
-						}
-						// Note: dsPrefix + UUID represents the DSR of an imported Dataset, ignored here
-						return nil
-					})
-				}
-			}
-
-			results = append(results, details)
-		}
-
-		return nil
+		var err error
+		results, err = commitDetailsInTx(tx, hashes)
+		return err
 	})
 	if err != nil {
 		return results, wrapError(err)
@@ -718,7 +697,119 @@ func (r *localFullRepository) CommitDetails(ctx context.Context, hashes []Hash) 
 	return results, nil
 }
 
-func (r *localFullRepository) CheckoutCommit(ctx context.Context, commitID Hash, mode TriplexMode) (Stage, error) {
+func commitDetailsInTx(tx *bbolt.Tx, hashes []Hash) ([]*CommitDetails, error) {
+	commitsBucket := tx.Bucket(keyCommits)
+	if commitsBucket == nil {
+		return nil, fmt.Errorf("commits bucket not found")
+	}
+	results := make([]*CommitDetails, 0, len(hashes))
+	for _, hash := range hashes {
+		commitBucket := commitsBucket.Bucket(hash[:])
+		if commitBucket == nil {
+			// If commit not found, skip
+			continue
+		}
+
+		details := &CommitDetails{
+			Commit:              hash,
+			Author:              "",
+			AuthorDate:          time.Time{},
+			Message:             "",
+			ParentCommits:       map[IRI][]Hash{},
+			DatasetRevisions:    map[IRI]Hash{},
+			NamedGraphRevisions: map[IRI]Hash{},
+		}
+		datasets := tx.Bucket(keyDatasets)
+
+		// 1. Author
+		if authorData := commitBucket.Get(commitKeyAuthor); len(authorData) > 8 {
+			details.Author = string(authorData[:len(authorData)-8])
+			ts := binary.BigEndian.Uint64(authorData[len(authorData)-8:])
+			details.AuthorDate = time.Unix(int64(ts), 0).UTC()
+		}
+
+		// 2. Message
+		if msg := commitBucket.Get(commitKeyMessage); msg != nil {
+			details.Message = string(msg)
+		}
+
+		// 3. DatasetRevisions and ParentCommits
+		_ = commitBucket.ForEach(func(k, v []byte) error {
+			if len(k) != 17 || k[0] != commitDsPrefix || len(v) < 32 {
+				return nil
+			}
+			var dsID uuid.UUID
+			copy(dsID[:], k[1:])
+			// Get IRI for this dataset
+			dsIRI := IRI(dsID.URN())
+			if datasets != nil {
+				if dsBucket := datasets.Bucket(k[1:]); dsBucket != nil {
+					dsIRI = IRI(getDatasetIRI(dsBucket, dsID))
+				}
+			}
+
+			var dsHash Hash
+			copy(dsHash[:], v[:32])
+			details.DatasetRevisions[dsIRI] = dsHash
+
+			// parse all parent commits (if any)
+			extra := v[32:]
+			for i := 0; i+32 <= len(extra); i += 32 {
+				var parent Hash
+				copy(parent[:], extra[i:i+32])
+				details.ParentCommits[dsIRI] = append(details.ParentCommits[dsIRI], parent)
+			}
+			return nil
+		})
+
+		// 4. NamedGraphRevisions
+		dsrTop := tx.Bucket(keyDatasetRevisions)
+		if dsrTop != nil {
+			for dsIRI, dsrHash := range details.DatasetRevisions {
+				dsrBucket := dsrTop.Bucket(dsrHash[:])
+				if dsrBucket == nil {
+					continue
+				}
+
+				// 4.1 Default Named Graph (key = 0x00)
+				// The default Named Graph UUID is the same as the Dataset UUID
+				if v := dsrBucket.Get([]byte{0x00}); len(v) == 32 {
+					var ngr Hash
+					copy(ngr[:], v)
+					if ngr != (Hash{}) {
+						details.NamedGraphRevisions[dsIRI] = ngr
+					}
+				}
+
+				// 4.2 Imported Named Graphs (key = ngPrefix + NG_UUID)
+				_ = dsrBucket.ForEach(func(k, v []byte) error {
+					if len(k) == 17 && k[0] == ngPrefix && len(v) == 32 {
+						var ngID uuid.UUID
+						copy(ngID[:], k[1:])
+						ngIRI := IRI(ngID.URN())
+						if datasets != nil {
+							if ngBucket := datasets.Bucket(k[1:]); ngBucket != nil {
+								ngIRI = IRI(getDatasetIRI(ngBucket, ngID))
+							}
+						}
+						var ngr Hash
+						copy(ngr[:], v)
+						if ngr != (Hash{}) {
+							details.NamedGraphRevisions[ngIRI] = ngr
+						}
+					}
+					// Note: dsPrefix + UUID represents the DSR of an imported Dataset, ignored here
+					return nil
+				})
+			}
+		}
+
+		results = append(results, details)
+	}
+	return results, nil
+}
+
+func (r *localFullRepository) CheckoutCommit(ctx context.Context, commitID Hash, mode TriplexMode, _ ...CheckoutOption) (Stage, error) {
 	if err := r.enter(); err != nil {
 		return nil, wrapError(err)
 	}
@@ -733,10 +824,18 @@ func (r *localFullRepository) CheckoutCommit(ctx context.Context, commitID Hash,
 
 func (r *localFullRepository) Close() error {
 	// mark stateClosing - CompareAndSwap will make sure only marked once
-	if !r.state.CompareAndSwap(int32(stateOpen), int32(stateClosing)) {
+	r.upgrade.mu.Lock()
+	if !r.beginClose() {
+		r.upgrade.mu.Unlock()
 		// Already closing or closed
 		return nil
 	}
+	if r.upgrade.cancel != nil {
+		r.upgrade.cancel()
+	}
+	r.upgrade.mu.Unlock()
+	r.upgrade.wg.Wait()
+	r.upgrade.readers.Wait()
 
 	// Wait for all operations that have been entered to exit
 	r.wg.Wait()
@@ -867,41 +966,34 @@ func (d *localFullDataset) SetBranchCommit(ctx context.Context, commit Hash, bra
 			return err
 		}
 
-		// looking for if the commit exists in the dataset
-		found := false
-		isLeafCommit := false
-		err = specifiedDsBucket.ForEach(func(k, v []byte) error {
-			if bytes.Equal(v, commit[:]) {
-				found = true
-				if bytes.Equal(k, bytesToRefKey(commit[:], refLeafPrefix)) {
-					isLeafCommit = true
-				}
-				return nil
-			}
-			return nil
-		})
-		if err != nil {
-			return err
+		// Validate that the commit belongs to this dataset's history: it must
+		// exist in the commits bucket and record an entry for this dataset
+		// (#1506). The dataset bucket only indexes frontier commits (branch
+		// tips and leaves), so it cannot serve as the existence check for
+		// interior commits.
+		var commitBucket *bbolt.Bucket
+		if commitsBucket := tx.Bucket(keyCommits); commitsBucket != nil {
+			commitBucket = commitsBucket.Bucket(commit[:])
+		}
+		if commitBucket == nil {
+			return fmt.Errorf("failed to set branch, commit %s not found", commit.String())
+		}
+		if dsEntry := commitBucket.Get(iDToPrefixedKey(d.id, commitDsPrefix)); dsEntry == nil {
+			return fmt.Errorf("failed to set branch, commit %s not found in dataset %s", commit.String(), d.id.String())
 		}
 
-		// Set branch if commit found
-		if found {
-			if err := specifiedDsBucket.Put(bytesToRefKey(stringAsImmutableBytes(branch), refBranchPrefix), commit[:]); err != nil {
-				GlobalLogger.Error("", zap.Error(err))
+		if err := specifiedDsBucket.Put(bytesToRefKey(stringAsImmutableBytes(branch), refBranchPrefix), commit[:]); err != nil {
+			GlobalLogger.Error("", zap.Error(err))
+			return err
+		}
+		// The Commit is now named by a Branch, so delete its unnamed ref.
+		// This is not needed if the commit is already pointed by a branch
+		// because there could be multiple branches pointing to the same commit.
+		unnamedRefKey := bytesToRefKey(commit[:], refUnnamedCommitPrefix)
+		if specifiedDsBucket.Get(unnamedRefKey) != nil {
+			if err := specifiedDsBucket.Delete(unnamedRefKey); err != nil {
 				return err
 			}
-			// due to leaf commit being moved to a branch, delete the leaf ref
-			// this is not needed if the commit is already been pointed by a branch
-			// because there could be multiple branches pointing to the same commit
-			if isLeafCommit {
-				err = specifiedDsBucket.Delete(bytesToRefKey(commit[:], refLeafPrefix))
-				if err != nil {
-					return err
-				}
-			}
-		} else {
-			// return error if commit not found in dataset, so it cannot be set to branch
-			return fmt.Errorf("failed to set branch, commit %s not found in dataset %s", commit.String(), d.id.String())
 		}
 
 		// Write log entry
@@ -948,14 +1040,6 @@ func (d *localFullDataset) SetBranchCommit(ctx context.Context, commit Hash, bra
 	}
 
 	return nil
-}
-
-func (d *localFullDataset) SetBranchRevision(ctx context.Context, datasetRevision Hash, branch string) error {
-	commit, err := d.CommitForRevision(ctx, datasetRevision)
-	if err != nil {
-		return wrapError(err)
-	}
-	return d.SetBranchCommit(ctx, commit, branch)
 }
 
 func (d *localFullDataset) RemoveBranch(ctx context.Context, branch string) error {
@@ -1032,7 +1116,7 @@ func (d *localFullDataset) RemoveBranch(ctx context.Context, branch string) erro
 		} else {
 			// else if not found, means no branch is pointing to this commit anymore
 			// add it as a leaf commit
-			if err := newDsBucket.Put(bytesToRefKey(commitBytes, refLeafPrefix), commitBytes); err != nil {
+			if err := newDsBucket.Put(bytesToRefKey(commitBytes, refUnnamedCommitPrefix), commitBytes); err != nil {
 				GlobalLogger.Error("", zap.Error(err))
 				return err
 			}
@@ -1120,7 +1204,7 @@ func (d *localFullDataset) Branches(ctx context.Context) (map[string]Hash, error
 	return branchCommitHashMap, nil
 }
 
-func (d *localFullDataset) LeafCommits(ctx context.Context) ([]Hash, error) {
+func (d *localFullDataset) UnnamedCommitRefs(ctx context.Context) ([]Hash, error) {
 	if err := d.r.enter(); err != nil {
 		return nil, wrapError(err)
 	}
@@ -1140,13 +1224,17 @@ func (d *localFullDataset) LeafCommits(ctx context.Context) ([]Hash, error) {
 			GlobalLogger.Error("dataset not found in bucket", zap.Error(errBucketNotExist))
 			return errBucketNotExist
 		}
-		// only return leaf commits that means key prefix is refLeafPrefix
+		// Return persisted unnamed Commit refs (historically called leaf Commits).
 		return currentDsBucket.ForEach(func(k, v []byte) error {
-			if len(k) > 0 && k[0] == byte(refBranchPrefix) {
-				// returnHashes = append(returnHashes, BytesToHash(v))
-			} else if len(k) > 0 && k[0] == byte(refLeafPrefix) {
+			if len(k) == 0 {
+				return nil
+			}
+			switch k[0] {
+			case byte(refBranchPrefix), dsIRIPrefix:
+				// Branch tips and the original Dataset IRI are not unnamed refs.
+			case byte(refUnnamedCommitPrefix):
 				returnHashes = append(returnHashes, BytesToHash(v))
-			} else {
+			default:
 				GlobalLogger.Error("unknown value in Dataset Bucket when getting LeafCommits", zap.String("key", string(k)))
 				return errUnknownValue
 			}
@@ -1160,9 +1248,13 @@ func (d *localFullDataset) LeafCommits(ctx context.Context) ([]Hash, error) {
 	return returnHashes, nil
 }
 
+func (d *localFullDataset) LeafCommits(ctx context.Context) ([]Hash, error) {
+	return d.UnnamedCommitRefs(ctx)
+}
+
 func (d *localFullDataset) AssertStage(Stage) {}
 
-func checkoutCommon(ds *localFullDataset, commitHash Hash) (Stage, error) {
+func checkoutCommon(ds *localFullDataset, commitHash Hash, mode TriplexMode, o checkoutOptions) (Stage, error) {
 	var dsRevision Hash
 	err := ds.r.db.View(func(tx *bbolt.Tx) error {
 		bucketC := tx.Bucket(keyCommits)
@@ -1192,13 +1284,27 @@ func checkoutCommon(ds *localFullDataset, commitHash Hash) (Stage, error) {
 	if err != nil {
 		return nil, wrapError(err)
 	}
-	return checkoutRevisionCommon(ds, dsRevision, commitHash)
+	return checkoutRevisionCommon(ds, dsRevision, commitHash, mode, o)
 }
 
-func checkoutRevisionCommon(ds *localFullDataset, dsRevision Hash, commitHash Hash) (Stage, error) {
+func checkoutRevisionCommon(ds *localFullDataset, dsRevision Hash, commitHash Hash, mode TriplexMode, o checkoutOptions) (Stage, error) {
+	readGraph := SstRead
+	if ds.r.migrationGraphReader != nil {
+		readGraph = ds.r.migrationGraphReader
+	}
 	var st *stage
 
 	err := ds.r.db.View(func(tx *bbolt.Tx) error {
+		var checkoutCommitBucket *bbolt.Bucket
+		if commitHash != emptyHash {
+			commitsBucket := tx.Bucket(keyCommits)
+			if commitsBucket != nil {
+				checkoutCommitBucket = commitsBucket.Bucket(commitHash[:])
+			}
+			if checkoutCommitBucket == nil || checkoutCommitBucket.Get(iDToPrefixedKey(ds.id, commitDsPrefix)) == nil {
+				return fmt.Errorf("%w: Commit %s does not contain Dataset %s", ErrCommitNotFound, commitHash, ds.iri)
+			}
+		}
 		var subBucketDSR *bbolt.Bucket
 		bucketDSR := tx.Bucket(keyDatasetRevisions)
 
@@ -1214,6 +1320,7 @@ func checkoutRevisionCommon(ds *localFullDataset, dsRevision Hash, commitHash Ha
 
 		// visited revisions by DS-SHA to avoid cycles and repeated work
 		visitedSHA := make(map[Hash]struct{})
+		directImportsOf := make(map[Hash][]uuid.UUID)
 
 		var walk func(dsSHA Hash) error
 		walk = func(dsSHA Hash) error {
@@ -1239,6 +1346,9 @@ func checkoutRevisionCommon(ds *localFullDataset, dsRevision Hash, commitHash Ha
 				return nil
 			})
 
+			for id := range imports {
+				directImportsOf[dsSHA] = append(directImportsOf[dsSHA], id)
+			}
 			for id, sha := range imports {
 				// record result
 				if prev, exists := importedDsIDAndDsrHash[id]; exists && prev != sha {
@@ -1298,86 +1408,91 @@ func checkoutRevisionCommon(ds *localFullDataset, dsRevision Hash, commitHash Ha
 				return errNamedGraphRevisionNotFound
 			}
 		}
-		dgFile := byteFileReader{keyedFile: keyedFile{ds.id}, byteReader: bytes.NewReader(ngContent)}
-		defer dgFile.Close()
-
-		ng, err := SstRead(bufio.NewReader(dgFile), DefaultTriplexMode)
-		if err != nil {
-			GlobalLogger.Error("", zap.Error(err))
-			return err
+		// handle imported NGs
+		reads := make([]closureGraphRead, 0, len(importedNGAndHash)+1)
+		reads = append(reads, closureGraphRead{id: ds.id, content: ngContent})
+		for importedNGID, importedNGHash := range importedNGAndHash {
+			if importedNGHash == emptyHash || o.withoutImports {
+				continue
+			}
+			// find importedNGContent from bucketNGR
+			importedNGActualHash, importedNGContent := tx.Bucket(keyNamedGraphRevisions).Cursor().Seek(importedNGHash[:])
+			if importedNGHash != BytesToHash(importedNGActualHash) {
+				GlobalLogger.Error("NamedGraphRevision not found", zap.Error(errNamedGraphRevisionNotFound))
+				return errNamedGraphRevisionNotFound
+			}
+			reads = append(reads, closureGraphRead{id: importedNGID, hash: importedNGHash, content: importedNGContent})
 		}
-		st = ng.Stage().(*stage)
-		st.repo = ds.r
+		readClosureGraphs(reads, readGraph, mode)
+		for _, read := range reads {
+			if read.err != nil {
+				GlobalLogger.Error("", zap.Error(read.err))
+				return read.err
+			}
+		}
+		for k, i := range importsFirstOrder(reads, ds.id) {
+			if k == 0 {
+				st = reads[i].ng.Stage().(*stage)
+				st.repo = ds.r
+				continue
+			}
+			if _, err := st.moveAndMerge(context.TODO(), reads[i].ng.Stage(), false); err != nil {
+				GlobalLogger.Error("", zap.Error(err))
+				return err
+			}
+		}
 
 		defaultNG := st.localGraphs[ds.id]
 		if commitHash != emptyHash {
 			defaultNG.checkedOutCommits = []Hash{commitHash}
 		} else {
-			// Look up commit hash from dataset revision
-			commitHashBytes := subBucketDSR.Get([]byte{0x02})
-			if commitHashBytes != nil {
-				defaultNG.checkedOutCommits = []Hash{BytesToHash(commitHashBytes)}
-			}
+			defaultNG.checkedOutCommits = nil
 		}
 		defaultNG.checkedOutDSRevisions = []Hash{dsRevision}
 		defaultNG.checkedOutNGRevisions = []Hash{Hash(ngHash)}
 		// defaultNG.flags.modified = false
 
-		// handle imported NGs
-		var importedNGActualHash []byte
-		var importedNGContent []byte
-		for importedNGID, importedNGHash := range importedNGAndHash {
-			if importedNGHash == emptyHash {
+		for _, imported := range reads {
+			if imported.id == ds.id {
 				continue
 			}
-			// find importedNGContent from bucketNGR
-			importedNGActualHash, importedNGContent = tx.Bucket(keyNamedGraphRevisions).Cursor().Seek(importedNGHash[:])
-			if importedNGHash != BytesToHash(importedNGActualHash) {
-				GlobalLogger.Error("NamedGraphRevision not found", zap.Error(errNamedGraphRevisionNotFound))
-				return errNamedGraphRevisionNotFound
-			}
-			dgFile := byteFileReader{keyedFile: keyedFile{importedNGID}, byteReader: bytes.NewReader(importedNGContent)}
-			defer dgFile.Close()
-
-			ng, err := SstRead(bufio.NewReader(dgFile), DefaultTriplexMode)
-			if err != nil {
-				GlobalLogger.Error("", zap.Error(err))
-				return err
-			}
-			_, err = st.MoveAndMerge(context.TODO(), ng.Stage())
-			if err != nil {
-				GlobalLogger.Error("", zap.Error(err))
-				return err
-			}
+			importedNGID, importedNGHash := imported.id, imported.hash
 			importedNG := st.localGraphs[importedNGID]
 
-			// look for the commitHash of imported NG
+			// Prefer the history context recorded by the Commit being checked
+			// out. DatasetRevisions are content-addressed and therefore cannot
+			// distinguish two Commits that use the same imported content.
 			importedDatasetRevisionHash, foundImportedDatasetRevision := importedDsIDAndDsrHash[importedNGID]
 			if !foundImportedDatasetRevision {
 				GlobalLogger.Error("DatasetRevision not found for imported NG", zap.String("importedNGID", importedNGID.String()))
 				// return errDatasetRevisionMissing
 			}
 
-			var importedNGCommitHash []byte
-			commitHash, err := findCommitHashForDatasetRevision(tx, importedNGID, importedDatasetRevisionHash)
-			if err != nil {
-				if err == ErrDatasetRevisionNotFound {
-					GlobalLogger.Error("DatasetRevision not found for imported NG", zap.Error(errDatasetRevisionMissing))
-				} else {
-					GlobalLogger.Error("findCommitHashForDatasetRevision error", zap.Error(err))
-				}
-				// return errDatasetRevisionMissing
-			} else {
-				importedNGCommitHash = commitHash[:]
-				GlobalLogger.Info("imported NG commit hash found", zap.String("importedNGID", importedNGID.String()),
-					zap.String("importedDatasetRevisionHash", importedDatasetRevisionHash.String()),
-					zap.String("importedNGCommitHash", commitHash.String()))
-			}
-
-			importedNG.checkedOutCommits = []Hash{BytesToHash(importedNGCommitHash)}
+			importedNG.checkedOutCommits = importedCommitContexts(checkoutCommitBucket, commitHash, importedNGID)
 			importedNG.checkedOutDSRevisions = []Hash{importedDatasetRevisionHash}
 			importedNG.checkedOutNGRevisions = []Hash{importedNGHash}
 			// importedNG.flags.modified = false
+		}
+		if o.withoutImports {
+			omitted := make(map[uuid.UUID]omittedImport, len(importedNGAndHash))
+			for id, ngHash := range importedNGAndHash {
+				if ngHash == emptyHash {
+					continue
+				}
+				dsHash := importedDsIDAndDsrHash[id]
+				omitted[id] = omittedImport{
+					ngRevision: ngHash,
+					dsRevision: dsHash,
+					commits:    importedCommitContexts(checkoutCommitBucket, commitHash, id),
+					imports:    directImportsOf[dsHash],
+				}
+			}
+			st.addOmittedImports(defaultNG, directImportsOf[dsRevision], omitted)
+		}
+		if len(reads) > 1 {
+			if err := st.rebuildDerivedTriplexes(); err != nil {
+				return err
+			}
 		}
 		for _, ng := range st.localGraphs {
 			ng.flags.modified = false
@@ -1391,7 +1506,75 @@ func checkoutRevisionCommon(ds *localFullDataset, dsRevision Hash, commitHash Ha
 	return st, nil
 }
 
-func (d *localFullDataset) CheckoutBranch(ctx context.Context, br string, mode TriplexMode) (Stage, error) {
+// importedCommitContexts returns the Commits recorded as the context of an imported Dataset
+// in the Commit being checked out.
+func importedCommitContexts(checkoutCommitBucket *bbolt.Bucket, commitHash Hash, importedNGID uuid.UUID) []Hash {
+	if checkoutCommitBucket == nil {
+		return nil
+	}
+	if checkoutCommitBucket.Get(iDToPrefixedKey(importedNGID, commitDsPrefix)) != nil {
+		// The imported Dataset is part of this Commit, so its context is
+		// the Commit itself. It is intentionally not stored as a 0x01
+		// self-reference because that cannot participate in its own hash.
+		return []Hash{commitHash}
+	}
+	return decodeCommitHashes(checkoutCommitBucket.Get(iDToPrefixedKey(importedNGID, commitImportedNGPrefix)))
+}
+
+type closureGraphRead struct {
+	id      uuid.UUID
+	hash    Hash
+	content []byte
+	ng      NamedGraph
+	err     error
+}
+
+// importsFirstOrder orders a closure's graphs so that each follows the graphs it imports, root last: a graph
+// merged before any graph naming it moves over whole, where merging it into a stub would copy every node.
+func importsFirstOrder(reads []closureGraphRead, root uuid.UUID) []int {
+	index := make(map[uuid.UUID]int, len(reads))
+	for i, read := range reads {
+		index[read.id] = i
+	}
+	order := make([]int, 0, len(reads))
+	visited := make([]bool, len(reads))
+	var visit func(i int)
+	visit = func(i int) {
+		if visited[i] {
+			return
+		}
+		visited[i] = true
+		imported := reads[i].ng.DirectImports()
+		slices.SortFunc(imported, func(a, b NamedGraph) int {
+			ai, bi := a.ID(), b.ID()
+			return bytes.Compare(ai[:], bi[:])
+		})
+		for _, g := range imported {
+			if j, ok := index[g.ID()]; ok {
+				visit(j)
+			}
+		}
+		if reads[i].id != root {
+			order = append(order, i)
+		}
+	}
+	for i := range reads {
+		visit(i)
+	}
+	return append(order, index[root])
+}
+
+// readClosureGraphs reads each graph's content into its own Stage, in parallel, and orders them by ID
+// so that they merge in the same order every time.
+func readClosureGraphs(reads []closureGraphRead, readGraph func(*bufio.Reader, TriplexMode) (NamedGraph, error), mode TriplexMode) {
+	slices.SortFunc(reads, func(a, b closureGraphRead) int { return bytes.Compare(a.id[:], b.id[:]) })
+	forEachParallel(len(reads), func(i int) {
+		content := byteFileReader{keyedFile: keyedFile{reads[i].id}, byteReader: bytes.NewReader(reads[i].content)}
+		reads[i].ng, reads[i].err = readGraph(bufio.NewReader(content), mode)
+	})
+}
+
+func (d *localFullDataset) CheckoutBranch(ctx context.Context, br string, mode TriplexMode, opts ...CheckoutOption) (Stage, error) {
 	if err := d.r.enter(); err != nil {
 		return nil, wrapError(err)
 	}
@@ -1402,9 +1585,9 @@ func (d *localFullDataset) CheckoutBranch(ctx context.Context, br string, mode T
 		return nil, wrapError(err)
 	}
 
-	s, err := checkoutCommon(d, commitHash)
+	s, err := checkoutCommon(d, commitHash, mode, newCheckoutOptions(opts))
 	if err != nil {
-		if err == ErrDatasetHasBeenDeleted {
+		if errors.Is(err, ErrDatasetHasBeenDeleted) {
 			return nil, err
 		} else {
 			GlobalLogger.Error("", zap.Error(err))
@@ -1425,34 +1608,15 @@ func (d *localFullDataset) Repository() Repository {
 	return d.r
 }
 
-func (d *localFullDataset) CheckoutCommit(ctx context.Context, commitID Hash, mode TriplexMode) (Stage, error) {
+func (d *localFullDataset) CheckoutCommit(ctx context.Context, commitID Hash, mode TriplexMode, opts ...CheckoutOption) (Stage, error) {
 	if err := d.r.enter(); err != nil {
 		return nil, wrapError(err)
 	}
 	defer d.r.leave()
 
-	s, err := checkoutCommon(d, commitID)
+	s, err := checkoutCommon(d, commitID, mode, newCheckoutOptions(opts))
 	if err != nil {
-		if err == ErrDatasetHasBeenDeleted {
-			return nil, err
-		} else {
-			GlobalLogger.Error("", zap.Error(err))
-			return nil, wrapError(err)
-		}
-	}
-
-	return s, nil
-}
-
-func (d *localFullDataset) CheckoutRevision(ctx context.Context, datasetRevision Hash, mode TriplexMode) (Stage, error) {
-	if err := d.r.enter(); err != nil {
-		return nil, wrapError(err)
-	}
-	defer d.r.leave()
-
-	s, err := checkoutRevisionCommon(d, datasetRevision, emptyHash)
-	if err != nil {
-		if err == ErrDatasetHasBeenDeleted {
+		if errors.Is(err, ErrDatasetHasBeenDeleted) {
 			return nil, err
 		} else {
 			GlobalLogger.Error("", zap.Error(err))
@@ -1521,36 +1685,28 @@ func (d *localFullDataset) CommitDetailsByBranch(ctx context.Context, branch str
 	return d.CommitDetailsByHash(ctx, commitHash)
 }
 
-func (d *localFullDataset) CommitForRevision(ctx context.Context, datasetRevision Hash) (Hash, error) {
+func (d *localFullDataset) CommitForRevision(ctx context.Context, datasetRevision Hash) ([]Hash, error) {
 	if err := d.r.enter(); err != nil {
-		return HashNil(), wrapError(err)
+		return nil, wrapError(err)
 	}
 	defer d.r.leave()
 
-	var commitHash Hash
+	var commitHashes []Hash
 	err := d.r.db.View(func(tx *bbolt.Tx) error {
 		var err error
-		commitHash, err = findCommitHashForDatasetRevision(tx, d.id, datasetRevision)
+		commitHashes, err = findCommitHashesForDatasetRevision(tx, d.id, datasetRevision)
 		return err
 	})
 	if err != nil {
-		return HashNil(), wrapError(err)
+		return nil, wrapError(err)
 	}
-	return commitHash, nil
+	return commitHashes, nil
 }
 
-func findCommitHashForDatasetRevision(tx *bbolt.Tx, dsID uuid.UUID, dsRevision Hash) (Hash, error) {
-	subDsr := tx.Bucket(keyDatasetRevisions).Bucket(dsRevision[:])
-	if subDsr != nil {
-		commitHashBytes := subDsr.Get([]byte{0x02})
-		if commitHashBytes != nil {
-			return BytesToHash(commitHashBytes), nil
-		}
-	}
-
-	// Fallback: scan all commits to find the one containing this dataset revision.
-	var commitHash Hash
-	var found bool
+func findCommitHashesForDatasetRevision(tx *bbolt.Tx, dsID uuid.UUID, dsRevision Hash) ([]Hash, error) {
+	// Scan Commit Records for a Commit containing this DatasetRevision. A
+	// DatasetRevision does not store a back-reference to a Commit.
+	var commitHashes []Hash
 
 	err := tx.Bucket(keyCommits).ForEach(func(k, v []byte) error {
 		// In bbolt, if v==nil, k is a subBucket name.
@@ -1562,38 +1718,30 @@ func findCommitHashForDatasetRevision(tx *bbolt.Tx, dsID uuid.UUID, dsRevision H
 			return nil
 		}
 
-		_ = cb.ForEach(func(kk, vv []byte) error {
-			if len(kk) > 0 && kk[0] == '\x00' {
-				if bytes.Equal(kk[1:], dsID[:]) {
-					if len(vv) >= 32 && bytes.Equal(vv[:32], dsRevision[:]) {
-						commitHash = BytesToHash(k) // k is commit SHA
-						found = true
-						return nil
-					}
-				}
-			}
-			return nil
-		})
-
+		if vv := cb.Get(iDToPrefixedKey(dsID, commitDsPrefix)); len(vv) >= len(Hash{}) && bytes.Equal(vv[:len(Hash{})], dsRevision[:]) {
+			commitHashes = append(commitHashes, BytesToHash(k))
+		}
 		return nil
 	})
 	if err != nil {
-		return HashNil(), err
+		return nil, err
 	}
 
-	if !found {
-		return HashNil(), ErrDatasetRevisionNotFound
+	if len(commitHashes) == 0 {
+		return nil, ErrDatasetRevisionNotFound
 	}
-
-	return commitHash, nil
+	sort.Slice(commitHashes, func(i, j int) bool { return bytes.Compare(commitHashes[i][:], commitHashes[j][:]) < 0 })
+	return commitHashes, nil
 }
 
 // bucket manipulation for commit:
 //  1. calculate NamedGraph-Revision-Hash for each modified NG and put into bucketNGR.
 //     bucketNGR (NamedGraph Revision): key: NG-Revision-Hash, value: sst file content
-//     for each modified NG, update its stage.localGraphs[id].checkedOutNGRevisions to the new NG-Revision-Hash
+//     for each modified NG, collect its new NG-Revision-Hash and update
+//     stage.localGraphs[id].checkedOutNGRevisions after the transaction commits
 //  2. calculate Dataset-Revision-Hash for each modified Dataset and put into bucketDSR.
-//     for each modified Dataset, update its stage.localGraphs[id].checkedOutDSRevisions to the new Dataset-Revision-Hash
+//     for each modified Dataset, collect its new Dataset-Revision-Hash and update
+//     stage.localGraphs[id].checkedOutDSRevisions after the transaction commits
 //  3. create a new commit in bucketCommit, with all modified Dataset and commit info.
 //  4. update bucketDataset with new commit Hash (and branch if any)
 //  5. update Repository Log bucket
@@ -1603,23 +1751,47 @@ func findCommitHashForDatasetRevision(tx *bbolt.Tx, dsID uuid.UUID, dsRevision H
 //	How to calculate Revision Hashes:
 //	1. NamedGraph-Revision-Hash: sha256(sst file content)
 //	2. Dataset-Revision-Hash: sha256(NamedGraph-Revision-Hash + Imported-NamedGraph-Revision-Hash)
-//	3. Commit-Hash: sha256(Dataset-UUID + Dataset-Revision-Hash + Parent-Commit-Hash + Author + Timestamp + commit-message)
+//	3. Commit-Hash: sha256 over the following fields in order, each uvarint length-prefixed:
+//	   for each modified Dataset, sorted by Dataset-UUID:
+//	     Dataset-UUID + Dataset-Revision-Hash + uvarint(parent count) + Parent-Commit-Hashes (sorted)
+//	   then: Author-Email + Timestamp (Unix seconds) + commit-message
 func (r *localFullRepository) commitNewVersion(ctx context.Context, stage *stage, message string, branchName string) (Hash, []uuid.UUID, error) {
 	if err := r.enter(); err != nil {
 		return emptyHash, nil, err
 	}
 	defer r.leave()
+	if err := r.checkUpgradeStage(stage); err != nil {
+		return emptyHash, nil, err
+	}
+	author := r.authInfo.Email
+	if userInfo := sstauth.SstUserInfoFromContext(ctx); userInfo != nil {
+		author = userInfo.Email
+	}
+	if message == "" {
+		return emptyHash, nil, ErrEmptyCommitMessage
+	}
+	if author == "" {
+		return emptyHash, nil, ErrEmptyCommitAuthor
+	}
 
+	unlock, err := r.lockCommit(ctx)
+	if err != nil {
+		return emptyHash, nil, err
+	}
+	defer unlock()
 	if r.quota != nil {
 		r.quota.writeMu.Lock()
 		defer r.quota.writeMu.Unlock()
 	}
 
-	// handle bleve pre-commit constraints (the returned notifier is not used here;
-	// LocalFullRepository performs branch-gated re-indexing via bleveIndexUpdater).
+	// The returned notifier carries the documents derived for the check, for indexing after the commit.
+	var derived postCommitNotifier
 	if r.config.preCommitCondition != nil {
-		_, err := r.config.preCommitCondition(stage)
-		if err != nil {
+		// Uniqueness is checked against the live index, so it must first hold what earlier commits queued.
+		if err := flushIndexContext(ctx, r); err != nil {
+			return HashNil(), nil, err
+		}
+		if derived, err = r.config.preCommitCondition(stage); err != nil {
 			return HashNil(), nil, err
 		}
 	}
@@ -1649,8 +1821,9 @@ func (r *localFullRepository) commitNewVersion(ctx context.Context, stage *stage
 		return HashNil(), nil, ErrNothingToCommit
 	}
 
-	modifiedDSsMap := stage.modifiedDatasets()
-	// fmt.Println("modifiedDSsMap:", modifiedDSsMap)
+	// modifiedDSsMap is computed inside the transaction after filtering out
+	// named graphs whose content did not actually change.
+	var modifiedDSsMap map[uuid.UUID]struct{}
 
 	// Capture pre-commit BBolt file size for quota delta calculation.
 	var preBboltSize int64
@@ -1658,17 +1831,59 @@ func (r *localFullRepository) commitNewVersion(ctx context.Context, stage *stage
 		preBboltSize = fi.Size()
 	}
 
-	err := r.db.Update(func(tx *bbolt.Tx) error {
+	// Stage state mutations collected inside the transaction; they are
+	// applied to the stage only after db.Update has committed successfully,
+	// so a rolled-back transaction never leaves the stage pointing at
+	// unpersisted revisions or commits (#1495).
+	pendingNGRevisions := make(map[uuid.UUID]Hash, len(modifiedNGIDs)+len(deletedNGIDs))
+	pendingDSRevisions := make(map[uuid.UUID]Hash, len(stage.localGraphs))
+	pendingCleanNGIDs := make([]uuid.UUID, 0)
+	ngRevisionOf := func(id uuid.UUID) Hash {
+		if h, pending := pendingNGRevisions[id]; pending {
+			return h
+		}
+		return stage.localGraphs[id].lastCheckedOutNGRevision()
+	}
+	dsRevisionOf := func(id uuid.UUID) Hash {
+		if h, pending := pendingDSRevisions[id]; pending {
+			return h
+		}
+		return stage.localGraphs[id].lastCheckedOutDSRevision()
+	}
+
+	err = r.db.Update(func(tx *bbolt.Tx) error {
+		checkpoint := func(phase string) error {
+			if err := ctx.Err(); err != nil {
+				return err
+			}
+			if r.commitFault != nil {
+				if err := r.commitFault(phase); err != nil {
+					return err
+				}
+			}
+			return ctx.Err()
+		}
+		if err := checkpoint("before-write"); err != nil {
+			return err
+		}
 		/* Start Filling Bucket NGR (NamedGraph Revision) */
 		bucketNgr, err := tx.CreateBucketIfNotExists(keyNamedGraphRevisions)
 		if err != nil {
-			return nil
+			GlobalLogger.Error("", zap.Error(err))
+			return err
 		}
 		modifiedNGHashes := make([]Hash, len(modifiedNGIDs))
 		if len(modifiedNGIDs) > 0 {
-			err = stage.writeStageToSstFilesWithIDMatched(localFullFsOf(
+			graphFS := localFullFsOf(
 				bucketNgr, modifiedNGIDs, modifiedNGHashes,
-			), func(ngID uuid.UUID) bool {
+			)
+			graphFS.writeFault = func() error { return checkpoint("named-graph-write") }
+			writtenGraphs := 0
+			graphFS.afterWrite = func() error {
+				writtenGraphs++
+				return checkpoint(fmt.Sprintf("named-graph-%d", writtenGraphs))
+			}
+			err = stage.writeStageToSstFilesWithIDMatched(graphFS, func(ngID uuid.UUID) bool {
 				if _, found := deletedNGIDs[ngID]; found {
 					return false
 				}
@@ -1679,6 +1894,67 @@ func (r *localFullRepository) commitNewVersion(ctx context.Context, stage *stage
 				return err
 			}
 		}
+		if err := checkpoint("named-graph-revisions"); err != nil {
+			return err
+		}
+
+		// Drop named graphs whose content is identical to the revision this
+		// repository recorded for their checked-out commit: the modified flag
+		// can be set without an actual content change (e.g. re-asserting an
+		// existing triple). The baseline is resolved from the commit record
+		// in this repository instead of trusting stage state, so graphs moved
+		// in from another repository (MoveAndMerge) carry foreign commits
+		// that resolve to nothing here and are always kept, as are deleted
+		// graphs.
+		commitsBucket := tx.Bucket(keyCommits)
+		dsrTopBucket := tx.Bucket(keyDatasetRevisions)
+		isUnchanged := func(id uuid.UUID, newHash Hash) bool {
+			if commitsBucket == nil || dsrTopBucket == nil {
+				return false
+			}
+			for _, c := range stage.localGraphs[id].checkedOutCommits {
+				commitBucket := commitsBucket.Bucket(c[:])
+				if commitBucket == nil {
+					continue
+				}
+				// The commit's dataset entry: DS-SHA (32 bytes) + parent commits.
+				dsEntry := commitBucket.Get(iDToPrefixedKey(id, commitDsPrefix))
+				if len(dsEntry) < 32 {
+					continue
+				}
+				dsrBucket := dsrTopBucket.Bucket(dsEntry[:32])
+				if dsrBucket == nil {
+					continue
+				}
+				// The default named graph revision is stored under key 0x00.
+				if ngRev := dsrBucket.Get([]byte{0x00}); len(ngRev) == 32 && newHash == BytesToHash(ngRev) {
+					return true
+				}
+			}
+			return false
+		}
+		keptNGIDs := make([]uuid.UUID, 0, len(modifiedNGIDs))
+		keptNGHashes := make([]Hash, 0, len(modifiedNGHashes))
+		for i, id := range modifiedNGIDs {
+			_, deleted := deletedNGIDs[id]
+			if !deleted && isUnchanged(id, modifiedNGHashes[i]) {
+				// No content change: clear the dirty flag so this graph and
+				// datasets that only import it are excluded from the commit.
+				pendingCleanNGIDs = append(pendingCleanNGIDs, id)
+				continue
+			}
+			keptNGIDs = append(keptNGIDs, id)
+			keptNGHashes = append(keptNGHashes, modifiedNGHashes[i])
+		}
+		modifiedNGIDs = keptNGIDs
+		modifiedNGHashes = keptNGHashes
+
+		if len(modifiedNGIDs) == 0 {
+			return ErrNothingToCommit
+		}
+
+		// Recompute the modified datasets without the unchanged graphs.
+		modifiedDSsMap = stage.modifiedDatasetsFor(keptNGIDs)
 
 		// Quota check after the heavy BBolt write but before committing metadata.
 		// tx.Size() reflects the database file size after the NGR writes.
@@ -1694,13 +1970,13 @@ func (r *localFullRepository) commitNewVersion(ctx context.Context, stage *stage
 		for i, value := range modifiedNGIDs {
 			modifiedNgMap[value] = modifiedNGHashes[i]
 			// after each commit, need update the checkedOutNGHash of the loadedGraph in the stage
-			stage.localGraphs[value].checkedOutNGRevisions = []Hash{modifiedNGHashes[i]}
+			pendingNGRevisions[value] = modifiedNGHashes[i]
 		}
 
 		// set deleted NG Hash to emptyHash
 		for key := range deletedNGIDs {
 			modifiedNgMap[key] = emptyHash
-			stage.localGraphs[key].checkedOutNGRevisions = []Hash{emptyHash}
+			pendingNGRevisions[key] = emptyHash
 		}
 
 		/* Finish Filling Bucket NGR (NamedGraph Revision) */
@@ -1724,44 +2000,33 @@ func (r *localFullRepository) commitNewVersion(ctx context.Context, stage *stage
 		for i := range stage.localGraphs {
 			tempDsrStruct := dsrStruct{}
 			tempDsrStruct.allImportsNGIdAndNGHash = make(map[uuid.UUID]Hash)
-			// generate a Hash as dsr
-			dsHasher := sha256.New()
-			ngHash := stage.localGraphs[i].lastCheckedOutNGRevision()
-			// dsHasher.Write(i[:])
-			dsHasher.Write(ngHash[:])
+			ngHash := ngRevisionOf(i)
 			tempAllImportsNGIdAndNGHash := make(map[uuid.UUID]Hash)
 
-			// use all imported NGRevision hash to calculate the DatasetRevision hash, as long as it is imported,
-			// no matter directly or indirectly imported.
+			// Keep the direct-import tree separate from the flattened transitive
+			// import list. Both use NamedGraphRevision hashes here; direct entries
+			// are later converted to the imported DatasetRevision hashes stored in
+			// the DSR, while the flattened list remains a content-loading index.
+			tempDirectImportsNGIdAndNGHash := make(map[uuid.UUID]Hash)
+			for _, importedNG := range stage.localGraphs[i].DirectImports() {
+				importedID := importedNG.(*namedGraph).id
+				tempDirectImportsNGIdAndNGHash[importedID] = ngRevisionOf(importedID)
+			}
 			for _, importedNG := range stage.localGraphs[i].allImports() {
-				// means this graph is new created, not loaded from another Repository
-				if importedNG.(*namedGraph).lastCheckedOutNGRevision() == emptyHash {
-					// use new generated Hash
-					importedNG.(*namedGraph).checkedOutNGRevisions = []Hash{modifiedNgMap[importedNG.(*namedGraph).id]}
-				}
-				tempAllImportsNGIdAndNGHash[importedNG.(*namedGraph).id] = stage.localGraphs[importedNG.(*namedGraph).id].lastCheckedOutNGRevision()
+				importedID := importedNG.(*namedGraph).id
+				tempAllImportsNGIdAndNGHash[importedID] = ngRevisionOf(importedID)
 			}
-			tempDsrStruct.directImportsNGIdAndNGHash = tempAllImportsNGIdAndNGHash
-			for _, hash := range tempAllImportsNGIdAndNGHash {
-				// dsHasher.Write(id[:])
-				dsHasher.Write(hash[:])
-			}
-			// dsHasher.Write([]byte(message))
-			dsHash := dsHasher.Sum(nil)
+			tempDsrStruct.directImportsNGIdAndNGHash = tempDirectImportsNGIdAndNGHash
+			// generate the DatasetRevision hash via the shared helper (#1491)
+			dsHash := computeDatasetRevisionHash(ngHash, tempAllImportsNGIdAndNGHash)
 
-			// if current NG's Dataset Hash is emptyHash, means new created
-			if stage.localGraphs[i].lastCheckedOutDSRevision() == emptyHash {
-				stage.localGraphs[i].checkedOutDSRevisions = []Hash{BytesToHash(dsHash)}
-				tempDsrStruct.generatedDSHash = BytesToHash(dsHash)
+			// if it is modified, update
+			if _, found := modifiedDSsMap[i]; found {
+				tempDsrStruct.generatedDSHash = dsHash
+				pendingDSRevisions[i] = dsHash
 			} else {
-				// if it is modified, update
-				if _, found := modifiedDSsMap[i]; found {
-					tempDsrStruct.generatedDSHash = BytesToHash(dsHash)
-					stage.localGraphs[i].checkedOutDSRevisions = []Hash{BytesToHash(dsHash)}
-				} else {
-					// not modified, use before
-					tempDsrStruct.generatedDSHash = stage.localGraphs[i].lastCheckedOutDSRevision()
-				}
+				// not modified, use before
+				tempDsrStruct.generatedDSHash = dsRevisionOf(i)
 			}
 
 			dsrMap[i] = tempDsrStruct
@@ -1789,17 +2054,14 @@ func (r *localFullRepository) commitNewVersion(ctx context.Context, stage *stage
 				continue
 			}
 			// according generated new dsHash to create sub-bucket in bucketDsr
-			datasetRevision, err := bucketDsr.CreateBucketIfNotExists(dsrS.generatedDSHash[:])
+			datasetRevision, _, err := recordBucket(tx, bucketDsr, "dsr", dsrS.generatedDSHash[:])
 			if err != nil {
 				GlobalLogger.Error("", zap.Error(err))
 				return err
 			}
 
 			// put current default NG-SHA
-			defaultNGSha := modifiedNgMap[id]
-			if defaultNGSha == zeroHash {
-				defaultNGSha = stage.localGraphs[id].lastCheckedOutNGRevision()
-			}
+			defaultNGSha := ngRevisionOf(id)
 
 			// 	1. Default NG SHA hash (cardinality 1)
 			// 		- key is "\x00"
@@ -1840,6 +2102,9 @@ func (r *localFullRepository) commitNewVersion(ctx context.Context, stage *stage
 			}
 		}
 		/* Finish Filling Bucket DSR (DatasetRevision) */
+		if err := checkpoint("dataset-revisions"); err != nil {
+			return err
+		}
 
 		/* Start Filling Bucket C (Commit) */
 		bucketC, err := tx.CreateBucketIfNotExists(keyCommits)
@@ -1851,118 +2116,111 @@ func (r *localFullRepository) commitNewVersion(ctx context.Context, stage *stage
 		commitTime = r.config.timeNow()
 		unixCommitTime := commitTime.Unix()
 
-		// start computing the SHA256 checksum
-		commitHasher := sha256.New()
-		buf := make([]byte, 10)
-		for _, id := range modifiedNGIDs {
-			// add each NG-ID
-			commitHasher.Write(buf[:binary.PutUvarint(buf, uint64(len(id)))])
-			commitHasher.Write(id[:])
-
-			// add each NG Commit-Hash
-			dsHash := dsrMap[id].generatedDSHash
-			commitHasher.Write(buf[:binary.PutUvarint(buf, uint64(len(dsHash[:])))])
-			commitHasher.Write(dsHash[:])
+		// Resolve the parent commits of every modified dataset before hashing:
+		// the parent hashes are part of the commit hash input (#1493) and are
+		// stored in the commit entry, so they are resolved once here.
+		modifiedDSIDs := make([]uuid.UUID, 0, len(modifiedDSsMap))
+		for id := range modifiedDSsMap {
+			modifiedDSIDs = append(modifiedDSIDs, id)
 		}
-		// add commit Author and email
-		commitHasher.Write(buf[:binary.PutUvarint(buf, uint64(len(commitKeyAuthor)))])
-		commitHasher.Write(commitKeyAuthor)
+		sort.Slice(modifiedDSIDs, func(i, j int) bool {
+			return bytes.Compare(modifiedDSIDs[i][:], modifiedDSIDs[j][:]) < 0
+		})
+		parentCommitsMap := make(map[uuid.UUID][]Hash, len(modifiedDSIDs))
+		for _, id := range modifiedDSIDs {
+			parents, err := resolveParentCommits(tx, stage, id, branchName)
+			if err != nil {
+				return err
+			}
+			// Sort for a deterministic hash input and stored entry.
+			sort.Slice(parents, func(i, j int) bool {
+				return bytes.Compare(parents[i][:], parents[j][:]) < 0
+			})
+			parentCommitsMap[id] = parents
+		}
 
-		bytesAuthorInfo := []byte(r.authInfo.Email)
-		commitHasher.Write(buf[:binary.PutUvarint(buf, uint64(len(bytesAuthorInfo)+8))])
-		commitHasher.Write(bytesAuthorInfo)
+		// Persist only external imported Commit contexts. Imported Datasets
+		// included in this Commit infer their context from the Commit's own
+		// 0x00 entry, avoiding an impossible self-reference in the hash input.
+		affectedDatasets := make(map[uuid.UUID]struct{}, len(modifiedDSIDs))
+		for _, dsID := range modifiedDSIDs {
+			affectedDatasets[dsID] = struct{}{}
+		}
+		importedContexts := make(map[uuid.UUID][]Hash)
+		for _, dsID := range modifiedDSIDs {
+			for _, imported := range stage.localGraphs[dsID].allImports() {
+				importedNG := imported.(*namedGraph)
+				if _, affected := affectedDatasets[importedNG.id]; affected {
+					continue
+				}
+				importedContexts[importedNG.id] = append(importedContexts[importedNG.id], importedNG.checkedOutCommits...)
+			}
+		}
+		importedContextIDs := make([]uuid.UUID, 0, len(importedContexts))
+		for id, contexts := range importedContexts {
+			encoded := encodeCommitHashes(contexts)
+			contexts = decodeCommitHashes(encoded)
+			sort.Slice(contexts, func(i, j int) bool {
+				return bytes.Compare(contexts[i][:], contexts[j][:]) < 0
+			})
+			if len(contexts) == 0 {
+				delete(importedContexts, id)
+				continue
+			}
+			for _, contextCommit := range contexts {
+				contextBucket := bucketC.Bucket(contextCommit[:])
+				if contextBucket == nil || contextBucket.Get(iDToPrefixedKey(id, commitDsPrefix)) == nil {
+					return fmt.Errorf("imported Dataset %s context Commit %s is invalid", id, contextCommit)
+				}
+			}
+			importedContexts[id] = contexts
+			importedContextIDs = append(importedContextIDs, id)
+		}
+		sort.Slice(importedContextIDs, func(i, j int) bool {
+			return bytes.Compare(importedContextIDs[i][:], importedContextIDs[j][:]) < 0
+		})
 
-		// add commit time
-		binary.BigEndian.PutUint64(buf, uint64(unixCommitTime))
-		commitHasher.Write(buf[:8])
+		hashDatasets := make([]commitHashDataset, 0, len(modifiedDSIDs))
+		for _, id := range modifiedDSIDs {
+			hashDatasets = append(hashDatasets, commitHashDataset{
+				id:       id,
+				revision: dsrMap[id].generatedDSHash,
+				parents:  append([]Hash(nil), parentCommitsMap[id]...),
+			})
+		}
+		hashContexts := make([]commitHashContext, 0, len(importedContextIDs))
+		for _, id := range importedContextIDs {
+			hashContexts = append(hashContexts, commitHashContext{
+				id:      id,
+				commits: append([]Hash(nil), importedContexts[id]...),
+			})
+		}
+		newCommitID = computeCommitHash(hashDatasets, hashContexts, author, unixCommitTime, message)
+		commitHashBytes := newCommitID[:]
+		buf := make([]byte, 10)
 
-		// add commit message
-		bytesMessage := stringAsImmutableBytes(message)
-		commitHasher.Write(buf[:binary.PutUvarint(buf, uint64(len(commitKeyMessage)))])
-		commitHasher.Write(commitKeyMessage)
-		commitHasher.Write(buf[:binary.PutUvarint(buf, uint64(len(bytesMessage)))])
-		commitHasher.Write(bytesMessage)
-
-		commitHashBytes := commitHasher.Sum(nil)
-		// finish computing Commit-Hash
-		newCommitID = BytesToHash(commitHashBytes)
-
-		bucketNewCommit, err := bucketC.CreateBucket(commitHashBytes)
+		bucketNewCommit, commitAlreadyExists, err := recordBucket(tx, bucketC, "c", commitHashBytes)
 		if err != nil {
 			GlobalLogger.Error("", zap.Error(err))
 			return err
 		}
+		if commitAlreadyExists {
+			// The commit hash covers the dataset revisions, parents, external
+			// imported contexts, author, timestamp (seconds), and message, so an existing bucket matching it holds a
+			// byte-identical commit record: the commit is idempotent and the
+			// stored record is reused (#1493).
+			GlobalLogger.Debug("Identical commit already exists, reusing the stored record", zap.String("commit", newCommitID.String()))
+		}
 		var valueBuf bytes.Buffer
-		for id := range modifiedDSsMap {
+		for _, id := range modifiedDSIDs {
 			valueBuf.Reset()
 			// put current DS-SHA
 			dsSha := dsrMap[id].generatedDSHash
 			valueBuf.Write(dsSha[:])
 
-			// put parent Commit-SHA
-			bucketDs, err := tx.CreateBucketIfNotExists(keyDatasets)
-			if err != nil {
-				GlobalLogger.Error("", zap.Error(err))
-				return err
-			}
-			subBucketDs := bucketDs.Bucket(id[:])
-			// Get commits bucket (Bucket C) for validating commit hashes
-			commitsBucket := tx.Bucket(keyCommits)
-			if subBucketDs != nil {
-				// When branchName is provided, look up the branch's current commit
-				// Key: refBranchPrefix (0x00) + branch name, Value: commit hash
-				if branchName != "" {
-					branchKey := bytesToRefKey(stringAsImmutableBytes(branchName), refBranchPrefix)
-					if branchCommitBytes := subBucketDs.Get(branchKey); branchCommitBytes != nil {
-						// Validate that the branch commit exists in Bucket C
-						if commitExistsInBucketC(commitsBucket, branchCommitBytes) {
-							branchCommit := BytesToHash(branchCommitBytes)
-							if len(stage.localGraphs[id].checkedOutCommits) > 0 {
-								// checkedOutCommits is not empty, validate against branch's current commit
-								branchCommitExistsInCheckedOut := false
-								for _, val := range stage.localGraphs[id].checkedOutCommits {
-									// Validate that the checkedOutCommit exists in Bucket C
-									if commitExistsInBucketC(commitsBucket, val[:]) {
-										if val == branchCommit {
-											branchCommitExistsInCheckedOut = true
-											break
-										}
-									}
-								}
-
-								for _, val := range stage.localGraphs[id].checkedOutCommits {
-									// Validate that the checkedOutCommit exists in Bucket C
-									if commitExistsInBucketC(commitsBucket, val[:]) {
-										if branchCommitExistsInCheckedOut {
-											valueBuf.Write(val[:])
-										}
-									}
-								}
-							} else {
-								// checkedOutCommits is empty but branch has a commit
-								// do not write a parent commit
-							}
-						} else {
-							return fmt.Errorf("branch commit hash %s not found in commits bucket for dataset %s", BytesToHash(branchCommitBytes).String(), id.String())
-						}
-					}
-				} else {
-					// When no branchName, look for leaf commits
-					// Key: refLeafPrefix (0x02) + commit hash, Value: commit hash
-					for _, val := range stage.localGraphs[id].checkedOutCommits {
-						// Validate that the checkedOutCommit exists in Bucket C
-						if commitExistsInBucketC(commitsBucket, val[:]) {
-							leafKey := bytesToRefKey(val[:], refLeafPrefix)
-							if leafCommitBytes := subBucketDs.Get(leafKey); leafCommitBytes != nil {
-								if val == BytesToHash(leafCommitBytes) {
-									valueBuf.Write(val[:])
-								}
-							}
-						} else {
-							return fmt.Errorf("commit hash %s not found in commits bucket for dataset %s", BytesToHash(val[:]).String(), id.String())
-						}
-					}
-				}
+			// put the sorted parent Commit-SHAs (resolved before hashing, #1493)
+			for _, parent := range parentCommitsMap[id] {
+				valueBuf.Write(parent[:])
 			}
 
 			valBufBytes := valueBuf.Bytes()
@@ -1975,8 +2233,16 @@ func (r *localFullRepository) commitNewVersion(ctx context.Context, stage *stage
 			}
 
 		}
+		for _, importedID := range importedContextIDs {
+			contexts := importedContexts[importedID]
+			encoded := encodeCommitHashes(contexts)
+			key := iDToPrefixedKey(importedID, commitImportedNGPrefix)
+			if err := bucketNewCommit.Put(key, encoded); err != nil {
+				return err
+			}
+		}
 		valueBuf.Reset()
-		valueBuf.Write([]byte(r.authInfo.Email))
+		valueBuf.Write([]byte(author))
 		binary.BigEndian.PutUint64(buf, uint64(unixCommitTime))
 		valueBuf.Write(buf[:8])
 		valBufBytes := valueBuf.Bytes()
@@ -1992,11 +2258,10 @@ func (r *localFullRepository) commitNewVersion(ctx context.Context, stage *stage
 			GlobalLogger.Error("", zap.Error(err))
 			return err
 		}
-		// update NG checkoutCommit
-		for _, value := range modifiedNGIDs {
-			stage.localGraphs[value].checkedOutCommits = []Hash{newCommitID}
-		}
 		/* Finish Filling Bucket C (Commit) */
+		if err := checkpoint("commit-record"); err != nil {
+			return err
+		}
 
 		/* Start Filling Bucket DS (Dataset) */
 		for dsID := range modifiedDSsMap {
@@ -2021,11 +2286,21 @@ func (r *localFullRepository) commitNewVersion(ctx context.Context, stage *stage
 			}
 
 			// If branchName is empty string
-			// key is refLeafPrefix concatenated with _Commit_Hash_
+			// key is refUnnamedCommitPrefix concatenated with _Commit_Hash_
 			// value is _Commit_Hash_
 			if branchName == "" {
-				// No branch specified, create as leaf commit
-				if err := createLeafCommitRef(newDsBucket, commitHashBytes); err != nil {
+				// Move every unnamed parent tip to the new Commit. Keeping the
+				// parent refs would make them historical interior Commits rather
+				// than tips, despite the public method's legacy LeafCommits name.
+				for _, parent := range parentCommitsMap[dsID] {
+					if err := deleteUnnamedCommitRef(newDsBucket, parent[:]); err != nil {
+						GlobalLogger.Error("failed to remove parent unnamed Commit ref", zap.Error(err))
+						return err
+					}
+				}
+
+				// No Branch specified: the new Commit becomes the unnamed tip.
+				if err := createUnnamedCommitRef(newDsBucket, commitHashBytes); err != nil {
 					GlobalLogger.Error("", zap.Error(err))
 					return err
 				}
@@ -2036,86 +2311,97 @@ func (r *localFullRepository) commitNewVersion(ctx context.Context, stage *stage
 				// Check if this is a deleted NG
 				if _, deleted := deletedNGIDs[dsID]; deleted {
 					// For deleted NG, convert branch to leaf (new commit becomes leaf)
-					if err := convertBranchCommitToLeaf(newDsBucket, branchName, commitHashBytes); err != nil {
+					if err := convertBranchCommitToUnnamedRef(newDsBucket, branchName, commitHashBytes); err != nil {
 						GlobalLogger.Error("", zap.Error(err))
 						return err
 					}
 				} else {
-					// Normal commit (not deleted)
-					// Check if the new created commit has a parent in Bucket C
-					if oldCommitBytes != nil && !commitHasParentInBucketC(bucketC, dsID, commitHashBytes) {
-						// New commit has no parent, convert old commit to leaf
-						if err := convertBranchCommitToLeaf(newDsBucket, branchName, oldCommitBytes); err != nil {
+					// Normal commit (not deleted). An idempotent duplicate
+					// commit already sits at the branch head: nothing to
+					// update, and the head must not be converted to a
+					// leaf (#1493).
+					if !bytes.Equal(oldCommitBytes, commitHashBytes) {
+						// Check if the new created commit has a parent in Bucket C
+						if oldCommitBytes != nil && !commitHasParentInBucketC(bucketC, dsID, commitHashBytes) {
+							// New commit has no parent, convert old commit to leaf
+							if err := convertBranchCommitToUnnamedRef(newDsBucket, branchName, oldCommitBytes); err != nil {
+								GlobalLogger.Error("", zap.Error(err))
+								return err
+							}
+						}
+
+						// Update branch to point to new commit
+						if err := setBranchCommitRef(newDsBucket, branchName, commitHashBytes); err != nil {
 							GlobalLogger.Error("", zap.Error(err))
 							return err
 						}
-					}
-
-					// Update branch to point to new commit
-					if err := setBranchCommitRef(newDsBucket, branchName, commitHashBytes); err != nil {
-						GlobalLogger.Error("", zap.Error(err))
-						return err
 					}
 				}
 			}
 		}
 		/* Finish Filling Bucket DS (Dataset) */
+		if err := checkpoint("branch-refs"); err != nil {
+			return err
+		}
 
-		/* Start Filling Bucket DSR commitHash*/
-		for id, dsrS := range dsrMap {
-			if _, found := modifiedDSsMap[id]; !found {
-				continue
-			}
-			// according generated new dsHash to create sub-bucket in bucketDsr
-			datasetRevision := bucketDsr.Bucket(dsrS.generatedDSHash[:])
-			if datasetRevision == nil {
-				GlobalLogger.Error("DatasetRevision bucket not found", zap.Error(errBucketNotExist))
-				return errBucketNotExist
-			}
-
-			//  4. commitHash that created this Dataset Revision
-			//      - key is "\x02"
-			//      - value is commitHash
-			err = datasetRevision.Put([]byte{0x02}, commitHashBytes)
+		// Start Filling Bucket RepositoryLog
+		// An idempotent duplicate commit adds no new log entry (#1493).
+		if !commitAlreadyExists {
+			// Create or get top-level "log" bucket
+			repoLogBucket, err := tx.CreateBucketIfNotExists([]byte("log"))
 			if err != nil {
-				GlobalLogger.Error("", zap.Error(err))
 				return err
 			}
 
+			commitBase58 := newCommitID.String()
+
+			fields := map[string]string{
+				"type":      "commit",
+				"commit_id": commitBase58,
+				"branch":    branchName,
+			}
+
+			if err := writeRepositoryLogEntry(repoLogBucket, fields); err != nil {
+				return err
+			}
 		}
-		/* Finish Filling Bucket DSR commitHash*/
-
-		// Start Filling Bucket RepositoryLog
-		// Create or get top-level "log" bucket
-		repoLogBucket, err := tx.CreateBucketIfNotExists([]byte("log"))
-		if err != nil {
-			return err
-		}
-
-		commitBase58 := newCommitID.String()
-
-		fields := map[string]string{
-			"type":      "commit",
-			"commit_id": commitBase58,
-			"branch":    branchName,
-		}
-
-		if err := writeRepositoryLogEntry(repoLogBucket, fields); err != nil {
-			return err
-		}
-
 		// Finish Filling Bucket RepositoryLog
+		if err := checkpoint("before-transaction-commit"); err != nil {
+			return err
+		}
 
 		return nil
 	})
 	if err != nil {
-		GlobalLogger.Error("", zap.Error(err))
+		if !errors.Is(err, ErrNothingToCommit) {
+			GlobalLogger.Error("", zap.Error(err))
+		}
 		return HashNil(), nil, err
+	}
+
+	// The commit is persisted: apply the collected stage state mutations
+	// (#1495).
+	for id, h := range pendingNGRevisions {
+		stage.localGraphs[id].checkedOutNGRevisions = []Hash{h}
+	}
+	for _, id := range pendingCleanNGIDs {
+		stage.localGraphs[id].flags.modified = false
+	}
+	for id, h := range pendingDSRevisions {
+		stage.localGraphs[id].checkedOutDSRevisions = []Hash{h}
+	}
+	// The commit moved the branch (or unnamed) ref of every modified Dataset,
+	// including Datasets that only import a modified NamedGraph without being
+	// modified themselves. The Stage state of all of them must refer to the
+	// new Commit, otherwise the next Commit of this Stage would be rejected
+	// with ErrBranchHasMoved.
+	for id := range modifiedDSsMap {
+		stage.localGraphs[id].checkedOutCommits = []Hash{newCommitID}
 	}
 
 	commitInfo := commitInfo{}
 	commitInfo.CommitHash = newCommitID.String()
-	commitInfo.CommitAuthor = r.authInfo.Email
+	commitInfo.CommitAuthor = author
 	commitInfo.CommitTime = commitTime.UTC().Format(time.RFC3339)
 	commitInfo.CommitMessage = message
 
@@ -2125,9 +2411,7 @@ func (r *localFullRepository) commitNewVersion(ctx context.Context, stage *stage
 	}
 
 	if r.config.bleveIndexUpdater != nil {
-		// LocalFullRepository does not use pcNotifier for post-commit index flushing;
-		// pass nil so the updater only performs the branch-gated re-indexing.
-		r.config.bleveIndexUpdater.updateAfterCommit(ctx, r, stage, nil, commitInfo, modifiedDatasets, branchName)
+		r.config.bleveIndexUpdater.updateAfterCommit(ctx, r, stage, derived, commitInfo, modifiedDatasets, branchName)
 	}
 
 	sort.SliceStable(modifiedDatasets, func(i, j int) bool {
@@ -2135,6 +2419,88 @@ func (r *localFullRepository) commitNewVersion(ctx context.Context, stage *stage
 	})
 
 	return newCommitID, modifiedDatasets, err
+}
+
+// resolveParentCommits determines the parent commit hashes that a new commit
+// records for one modified dataset. When branchName is given, the parents are
+// the stage's checked-out commits, but only if the branch's current head is
+// among them; a Stage that is not based on the Branch head is rejected so it
+// cannot silently replace the Branch with an unrelated, parentless Commit.
+// For the first commit on a new branch (no branch head yet), the checked-out
+// commits are recorded so the branch stays connected to its origin (#1511).
+// Without a branch name, the parents are the checked-out commits that are
+// registered as unnamed refs of the Dataset.
+func resolveParentCommits(tx *bbolt.Tx, stage *stage, dsID uuid.UUID, branchName string) ([]Hash, error) {
+	parents := make([]Hash, 0, 1)
+
+	bucketDs := tx.Bucket(keyDatasets)
+	if bucketDs == nil {
+		return parents, nil
+	}
+	subBucketDs := bucketDs.Bucket(dsID[:])
+	if subBucketDs == nil {
+		return parents, nil
+	}
+	commitsBucket := tx.Bucket(keyCommits)
+
+	if branchName != "" {
+		// Key: refBranchPrefix (0x00) + branch name, Value: commit hash
+		branchKey := bytesToRefKey(stringAsImmutableBytes(branchName), refBranchPrefix)
+		branchCommitBytes := subBucketDs.Get(branchKey)
+		if branchCommitBytes == nil {
+			// First commit on this branch: fall back to the stage's
+			// checked-out commits so the branch stays connected to the
+			// commit it was created from (#1511).
+			for _, val := range stage.localGraphs[dsID].checkedOutCommits {
+				if commitExistsInBucketC(commitsBucket, val[:]) {
+					parents = append(parents, val)
+				}
+			}
+			return parents, nil
+		}
+		if !commitExistsInBucketC(commitsBucket, branchCommitBytes) {
+			return nil, fmt.Errorf("branch commit hash %s not found in commits bucket for dataset %s", BytesToHash(branchCommitBytes).String(), dsID.String())
+		}
+		branchCommit := BytesToHash(branchCommitBytes)
+		branchCommitExistsInCheckedOut := false
+		for _, val := range stage.localGraphs[dsID].checkedOutCommits {
+			// Validate that the checkedOutCommit exists in Bucket C
+			if commitExistsInBucketC(commitsBucket, val[:]) && val == branchCommit {
+				branchCommitExistsInCheckedOut = true
+				break
+			}
+		}
+		if !branchCommitExistsInCheckedOut {
+			return nil, fmt.Errorf(
+				"%w: Dataset %s Branch %q is at Commit %s",
+				ErrBranchHasMoved,
+				dsID,
+				branchName,
+				branchCommit,
+			)
+		}
+		for _, val := range stage.localGraphs[dsID].checkedOutCommits {
+			// Validate that the checkedOutCommit exists in Bucket C
+			if commitExistsInBucketC(commitsBucket, val[:]) {
+				parents = append(parents, val)
+			}
+		}
+		return parents, nil
+	}
+
+	// No Branch name: parents are the checked-out Commits registered as unnamed
+	// refs. Key: refUnnamedCommitPrefix (0x02) + Commit Hash, value: Commit Hash.
+	for _, val := range stage.localGraphs[dsID].checkedOutCommits {
+		// Validate that the checkedOutCommit exists in Bucket C
+		if !commitExistsInBucketC(commitsBucket, val[:]) {
+			return nil, fmt.Errorf("commit hash %s not found in commits bucket for dataset %s", val.String(), dsID.String())
+		}
+		unnamedRefKey := bytesToRefKey(val[:], refUnnamedCommitPrefix)
+		if refCommitBytes := subBucketDs.Get(unnamedRefKey); refCommitBytes != nil && val == BytesToHash(refCommitBytes) {
+			parents = append(parents, val)
+		}
+	}
+	return parents, nil
 }
 
 type datasetPushStream struct {
@@ -2434,12 +2800,19 @@ func (r *localFullRepository) Info(ctx context.Context, branchName string) (Repo
 		}
 	}
 
+	createdAt, updatedAt, err := repositoryTimestamps(r.db)
+	if err != nil {
+		return RepositoryInfo{}, err
+	}
+
 	// return RepositoryStatistics
 	return RepositoryInfo{
 		URL: r.url.String(),
 		// AccessRight was fixed at open/create time and never changes
 		// during the lifetime of the repository instance.
 		AccessRight:                 r.accessRight,
+		CreatedAt:                   createdAt,
+		UpdatedAt:                   updatedAt,
 		MasterDBSize:                BboltSize,
 		DerivedDBSize:               bleveSize,
 		DocumentDBSize:              DocumentDBSize,
@@ -2857,25 +3230,32 @@ func calculateDocumentDBSize(repositoryDir string) (int64, error) {
 	return size, nil
 }
 
+// nextLogKey allocates the key for a new log entry using the bucket's
+// built-in sequence, which is O(1) per append (#1497). Buckets whose entries
+// were allocated by the former linear scan have no sequence set; it is
+// initialized once from the highest existing key and the sequence then
+// continues from there.
 func nextLogKey(bucket *bbolt.Bucket) (uint64, *bbolt.Bucket, error) {
-	for i := uint64(0); i < 1<<63; i++ {
-		k := make([]byte, 8)
-		binary.BigEndian.PutUint64(k, i)
-
-		// If the key is already used, skip
-		if bucket.Get(k) != nil || bucket.Bucket(k) != nil {
-			continue
+	if bucket.Sequence() == 0 {
+		var max uint64
+		if k, _ := bucket.Cursor().Last(); len(k) == 8 {
+			max = binary.BigEndian.Uint64(k)
 		}
-
-		// Try to create a bucket at this key
-		entryBucket, err := bucket.CreateBucket(k)
-		if err != nil {
-			return 0, nil, fmt.Errorf("failed to create log entry bucket at key %d: %w", i, err)
+		if err := bucket.SetSequence(max); err != nil {
+			return 0, nil, fmt.Errorf("failed to set log sequence: %w", err)
 		}
-
-		return i, entryBucket, nil
 	}
-	return 0, nil, fmt.Errorf("unable to find free log key")
+	seq, err := bucket.NextSequence()
+	if err != nil {
+		return 0, nil, fmt.Errorf("failed to allocate log key: %w", err)
+	}
+	k := make([]byte, 8)
+	binary.BigEndian.PutUint64(k, seq)
+	entryBucket, err := bucket.CreateBucket(k)
+	if err != nil {
+		return 0, nil, fmt.Errorf("failed to create log entry bucket at key %d: %w", seq, err)
+	}
+	return seq, entryBucket, nil
 }
 
 func writeRepositoryLogEntry(bucket *bbolt.Bucket, fields map[string]string) error {
@@ -3100,11 +3480,16 @@ func (r *localFullRepository) Documents(ctx context.Context) ([]DocumentInfo, er
 				return fmt.Errorf("invalid timestamp format for %q: %w", k, err)
 			}
 
+			classifications, err := readDocumentClassifications(sub)
+			if err != nil {
+				return err
+			}
 			results = append(results, DocumentInfo{
-				Hash:      hash,
-				MIMEType:  string(mime),
-				Author:    string(author),
-				Timestamp: timestamp.UTC(),
+				Classifications: classifications,
+				Hash:            hash,
+				MIMEType:        string(mime),
+				Author:          string(author),
+				Timestamp:       timestamp.UTC(),
 				// Size will be hydrated after the transaction.
 			})
 			return nil
@@ -3141,9 +3526,48 @@ func (r *localFullRepository) ForDocuments(ctx context.Context, c func(d Documen
 	return nil
 }
 
+func (r *localFullRepository) DocumentClassificationsSet(ctx context.Context, hash Hash, updates map[string]IRI) error {
+	if err := r.enter(); err != nil {
+		return err
+	}
+	defer r.leave()
+	if err := ctx.Err(); err != nil {
+		return err
+	}
+	encoded, err := encodeDocumentClassifications(updates)
+	if err != nil {
+		return err
+	}
+	return r.db.Update(func(tx *bbolt.Tx) error {
+		if err := ctx.Err(); err != nil {
+			return err
+		}
+		root := tx.Bucket([]byte(documentInfoBucket))
+		if root == nil {
+			return wrapError(fmt.Errorf("document info not found for hash %s", hash))
+		}
+		sub := root.Bucket([]byte(hash.String()))
+		if sub == nil {
+			return wrapError(fmt.Errorf("document info not found for hash %s", hash))
+		}
+		for key, value := range encoded {
+			var err error
+			if value == nil {
+				err = sub.Delete([]byte(key))
+			} else {
+				err = sub.Put([]byte(key), value)
+			}
+			if err != nil {
+				return wrapError(err)
+			}
+		}
+		return nil
+	})
+}
+
 func (r *localFullRepository) DocumentDelete(ctx context.Context, hash Hash) error {
 	if err := r.enter(); err != nil {
-		return nil
+		return err
 	}
 	defer r.leave()
 
@@ -3221,6 +3645,37 @@ func (r *localFullRepository) DocumentDelete(ctx context.Context, hash Hash) err
 	return nil
 }
 
+var errNamedGraphRevisionsOverBudget = errors.New("NamedGraphRevisions exceed the byte budget")
+
+// namedGraphRevisionContents returns the stored content of each hash it holds, and the hashes it does not;
+// it fails with errNamedGraphRevisionsOverBudget before copying more than budget bytes.
+func (r *localFullRepository) namedGraphRevisionContents(hashes []Hash, budget int64) (contents [][]byte, missing []Hash, err error) {
+	if err := r.enter(); err != nil {
+		return nil, nil, err
+	}
+	defer r.leave()
+
+	err = r.db.View(func(tx *bbolt.Tx) error {
+		bucket := tx.Bucket(keyNamedGraphRevisions)
+		for _, h := range hashes {
+			var content []byte
+			if bucket != nil {
+				content = bucket.Get(h[:])
+			}
+			if content == nil {
+				missing = append(missing, h)
+				continue
+			}
+			if budget -= int64(len(content)); budget < 0 {
+				return errNamedGraphRevisionsOverBudget
+			}
+			contents = append(contents, bytes.Clone(content))
+		}
+		return nil
+	})
+	return contents, missing, err
+}
+
 func (r *localFullRepository) ExtractSstFile(ctx context.Context, namedGraphRevision Hash, w io.Writer) error {
 	if err := r.enter(); err != nil {
 		return err
@@ -3247,160 +3702,6 @@ func (r *localFullRepository) ExtractSstFile(ctx context.Context, namedGraphRevi
 	})
 }
 
-// collectImportedDatasetsFromRevision recursively collects all imported datasets from a DatasetRevision.
-// It traverses the import graph starting from the given DatasetRevision hash.
-func collectImportedDatasetsFromRevision(
-	dsrBucket *bbolt.Bucket,
-	dsRevisionHash Hash,
-	visitedRevisions map[Hash]struct{},
-	result map[uuid.UUID]struct{},
-) error {
-	// Avoid cycles and repeated work
-	if _, ok := visitedRevisions[dsRevisionHash]; ok {
-		return nil
-	}
-	visitedRevisions[dsRevisionHash] = struct{}{}
-
-	subDsrBucket := dsrBucket.Bucket(dsRevisionHash[:])
-	if subDsrBucket == nil {
-		// DatasetRevision not found, skip
-		return nil
-	}
-
-	// Extract all direct imports from this DatasetRevision
-	// Key format: \x00 + imported dataset UUID
-	// Value: imported dataset revision hash
-	return subDsrBucket.ForEach(func(k, v []byte) error {
-		if len(k) > 1 && k[0] == '\x00' {
-			importedDsID := uuid.UUID(k[1:])
-			importedDsRevisionHash := BytesToHash(v)
-
-			// Add to result set
-			result[importedDsID] = struct{}{}
-
-			// Recursively process imported dataset
-			return collectImportedDatasetsFromRevision(dsrBucket, importedDsRevisionHash, visitedRevisions, result)
-		}
-		return nil
-	})
-}
-
-// collectAllImportedDatasets collects all directly and indirectly imported datasets
-// for the given initial dataset IDs from a localFullRepository.
-// If branchName is not empty, only traverses the specified branch; otherwise traverses all branches.
-func collectAllImportedDatasets(
-	ctx context.Context,
-	from *localFullRepository,
-	initialDatasetIDs []uuid.UUID,
-	branchName string,
-) (map[uuid.UUID]struct{}, error) {
-	result := make(map[uuid.UUID]struct{})
-	visitedRevisions := make(map[Hash]struct{})
-
-	// Add initial dataset IDs to result
-	for _, id := range initialDatasetIDs {
-		result[id] = struct{}{}
-	}
-
-	// If no initial datasets, return empty result
-	if len(initialDatasetIDs) == 0 {
-		return result, nil
-	}
-
-	err := from.db.View(func(tx *bbolt.Tx) error {
-		datasetsBucket := tx.Bucket(keyDatasets)
-		if datasetsBucket == nil {
-			return nil // No datasets bucket, nothing to collect
-		}
-
-		dsrBucket := tx.Bucket(keyDatasetRevisions)
-		if dsrBucket == nil {
-			return nil // No dataset revisions bucket, nothing to collect
-		}
-
-		commitsBucket := tx.Bucket(keyCommits)
-		if commitsBucket == nil {
-			return nil // No commits bucket, nothing to collect
-		}
-
-		// For each initial dataset, find all its branches and collect imports from each branch
-		for _, dsID := range initialDatasetIDs {
-			dsBucket := datasetsBucket.Bucket(dsID[:])
-			if dsBucket == nil {
-				// Dataset not found, skip
-				continue
-			}
-
-			// Find branches for this dataset
-			// Key format: \x00 + branch name
-			// Value: commit hash
-			if !isAllBranches(branchName) {
-				// Only process the specified branch
-				branchKey := bytesToRefKey(stringAsImmutableBytes(branchName), refBranchPrefix)
-				commitHashBytes := dsBucket.Get(branchKey)
-				if commitHashBytes == nil {
-					// Branch not found for this dataset, skip
-					continue
-				}
-				commitHash := BytesToHash(commitHashBytes)
-
-				// Get DatasetRevision hash from commit
-				commitBucket := commitsBucket.Bucket(commitHash[:])
-				if commitBucket == nil {
-					continue // Commit not found, skip
-				}
-
-				// Find DatasetRevision hash for this dataset in the commit
-				dsKey := iDToPrefixedKey(dsID, commitDsPrefix)
-				actualDSKey, dsRevisionHashBytes := commitBucket.Cursor().Seek(dsKey)
-				if !bytes.Equal(actualDSKey, dsKey) {
-					continue // DatasetRevision not found in this commit, skip
-				}
-
-				dsRevisionHash := BytesToHash(dsRevisionHashBytes[:len(hashT{})])
-
-				// Collect imports from this DatasetRevision
-				if err := collectImportedDatasetsFromRevision(dsrBucket, dsRevisionHash, visitedRevisions, result); err != nil {
-					return err
-				}
-			} else {
-				// Process all branches
-				dsBucket.ForEach(func(k, v []byte) error {
-					if len(k) > 1 && k[0] == '\x00' {
-						// This is a branch
-						commitHash := BytesToHash(v)
-
-						// Get DatasetRevision hash from commit
-						commitBucket := commitsBucket.Bucket(commitHash[:])
-						if commitBucket == nil {
-							return nil // Commit not found, skip
-						}
-
-						// Find DatasetRevision hash for this dataset in the commit
-						dsKey := iDToPrefixedKey(dsID, commitDsPrefix)
-						actualDSKey, dsRevisionHashBytes := commitBucket.Cursor().Seek(dsKey)
-						if !bytes.Equal(actualDSKey, dsKey) {
-							return nil // DatasetRevision not found in this commit, skip
-						}
-
-						dsRevisionHash := BytesToHash(dsRevisionHashBytes[:len(hashT{})])
-
-						// Collect imports from this DatasetRevision
-						if err := collectImportedDatasetsFromRevision(dsrBucket, dsRevisionHash, visitedRevisions, result); err != nil {
-							return err
-						}
-					}
-					return nil
-				})
-			}
-		}
-
-		return nil
-	})
-
-	return result, err
-}
-
 // SyncFrom synchronizes data from the source repository to this repository.
 // It copies NamedGraphRevisions, DatasetRevisions, Datasets, Commits, and document_info.
 // Options can be used to specify which datasets and branches to sync.
@@ -3416,73 +3717,11 @@ func (r *localFullRepository) SyncFrom(ctx context.Context, from Repository, opt
 		option(&opts)
 	}
 
-	// Extract DatasetIDs and BranchName from options
-	datasetIDs := opts.DatasetIDs
-	branchName := opts.BranchName
-
-	// Check if source is a LocalFullRepository
-	fromLocal, ok := from.(*localFullRepository)
-	if ok {
-		// Collect all imported datasets if datasetIDs is provided
-		var datasetIDSet map[uuid.UUID]struct{}
-		if len(datasetIDs) > 0 {
-			var err error
-			datasetIDSet, err = collectAllImportedDatasets(ctx, fromLocal, datasetIDs, branchName)
-			if err != nil {
-				return fmt.Errorf("failed to collect imported datasets: %w", err)
-			}
-		}
-
-		existingDSRs, err := snapshotExistingDSRs(r.db)
-		if err != nil {
-			return fmt.Errorf("failed to snapshot existing dataset revisions: %w", err)
-		}
-
-		// Local to local sync
-		// Step 1: Sync NamedGraphRevisions
-		if err := r.syncNamedGraphRevisions(ctx, fromLocal, datasetIDSet, branchName); err != nil {
-			return fmt.Errorf("failed to sync NamedGraphRevisions: %w", err)
-		}
-
-		// Step 2: Sync DatasetRevisions
-		if err := r.syncDatasetRevisions(ctx, fromLocal, datasetIDSet, branchName); err != nil {
-			return fmt.Errorf("failed to sync DatasetRevisions: %w", err)
-		}
-
-		// Step 3: Sync Datasets (collect master branch updates for Bleve re-indexing)
-		dsIDsToReindex, err := r.syncDatasets(ctx, fromLocal, datasetIDSet, branchName)
-		if err != nil {
-			return fmt.Errorf("failed to sync Datasets: %w", err)
-		}
-
-		// Step 4: Sync Commits
-		if err := r.syncCommits(ctx, fromLocal, datasetIDSet, branchName); err != nil {
-			return fmt.Errorf("failed to sync Commits: %w", err)
-		}
-
-		// Step 5: Sync document_info
-		if err := r.syncDocumentInfo(ctx, fromLocal, datasetIDSet); err != nil {
-			return fmt.Errorf("failed to sync document_info: %w", err)
-		}
-
-		// Update Bleve index after all dependent data has been committed.
-		if r.config.bleveIndexUpdater != nil {
-			for _, id := range dsIDsToReindex {
-				r.config.bleveIndexUpdater.updateAfterSync(ctx, r, id, DefaultBranch)
-			}
-		}
-
-		if err := writeSyncFromLogAfterSync(ctx, r, fromLocal.URL(), existingDSRs, branchName); err != nil {
-			return fmt.Errorf("failed to write sync_from log entry: %w", err)
-		}
-
-		return nil
-	}
-
-	// Check if source is a RemoteRepository
-	fromRemote, ok := from.(*remoteRepository)
-	if ok {
-		return r.syncFromRemote(ctx, fromRemote, options...)
+	switch from := from.(type) {
+	case *localFullRepository:
+		return r.syncFromLocal(ctx, from, opts)
+	case *remoteRepository:
+		return r.syncFromRemote(ctx, from, opts)
 	}
 
 	// Unsupported repository type
@@ -3647,51 +3886,6 @@ func isNamedGraphRevisionForDatasets(
 	return found
 }
 
-// syncNamedGraphRevisions copies NamedGraphRevisions from source to target if not present.
-// If datasetIDSet is not nil, only syncs NamedGraphRevisions that belong to the specified datasets.
-// If branchName is not empty, only syncs NamedGraphRevisions from the specified branch.
-func (r *localFullRepository) syncNamedGraphRevisions(ctx context.Context, from *localFullRepository, datasetIDSet map[uuid.UUID]struct{}, branchName string) error {
-	return from.db.View(func(fromTx *bbolt.Tx) error {
-		fromBucket := fromTx.Bucket(keyNamedGraphRevisions)
-		if fromBucket == nil {
-			return nil // Source has no NamedGraphRevisions bucket
-		}
-
-		// Get buckets needed for filtering
-		var dsrBucket, datasetsBucket, commitsBucket *bbolt.Bucket
-		if datasetIDSet != nil || !isAllBranches(branchName) {
-			dsrBucket = fromTx.Bucket(keyDatasetRevisions)
-			datasetsBucket = fromTx.Bucket(keyDatasets)
-			commitsBucket = fromTx.Bucket(keyCommits)
-		}
-
-		return r.db.Update(func(toTx *bbolt.Tx) error {
-			toBucket, err := toTx.CreateBucketIfNotExists(keyNamedGraphRevisions)
-			if err != nil {
-				return err
-			}
-
-			return fromBucket.ForEach(func(k, v []byte) error {
-				// Check if already exists in target
-				if toBucket.Get(k) != nil {
-					return nil // Already exists, skip
-				}
-
-				// Filter by datasetIDSet and/or branchName if provided
-				if datasetIDSet != nil || !isAllBranches(branchName) {
-					ngRevisionHash := BytesToHash(k)
-					if !isNamedGraphRevisionForDatasets(ngRevisionHash, datasetIDSet, branchName, dsrBucket, datasetsBucket, commitsBucket) {
-						return nil // Not for specified datasets/branch, skip
-					}
-				}
-
-				// Copy the NamedGraphRevision
-				return toBucket.Put(k, v)
-			})
-		})
-	})
-}
-
 // isDatasetRevisionForDatasets checks if a DatasetRevision belongs to any of the specified datasets.
 // It does this by checking if the DatasetRevision hash is used in any commit of the specified datasets.
 // If branchName is specified, checks the tip and all ancestor commits of that branch.
@@ -3743,214 +3937,8 @@ func isDatasetRevisionForDatasets(
 	return found
 }
 
-// syncDatasetRevisions copies DatasetRevisions from source to target if not present.
-// If datasetIDSet is not nil, only syncs DatasetRevisions that belong to the specified datasets.
-// If branchName is not empty, only syncs DatasetRevisions from the specified branch.
-func (r *localFullRepository) syncDatasetRevisions(ctx context.Context, from *localFullRepository, datasetIDSet map[uuid.UUID]struct{}, branchName string) error {
-	return from.db.View(func(fromTx *bbolt.Tx) error {
-		fromBucket := fromTx.Bucket(keyDatasetRevisions)
-		if fromBucket == nil {
-			return nil // Source has no DatasetRevisions bucket
-		}
-
-		// Get buckets needed for filtering
-		var datasetsBucket, commitsBucket *bbolt.Bucket
-		if datasetIDSet != nil || !isAllBranches(branchName) {
-			datasetsBucket = fromTx.Bucket(keyDatasets)
-			commitsBucket = fromTx.Bucket(keyCommits)
-		}
-
-		return r.db.Update(func(toTx *bbolt.Tx) error {
-			toBucket, err := toTx.CreateBucketIfNotExists(keyDatasetRevisions)
-			if err != nil {
-				return err
-			}
-
-			return fromBucket.ForEach(func(k, v []byte) error {
-				// k is the DatasetRevision hash, v is a sub-bucket
-				fromSubBucket := fromBucket.Bucket(k)
-				if fromSubBucket == nil {
-					return nil // Not a bucket, skip
-				}
-
-				// Filter by datasetIDSet and/or branchName if provided
-				if datasetIDSet != nil || !isAllBranches(branchName) {
-					dsRevisionHash := BytesToHash(k)
-					if !isDatasetRevisionForDatasets(dsRevisionHash, datasetIDSet, branchName, datasetsBucket, commitsBucket) {
-						return nil // Not for specified datasets/branch, skip
-					}
-				}
-
-				// Check if already exists in target
-				if toBucket.Bucket(k) != nil {
-					return nil // Already exists, skip
-				}
-
-				// Create sub-bucket in target
-				toSubBucket, err := toBucket.CreateBucket(k)
-				if err != nil {
-					return err
-				}
-
-				// Copy all entries from sub-bucket
-				return fromSubBucket.ForEach(func(sk, sv []byte) error {
-					return toSubBucket.Put(sk, sv)
-				})
-			})
-		})
-	})
-}
-
-// syncDatasets copies Datasets from source to target if not present
-// If they exist and have identical content, skip
-// Otherwise, if they exist and have different content, perform detailed analysis
-// Updates BleveIndex as needed (if master branch)
-// If datasetIDSet is not nil, only syncs datasets in the set.
-// If branchName is not empty, only syncs datasets from the specified branch.
-func (r *localFullRepository) syncDatasets(ctx context.Context, from *localFullRepository, datasetIDSet map[uuid.UUID]struct{}, branchName string) ([]uuid.UUID, error) {
-	var dsIDsToReindex []uuid.UUID
-	err := from.db.View(func(fromTx *bbolt.Tx) error {
-		fromBucket := fromTx.Bucket(keyDatasets)
-		if fromBucket == nil {
-			return nil // Source has no Datasets bucket
-		}
-
-		return r.db.Update(func(toTx *bbolt.Tx) error {
-			toBucket, err := toTx.CreateBucketIfNotExists(keyDatasets)
-			if err != nil {
-				return err
-			}
-
-			return fromBucket.ForEach(func(k, v []byte) error {
-				// k is the Dataset UUID, v is a sub-bucket
-				fromSubBucket := fromBucket.Bucket(k)
-				if fromSubBucket == nil {
-					return nil // Not a bucket, skip
-				}
-
-				// Filter by datasetIDSet if provided
-				if datasetIDSet != nil {
-					dsID := uuid.UUID(k)
-					if _, ok := datasetIDSet[dsID]; !ok {
-						return nil // Dataset not in the set, skip
-					}
-				}
-
-				// If branchName is specified, check if this dataset has the branch
-				if !isAllBranches(branchName) {
-					branchKey := bytesToRefKey(stringAsImmutableBytes(branchName), refBranchPrefix)
-					if fromSubBucket.Get(branchKey) == nil {
-						// Branch not found for this dataset, skip
-						return nil
-					}
-				}
-
-				toSubBucket := toBucket.Bucket(k)
-				if toSubBucket == nil {
-					// Dataset doesn't exist in target, create it
-					toSubBucket, err = toBucket.CreateBucket(k)
-					if err != nil {
-						return err
-					}
-
-					if !isAllBranches(branchName) {
-						// Copy only the specified branch entry
-						branchKey := bytesToRefKey(stringAsImmutableBytes(branchName), refBranchPrefix)
-						branchValue := fromSubBucket.Get(branchKey)
-						if branchValue != nil {
-							if err := toSubBucket.Put(branchKey, branchValue); err != nil {
-								return err
-							}
-						}
-					} else {
-						// Copy all entries from source
-						if err := fromSubBucket.ForEach(func(sk, sv []byte) error {
-							return toSubBucket.Put(sk, sv)
-						}); err != nil {
-							return err
-						}
-					}
-
-					// Schedule Bleve index update if master branch exists
-					dsIDsToReindex = append(dsIDsToReindex, uuid.UUID(k))
-
-					return nil
-				}
-
-				// Dataset exists, handle branch-specific sync
-				if !isAllBranches(branchName) {
-					// Sync only the specified branch
-					branchKey := bytesToRefKey(stringAsImmutableBytes(branchName), refBranchPrefix)
-					branchValue := fromSubBucket.Get(branchKey)
-					if branchValue != nil {
-						// Update or add the branch entry
-						if err := toSubBucket.Put(branchKey, branchValue); err != nil {
-							return err
-						}
-
-						// Schedule Bleve index update if the synced branch is master
-						if branchName == DefaultBranch {
-							dsIDsToReindex = append(dsIDsToReindex, uuid.UUID(k))
-						}
-					}
-					return nil
-				}
-
-				// All branches: merge refs; divergent tips become leaf commits.
-				if r.datasetsAreIdentical(fromSubBucket, toSubBucket) {
-					return nil // Identical, skip
-				}
-
-				if err := mergeDatasetRefsFromSource(toSubBucket, fromSubBucket); err != nil {
-					return err
-				}
-				return nil
-			})
-		})
-	})
-	if err != nil {
-		return nil, err
-	}
-	return dsIDsToReindex, nil
-}
-
-// datasetsAreIdentical checks if two dataset buckets have identical content.
-func (r *localFullRepository) datasetsAreIdentical(bucket1, bucket2 *bbolt.Bucket) bool {
-	// Compare all key-value pairs
-	seen := make(map[string][]byte)
-	err := bucket1.ForEach(func(k, v []byte) error {
-		seen[string(k)] = v
-		return nil
-	})
-	if err != nil {
-		return false
-	}
-
-	identical := true
-	err = bucket2.ForEach(func(k, v []byte) error {
-		if val, ok := seen[string(k)]; !ok || !bytes.Equal(val, v) {
-			identical = false
-		}
-		delete(seen, string(k))
-		return nil
-	})
-	if err != nil {
-		return false
-	}
-
-	// Check if all keys from bucket1 were found in bucket2
-	return identical && len(seen) == 0
-}
-
 // syncFromRemote synchronizes data from a RemoteRepository to this LocalFullRepository via gRPC.
-func (r *localFullRepository) syncFromRemote(ctx context.Context, fromRemote *remoteRepository, options ...SyncOption) error {
-	// Parse sync options
-	syncOpts := defaultSyncOptions()
-	for _, option := range options {
-		option(&syncOpts)
-	}
-
-	// Extract DatasetIDs and BranchName from options
+func (r *localFullRepository) syncFromRemote(ctx context.Context, fromRemote *remoteRepository, syncOpts SyncOptions) error {
 	datasetIDs := syncOpts.DatasetIDs
 	branchName := syncOpts.BranchName
 
@@ -3969,7 +3957,9 @@ func (r *localFullRepository) syncFromRemote(ctx context.Context, fromRemote *re
 
 	// Prepare metadata with dataset IDs and branch name
 	metadata := &bboltproto.SyncToMetadata{
-		BranchName: branchName,
+		BranchName:       branchName,
+		RepoName:         fromRemote.repoName,
+		AcceptsContinued: true,
 	}
 	if len(datasetIDs) > 0 {
 		metadata.DatasetIds = make([][]byte, len(datasetIDs))
@@ -3986,6 +3976,61 @@ func (r *localFullRepository) syncFromRemote(ctx context.Context, fromRemote *re
 	if err != nil {
 		return fmt.Errorf("failed to initiate SyncTo stream: %w", err)
 	}
+	stream = syncToPieceJoiner{stream}
+
+	// Filtering is done server-side in SyncTo; do not re-filter on the client with an incomplete dataset set.
+	return r.receiveSync(ctx, fromRemote, syncOpts, func(receiver *syncReceiver[*bboltproto.SyncToBucketData]) error {
+		for {
+			resp, err := stream.Recv()
+			if errors.Is(err, io.EOF) {
+				return nil
+			}
+			if err != nil {
+				return fmt.Errorf("failed to receive sync data: %w", err)
+			}
+
+			switch data := resp.Data.(type) {
+			case *bboltproto.SyncToResponse_BucketData:
+				if err := receiver.receive(data.BucketData); err != nil {
+					return fmt.Errorf("failed to process bucket data: %w", err)
+				}
+
+			case *bboltproto.SyncToResponse_Complete:
+				complete := data.Complete
+				GlobalLogger.Debug(
+					"SyncTo completed",
+					zap.Int32("namedGraphRevisions", complete.NamedGraphRevisionsSynced),
+					zap.Int32("datasetRevisions", complete.DatasetRevisionsSynced),
+					zap.Int32("datasets", complete.DatasetsSynced),
+					zap.Int32("commits", complete.CommitsSynced),
+					zap.Int32("documentInfo", complete.DocumentInfoSynced),
+				)
+				return nil
+			}
+		}
+	})
+}
+
+// syncFromLocal synchronizes data from another LocalFullRepository, sending it as SyncTo would so it meets the same checks.
+func (r *localFullRepository) syncFromLocal(ctx context.Context, fromLocal *localFullRepository, syncOpts SyncOptions) error {
+	return r.receiveSync(ctx, fromLocal, syncOpts, func(receiver *syncReceiver[*bboltproto.SyncToBucketData]) error {
+		err := streamBucketsToClient(fromLocal.db, syncToReceiverSender{receiver}, &bboltproto.SyncToComplete{}, syncOpts.DatasetIDs, syncOpts.BranchName)
+		if err != nil {
+			return fmt.Errorf("failed to process bucket data: %w", err)
+		}
+		return nil
+	})
+}
+
+// receiveSync stores what feed passes its receiver, then fetches the documents it names from source and updates the index, log and summary.
+func (r *localFullRepository) receiveSync(
+	ctx context.Context,
+	source Repository,
+	syncOpts SyncOptions,
+	feed func(*syncReceiver[*bboltproto.SyncToBucketData]) error,
+) error {
+	branchName := syncOpts.BranchName
+	primarySet := primaryDatasetSet(syncOpts.DatasetIDs)
 
 	// Track document_info hashes that need file sync
 	documentHashesToSync := make(map[string]bool)
@@ -3998,63 +4043,25 @@ func (r *localFullRepository) syncFromRemote(ctx context.Context, fromRemote *re
 		return fmt.Errorf("failed to snapshot existing dataset revisions: %w", err)
 	}
 
-	// Process streamed bucket data. Filtering is done server-side in SyncTo;
-	// do not re-filter on the client with an incomplete dataset set.
-	for {
-		resp, err := stream.Recv()
-		if err == io.EOF {
-			break
+	receiver := newSyncReceiver(r.db, func(tx *bbolt.Tx, bd *bboltproto.SyncToBucketData) error {
+		var reindexID uuid.UUID
+		err := applySyncedEntry(tx, bd, nil, documentHashesToSync, primarySet, branchName, &reindexID)
+		if reindexID != uuid.Nil {
+			dsIDsToReindex[reindexID] = struct{}{}
 		}
-		if err != nil {
-			return fmt.Errorf("failed to receive sync data: %w", err)
-		}
+		return err
+	}, func(id uuid.UUID) { dsIDsToReindex[id] = struct{}{} })
+	defer receiver.discard()
 
-		switch data := resp.Data.(type) {
-		case *bboltproto.SyncToResponse_BucketData:
-			bd := data.BucketData
-			reindexID, err := r.processBucketDataFromRemote(ctx, bd, documentHashesToSync, nil)
-			if err != nil {
-				return fmt.Errorf("failed to process bucket data: %w", err)
-			}
-			if reindexID != uuid.Nil {
-				dsIDsToReindex[reindexID] = struct{}{}
-			}
-
-		case *bboltproto.SyncToResponse_Complete:
-			complete := data.Complete
-			GlobalLogger.Debug(
-				"SyncTo completed",
-				zap.Int32("namedGraphRevisions", complete.NamedGraphRevisionsSynced),
-				zap.Int32("datasetRevisions", complete.DatasetRevisionsSynced),
-				zap.Int32("datasets", complete.DatasetsSynced),
-				zap.Int32("commits", complete.CommitsSynced),
-				zap.Int32("documentInfo", complete.DocumentInfoSynced),
-			)
-
-			// Sync actual files for all document_info that were synced
-			if err := r.syncDocumentFilesFromRemote(ctx, fromRemote, documentHashesToSync); err != nil {
-				GlobalLogger.Warn("failed to sync some document files from remote", zap.Error(err))
-				// Don't fail the entire sync if some files fail
-			}
-
-			// Update Bleve index for datasets whose master branch changed.
-			if r.config.bleveIndexUpdater != nil {
-				for id := range dsIDsToReindex {
-					r.config.bleveIndexUpdater.updateAfterSync(ctx, r, id, DefaultBranch)
-				}
-			}
-
-			if err := writeSyncFromLogAfterSync(ctx, r, fromRemote.URL(), existingDSRs, branchName); err != nil {
-				return fmt.Errorf("failed to write sync_from log entry: %w", err)
-			}
-
-			return nil
-		}
+	if err := feed(receiver); err != nil {
+		return err
+	}
+	if err := receiver.finish(); err != nil {
+		return fmt.Errorf("failed to process bucket data: %w", err)
 	}
 
-	// Sync actual files for all document_info that were synced (in case Complete message was not received)
-	if err := r.syncDocumentFilesFromRemote(ctx, fromRemote, documentHashesToSync); err != nil {
-		GlobalLogger.Warn("failed to sync some document files from remote", zap.Error(err))
+	if err := r.syncDocumentFiles(ctx, source, documentHashesToSync); err != nil {
+		GlobalLogger.Warn("failed to sync some document files", zap.Error(err))
 		// Don't fail the entire sync if some files fail
 	}
 
@@ -4065,15 +4072,18 @@ func (r *localFullRepository) syncFromRemote(ctx context.Context, fromRemote *re
 		}
 	}
 
-	if err := writeSyncFromLogAfterSync(ctx, r, fromRemote.URL(), existingDSRs, branchName); err != nil {
+	if err := writeSyncFromLogAfterSync(ctx, r, source.URL(), existingDSRs, branchName); err != nil {
 		return fmt.Errorf("failed to write sync_from log entry: %w", err)
+	}
+	if err := fillSyncFromSummary(r.db, existingDSRs, branchName, syncOpts.DatasetIDs, syncOpts.Summary); err != nil {
+		return fmt.Errorf("failed to collect sync_from summary: %w", err)
 	}
 
 	return nil
 }
 
-// syncDocumentFilesFromRemote syncs actual document files from remote repository.
-func (r *localFullRepository) syncDocumentFilesFromRemote(ctx context.Context, fromRemote *remoteRepository, documentHashes map[string]bool) error {
+// syncDocumentFiles copies the files of documentHashes missing from this vault from source.
+func (r *localFullRepository) syncDocumentFiles(ctx context.Context, source Repository, documentHashes map[string]bool) error {
 	vaultDir := filepath.Join(r.config.repositoryDir, VaultDirName)
 	if err := os.MkdirAll(vaultDir, os.ModePerm); err != nil {
 		return fmt.Errorf("failed to create vault directory: %w", err)
@@ -4093,11 +4103,11 @@ func (r *localFullRepository) syncDocumentFilesFromRemote(ctx context.Context, f
 			continue
 		}
 
-		// Read document from remote repository
+		// Read document from source repository
 		var buf bytes.Buffer
-		docInfo, err := fromRemote.Document(ctx, hash, &buf)
+		docInfo, err := source.Document(ctx, hash, &buf)
 		if err != nil {
-			GlobalLogger.Warn("failed to read document from remote repository during sync",
+			GlobalLogger.Warn("failed to read document from source repository during sync",
 				zap.Error(err),
 				zap.String("hash", hash.String()))
 			continue // Skip this document but continue with others
@@ -4111,151 +4121,12 @@ func (r *localFullRepository) syncDocumentFilesFromRemote(ctx context.Context, f
 			continue // Skip this document but continue with others
 		}
 
-		GlobalLogger.Debug("synced document file from remote",
+		GlobalLogger.Debug("synced document file",
 			zap.String("hash", hash.String()),
 			zap.String("mime_type", docInfo.MIMEType))
 	}
 
 	return nil
-}
-
-// processBucketDataFromRemote processes bucket data received from remote repository and writes to local database.
-// If datasetIDSet is not nil, filters data to only process items related to the specified datasets.
-// It returns the dataset ID whose master branch was updated and should be re-indexed, or uuid.Nil if none.
-func (r *localFullRepository) processBucketDataFromRemote(ctx context.Context, bd *bboltproto.SyncToBucketData, documentHashesToSync map[string]bool, datasetIDSet map[uuid.UUID]struct{}) (uuid.UUID, error) {
-	bucketName := bd.BucketName
-	key := bd.Key
-	value := bd.Value
-
-	var dsIDToReindex uuid.UUID
-	err := r.db.Update(func(tx *bbolt.Tx) error {
-		var bucket *bbolt.Bucket
-		var err error
-
-		switch bucketName {
-		case "ngr":
-			bucket, err = tx.CreateBucketIfNotExists(keyNamedGraphRevisions)
-			if err != nil {
-				return err
-			}
-			if bucket.Get(key) == nil {
-				if err := bucket.Put(key, value); err != nil {
-					return err
-				}
-			}
-		case "dsr":
-			bucket, err = tx.CreateBucketIfNotExists(keyDatasetRevisions)
-			if err != nil {
-				return err
-			}
-			subBucket := bucket.Bucket(key)
-			if subBucket == nil {
-				subBucket, err = bucket.CreateBucket(key)
-				if err != nil {
-					return err
-				}
-			}
-			if bd.IsBucket && len(bd.SubKey) > 0 {
-				if subBucket.Get(bd.SubKey) == nil {
-					if err := subBucket.Put(bd.SubKey, bd.SubValue); err != nil {
-						return err
-					}
-				}
-			}
-		case "ds":
-			// Filter by datasetIDSet if provided
-			if datasetIDSet != nil {
-				dsID := uuid.UUID(key)
-				if _, ok := datasetIDSet[dsID]; !ok {
-					return nil // Dataset not in the set, skip
-				}
-			}
-
-			bucket, err = tx.CreateBucketIfNotExists(keyDatasets)
-			if err != nil {
-				return err
-			}
-			dsBucket := bucket.Bucket(key)
-			if dsBucket == nil {
-				dsBucket, err = bucket.CreateBucket(key)
-				if err != nil {
-					return err
-				}
-				if bd.IsBucket && len(bd.SubKey) > 0 {
-					if err := dsBucket.Put(bd.SubKey, bd.SubValue); err != nil {
-						return err
-					}
-				}
-				// Schedule Bleve index update for the new dataset.
-				dsIDToReindex = uuid.UUID(key)
-			} else if bd.IsBucket && len(bd.SubKey) > 0 {
-				masterUpdated, err := mergeIncomingDatasetRef(dsBucket, bd.SubKey, bd.SubValue)
-				if err != nil {
-					return err
-				}
-				if masterUpdated {
-					dsIDToReindex = uuid.UUID(key)
-				}
-			}
-		case "c":
-			bucket, err = tx.CreateBucketIfNotExists(keyCommits)
-			if err != nil {
-				return err
-			}
-			commitBucket := bucket.Bucket(key)
-			if commitBucket == nil {
-				commitBucket, err = bucket.CreateBucket(key)
-				if err != nil {
-					return err
-				}
-			}
-			if bd.IsBucket && len(bd.SubKey) > 0 {
-				if commitBucket.Get(bd.SubKey) == nil {
-					if err := commitBucket.Put(bd.SubKey, bd.SubValue); err != nil {
-						return err
-					}
-				} else if !bytes.Equal(commitBucket.Get(bd.SubKey), bd.SubValue) {
-					// TO BE SPECIFIED: For Commits with different content, perform detailed comparison
-					// of Named Branches. This should include:
-					// - Comparing branch structures and commit histories
-					// - Analyzing parent commit relationships
-					// - Determining merge points and divergence
-					// - Handling branch conflicts and reconciliation strategies
-					// Current implementation: keep existing (simplified)
-				}
-			}
-		case "document_info":
-			// If datasetIDSet is provided, skip syncing documents
-			if datasetIDSet != nil {
-				return nil // Skip document sync when specific datasets are specified
-			}
-
-			bucket, err = tx.CreateBucketIfNotExists([]byte(documentInfoBucket))
-			if err != nil {
-				return err
-			}
-			docBucket := bucket.Bucket(key)
-			if docBucket == nil {
-				docBucket, err = bucket.CreateBucket(key)
-				if err != nil {
-					return err
-				}
-			}
-			documentHashesToSync[string(key)] = true
-			if bd.IsBucket && len(bd.SubKey) > 0 {
-				if docBucket.Get(bd.SubKey) == nil {
-					if err := docBucket.Put(bd.SubKey, bd.SubValue); err != nil {
-						return err
-					}
-				}
-			}
-		default:
-			return fmt.Errorf("unknown bucket name: %s", bucketName)
-		}
-
-		return nil
-	})
-	return dsIDToReindex, err
 }
 
 // isCommitForDatasets checks if a Commit contains any of the specified datasets.
@@ -4339,244 +4210,4 @@ func isCommitInBranch(
 	})
 
 	return found
-}
-
-// syncCommits copies Commits from source to target if not present.
-// If datasetIDSet is not nil, only syncs Commits that contain the specified datasets.
-// If branchName is not empty, only syncs Commits from the specified branch.
-func (r *localFullRepository) syncCommits(ctx context.Context, from *localFullRepository, datasetIDSet map[uuid.UUID]struct{}, branchName string) error {
-	return from.db.View(func(fromTx *bbolt.Tx) error {
-		fromBucket := fromTx.Bucket(keyCommits)
-		if fromBucket == nil {
-			return nil // Source has no Commits bucket
-		}
-
-		// Get datasetsBucket and commitsBucket for branch filtering
-		var datasetsBucket *bbolt.Bucket
-		if !isAllBranches(branchName) {
-			datasetsBucket = fromTx.Bucket(keyDatasets)
-		}
-
-		return r.db.Update(func(toTx *bbolt.Tx) error {
-			toBucket, err := toTx.CreateBucketIfNotExists(keyCommits)
-			if err != nil {
-				return err
-			}
-
-			return fromBucket.ForEach(func(k, v []byte) error {
-				// k is the Commit hash, v is a sub-bucket
-				fromSubBucket := fromBucket.Bucket(k)
-				if fromSubBucket == nil {
-					return nil // Not a bucket, skip
-				}
-
-				commitHash := BytesToHash(k)
-
-				// Filter by branch if specified
-				if !isAllBranches(branchName) && datasetsBucket != nil {
-					if !isCommitInBranch(commitHash, branchName, datasetIDSet, datasetsBucket, fromBucket) {
-						return nil // Not in specified branch, skip
-					}
-				}
-
-				// Filter by datasetIDSet if provided
-				if datasetIDSet != nil {
-					if !isCommitForDatasets(commitHash, datasetIDSet, fromSubBucket) {
-						return nil // Not for specified datasets, skip
-					}
-				}
-
-				// Check if already exists in target
-				if toBucket.Bucket(k) != nil {
-					// Check if content is identical
-					toSubBucket := toBucket.Bucket(k)
-					if r.commitsAreIdentical(fromSubBucket, toSubBucket) {
-						return nil // Identical, skip
-					}
-					// Different content - for now, we'll keep the target's version
-					// This behavior may need to be specified more clearly
-					return nil
-				}
-
-				// Create sub-bucket in target
-				toSubBucket, err := toBucket.CreateBucket(k)
-				if err != nil {
-					return err
-				}
-
-				// Copy all entries from sub-bucket
-				return fromSubBucket.ForEach(func(sk, sv []byte) error {
-					return toSubBucket.Put(sk, sv)
-				})
-			})
-		})
-	})
-}
-
-// commitsAreIdentical checks if two commit buckets have identical content.
-func (r *localFullRepository) commitsAreIdentical(bucket1, bucket2 *bbolt.Bucket) bool {
-	seen := make(map[string][]byte)
-	err := bucket1.ForEach(func(k, v []byte) error {
-		seen[string(k)] = v
-		return nil
-	})
-	if err != nil {
-		return false
-	}
-
-	identical := true
-	err = bucket2.ForEach(func(k, v []byte) error {
-		if val, ok := seen[string(k)]; !ok || !bytes.Equal(val, v) {
-			identical = false
-		}
-		delete(seen, string(k))
-		return nil
-	})
-	if err != nil {
-		return false
-	}
-
-	return identical && len(seen) == 0
-}
-
-// syncDocumentInfo copies document_info from source to target.
-// If datasetIDSet is nil, syncs all document_info.
-// If datasetIDSet is not nil, skips syncing documents (not implemented yet).
-func (r *localFullRepository) syncDocumentInfo(ctx context.Context, from *localFullRepository, datasetIDSet map[uuid.UUID]struct{}) error {
-	// If datasetIDSet is provided, skip syncing documents for now
-	// TODO: Implement proper filtering to sync only documents referenced by the specified datasets
-	if datasetIDSet != nil {
-		GlobalLogger.Debug("Skipping document sync when specific datasets are specified (not yet implemented)")
-		return nil
-	}
-
-	// Collect all document hashes that need to be synced
-	var hashesToSync []Hash
-	err := from.db.View(func(fromTx *bbolt.Tx) error {
-		fromBucket := fromTx.Bucket([]byte(documentInfoBucket))
-		if fromBucket == nil {
-			return nil // Source has no document_info bucket
-		}
-
-		return r.db.View(func(toTx *bbolt.Tx) error {
-			toBucket := toTx.Bucket([]byte(documentInfoBucket))
-			if toBucket == nil {
-				// Target has no document_info bucket, sync all
-				return fromBucket.ForEach(func(k, v []byte) error {
-					fromSubBucket := fromBucket.Bucket(k)
-					if fromSubBucket == nil {
-						return nil // Not a bucket, skip
-					}
-					// Parse hash from key (k is hash as string)
-					hash, err := StringToHash(string(k))
-					if err != nil {
-						return nil // Skip invalid hash
-					}
-					hashesToSync = append(hashesToSync, hash)
-					return nil
-				})
-			}
-
-			return fromBucket.ForEach(func(k, v []byte) error {
-				// k is the document hash (as string), v is a sub-bucket
-				fromSubBucket := fromBucket.Bucket(k)
-				if fromSubBucket == nil {
-					return nil // Not a bucket, skip
-				}
-
-				// Check if already exists in target
-				if toBucket.Bucket(k) != nil {
-					return nil // Already exists, skip
-				}
-
-				// Parse hash from key
-				hash, err := StringToHash(string(k))
-				if err != nil {
-					return nil // Skip invalid hash
-				}
-				hashesToSync = append(hashesToSync, hash)
-				return nil
-			})
-		})
-	})
-	if err != nil {
-		return err
-	}
-
-	// Sync metadata first
-	err = from.db.View(func(fromTx *bbolt.Tx) error {
-		fromBucket := fromTx.Bucket([]byte(documentInfoBucket))
-		if fromBucket == nil {
-			return nil // Source has no document_info bucket
-		}
-
-		return r.db.Update(func(toTx *bbolt.Tx) error {
-			toBucket, err := toTx.CreateBucketIfNotExists([]byte(documentInfoBucket))
-			if err != nil {
-				return err
-			}
-
-			return fromBucket.ForEach(func(k, v []byte) error {
-				// k is the document hash (as string), v is a sub-bucket
-				fromSubBucket := fromBucket.Bucket(k)
-				if fromSubBucket == nil {
-					return nil // Not a bucket, skip
-				}
-
-				// Check if already exists in target
-				if toBucket.Bucket(k) != nil {
-					return nil // Already exists, skip
-				}
-
-				// Create sub-bucket in target
-				toSubBucket, err := toBucket.CreateBucket(k)
-				if err != nil {
-					return err
-				}
-
-				// Copy all entries from sub-bucket
-				return fromSubBucket.ForEach(func(sk, sv []byte) error {
-					return toSubBucket.Put(sk, sv)
-				})
-			})
-		})
-	})
-	if err != nil {
-		return err
-	}
-
-	// Sync actual files for each document hash
-	for _, hash := range hashesToSync {
-		// Check if file already exists in target
-		vaultDir := filepath.Join(r.config.repositoryDir, VaultDirName)
-		fullPath := vaultPath(vaultDir, hash)
-		if _, err := os.Stat(fullPath); err == nil {
-			// File already exists, skip
-			continue
-		}
-
-		// Read document from source repository
-		var buf bytes.Buffer
-		docInfo, err := from.Document(ctx, hash, &buf)
-		if err != nil {
-			GlobalLogger.Warn("failed to read document from source repository during sync",
-				zap.Error(err),
-				zap.String("hash", hash.String()))
-			continue // Skip this document but continue with others
-		}
-
-		// Write document to target repository vault
-		if err := storeStreamToVault(&buf, vaultDir, hash); err != nil {
-			GlobalLogger.Warn("failed to store document to target vault during sync",
-				zap.Error(err),
-				zap.String("hash", hash.String()))
-			continue // Skip this document but continue with others
-		}
-
-		GlobalLogger.Debug("synced document file",
-			zap.String("hash", hash.String()),
-			zap.String("mime_type", docInfo.MIMEType))
-	}
-
-	return nil
 }

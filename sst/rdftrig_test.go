@@ -5,6 +5,7 @@ package sst
 import (
 	"bufio"
 	"bytes"
+	"io"
 	"strings"
 	"testing"
 
@@ -149,4 +150,124 @@ func TestTriGWithMultipleGraphsAndPrefixes(t *testing.T) {
 	assert.Equal(t, 2, graphCount, "Expected 2 graph blocks")
 	assert.Contains(t, trigOutput, "value1")
 	assert.Contains(t, trigOutput, "value2")
+}
+
+func TestTriGPrefixesBeforeGraphBlocks(t *testing.T) {
+	stage := OpenStage(DefaultTriplexMode)
+	t.Cleanup(stage.Close)
+
+	first := stage.CreateNamedGraph(IRI("https://example.org/first"))
+	second := stage.CreateNamedGraph(IRI("https://example.org/second"))
+	unrelated := stage.CreateNamedGraph(IRI("https://example.org/unrelated"))
+	shared := second.CreateIRINode("shared", owlOntology)
+	predicate := IRI("https://example.org/terms#link")
+	source := first.CreateIRINode("source")
+	source.AddStatement(predicate, shared)
+	radius := IRI("https://example.org/terms#radius")
+	source.AddStatement(radius, Double(5))
+	source.AddStatement(IRI("https://example.org/terms#length"), Decimal("1.25"))
+	source.AddStatement(IRI("https://example.org/terms#ratios"), NewLiteralCollection(Double(1), Double(0)))
+	second.CreateIRINode("source").AddStatement(predicate, shared)
+
+	detail := first.CreateBlankNode()
+	member := IRI("https://example.org/collection-terms#member")
+	detail.AddStatement(predicate, first.CreateCollection(member, Byte(7)))
+	source.AddStatement(IRI("https://example.org/terms#detail"), detail)
+
+	for _, tc := range []struct {
+		name   string
+		write  func(io.Writer, RdfFormat) error
+		graphs []NamedGraph
+	}{
+		{"Stage", stage.RdfWrite, []NamedGraph{first, second, unrelated}},
+		{"NamedGraph", first.RdfWrite, []NamedGraph{first}},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			var output bytes.Buffer
+			require.NoError(t, tc.write(&output, RdfFormatTriG))
+
+			// The SST reader accepts legacy files with directives inside graph blocks.
+			// Check their placement independently of the round trip.
+			header, body, found := strings.Cut(output.String(), " {\n")
+			require.True(t, found)
+			assert.Contains(t, header, "<https://example.org/second#>")
+			assert.Contains(t, header, "<https://example.org/terms#>")
+			assert.Contains(t, header, "<https://example.org/collection-terms#>")
+			assert.NotContains(t, body, "@prefix")
+			if tc.name == "NamedGraph" {
+				assert.NotContains(t, output.String(), unrelated.IRI().String())
+			}
+
+			triples, err := newTriGReader(bytes.NewReader(output.Bytes())).readAll()
+			require.NoError(t, err)
+			assert.Contains(t, body, `"7"^^xsd:byte`)
+			assert.Contains(t, body, "5.0E0")
+			assert.Contains(t, body, ":length 1.25")
+			assert.Contains(t, body, "( 1.0E0 0.0E0 )")
+			assert.NotContains(t, body, "^^xsd:double")
+			assert.NotContains(t, body, "^^<http://www.w3.org/2001/XMLSchema#")
+			assert.Contains(t, triples, rdfTriple{
+				Subj: IRI(first.IRI().String() + "#source"),
+				Pred: radius,
+				Obj:  rdfNewTypedLiteral("5.0E0", xsdDouble),
+			})
+
+			roundTrip, err := RdfRead(bufio.NewReader(&output), RdfFormatTriG, StrictHandler, DefaultTriplexMode)
+			require.NoError(t, err)
+			t.Cleanup(roundTrip.Close)
+			require.Len(t, roundTrip.NamedGraphs(), len(tc.graphs))
+			for _, graph := range tc.graphs {
+				loaded := roundTrip.NamedGraph(graph.IRI())
+				require.NotNil(t, loaded)
+				if graph == unrelated {
+					continue
+				}
+				subject := IRI(graph.IRI().String() + "#source")
+				assert.Contains(t, triples, rdfTriple{Subj: subject, Pred: predicate, Obj: shared.IRI()})
+				node := loaded.GetIRINodeByFragment("source")
+				require.NotNil(t, node)
+				require.True(t, node.CheckTriple(predicate, shared.IRI()))
+			}
+		})
+	}
+}
+
+func TestTriGIssue1655LegacyPrefixesRoundTrip(t *testing.T) {
+	// Older SST exports could declare a prefix inside one graph and reuse it in the next.
+	const legacy = `<https://example.org/first> {
+  @prefix ns32: <https://example.org/second#> .
+  <https://example.org/first#source> <https://example.org/terms#link> ns32:target .
+}
+
+<https://example.org/second> {
+  <https://example.org/second#source> <https://example.org/terms#link> ns32:target .
+  ns32:target <https://example.org/terms#label> "Target" .
+}
+`
+	stage, err := RdfRead(bufio.NewReader(strings.NewReader(legacy)), RdfFormatTriG, StrictHandler, DefaultTriplexMode)
+	require.NoError(t, err)
+	t.Cleanup(stage.Close)
+
+	var output bytes.Buffer
+	require.NoError(t, stage.RdfWrite(&output, RdfFormatTriG))
+	header, body, found := strings.Cut(output.String(), " {\n")
+	require.True(t, found)
+	assert.Equal(t, 1, strings.Count(header, "<https://example.org/second#>"))
+	assert.NotContains(t, body, "@prefix")
+
+	roundTrip, err := RdfRead(bufio.NewReader(&output), RdfFormatTriG, StrictHandler, DefaultTriplexMode)
+	require.NoError(t, err)
+	t.Cleanup(roundTrip.Close)
+	require.Len(t, roundTrip.NamedGraphs(), 2)
+
+	for _, graphIRI := range []IRI{"https://example.org/first", "https://example.org/second"} {
+		graph := roundTrip.NamedGraph(graphIRI)
+		require.NotNil(t, graph, "%s", graphIRI)
+		source := graph.GetIRINodeByFragment("source")
+		require.NotNil(t, source, "%s#source", graphIRI)
+		assert.True(t, source.CheckTriple(
+			IRI("https://example.org/terms#link"),
+			IRI("https://example.org/second#target"),
+		), "reference from %s#source", graphIRI)
+	}
 }

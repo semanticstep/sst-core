@@ -196,6 +196,7 @@ type extractedData struct {
 	shapeRepresentationMap        map[sst.IBNode]ShapeRepresentation
 	geometricallyBoundedMap       map[sst.IBNode]GeometricallyBounded
 	totalLength                   int
+	err                           error
 }
 
 func newExtractedData(graph sst.NamedGraph) *extractedData {
@@ -237,6 +238,9 @@ func ToStepExporter(graph sst.NamedGraph, fileLocation string) error {
 	// Process the outer nodes
 	for _, outerNode := range outerNodes {
 		ex.processNodes(outerNode)
+		if ex.err != nil {
+			return ex.err
+		}
 	}
 
 	var builder strings.Builder
@@ -478,7 +482,7 @@ func (ex *extractedData) processNodes(node sst.IBNode) {
 		var wiringHarnessNode sst.IBNode
 		node.ForAll(func(_ int, s, p sst.IBNode, o sst.Term) error {
 			if o.TermKind() == sst.TermKindIBNode {
-				if o.(sst.IBNode).Is(sso.PartCategory_wiring_harness) {
+				if o.(sst.IBNode).Is(&sso.PartCategory_wiring_harness) {
 					wiringHarnessNode = s
 				}
 			}
@@ -499,26 +503,26 @@ func (ex *extractedData) processStepNodes(node sst.IBNode) {
 			extractTextContent(p, o.(sst.Literal), &product)
 		}
 
-		if p.Is(sso.HasPartVersion) {
-			productDef := o.(sst.IBNode).GetObjects(sso.HasProductDefinition)
+		if p.Is(&sso.HasPartVersion) {
+			productDef := o.(sst.IBNode).GetObjects(&sso.HasProductDefinition)
 			for _, def := range productDef {
 				productDefinitionFormation := ProductDefinitionFormation{}
 				def.(sst.IBNode).ForAll(func(_ int, s, p sst.IBNode, o sst.Term) error {
 					if o.TermKind() == sst.TermKindLiteral {
 						extractTextContent(p, o.(sst.Literal), &productDefinitionFormation)
 					}
-					if p.Is(sso.DefiningGeometry) {
+					if p.Is(&sso.DefiningGeometry) {
 						shapeRepresentation := ShapeRepresentation{}
 						shapeRepresentation.Count = ex.totalLength
 						shapeRepresentation.Type = shapeContent[o.(sst.IBNode).TypeOf().Fragment()]
 						o.(sst.IBNode).ForAll(func(_ int, s, p sst.IBNode, o sst.Term) error {
 							if o.TermKind() == sst.TermKindIBNode {
-								if p.Is(rep.Item) {
+								if p.Is(&rep.Item) {
 									ex.processShapeRepresentation(o.(sst.IBNode), &shapeRepresentation)
 									ex.shapeRepresentationMap[node] = shapeRepresentation
 									ex.totalLength++
 								}
-								if p.Is(rep.DefinitionalRepresentationRelationshipWithSameContext) {
+								if p.Is(&rep.DefinitionalRepresentationRelationshipWithSameContext) {
 									ex.processShapeGeometry(o.(sst.IBNode))
 								}
 							}
@@ -544,13 +548,13 @@ func (ex *extractedData) processShapeRepresentation(node sst.IBNode, shapeRepres
 	axisPlacement.Type = shapeContent[node.TypeOf().Fragment()]
 
 	node.ForAll(func(_ int, s, p sst.IBNode, o sst.Term) error {
-		if p.Is(rep.Location) {
+		if p.Is(&rep.Location) {
 			cartesianPoint = ex.processCartesianPoint(o.(sst.IBNode))
 		}
-		if p.Is(rep.RefDirection) || p.Is(rep.Axis) {
+		if p.Is(&rep.RefDirection) || p.Is(&rep.Axis) {
 			o.(sst.IBNode).ForAll(func(_ int, s, p sst.IBNode, o sst.Term) error {
 				direction.Type = "DIRECTION"
-				if p.Is(rep.DirectionRatios) {
+				if p.Is(&rep.DirectionRatios) {
 					var coordinateParts []string
 					for _, v := range o.(sst.LiteralCollection).Values() {
 						coordinateParts = append(coordinateParts, fmt.Sprintf("%v", v))
@@ -572,7 +576,7 @@ func (ex *extractedData) processCartesianPoint(node sst.IBNode) CartesianPoint {
 	cartesianPoint := CartesianPoint{}
 	node.ForAll(func(_ int, s, p sst.IBNode, o sst.Term) error {
 		cartesianPoint.Type = "CARTESIAN_POINT"
-		if p.Is(rep.Coordinates) {
+		if p.Is(&rep.Coordinates) {
 			var coordinateParts []string
 			for _, v := range o.(sst.LiteralCollection).Values() {
 				coordinateParts = append(coordinateParts, fmt.Sprintf("%v", v))
@@ -592,21 +596,21 @@ func (ex *extractedData) processShapeGeometry(node sst.IBNode) {
 	geometricCurveSet := GeometricCurveSet{}
 	representationContext := RepresentationContext{}
 	node.ForAll(func(_ int, s, p sst.IBNode, o sst.Term) error {
-		if p.Is(rdf.Type) {
+		if p.Is(&rdf.Type) {
 			geometricallyBounded.Type = shapeContent[o.(sst.IBNode).Fragment()]
 		}
-		if p.Is(rep.Item) {
+		if p.Is(&rep.Item) {
 			o.(sst.IBNode).ForAll(func(_ int, s, p sst.IBNode, o sst.Term) error {
 				uniformCurve := UniformCurve{}
-				if p.Is(rdf.Type) {
+				if p.Is(&rdf.Type) {
 					geometricCurveSet.Type = shapeContent[o.(sst.IBNode).Fragment()]
 				}
-				if p.Is(rep.Element) {
+				if p.Is(&rep.Element) {
 					o.(sst.IBNode).ForAll(func(_ int, s, p sst.IBNode, o sst.Term) error {
-						if p.Is(rdf.Type) {
+						if p.Is(&rdf.Type) {
 							uniformCurve.Type = shapeContent[o.(sst.IBNode).Fragment()]
 						}
-						if p.Is(rep.ControlPointsList) {
+						if p.Is(&rep.ControlPointsList) {
 							if itemList, ok := o.(sst.IBNode).AsCollection(); ok {
 								itemList.ForMembers(func(_ int, o sst.Term) {
 									if o.TermKind() == sst.TermKindIBNode {
@@ -617,13 +621,18 @@ func (ex *extractedData) processShapeGeometry(node sst.IBNode) {
 							}
 						}
 						if o.TermKind() == sst.TermKindLiteral {
-							if p.Is(rep.ClosedCurve) {
+							if p.Is(&rep.ClosedCurve) {
 								uniformCurve.ClosedCurve = bool(o.(sst.Boolean))
 							}
-							if p.Is(rep.Degree) {
-								uniformCurve.Degree = int(o.(sst.Integer))
+							if p.Is(&rep.Degree) {
+								degree, err := strconv.Atoi(o.(sst.Integer).String())
+								if err != nil {
+									ex.err = fmt.Errorf("curve degree exceeds int range: %w", err)
+									return ex.err
+								}
+								uniformCurve.Degree = degree
 							}
-							if p.Is(rep.SelfIntersect) {
+							if p.Is(&rep.SelfIntersect) {
 								uniformCurve.SelfIntersect = bool(o.(sst.Boolean))
 							}
 						}
@@ -636,14 +645,19 @@ func (ex *extractedData) processShapeGeometry(node sst.IBNode) {
 				return nil
 			})
 		}
-		if p.Is(rep.ContextOfItems) {
+		if p.Is(&rep.ContextOfItems) {
 			o.(sst.IBNode).ForAll(func(_ int, s, p sst.IBNode, o sst.Term) error {
-				if p.Is(rdf.Type) {
+				if p.Is(&rdf.Type) {
 					representationContext.Type = shapeContent[o.(sst.IBNode).Fragment()]
 				}
 				if o.TermKind() == sst.TermKindLiteral {
-					if p.Is(rep.CoordinateSpaceDimension) {
-						representationContext.Dimension = int(o.(sst.Integer))
+					if p.Is(&rep.CoordinateSpaceDimension) {
+						dimension, err := strconv.Atoi(o.(sst.Integer).String())
+						if err != nil {
+							ex.err = fmt.Errorf("coordinate space dimension exceeds int range: %w", err)
+							return ex.err
+						}
+						representationContext.Dimension = dimension
 					}
 				}
 				return nil

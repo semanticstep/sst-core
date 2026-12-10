@@ -5,6 +5,7 @@ package sst
 import (
 	"bytes"
 	"crypto/sha256"
+	"fmt"
 	"io"
 	"os"
 
@@ -17,6 +18,8 @@ type localFullFs struct {
 	bucketNgr           *bbolt.Bucket
 	dsSortedGraphIDs    []uuid.UUID
 	dsSortedGraphHashes []Hash
+	afterWrite          func() error
+	writeFault          func() error
 }
 
 var (
@@ -97,6 +100,17 @@ func namedGraphByHash(namedGraphs *bbolt.Bucket, h []byte) ([]byte, error) {
 	return content, nil
 }
 
+// putSyncedNamedGraphRevision stores synced content under key, which must be its hash, unless key is stored already.
+func putSyncedNamedGraphRevision(namedGraphs *bbolt.Bucket, key, content []byte) (stored bool, _ error) {
+	if namedGraphs.Get(key) != nil {
+		return false, nil
+	}
+	if h := sha256.Sum256(content); !bytes.Equal(key, h[:]) {
+		return false, fmt.Errorf("%w: NamedGraphRevision %x", errSyncedContentKey, key)
+	}
+	return true, namedGraphs.Put(key, content)
+}
+
 type datasetFileReadWriter struct {
 	keyedFile
 	*byteBuffer
@@ -113,6 +127,26 @@ var (
 func (f datasetFileReadWriter) Stat() (fs.FileInfo, error) { return f, nil }
 func (f datasetFileReadWriter) Size() int64                { return int64(f.Len()) }
 
+func (f datasetFileReadWriter) Write(p []byte) (int, error) {
+	if f.fs.writeFault != nil {
+		if err := f.fs.writeFault(); err != nil {
+			n, _ := f.byteBuffer.Write(p[:len(p)/2])
+			return n, err
+		}
+	}
+	return f.byteBuffer.Write(p)
+}
+
+func (f datasetFileReadWriter) adoptContent(content []byte) error {
+	if f.fs.writeFault != nil {
+		if err := f.fs.writeFault(); err != nil {
+			return err
+		}
+	}
+	*f.byteBuffer = *bytes.NewBuffer(content)
+	return nil
+}
+
 func (f datasetFileReadWriter) Close() error {
 	content := f.Bytes()
 	h := sha256.Sum256(content)
@@ -120,7 +154,12 @@ func (f datasetFileReadWriter) Close() error {
 		f.fs.dsSortedGraphHashes[idx] = h
 		actualHash, _ := f.fs.bucketNgr.Cursor().Seek(h[:])
 		if !bytes.Equal(actualHash, h[:]) {
-			return f.fs.bucketNgr.Put(h[:], content)
+			if err := f.fs.bucketNgr.Put(h[:], content); err != nil {
+				return err
+			}
+		}
+		if f.fs.afterWrite != nil {
+			return f.fs.afterWrite()
 		}
 		return nil
 	}

@@ -47,7 +47,7 @@ var BidirectionalMasterPort = bidirectionalMasterPortI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{MasterPort},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{MasterPort.Element: {}},
 }}
@@ -79,7 +79,7 @@ var FunctionalDefinition = functionalDefinitionI{sst.ElementInfo{
 	Element: sst.Element{Vocabulary: EEDVocabulary, Name: "FunctionalDefinition"},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{},
 }}
@@ -113,7 +113,7 @@ var FunctionalDefinitionElement = functionalDefinitionElementI{sst.ElementInfo{
 	Element: sst.Element{Vocabulary: EEDVocabulary, Name: "FunctionalDefinitionElement"},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{},
 }}
@@ -149,7 +149,7 @@ var FunctionalDefinitionTerminal = functionalDefinitionTerminalI{sst.ElementInfo
 	ASubtypeOf:        []sst.ElementInformer{FunctionalDefinitionElement},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{FunctionalDefinitionElement.Element: {}},
 }}
@@ -186,7 +186,7 @@ var FunctionalInternallNode = functionalInternallNodeI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{FunctionalNode},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{FunctionalDefinitionElement.Element: {}},
 }}
@@ -222,7 +222,7 @@ var FunctionalNetworkDefinition = functionalNetworkDefinitionI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{FunctionalDefinitionElement},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{FunctionalDefinitionElement.Element: {}},
 }}
@@ -258,7 +258,7 @@ var FunctionalNode = functionalNodeI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{FunctionalDefinitionElement},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: true, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -289,7 +289,7 @@ var FunctionalOccurrence = functionalOccurrenceI{sst.ElementInfo{
 	Element: sst.Element{Vocabulary: EEDVocabulary, Name: "FunctionalOccurrence"},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{},
 }}
@@ -323,7 +323,7 @@ var FunctionalOccurrenceTerminal = functionalOccurrenceTerminalI{sst.ElementInfo
 	Element: sst.Element{Vocabulary: EEDVocabulary, Name: "FunctionalOccurrenceTerminal"},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{},
 }}
@@ -361,7 +361,7 @@ var FunctionalTerminalNode = functionalTerminalNodeI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{FunctionalDefinitionTerminal, FunctionalNode},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{FunctionalDefinitionElement.Element: {}, FunctionalDefinitionTerminal.Element: {}},
 }}
@@ -395,7 +395,7 @@ var InputMasterPort = inputMasterPortI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{MasterPort},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{MasterPort.Element: {}},
 }}
@@ -432,7 +432,7 @@ var LayerShapeRepresentation = layerShapeRepresentationI{sst.ElementInfo{
 	Element: sst.Element{Vocabulary: EEDVocabulary, Name: "LayerShapeRepresentation"},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -463,7 +463,7 @@ var MasterPort = masterPortI{sst.ElementInfo{
 	Element: sst.Element{Vocabulary: EEDVocabulary, Name: "MasterPort"},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{},
 }}
@@ -495,7 +495,7 @@ var MasterPortBundle = masterPortBundleI{sst.ElementInfo{
 	Element: sst.Element{Vocabulary: EEDVocabulary, Name: "MasterPortBundle"},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{},
 }}
@@ -527,7 +527,7 @@ var MountingTechnology = mountingTechnologyI{sst.ElementInfo{
 	Element: sst.Element{Vocabulary: EEDVocabulary, Name: "MountingTechnology"},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -556,7 +556,7 @@ var MountingTechnology_surface = mountingTechnology_SurfaceI{sst.ElementInfo{
 	Element: sst.Element{Vocabulary: EEDVocabulary, Name: "MountingTechnology_surface"},
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: true,
 }}
 
@@ -585,7 +585,7 @@ var MountingTechnology_throughHole = mountingTechnology_ThroughHoleI{sst.Element
 	Element: sst.Element{Vocabulary: EEDVocabulary, Name: "MountingTechnology_throughHole"},
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: true,
 }}
 
@@ -618,7 +618,7 @@ var OutputMasterPort = outputMasterPortI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{MasterPort},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{MasterPort.Element: {}},
 }}
@@ -653,7 +653,7 @@ var Package = packageI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{Template},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{Template.Element: {}},
 }}
@@ -692,7 +692,7 @@ var PackageFeature = packageFeatureI{sst.ElementInfo{
 	Element: sst.Element{Vocabulary: EEDVocabulary, Name: "PackageFeature"},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{},
 }}
@@ -733,7 +733,7 @@ var PackageTerminal = packageTerminalI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{PackageFeature},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{PackageFeature.Element: {}},
 }}
@@ -766,7 +766,7 @@ var PackageTerminalTemplate = packageTerminalTemplateI{sst.ElementInfo{
 	Element: sst.Element{Vocabulary: EEDVocabulary, Name: "PackageTerminalTemplate"},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{},
 }}
@@ -798,7 +798,7 @@ var PackageType = packageTypeI{sst.ElementInfo{
 	Element: sst.Element{Vocabulary: EEDVocabulary, Name: "PackageType"},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -828,7 +828,7 @@ var PackageType_BGA = packageType_BGAI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{MountingTechnology_surface},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -858,7 +858,7 @@ var PackageType_DIP = packageType_DIPI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{MountingTechnology_throughHole},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -888,7 +888,7 @@ var PackageType_SIP = packageType_SIPI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{MountingTechnology_throughHole},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -920,7 +920,7 @@ var Template = templateI{sst.ElementInfo{
 	Element: sst.Element{Vocabulary: EEDVocabulary, Name: "Template"},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{},
 }}
@@ -961,7 +961,7 @@ var TemplateContactFeature = templateContactFeatureI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{TemplateFeature},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{TemplateFeature.Element: {}},
 }}
@@ -1000,7 +1000,7 @@ var TemplateFeature = templateFeatureI{sst.ElementInfo{
 	Element: sst.Element{Vocabulary: EEDVocabulary, Name: "TemplateFeature"},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{},
 }}
@@ -1042,7 +1042,7 @@ var TemplateTerminal = templateTerminalI{sst.ElementInfo{
 	ASubtypeOf:        []sst.ElementInformer{TemplateContactFeature},
 
 	AClass: true, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, 
+	AProperty: false, ADatatypeProperty: false, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 	AMainClassSupersedure: map[sst.Element]struct{}{TemplateContactFeature.Element: {}, TemplateFeature.Element: {}},
 }}
@@ -1074,7 +1074,7 @@ var ConnectedTerminal = connectedTerminalI{sst.ElementInfo{
 	ARange:            FunctionalOccurrenceTerminal,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, 
+	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -1107,7 +1107,7 @@ var IpcID = ipcIdI{sst.ElementInfo{
 	ADomain:           Package,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -1140,7 +1140,7 @@ var JedecID = jedecIdI{sst.ElementInfo{
 	ADomain:           Package,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, 
+	AProperty: true, ADatatypeProperty: true, AnObjectProperty: false, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -1169,7 +1169,7 @@ var MapPartTerminalToFunctionalTerminal = mapPartTerminalToFunctionalTerminalI{s
 	ARange:            FunctionalDefinitionTerminal,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, 
+	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -1198,7 +1198,7 @@ var MapPartTerminalToTemplateTerminal = mapPartTerminalToTemplateTerminalI{sst.E
 	ARange:            TemplateTerminal,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, 
+	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -1227,7 +1227,7 @@ var MapPartToFunctional = mapPartToFunctionalI{sst.ElementInfo{
 	ARange:            FunctionalDefinition,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, 
+	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}
 
@@ -1256,6 +1256,6 @@ var MapPartToTemplate = mapPartToTemplateI{sst.ElementInfo{
 	ARange:            Template,
 
 	AClass: false, AnOptionClass: false, AnAbstractClass: false, ARootClass: false,
-	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, 
+	AProperty: true, ADatatypeProperty: false, AnObjectProperty: true, AnIrreflexiveProperty: false,
 	ADatatype: false, AnIndividual: false,
 }}

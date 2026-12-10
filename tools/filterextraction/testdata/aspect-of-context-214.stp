@@ -1,0 +1,55 @@
+ISO-10303-21;
+HEADER;
+FILE_DESCRIPTION(
+/* description */ ('Synthetic AP214 assembly whose part has two references swapped',
+  'a shape aspect names a context as its shape; its shape names the design as its context'),
+/* implementation_level */ '2;1');
+FILE_NAME(
+/* name */ 'aspect-of-context-214',
+/* time_stamp */ '2026-12-09T00:00:00',
+/* author */ (''),
+/* organization */ ('LKSoft'),
+/* preprocessor_version */ 'hand-written',
+/* originating_system */ 'hand-written',
+/* authorization */ '');
+FILE_SCHEMA (('AUTOMOTIVE_DESIGN { 1 0 10303 214 2 1 1}'));
+ENDSEC;
+DATA;
+#1=APPLICATION_CONTEXT('mechanical design');
+#2=APPLICATION_PROTOCOL_DEFINITION('international standard','automotive_design',2001,#1);
+#3=PRODUCT_CONTEXT('',#1,'mechanical');
+#4=PRODUCT_DEFINITION_CONTEXT('part definition',#1,'design');
+#9=DIRECTION('',(0.,0.,1.));
+#10=DIRECTION('',(1.,0.,0.));
+#11=(LENGTH_UNIT() NAMED_UNIT(*) SI_UNIT(.MILLI.,.METRE.));
+#12=(NAMED_UNIT(*) PLANE_ANGLE_UNIT() SI_UNIT($,.RADIAN.));
+#13=(NAMED_UNIT(*) SI_UNIT($,.STERADIAN.) SOLID_ANGLE_UNIT());
+
+#100=PRODUCT('A','Part A','',(#3));
+#101=PRODUCT_DEFINITION_FORMATION('1','',#100);
+#102=PRODUCT_DEFINITION('design','',#101,#4);
+#105=PRODUCT_RELATED_PRODUCT_CATEGORY('part','',(#100,#300));
+#103=PRODUCT_DEFINITION_SHAPE('','',#102);
+#104=SHAPE_DEFINITION_REPRESENTATION(#103,#110);
+#110=SHAPE_REPRESENTATION('Part A',(#113,#116),#120);
+#111=CARTESIAN_POINT('',(0.,0.,0.));
+#112=CARTESIAN_POINT('',(10.,0.,0.));
+#113=AXIS2_PLACEMENT_3D('',#111,#9,#10);
+#116=POLYLINE('',(#111,#112));
+#120=(GEOMETRIC_REPRESENTATION_CONTEXT(3) GLOBAL_UNIT_ASSIGNED_CONTEXT((#11,#12,#13))
+REPRESENTATION_CONTEXT('Part A','3D'));
+
+#200=SHAPE_ASPECT('','',#120,.F.);
+#201=PROPERTY_DEFINITION('','',#200);
+#202=SHAPE_DEFINITION_REPRESENTATION(#201,#210);
+#210=SHAPE_REPRESENTATION('shape for callout',(#216),#103);
+#211=CARTESIAN_POINT('',(0.,5.,0.));
+#212=CARTESIAN_POINT('',(10.,5.,0.));
+#216=POLYLINE('',(#211,#212));
+
+#300=PRODUCT('ASM','Assembly','',(#3));
+#301=PRODUCT_DEFINITION_FORMATION('1','',#300);
+#302=PRODUCT_DEFINITION('design','',#301,#4);
+#303=NEXT_ASSEMBLY_USAGE_OCCURRENCE('1','','',#302,#102,$);
+ENDSEC;
+END-ISO-10303-21;

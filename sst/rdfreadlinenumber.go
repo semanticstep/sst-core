@@ -7,6 +7,7 @@ import (
 	"fmt"
 	"strconv"
 	"strings"
+	"sync/atomic"
 )
 
 type sliceReader interface {
@@ -21,17 +22,21 @@ type sliceReader interface {
 	ReadSlice(delim byte) (line []byte, err error)
 }
 
+// lineNumberReader counts the lines its reader has produced so far, for
+// error messages. The lexer reads from it on its own goroutine while the
+// consumer asks for the count on another, so the count is atomic; nothing
+// else here crosses goroutines, only Read touches the rest.
 type lineNumberReader struct {
 	reader      sliceReader
 	lastSlice   []byte
 	startedLine bool
-	l           int
+	l           atomic.Int64
 }
 
 func (r *lineNumberReader) Read(p []byte) (n int, err error) {
 	if len(r.lastSlice) > 0 {
 		if !r.startedLine {
-			r.l++
+			r.l.Add(1)
 			r.startedLine = true
 		}
 		n = copy(p, r.lastSlice)
@@ -49,7 +54,7 @@ func (r *lineNumberReader) Read(p []byte) (n int, err error) {
 	n = copy(p, r.lastSlice)
 	if n > 0 {
 		if !r.startedLine {
-			r.l++
+			r.l.Add(1)
 			r.startedLine = true
 		}
 		if p[n-1] == '\n' {
@@ -66,7 +71,7 @@ func (r *lineNumberReader) Read(p []byte) (n int, err error) {
 }
 
 func (r *lineNumberReader) line() int {
-	return r.l
+	return int(r.l.Load())
 }
 
 type fileLineError struct {

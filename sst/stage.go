@@ -10,6 +10,7 @@ import (
 	"fmt"
 	"io"
 	"os"
+	"sort"
 	"strings"
 	"time"
 
@@ -28,6 +29,7 @@ var (
 	ErrCommitWasNotCreated                             = errors.New("commit was not created")
 	ErrPreCommitConditionFailed                        = errors.New("pre-commit condition failed")
 	ErrStagesRepositoryMismatch                        = errors.New("stage is already linked to a different repository")
+	ErrUnsupportedTriplexMode                          = errors.New("unsupported TriplexMode")
 )
 
 // TriplexMode is a parameter for all functions and methods that create a new Stage, including
@@ -41,17 +43,27 @@ var (
 // * to use only subject triplexes is most memory efficient
 // * to use only subject and object triplexes is suitable for many applications that require to traverse RDF graphs both in forward and inverse directions
 // * to use all three kinds of triplexes together is optimal for typical SST applications that uses a lot of application specific sub-properties that are also individuals.
-// For the SST version 1.0 only the DefaultTriplexMode is available that uses all three kinds together.
+// APIs that enumerate the triples associated with an IBNode can only return the directions maintained by the selected mode.
+// Mutating operations remain complete: when a required reverse index is absent, SST scans the authoritative Subject Triplexes.
 // The triplex structure is internal to SST and can't be accessed, modified or manipulated by application other than by this parameter.
 type TriplexMode int
 
 const (
 	// The default TriplexMode that manages subject, predicate and object triplex in the internal SST memory structure.
 	DefaultTriplexMode TriplexMode = iota
+	// SubjectObjectTriplexMode manages subject and object triplexes, but not predicate triplexes.
+	SubjectObjectTriplexMode
+	// SubjectTriplexMode manages only subject triplexes.
+	SubjectTriplexMode
 )
+
+func isSupportedTriplexMode(mode TriplexMode) bool {
+	return mode == DefaultTriplexMode || mode == SubjectObjectTriplexMode || mode == SubjectTriplexMode
+}
 
 type stage struct {
 	repo Repository
+	mode TriplexMode
 
 	// the key of these maps should be same type
 	localGraphs      map[uuid.UUID]*namedGraph
@@ -59,6 +71,8 @@ type stage struct {
 
 	// initial value is 1
 	assignedNamedGraphNumber int
+
+	modificationCount uint64 // Advanced by markModified; a cached NamedGraph revision is valid only at its count.
 }
 
 // A Stage is the representation of one or more NamedGraphs in memory together with the IBNodes and triples.
@@ -103,6 +117,11 @@ type Stage interface {
 	// In case the callback function c returns an error, the loop terminates and this method
 	// is returning this error.
 	ForNamedGraphs(c func(ng NamedGraph) error) error
+
+	// FindReifiers returns the RDF 1.1 reifier nodes for the specified triple.
+	// Reifiers in the subject's owning NamedGraph are searched when the subject
+	// is an IBNode. Otherwise all local NamedGraphs in the Stage are searched.
+	FindReifiers(subject Node, predicate Node, object Term) []IBNode
 
 	// ForReferencedNamedGraphs loops through all referenced NamedGraphs in this Stage
 	// and invokes the callback function c for each of them.
@@ -171,9 +190,8 @@ type Stage interface {
 	// IBNodeByVocabulary locates the IBNode with the IRI for the specified vocabulary element.
 	IBNodeByVocabulary(t Elementer) (IBNode, error)
 
-	// Close() ensures that all memory allocated by the stage is released and can be taken away by garbage collection.
-	// After calling this method, the stage can no longer be used and it is invalid.
-	// TODO: ensure all underlying objects become invalid
+	// Close invalidates the Stage and all of its NamedGraphs and IBNodes so their
+	// memory can be reclaimed by garbage collection. Repeated calls are safe.
 	Close()
 
 	// WriteSstFilesDirectory persists the NamedGraphs of this Stage into the
@@ -466,6 +484,12 @@ func (r *MoveAndMergeReport) String() string {
 //	    yes: change the toReferencedNGs to localNGs, and merge fromLocalNGs to toLocalNGs, merge operation will set the modified flag to true
 //	    no: redirect fromLocalNGs to toStage, set modified flag to true when across repositories
 func (to *stage) MoveAndMerge(ctx context.Context, from Stage) (*MoveAndMergeReport, error) {
+	return to.moveAndMerge(ctx, from, true)
+}
+
+// moveAndMerge without rebuildDerived leaves the Object and Predicate Triplexes stale; merging only
+// reads Subject Triplexes, so a caller merging many Stages rebuilds once, after the last.
+func (to *stage) moveAndMerge(ctx context.Context, from Stage, rebuildDerived bool) (*MoveAndMergeReport, error) {
 	var err error
 	report := &MoveAndMergeReport{}
 
@@ -564,8 +588,10 @@ func (to *stage) MoveAndMerge(ctx context.Context, from Stage) (*MoveAndMergeRep
 				"success",
 				map[string]any{"path": "ref->ref"},
 			)
-
 			toNg.(*namedGraph).mergeNodes(fromNg)
+			if fromNg.flags.omittedImport {
+				toNg.(*namedGraph).flags.omittedImport = true
+			}
 		}
 	}
 
@@ -627,7 +653,7 @@ func (to *stage) MoveAndMerge(ctx context.Context, from Stage) (*MoveAndMergeRep
 				// only set true manually when moving across repositories
 				// otherwise, use original modified flag of fromNG, which might be true or false
 				if betweenTwoRepositories {
-					fromNg.flags.modified = true
+					fromNg.markModified()
 
 					// REPORT
 					report.AddAction(
@@ -670,7 +696,7 @@ func (to *stage) MoveAndMerge(ctx context.Context, from Stage) (*MoveAndMergeRep
 					nil,
 				)
 				if betweenTwoRepositories {
-					toNg.(*namedGraph).flags.modified = true
+					toNg.(*namedGraph).markModified()
 
 					// REPORT
 					report.AddAction(
@@ -718,7 +744,7 @@ func (to *stage) MoveAndMerge(ctx context.Context, from Stage) (*MoveAndMergeRep
 							)
 						case toNg.(*namedGraph).checkedOutCommits[0]:
 							// replace toNG by fromNG
-							fromNg.flags.modified = true
+							fromNg.markModified()
 							fromNg.stage = to
 							to.localGraphs[fromNg.id] = fromNg
 
@@ -857,6 +883,16 @@ func (to *stage) MoveAndMerge(ctx context.Context, from Stage) (*MoveAndMergeRep
 		}
 	}
 
+	// MoveAndMerge may redirect an IBNode to an equivalent node that already
+	// exists in the destination Stage. Subject Triplexes are the canonical RDF
+	// data; rebuild the reciprocal Object and Predicate Triplexes only after all
+	// NamedGraphs and node references have reached their final destination.
+	if rebuildDerived {
+		if err = to.rebuildDerivedTriplexes(); err != nil {
+			return report, err
+		}
+	}
+
 	// clear from Stage
 	for k := range fromImpl.localGraphs {
 		delete(fromImpl.localGraphs, k)
@@ -923,7 +959,10 @@ func (to *stage) AlignHistory(from Stage) {
 	for _, fromNg := range fromImpl.localGraphs {
 		if toNg, ok := to.localGraphs[fromNg.id]; ok {
 			copyMetadata(toNg, fromNg)
-		} else if toNg, ok := to.referencedGraphs[fromNg.baseIRI]; ok {
+		} else if toNg, ok := to.referencedGraphs[fromNg.baseIRI]; ok && toNg.flags.omittedImport {
+			// An import checked out WithoutImports is not deleted content; it stays a stand-in.
+			continue
+		} else if ok {
 			// Graph was local in from but is referenced in to.
 			// This means the graph content was effectively deleted.
 			to.localGraphs[toNg.id] = toNg
@@ -956,7 +995,11 @@ func updateNgTriples(fromNg *namedGraph, to *stage) error {
 // update all triples of an IBNode in fromNg by the content in toStage
 func updateIBNodeTriples(fromIBNode *ibNode, to *stage) error {
 	return fromIBNode.forAllTriplexes(func(index int, tx triplex, k triplexKind) (triplex, error) {
-		GlobalLogger.Debug("update IBNode triple", zap.String("fromIBNode", fromIBNode.iriOrID()))
+		if k != subjectTriplexKind {
+			return tx, nil
+		}
+
+		debugNode("update IBNode triple", "fromIBNode", fromIBNode)
 		p := tx.p
 
 		newP := findIBNode(p, to)
@@ -971,12 +1014,12 @@ func updateIBNodeTriples(fromIBNode *ibNode, to *stage) error {
 
 		// update txp
 		if newP != nil {
-			GlobalLogger.Debug("Use newP", zap.String("fragment", p.iriOrID()))
+			debugNode("Use newP", "fragment", p)
 			tx.p = newP
 		}
 		// update tx.t
 		if newO != nil {
-			GlobalLogger.Debug("Use newO", zap.String("fragment", o.iriOrID()))
+			debugNode("Use newO", "fragment", o)
 			tx.t = &newO.typedResource
 		}
 
@@ -984,77 +1027,369 @@ func updateIBNodeTriples(fromIBNode *ibNode, to *stage) error {
 	})
 }
 
+type stageSubjectTriplex struct {
+	subject *ibNode
+	tx      triplex
+}
+
+// rebuildDerivedTriplexes canonicalizes the nodes referenced by Subject
+// Triplexes and rebuilds the reciprocal indexes required by the destination
+// Stage's TriplexMode. Subject Triplexes are the canonical representation of
+// RDF data in a Stage; Object and Predicate Triplexes are derived indexes.
+// rebuildAfterImports finishes an import loader that merged without rebuilding; alreadyLoaded holds
+// the root NamedGraph and each import merged.
+func rebuildAfterImports(s *stage, alreadyLoaded map[uuid.UUID]struct{}) error {
+	if len(alreadyLoaded) <= 1 {
+		return nil
+	}
+	return s.rebuildDerivedTriplexes()
+}
+
+func (to *stage) rebuildDerivedTriplexes() error {
+	_, err := to.rebuildDerivedTriplexesDropping()
+	return err
+}
+
+// rebuildDerivedTriplexesDropping also returns the NamedGraphs it dropped duplicate Subject Triplexes from.
+// Each NamedGraph's Triplexes and kinds are its own, so NamedGraphs rebuild in parallel; every node still
+// gains its reciprocal Triplexes in the order a sequential rebuild would add them.
+func (to *stage) rebuildDerivedTriplexesDropping() (map[*namedGraph]struct{}, error) {
+	if err := to.assertAccess(); err != nil {
+		return nil, err
+	}
+	graphs := to.allNamedGraphs()
+	graphIndex := make(map[*namedGraph]int, len(graphs))
+	for i, g := range graphs {
+		graphIndex[g] = i
+	}
+	largestFirst := make([]int, len(graphs))
+	for i := range largestFirst {
+		largestFirst[i] = i
+	}
+	sort.SliceStable(largestFirst, func(a, b int) bool {
+		return len(graphs[largestFirst[a]].triplexStorage) > len(graphs[largestFirst[b]].triplexStorage)
+	})
+
+	// Objects' types are read while their own NamedGraph is rebuilt, so all types are canonical first.
+	typeErrors := make([]error, len(graphs))
+	forEachParallel(len(graphs), func(k int) {
+		i := largestFirst[k]
+		typeErrors[i] = graphs[i].forAllIBNodes(func(node *ibNode) error {
+			if node.typeOf == nil {
+				return nil
+			}
+			canonicalType, err := to.canonicalIBNode(node.typeOf)
+			if err != nil {
+				return err
+			}
+			node.typeOf = canonicalType
+			return nil
+		})
+	})
+	if err := errors.Join(typeErrors...); err != nil {
+		return nil, wrapError(err)
+	}
+
+	rebuilt := make([]rebuiltGraph, len(graphs))
+	forEachParallel(len(graphs), func(k int) {
+		i := largestFirst[k]
+		rebuilt[i].err = to.rebuildSubjectTriplexes(graphs[i], graphIndex, &rebuilt[i])
+	})
+	dropped := map[*namedGraph]struct{}{}
+	for i := range rebuilt {
+		if rebuilt[i].err != nil {
+			return nil, wrapError(rebuilt[i].err)
+		}
+		if rebuilt[i].dropped {
+			dropped[graphs[i]] = struct{}{}
+		}
+	}
+
+	forEachParallel(len(graphs), func(k int) {
+		target := largestFirst[k]
+		for i := range rebuilt {
+			for _, ref := range rebuilt[i].reciprocals[target] {
+				subject := rebuilt[i].subjects[ref&^predicateReciprocal]
+				if ref&predicateReciprocal != 0 {
+					addTriplexAtOrAfter(subject.tx.p, 0, triplex{p: subject.subject, t: subject.tx.t}, predicateTriplexKind)
+				} else {
+					addTriplexAtOrAfter(subject.tx.t.asIBNode(), 0, triplex{p: subject.tx.p, t: &subject.subject.typedResource}, objectTriplexKind)
+				}
+			}
+		}
+	})
+
+	return dropped, nil
+}
+
+type rebuiltGraph struct {
+	subjects []stageSubjectTriplex
+	// reciprocals lists, by the index of the NamedGraph that holds it, each node's reciprocal Triplexes to add:
+	// a subjects index, with predicateReciprocal set for a Predicate Triplex and clear for an Object Triplex.
+	reciprocals map[int][]uint32
+	dropped     bool
+	err         error
+}
+
+const predicateReciprocal = 1 << 31
+
+// rebuildSubjectTriplexes canonicalizes and deduplicates g's Subject Triplexes, drops its derived ones,
+// and records in r the reciprocal Triplexes each kept one needs.
+func (to *stage) rebuildSubjectTriplexes(g *namedGraph, graphIndex map[*namedGraph]int, r *rebuiltGraph) error {
+	r.reciprocals = map[int][]uint32{}
+	addReciprocal := func(holder *namedGraph, ref uint32) error {
+		i, ok := graphIndex[holder]
+		if !ok {
+			return fmt.Errorf("NamedGraph %s is not in the destination Stage", holder.baseIRI)
+		}
+		r.reciprocals[i] = append(r.reciprocals[i], ref)
+		return nil
+	}
+	tracksObjects := to.tracksObjectTriplexes()
+	var seenNodes triplexSet
+	var otherTriplexes []triplex
+	return g.forAllIBNodes(func(node *ibNode) error {
+		// SST-013 (#1635): comparing each Subject Triple with all earlier
+		// Triples of this subject made rebuilding quadratic for nodes with
+		// many Objects, such as a BOM root linking to every line. Use a
+		// temporary per-subject set instead. Predicates and IBNode Objects
+		// are canonicalized below before lookup, so pointer pairs preserve
+		// triplexesEqual's node identity rule. This final deduplication also
+		// handles Triples that become equal only after canonicalization.
+		seenNodes.reset()
+		otherTriplexes = otherTriplexes[:0]
+		return node.forAllTriplexes(func(index int, tx triplex, kind triplexKind) (triplex, error) {
+			if kind != subjectTriplexKind {
+				node.deleteTriplexAt(index)
+				return triplex{}, nil
+			}
+
+			predicate, err := to.canonicalIBNode(tx.p)
+			if err != nil {
+				return triplex{}, err
+			}
+			tx.p = predicate
+
+			if isResourceTypeIBNode(tx.t) {
+				object, err := to.canonicalIBNode(tx.t.asIBNode())
+				if err != nil {
+					return triplex{}, err
+				}
+				tx.t = &object.typedResource
+			}
+
+			duplicate := false
+			if isResourceTypeIBNode(tx.t) {
+				// rdf:first encodes ordered TermCollection occurrences;
+				// triplexesEqual deliberately does not deduplicate them.
+				if !tx.p.isVocabularyElement(rdfFirst) {
+					duplicate = seenNodes.add(tx)
+				}
+			} else {
+				// Keep the existing value comparison for Literals and
+				// LiteralCollections; equal values can have different pointers.
+				// The node-Object fast path does not change these rules.
+				for _, existing := range otherTriplexes {
+					if triplexesEqual(existing, tx, false) {
+						duplicate = true
+						break
+					}
+				}
+				if !duplicate {
+					otherTriplexes = append(otherTriplexes, tx)
+				}
+			}
+			if duplicate {
+				node.deleteTriplexAt(index)
+				r.dropped = true
+				return triplex{}, nil
+			}
+
+			at := uint32(len(r.subjects))
+			if at >= predicateReciprocal {
+				return triplex{}, fmt.Errorf("NamedGraph %s has more Subject Triplexes than a rebuild indexes", g.baseIRI)
+			}
+			r.subjects = append(r.subjects, stageSubjectTriplex{subject: node, tx: tx})
+			if tracksObjects && isResourceTypeIBNode(tx.t) {
+				if object := tx.t.asIBNode(); !object.isPredefinedIBNode() {
+					if err := addReciprocal(object.ng, at); err != nil {
+						return triplex{}, err
+					}
+				}
+			}
+			if !tx.p.isPredefinedIBNode() && tx.p.arePredicateTriplexesTracked() {
+				if err := addReciprocal(tx.p.ng, at|predicateReciprocal); err != nil {
+					return triplex{}, err
+				}
+			}
+			return tx, nil
+		})
+	})
+}
+
+// triplexSet holds one subject's Triplexes, scanned while few, so most subjects allocate nothing.
+type triplexSet struct {
+	few  []triplex
+	many map[triplex]struct{}
+}
+
+func (s *triplexSet) reset() {
+	s.few, s.many = s.few[:0], nil
+}
+
+// add reports whether tx was added before.
+func (s *triplexSet) add(tx triplex) bool {
+	if s.many != nil {
+		if _, seen := s.many[tx]; seen {
+			return true
+		}
+		s.many[tx] = struct{}{}
+		return false
+	}
+	for _, seen := range s.few {
+		if seen == tx {
+			return true
+		}
+	}
+	s.few = append(s.few, tx)
+	if len(s.few) > 32 {
+		s.many = make(map[triplex]struct{}, 2*len(s.few))
+		for _, seen := range s.few {
+			s.many[seen] = struct{}{}
+		}
+	}
+	return false
+}
+
+func (to *stage) canonicalIBNode(node *ibNode) (*ibNode, error) {
+	if node.isPredefinedIBNode() {
+		return node, nil
+	}
+	if canonical := findIBNode(node, to); canonical != nil {
+		return canonical, nil
+	}
+	return nil, wrapError(fmt.Errorf("IBNode %s is not present in the destination Stage", node.iriOrID()))
+}
+
+func (to *stage) allNamedGraphs() []*namedGraph {
+	graphs := make([]*namedGraph, 0, len(to.localGraphs)+len(to.referencedGraphs))
+	for _, g := range to.localGraphs {
+		graphs = append(graphs, g)
+	}
+	for _, g := range to.referencedGraphs {
+		graphs = append(graphs, g)
+	}
+	return graphs
+}
+
+func hasTriplex(node *ibNode, expected triplex, kind triplexKind) bool {
+	found := false
+	_ = node.forAllTriplexes(func(_ int, tx triplex, actualKind triplexKind) (triplex, error) {
+		if actualKind == kind && triplexesEqual(tx, expected, true) {
+			found = true
+		}
+		return tx, nil
+	})
+	return found
+}
+
+// validateTriplexIndexes verifies that the derived Object and Predicate
+// Triplexes are exactly backed by Subject Triplexes.
+func (to *stage) validateTriplexIndexes() error {
+	if err := to.assertAccess(); err != nil {
+		return err
+	}
+
+	for _, g := range to.allNamedGraphs() {
+		if err := g.forAllIBNodes(func(node *ibNode) error {
+			return node.forAllTriplexes(func(_ int, tx triplex, kind triplexKind) (triplex, error) {
+				switch kind {
+				case subjectTriplexKind:
+					if to.tracksObjectTriplexes() && isResourceTypeIBNode(tx.t) {
+						object := tx.t.asIBNode()
+						if !object.isPredefinedIBNode() && !hasTriplex(object,
+							triplex{p: tx.p, t: &node.typedResource}, objectTriplexKind) {
+							return triplex{}, wrapError(fmt.Errorf(
+								"Object Triplex not found for %s --%s--> %s",
+								node.iriOrID(), tx.p.iriOrID(), object.iriOrID(),
+							))
+						}
+					}
+					if !tx.p.isPredefinedIBNode() && tx.p.arePredicateTriplexesTracked() && !hasTriplex(tx.p,
+						triplex{p: node, t: tx.t}, predicateTriplexKind) {
+						return triplex{}, wrapError(fmt.Errorf(
+							"Predicate Triplex not found for %s --%s--> %s",
+							node.iriOrID(), tx.p.iriOrID(), termToString(triplexToObject(tx)),
+						))
+					}
+				case objectTriplexKind:
+					if !to.tracksObjectTriplexes() {
+						return triplex{}, wrapError(errors.New("unexpected Object Triplex in SubjectTriplexMode"))
+					}
+					subject := tx.t.asIBNode()
+					if !hasTriplex(subject, triplex{p: tx.p, t: &node.typedResource}, subjectTriplexKind) {
+						return triplex{}, wrapError(fmt.Errorf(
+							"Subject Triplex not found for Object index %s --%s--> %s",
+							subject.iriOrID(), tx.p.iriOrID(), node.iriOrID(),
+						))
+					}
+				case predicateTriplexKind:
+					if !to.tracksPredicateTriplexes() {
+						return triplex{}, wrapError(errors.New("unexpected Predicate Triplex for the Stage TriplexMode"))
+					}
+					subject := tx.p
+					if !hasTriplex(subject, triplex{p: node, t: tx.t}, subjectTriplexKind) {
+						return triplex{}, wrapError(fmt.Errorf(
+							"Subject Triplex not found for Predicate index %s --%s--> %s",
+							subject.iriOrID(), node.iriOrID(), termToString(triplexToObject(tx)),
+						))
+					}
+				default:
+					return triplex{}, wrapError(fmt.Errorf("unexpected Triplex kind %d", kind))
+				}
+				return tx, nil
+			})
+		}); err != nil {
+			return wrapError(err)
+		}
+	}
+	return nil
+}
+
 // look for p ibNode in toStage and return it
 // if not found, return nil
 // if found, return new found p ibNode
 func findIBNode(p *ibNode, to *stage) *ibNode {
-	var newP *ibNode
-
-	switch p.ibNodeType().(type) {
+	graph := to.localGraphs[p.ng.id]
+	if graph == nil {
+		graph = to.referencedGraphs[p.ng.baseIRI]
+		if graph == nil {
+			// Preserve UUID matching for an alias of a referenced NamedGraph.
+			for _, candidate := range to.referencedGraphs {
+				if candidate.id == p.ng.id {
+					graph = candidate
+					break
+				}
+			}
+		}
+	}
+	if graph == nil {
+		return nil
+	}
+	switch node := p.ibNodeType().(type) {
 	case *ibNodeString:
-		pNgId := p.ng.id
-		// found Ng in toStage
-		var pNgNew *namedGraph
-		found := false
-		for _, ng := range to.localGraphs {
-			if ng.id == pNgId {
-				pNgNew = ng
-				found = true
-			}
+		if found := graph.stringNodes[node.fragment]; found != nil {
+			return found.asIBNode()
 		}
-		if !found {
-			for _, ng := range to.referencedGraphs {
-				if ng.id == pNgId {
-					pNgNew = ng
-					found = true
-				}
-			}
-		}
-
-		// continue looking for IBNodes, if found, use the found one
-		if found {
-			newPStringNode, existed := pNgNew.stringNodes[p.asStringIBNode().fragment]
-			if existed {
-				newP = newPStringNode.asIBNode()
-			}
-		} else {
-			// do nothing, keep original
-		}
-
 	case *ibNodeUuid:
-		pNgId := p.ng.id
-		// found Ng in toStage
-		var pNgNew *namedGraph
-		found := false
-		for _, ng := range to.localGraphs {
-			if ng.id == pNgId {
-				pNgNew = ng
-				found = true
-			}
-		}
-		if !found {
-			for _, ng := range to.referencedGraphs {
-				if ng.id == pNgId {
-					pNgNew = ng
-					found = true
-				}
-			}
-		}
-
-		// continue looking for IBNodes
-		if found {
-			newPUuidNode, existed := pNgNew.uuidNodes[p.asUuidIBNode().id]
-			if existed {
-				newP = newPUuidNode.asIBNode()
-			}
-		} else {
-			// do nothing
+		if found := graph.uuidNodes[node.id]; found != nil {
+			return found.asIBNode()
 		}
 	default:
 		panic(fmt.Sprintf("findIBNode: unknown IBNode type %T", p.ibNodeType()))
 	}
 
-	return newP
+	return nil
 }
 
 // merge all IBNodes in the fromNG with the IBNodes in toNG.
@@ -1071,7 +1406,7 @@ func (toNg *namedGraph) mergeNodes(fromNg *namedGraph) {
 		}
 		// If the IBNode(include blankNodes) does not exist, then move it over with all it's triples and remove it from the remaining fromNG
 		if !found {
-			GlobalLogger.Debug("move IBNode", zap.String("fromIBNode", fromIBNode.iriOrID()))
+			debugNode("move IBNode", "fromIBNode", fromIBNode)
 
 			copyNodeToNamedGraph(toNg, fromIBNode)
 
@@ -1085,8 +1420,43 @@ func (toNg *namedGraph) mergeNodes(fromNg *namedGraph) {
 			// merge the fromNode with the toNode: This is done by moving over all triples from the fromNode to the toNode.
 			// While doing so all usages in subject and predicate triples of the from-IBNode in the remaining toStage needs to be updated,
 			// as the toNode will cease to exist afterwards
-			GlobalLogger.Debug("choose existed IBNode", zap.String("toIBNode", toIBNode.iriOrID()))
+			debugNode("choose existed IBNode", "toIBNode", toIBNode)
+			var target *ibNode
+			switch ib := toIBNode.(type) {
+			case *ibNode:
+				target = ib
+			case *ibNodeString:
+				target = &ib.ibNode
+			case *ibNodeUuid:
+				target = &ib.ibNode
+			default:
+				return fmt.Errorf("unrecognized IBNode type: %T", ib)
+			}
+			if target.typeOf == nil {
+				target.typeOf = fromIBNode.typeOf
+			}
+			// SST-013 (#1635): CheckTriple rescanned the growing target for
+			// every incoming Triple, giving quadratic work and repeated IRI
+			// allocations for a BOM root with many line links. Index existing
+			// IRI-object Subject Triples once, then look up and record each
+			// incoming predicate/Object IRI pair. IRI keys retain cross-Stage
+			// equality while source nodes are still being moved; their pointers
+			// are not yet guaranteed to be canonical. Membership work for these
+			// Triples is expected O(existing + incoming), with a temporary map
+			// scoped to this node merge rather than a persistent index.
+			//
+			// Use the same lookup path when promoting a referenced NamedGraph
+			// with no Subject Triples: its initially empty map also prevents
+			// duplicates among incoming Triples, without an empty-target branch.
+			// Blank Nodes, TermCollections and Literal values retain their
+			// existing comparison paths to preserve their distinct semantics.
+			var seenIRIs map[[2]iriKey]struct{}
+
 			fromIBNode.forAllTriplexes(func(index int, tx triplex, k triplexKind) (triplex, error) {
+				if k != subjectTriplexKind {
+					return tx, nil
+				}
+
 				p := tx.p
 
 				newP := findIBNode(p, toNg.stage)
@@ -1101,58 +1471,67 @@ func (toNg *namedGraph) mergeNodes(fromNg *namedGraph) {
 
 				// update txp
 				if newP != nil {
-					GlobalLogger.Debug("Use newP", zap.String("fragment", p.iriOrID()))
+					debugNode("Use newP", "fragment", p)
 					tx.p = newP
 				}
 
 				// update tx.t
 				if newO != nil {
-					GlobalLogger.Debug("Use newO", zap.String("fragment", o.iriOrID()))
+					debugNode("Use newO", "fragment", o)
 					tx.t = &newO.typedResource
 				}
 
-				pString := p.iriOrID()
-				oString := termToString(triplexToObject(tx))
-				GlobalLogger.Debug("addTriplex", zap.String("sub", toIBNode.iriOrID()), zap.String("pred", pString), zap.String("obj", oString))
+				debugTriple("addTriplex", toIBNode, p, tx)
 
 				// add triplex to toIBNode if this triplex is not existed before
 				switch resourceTypeRecursive(tx.t) {
 				case resourceTypeIBNode:
 					o = tx.t.asIBNode()
-					if toIBNode.CheckTriple(tx.p, o) {
-						GlobalLogger.Debug("skip existed triplex", zap.String("sub", toIBNode.iriOrID()), zap.String("pred", pString), zap.String("obj", oString))
+					exists := false
+					if o.IsIRINode() && !o.IsTermCollection() {
+						if seenIRIs == nil {
+							seenIRIs = make(map[[2]iriKey]struct{})
+							_ = target.forAllTriplexes(func(_ int, existing triplex, kind triplexKind) (triplex, error) {
+								if kind == subjectTriplexKind && isResourceTypeIBNode(existing.t) {
+									object := existing.t.asIBNode()
+									if object.IsIRINode() && !object.IsTermCollection() {
+										seenIRIs[[2]iriKey{iriKeyOf(existing.p), iriKeyOf(object)}] = struct{}{}
+									}
+								}
+								return existing, nil
+							})
+						}
+						key := [2]iriKey{iriKeyOf(tx.p), iriKeyOf(o)}
+						_, exists = seenIRIs[key]
+						seenIRIs[key] = struct{}{}
+					} else {
+						exists = toIBNode.CheckTriple(tx.p, o)
+					}
+					if exists {
+						debugTriple("skip existed triplex", toIBNode, p, tx)
 						return tx, nil
 					}
 				case resourceTypeLiteral:
 					li := tx.t.asLiteral()
 					if toIBNode.CheckTriple(tx.p, li) {
-						GlobalLogger.Debug("skip existed Literal triplex", zap.String("sub", toIBNode.iriOrID()), zap.String("pred", pString), zap.String("obj", oString))
+						debugTriple("skip existed Literal triplex", toIBNode, p, tx)
 						return tx, nil
 					}
 				case resourceTypeLiteralCollection:
 					lic := tx.t.asLiteralCollection()
 					if toIBNode.CheckTriple(tx.p, lic) {
-						GlobalLogger.Debug("skip existed LiterCollection triplex", zap.String("sub", toIBNode.iriOrID()), zap.String("pred", pString), zap.String("obj", oString))
+						debugTriple("skip existed LiterCollection triplex", toIBNode, p, tx)
 						return tx, nil
 					}
 				}
 
 				switch ib := toIBNode.(type) {
 				case *ibNode:
-					addTriplexAtOrAfter(ib, 0, tx, k)
-					if ib.typeOf == nil {
-						ib.typeOf = fromIBNode.typeOf
-					}
+					addTriplexAtOrAfter(ib, 0, tx, subjectTriplexKind)
 				case *ibNodeString:
-					addTriplexAtOrAfter(&ib.ibNode, 0, tx, k)
-					if ib.typeOf == nil {
-						ib.typeOf = fromIBNode.typeOf
-					}
+					addTriplexAtOrAfter(&ib.ibNode, 0, tx, subjectTriplexKind)
 				case *ibNodeUuid:
-					addTriplexAtOrAfter(&ib.ibNode, 0, tx, k)
-					if ib.typeOf == nil {
-						ib.typeOf = fromIBNode.typeOf
-					}
+					addTriplexAtOrAfter(&ib.ibNode, 0, tx, subjectTriplexKind)
 				default:
 					return tx, fmt.Errorf("unrecognized IBNode type: %T", ib)
 				}
@@ -1171,10 +1550,41 @@ func (toNg *namedGraph) mergeNodes(fromNg *namedGraph) {
 		toNg.isImportedBy[isImportedID] = ng
 	}
 
-	toNg.checkedOutCommits = append(toNg.checkedOutCommits, fromNg.checkedOutCommits...)
-	toNg.checkedOutNGRevisions = append(toNg.checkedOutNGRevisions, fromNg.checkedOutNGRevisions...)
-	toNg.checkedOutDSRevisions = append(toNg.checkedOutDSRevisions, fromNg.checkedOutDSRevisions...)
-	toNg.flags.modified = true
+	// A local graph, or another stand-in, already carries the lineage an omitted stand-in records.
+	if !fromNg.flags.omittedImport || (toNg.flags.isReferenced && !toNg.flags.omittedImport) {
+		toNg.checkedOutCommits = append(toNg.checkedOutCommits, fromNg.checkedOutCommits...)
+		toNg.checkedOutNGRevisions = append(toNg.checkedOutNGRevisions, fromNg.checkedOutNGRevisions...)
+		toNg.checkedOutDSRevisions = append(toNg.checkedOutDSRevisions, fromNg.checkedOutDSRevisions...)
+	}
+	toNg.markModified()
+}
+
+// iriKey is equal for two IRI IBNodes exactly when their IRIs are, without building them.
+type iriKey struct {
+	graph    string
+	fragment string
+	id       uuid.UUID
+}
+
+func iriKeyOf(n *ibNode) iriKey {
+	if u, ok := n.ibNodeType().(*ibNodeUuid); ok {
+		return iriKey{graph: n.ng.baseIRI, id: u.id}
+	}
+	return iriKey{graph: n.ng.baseIRI, fragment: n.Fragment()}
+}
+
+// debugNode and debugTriple name nodes only when debug entries are written: naming every merged Triple
+// otherwise allocates more than the merge itself.
+func debugNode(msg, key string, n IBNode) {
+	if ce := GlobalLogger.Check(zap.DebugLevel, msg); ce != nil {
+		ce.Write(zap.String(key, n.iriOrID()))
+	}
+}
+
+func debugTriple(msg string, s IBNode, p *ibNode, tx triplex) {
+	if ce := GlobalLogger.Check(zap.DebugLevel, msg); ce != nil {
+		ce.Write(zap.String("sub", s.iriOrID()), zap.String("pred", p.iriOrID()), zap.String("obj", termToString(triplexToObject(tx))))
+	}
 }
 
 // return ibNode's fragment or ID as string
@@ -1214,10 +1624,8 @@ func termToString(tm Term) string {
 	return oString
 }
 
-func (s *stage) CopyAndMerge(from Stage) error { return nil }
-
 func (to *stage) CreateNamedGraph(iri IRI) NamedGraph {
-	graph := newNamedGraphIRI(to, iri, false, true)
+	graph := newNamedGraphIRI(to, iri, false)
 	// log.Println("create local graph:", iri)
 	GlobalLogger.Debug("create local graph", zap.String("iri", iri.String()))
 
@@ -1256,6 +1664,34 @@ func (to *stage) ForNamedGraphs(c func(ng NamedGraph) error) error {
 		}
 	}
 	return nil
+}
+
+func (to *stage) FindReifiers(subject Node, predicate Node, object Term) []IBNode {
+	if subjectIBNode, ok := subject.(IBNode); ok {
+		graph := subjectIBNode.OwningGraph()
+		if graph != nil && graph.Stage() == to {
+			return findReifiersInNamedGraph(graph, subject, predicate, object)
+		}
+	}
+
+	var reifiers []IBNode
+	for _, graph := range to.NamedGraphs() {
+		reifiers = append(reifiers, findReifiersInNamedGraph(graph, subject, predicate, object)...)
+	}
+	return reifiers
+}
+
+func findReifiersInNamedGraph(graph NamedGraph, subject Node, predicate Node, object Term) []IBNode {
+	var reifiers []IBNode
+	for _, node := range graph.GetSortedIBNodes() {
+		if node.IsReifier() &&
+			node.CheckTriple(rdfSubject, subject) &&
+			node.CheckTriple(rdfPredicate, predicate) &&
+			node.CheckTriple(rdfObject, object) {
+			reifiers = append(reifiers, node)
+		}
+	}
+	return reifiers
 }
 
 func (to *stage) ForReferencedNamedGraphs(c func(ng NamedGraph) error) error {
@@ -1325,12 +1761,30 @@ func (to *stage) assertAccess() error {
 // Creates a new Stage for ephemeral data as it is not linked to any SST Repository.
 // To make created data in an ephemeral stage persistent the data needs to be moved or copied into another
 // Stage that is linked to a SST Repository by [sst.MoveAndMerge()].
+// OpenStage returns nil when mode is not supported.
 func OpenStage(mode TriplexMode) Stage {
+	return newStage(nil, mode)
+}
+
+func newStage(repo Repository, mode TriplexMode) Stage {
+	if !isSupportedTriplexMode(mode) {
+		return nil
+	}
 	return &stage{
+		repo:                     repo,
+		mode:                     mode,
 		localGraphs:              map[uuid.UUID]*namedGraph{},
 		referencedGraphs:         map[string]*namedGraph{},
 		assignedNamedGraphNumber: 1,
 	}
+}
+
+func (to *stage) tracksPredicateTriplexes() bool {
+	return to != nil && to.mode == DefaultTriplexMode
+}
+
+func (to *stage) tracksObjectTriplexes() bool {
+	return to != nil && to.mode != SubjectTriplexMode
 }
 
 // get referencedGraph in referencedGraphs, if not exist, creates one
@@ -1346,7 +1800,7 @@ func (to *stage) referencedGraphByURI(baseURI string) (ng *namedGraph) {
 	if ok {
 		return ng
 	}
-	ng = newNamedGraphIRI(to, IRI(baseURI), true, false)
+	ng = newNamedGraphIRI(to, IRI(baseURI), true)
 	// log.Println("create referenced graph:", baseURI)
 
 	_, err = ng.createIRIStringNode("")
@@ -1387,6 +1841,11 @@ func (to *stage) Commit(ctx context.Context, message string, branch string) (Has
 	if to.repo == nil {
 		return emptyHash, nil, ErrStageNotLinkToRepository
 	}
+	for _, ng := range to.referencedGraphs {
+		if ng.flags.omittedImport {
+			return emptyHash, nil, ErrImportsNotCheckedOut
+		}
+	}
 
 	newCommitID, modifiedDataset, err := to.repo.commitNewVersion(ctx, to, message, branch)
 
@@ -1406,9 +1865,14 @@ func (to *stage) vocabularyElementToIBNode(t Element) *ibNode {
 	}
 
 	var ng *namedGraph
-	// look for Ng in localGraphs
-	for _, val := range to.localGraphs {
-		if val.baseIRI == t.Vocabulary.BaseIRI {
+	// A graph's id derives from its base IRI, so this finds the local graph without scanning them all.
+	id, registered := vocabularyGraphIDs[t.Vocabulary.BaseIRI]
+	var err error
+	if !registered {
+		id, err = iriToUUID(IRI(t.Vocabulary.BaseIRI))
+	}
+	if err == nil {
+		if val, found := to.localGraphs[id]; found && val.baseIRI == t.Vocabulary.BaseIRI {
 			ng = val
 		}
 	}
@@ -1443,6 +1907,15 @@ func (to *stage) vocabularyElementToIBNode(t Element) *ibNode {
 		return ib
 	}
 	return et.(*ibNode)
+}
+
+// Resolve graph IRIs directly; converting them to vocabulary Elements would
+// discard the distinction between a graph IRI and an empty-fragment Element.
+func (to *stage) iriToIBNode(iri IRI) *ibNode {
+	if iri != "" && !strings.ContainsRune(iri.String(), '#') {
+		return iriToNodeInStage(iri, to).(*ibNode)
+	}
+	return to.vocabularyElementToIBNode(iri.VocabularyElement())
 }
 
 func (to *stage) Repository() Repository {
@@ -1519,6 +1992,9 @@ func (to *stage) IBNodeByVocabulary(t Elementer) (IBNode, error) {
 	if err != nil {
 		return nil, err
 	}
+	if iri, ok := t.(IRI); ok {
+		return to.iriToIBNode(iri), nil
+	}
 
 	ve := t.VocabularyElement()
 
@@ -1526,34 +2002,51 @@ func (to *stage) IBNodeByVocabulary(t Elementer) (IBNode, error) {
 	return et, err
 }
 
-// Close() makes the contents of the stage nil.
+// Close invalidates the Stage and all NamedGraphs and IBNodes that belong to it.
 func (to *stage) Close() {
+	if to == nil {
+		return
+	}
+
 	for _, g := range to.localGraphs {
-		for _, node := range g.stringNodes {
-			node.Delete()
-		}
-
-		for _, node := range g.uuidNodes {
-			node.Delete()
-		}
-
-		g.stage = nil
-		g.triplexStorage = nil
-		g.triplexKinds = nil
+		invalidateStageNamedGraph(g)
 	}
 	for _, ng := range to.referencedGraphs {
-		if ng != nil {
-			// Note: We don't delete nodes from referenced graphs here because
-			// referenced nodes are read-only and cannot be modified/deleted.
-			// The referenced graph structure is still cleaned up by nil'ing the fields.
-			ng.stage = nil
-			ng.triplexStorage = nil
-			ng.triplexKinds = nil
-		}
+		invalidateStageNamedGraph(ng)
 	}
 
 	to.localGraphs, to.referencedGraphs = nil, nil
 	to.repo = nil
+}
+
+// invalidateStageNamedGraph invalidates a NamedGraph as part of closing its
+// complete Stage. It deliberately does not call IBNode.Delete: Close is a
+// lifecycle operation, not an RDF mutation, and therefore does not need to
+// remove reciprocal Triplexes one by one.
+func invalidateStageNamedGraph(g *namedGraph) {
+	if g == nil {
+		return
+	}
+
+	for _, node := range g.stringNodes {
+		node.ng = nil
+		node.triplexStart, node.triplexEnd = 0, 0
+	}
+	for _, node := range g.uuidNodes {
+		node.ng = nil
+		node.triplexStart, node.triplexEnd = 0, 0
+	}
+
+	g.stage = nil
+	g.stringNodes = nil
+	g.uuidNodes = nil
+	g.triplexStorage = nil
+	g.triplexKinds = nil
+	g.directImports = nil
+	g.isImportedBy = nil
+	g.checkedOutCommits = nil
+	g.checkedOutNGRevisions = nil
+	g.checkedOutDSRevisions = nil
 }
 
 // IsValid returns true if the Stage is valid and represents the non-zero value of Stage type.
@@ -1566,10 +2059,21 @@ func (to *stage) IsValid() bool {
 // modifiedDatasets returns a map of dataset UUIDs that needs to been modified in the stage according to the modified flag of NamedGraphs.
 // e.g. If NG-A imports NG-B, and NG-B is modified, then both NG-A and NG-B's Dataset-Revision-Hash need to be modified.
 func (to *stage) modifiedDatasets() map[uuid.UUID]struct{} {
+	modifiedIDs := make([]uuid.UUID, 0)
+	for id, ng := range to.localGraphs {
+		if ng.flags.modified {
+			modifiedIDs = append(modifiedIDs, id)
+		}
+	}
+	return to.modifiedDatasetsFor(modifiedIDs)
+}
+
+func (to *stage) modifiedDatasetsFor(modifiedIDs []uuid.UUID) map[uuid.UUID]struct{} {
 	modifiedDatasetsMap := make(map[uuid.UUID]struct{})
 
-	for _, ng := range to.localGraphs {
-		if ng.flags.modified {
+	for _, id := range modifiedIDs {
+		ng := to.localGraphs[id]
+		if ng != nil {
 			// fmt.Println("modified NG of the stage:", ng.baseIRI)
 			modifiedDatasetsMap[ng.id] = struct{}{}
 

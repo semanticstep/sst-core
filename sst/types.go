@@ -141,14 +141,64 @@ var (
 		},
 	}
 
-	// combine val and langTag into one string, the last 2 bytes are for the langTag.
-	// There is no separator between LangString value and langTag.
+	// LangString separates text and language tag with NUL in internal storage.
 	literalTypeLangString = ibNodeString{
 		fragment: "langString",
 		ibNode: ibNode{
 			typedResource: typedResource{typeOf: &literalResourceType.ibNode},
 			flags:         iriNodeType | stringNode,
 			ng:            &staticRdfGraph,
+		},
+	}
+
+	literalTypeDecimal = ibNodeString{
+		fragment: "decimal",
+		ibNode: ibNode{
+			typedResource: typedResource{typeOf: &literalResourceType.ibNode},
+			flags:         iriNodeType | stringNode,
+			ng:            &staticXSDGraph,
+		},
+	}
+
+	literalTypePositiveInteger = ibNodeString{
+		fragment: "positiveInteger",
+		ibNode: ibNode{
+			typedResource: typedResource{typeOf: &literalResourceType.ibNode},
+			flags:         iriNodeType | stringNode,
+			ng:            &staticXSDGraph,
+		},
+	}
+	literalTypeNonNegativeInteger = ibNodeString{
+		fragment: "nonNegativeInteger",
+		ibNode: ibNode{
+			typedResource: typedResource{typeOf: &literalResourceType.ibNode},
+			flags:         iriNodeType | stringNode,
+			ng:            &staticXSDGraph,
+		},
+	}
+	literalTypeNegativeInteger = ibNodeString{
+		fragment: "negativeInteger",
+		ibNode: ibNode{
+			typedResource: typedResource{typeOf: &literalResourceType.ibNode},
+			flags:         iriNodeType | stringNode,
+			ng:            &staticXSDGraph,
+		},
+	}
+	literalTypeNonPositiveInteger = ibNodeString{
+		fragment: "nonPositiveInteger",
+		ibNode: ibNode{
+			typedResource: typedResource{typeOf: &literalResourceType.ibNode},
+			flags:         iriNodeType | stringNode,
+			ng:            &staticXSDGraph,
+		},
+	}
+
+	literalTypeDate = ibNodeString{
+		fragment: "date",
+		ibNode: ibNode{
+			typedResource: typedResource{typeOf: &literalResourceType.ibNode},
+			flags:         iriNodeType | stringNode,
+			ng:            &staticXSDGraph,
 		},
 	}
 
@@ -208,6 +258,10 @@ var (
 
 	rdfVocabulary = Vocabulary{BaseIRI: "http://www.w3.org/1999/02/22-rdf-syntax-ns"}
 	rdfType       = Element{Vocabulary: rdfVocabulary, Name: "type"}
+	rdfStatement  = Element{Vocabulary: rdfVocabulary, Name: "Statement"}
+	rdfSubject    = Element{Vocabulary: rdfVocabulary, Name: "subject"}
+	rdfPredicate  = Element{Vocabulary: rdfVocabulary, Name: "predicate"}
+	rdfObject     = Element{Vocabulary: rdfVocabulary, Name: "object"}
 
 	rdfsVocabulary    = Vocabulary{BaseIRI: "http://www.w3.org/2000/01/rdf-schema"}
 	rdfsSubPropertyOf = Element{Vocabulary: rdfsVocabulary, Name: "subPropertyOf"}

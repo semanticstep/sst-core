@@ -789,7 +789,7 @@ func createNodeForQuadraticBezier(graph sst.NamedGraph, bezier quadraticBezier) 
 
 	bezierNode.AddStatement(rdf.Type, rep.BezierCurve)
 	collection := graph.CreateCollection(startPointNode, controlPointNode, endPointNode)
-	bezierNode.AddStatement(rep.Degree, sst.Integer(2))
+	bezierNode.AddStatement(rep.Degree, sst.IntegerOf(2))
 	bezierNode.AddStatement(rep.ControlPointsList, collection)
 
 	return bezierNode, nil
@@ -824,7 +824,7 @@ func createNodeForCubicBezier(graph sst.NamedGraph, bezier cubicBezier) (sst.IBN
 
 	collection := graph.CreateCollection(startPointNode, controlPoint1Node, controlPoint2Node, endPointNode)
 
-	bezierNode.AddStatement(rep.Degree, sst.Integer(3))
+	bezierNode.AddStatement(rep.Degree, sst.IntegerOf(3))
 	bezierNode.AddStatement(rep.ControlPointsList, collection)
 
 	return bezierNode, nil
@@ -912,7 +912,7 @@ func createFillAreaStyle(graph sst.NamedGraph, color string) (sst.IBNode, error)
 func createGeometricRepresentationContext(graph sst.NamedGraph) (sst.IBNode, error) {
 	contextNode := graph.CreateIRINode(uuid.New().String())
 	contextNode.AddStatement(rdf.Type, rep.GeometricRepresentationContext)
-	contextNode.AddStatement(rep.CoordinateSpaceDimension, sst.Integer(2))
+	contextNode.AddStatement(rep.CoordinateSpaceDimension, sst.IntegerOf(2))
 	return contextNode, nil
 }
 

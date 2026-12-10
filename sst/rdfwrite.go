@@ -8,7 +8,10 @@ import (
 	"errors"
 	"fmt"
 	"io"
+	"maps"
+	"math"
 	"regexp"
+	"slices"
 	"sort"
 	"strconv"
 	"strings"
@@ -70,7 +73,7 @@ func (e *tripleWriter) write(ng NamedGraph, t rdfTriple) error {
 					p = ""
 				} else {
 					// in predicate list
-					p = e.prefixify(ng, t.Pred)
+					p = e.prefixifyPredicate(ng, t.Pred)
 
 					// check if predicate introduced new prefix directive
 					if e.OpenStatement {
@@ -89,14 +92,14 @@ func (e *tripleWriter) write(ng NamedGraph, t rdfTriple) error {
 				// close previous statement
 				e.w.write([]byte(" .\n"))
 				e.OpenStatement = false
-				p = e.prefixify(ng, t.Pred)
+				p = e.prefixifyPredicate(ng, t.Pred)
 				e.curSubj = t.Subj
 				s = e.prefixify(ng, t.Subj)
 				e.curPred = t.Pred
 			}
 		} else {
 			// either first statement, or after a prefix directive
-			p = e.prefixify(ng, t.Pred)
+			p = e.prefixifyPredicate(ng, t.Pred)
 			s = e.prefixify(ng, t.Subj)
 			e.curSubj = t.Subj
 			e.curPred = t.Pred
@@ -225,11 +228,10 @@ func (e *tripleWriter) close() error {
 }
 
 // prefixify converts an rdfTerm into its prefixed form if possible.
-// For IRIs, it checks if the IRI is a known type and returns a short form "a" for rdf:type.
+// Predicate abbreviations are handled separately; rdf:type is an ordinary IRI here.
 // It attempts to split the IRI into a prefix and namespace, and uses custom namespaces if specified.
 // If namespaces are to be generated, it creates a new prefix and writes the prefix declaration.
-// For literals, it handles known data types normally and attempts to split unknown data types into prefix and namespace.
-// It uses custom namespaces if specified or generates new prefixes if allowed.
+// Literals use shorthand where possible and an available prefix for explicit datatypes.
 // The function returns the prefixed form of the term or its serialized form if prefixing is not possible.
 func (e *tripleWriter) prefixify(ng NamedGraph, t rdfTerm) string {
 	format := e.format
@@ -238,9 +240,6 @@ func (e *tripleWriter) prefixify(ng NamedGraph, t rdfTerm) string {
 	}
 
 	if t.rdfTermType() == rdfTermIRI {
-		if t.(IRI) == "http://www.w3.org/1999/02/22-rdf-syntax-ns#type" {
-			return "a"
-		}
 		base, fragment := t.(IRI).Split()
 		if fragment == "" {
 			// cannot split into prefix and namespace
@@ -253,6 +252,10 @@ func (e *tripleWriter) prefixify(ng NamedGraph, t rdfTerm) string {
 		// in sst logic, this Namespace will be printed out always
 		prefix, ok = e.Namespaces[base]
 		if !ok {
+			// TriG declares its prefixes before any graph blocks.
+			if format == RdfFormatTriG {
+				return t.rdfSerialize(format)
+			}
 			if ng != nil && ng.(*namedGraph).ngNumber != 0 && ng.(*namedGraph).ngNumber != -1 {
 				prefix = fmt.Sprintf("ns%d", ng.(*namedGraph).ngNumber)
 			} else {
@@ -269,37 +272,22 @@ func (e *tripleWriter) prefixify(ng NamedGraph, t rdfTerm) string {
 		return fmt.Sprintf("%s:%s", prefix, escapeLocal(fragment))
 	}
 	if t.rdfTermType() == rdfTermLiteral {
-		switch t.(rdfTypeLiteral).DataType {
-		case xsdString, xsdInteger, xsdBoolean, xsdDouble, xsdDecimal, rdfLangString:
-			// serialize normally in Literal.Serialize method
-			break
-		default:
-			first, rest := t.(rdfTypeLiteral).DataType.Split()
-			if first == "" {
-				return t.rdfSerialize(format)
+		literal := t.(rdfTypeLiteral)
+		switch literal.DataType {
+		case xsdString, xsdInteger, xsdBoolean, rdfLangString:
+			return literal.rdfSerialize(format)
+		case xsdDecimal:
+			if turtleDecimalLexical.MatchString(literal.str) {
+				return literal.str
 			}
-
-			prefix, ok := e.Namespaces[first]
-			if !ok {
-				custom, ok := e.Namespaces[first]
-				if ok {
-					// we have a custom namespace specified, use that
-					prefix = custom
-				} else {
-					if ng != nil && ng.(*namedGraph).ngNumber != 0 && ng.(*namedGraph).ngNumber != -1 {
-						prefix = fmt.Sprintf("ns%d", ng.(*namedGraph).ngNumber)
-					} else {
-						panic(fmt.Sprintf("prefix for %s not found, check if vocabulary is registered", first))
-					}
-				}
-				e.Namespaces[first] = prefix
-				if e.OpenStatement {
-					e.w.write([]byte(" .\n"))
-				}
-				e.w.write([]byte(fmt.Sprintf("@prefix %s: <%s> .\n", prefix, first)))
-				e.OpenStatement = false
+		case xsdDouble:
+			if strings.ContainsAny(literal.str, "Ee") && xsdFloatLexical.MatchString(literal.str) {
+				return literal.str
 			}
-			return fmt.Sprintf("\"%s\"^^%s:%s", t.rdfSerialize(formatInternal), prefix, rest)
+		}
+		base, fragment := literal.DataType.Split()
+		if prefix, ok := e.Namespaces[base]; ok && fragment != "" {
+			return fmt.Sprintf("\"%s\"^^%s:%s", escapeLiteral(literal.String()), prefix, escapeLocal(fragment))
 		}
 	}
 	return t.rdfSerialize(format)
@@ -390,6 +378,9 @@ const (
 
 const lineLen = 80
 
+// Turtle DECIMAL requires a point followed by at least one digit.
+var turtleDecimalLexical = regexp.MustCompile(`^[+-]?[0-9]*\.[0-9]+$`)
+
 var (
 	// ErrUnsupportedLiteral indicates unsupported literal error.
 	firstIRI = rdfFirst.IRI()
@@ -398,8 +389,14 @@ var (
 )
 
 func (g *namedGraph) RdfWrite(w io.Writer, format RdfFormat) (err error) {
+	if format != RdfFormatTurtle && format != RdfFormatTriG {
+		return fmt.Errorf("%w: RDF write format %v", ErrUnsupportedRdfFormat, format)
+	}
 	g.stage.numberNGs()
 	writer := newTripleWriter(w, format)
+	if format == RdfFormatTriG {
+		return toWriterTriG([]NamedGraph{g}, writer)
+	}
 	return toWriter(g, writer)
 }
 
@@ -407,6 +404,9 @@ func (g *namedGraph) RdfWrite(w io.Writer, format RdfFormat) (err error) {
 // Currently supports RdfFormatTriG which allows exporting multiple named graphs in a single file.
 // For RdfFormatTurtle, only the first NamedGraph will be written (use NamedGraph.RdfWrite instead).
 func (s *stage) RdfWrite(w io.Writer, format RdfFormat) error {
+	if format != RdfFormatTurtle && format != RdfFormatTriG {
+		return fmt.Errorf("%w: RDF write format %v", ErrUnsupportedRdfFormat, format)
+	}
 	s.numberNGs()
 	writer := newTripleWriter(w, format)
 
@@ -428,14 +428,15 @@ func (s *stage) RdfWrite(w io.Writer, format RdfFormat) error {
 	}
 
 	// For TriG format, write all graphs with named graph blocks
-	return toWriterTriG(s, graphs, writer)
+	return toWriterTriG(graphs, writer)
 }
 
+// writerContext preserves output node identities and controls inline RDF syntax.
 type writerContext struct {
-	writer               *tripleWriter
-	blankNodes           map[IBNode]rdfTypeBlank
-	collectionCnt        int
-	allowCollectionTerms bool
+	writer               *tripleWriter           // Destination, RDF format and namespace state.
+	blankNodes           map[IBNode]rdfTypeBlank // Stable output labels; shared Stage nodes reuse the same label.
+	collectionCnt        int                     // Generated label counter for expanded collection cells.
+	allowCollectionTerms bool                    // Enable inline collection/property-list terms; otherwise emit explicit Triples.
 }
 
 // https://www.w3.org/TR/turtle/#grammar-production-PN_LOCAL_ESC
@@ -470,7 +471,7 @@ func toWriter(graph NamedGraph, writer *tripleWriter) (err error) {
 	}
 
 	var namespaces []string
-	var namespacesMap = make(map[string]struct{})
+	namespacesMap := make(map[string]struct{})
 	namespaces = append(namespaces, owlVocabulary.BaseIRI)
 	namespacesMap[owlVocabulary.BaseIRI] = struct{}{}
 
@@ -541,28 +542,8 @@ func toWriter(graph NamedGraph, writer *tripleWriter) (err error) {
 	}
 	var triples []rdfTriple
 
-	// handle other prefixes
-	for _, s := range sortedNodes {
-		err := s.ForAll(func(index int, ts, tp IBNode, to Term) error {
-			if s == ts {
-				triples, err := nodeTripleToRdfTriples(index, ts, tp, to, &wc, triples[:0])
-				if err != nil {
-					return err
-				}
-				for _, triple := range triples {
-					writer.prefixify(graph, triple.Subj)
-					writer.prefixify(tp.OwningGraph(), triple.Pred)
-					if to.TermKind() == TermKindIBNode || to.TermKind() == TermKindTermCollection {
-						writer.prefixify(to.(IBNode).OwningGraph(), triple.Obj)
-					}
-				}
-				return nil
-			}
-			return nil
-		})
-		if err != nil {
-			return err
-		}
+	if err := prepareRdfNamespaces(writer, sortedNodes); err != nil {
+		return err
 	}
 
 	writeToTripleWriter(writer, ([]byte)("\n"))
@@ -673,6 +654,42 @@ func removeElementGeneric[T any](slice []T, index int) []T {
 	return append(slice[:index], slice[index+1:]...)
 }
 
+// prepareRdfNamespaces visits source Triples before serializing inline terms.
+// Nested blank-node properties may use an unregistered external namespace;
+// serializing them during discovery would depend on node iteration order.
+func prepareRdfNamespaces(writer *tripleWriter, nodes []IBNode) error {
+	for _, node := range nodes {
+		if err := visitRdfNamespaceNodes(node, func(term IBNode) {
+			writer.prefixify(term.OwningGraph(), term.IRI())
+		}); err != nil {
+			return err
+		}
+	}
+	return nil
+}
+
+func visitRdfNamespaceNodes(node IBNode, visit func(IBNode)) error {
+	return node.ForAll(func(_ int, subject, predicate IBNode, object Term) error {
+		if subject != node {
+			return nil
+		}
+		visit(predicate)
+		switch value := object.(type) {
+		case IBNode:
+			if value.IsIRINode() {
+				visit(value)
+			}
+		case Literal:
+			visit(value.DataType())
+		case LiteralCollection:
+			visit(value.DataType())
+		}
+		return nil
+	})
+}
+
+// nodeTripleToRdfTriples expands compact members only for actual SST collections.
+// Ordinary first/rest cells keep their individual Triples and observable topology.
 func nodeTripleToRdfTriples(
 	index int,
 	ts, tp IBNode,
@@ -680,7 +697,8 @@ func nodeTripleToRdfTriples(
 	wc *writerContext,
 	triples []rdfTriple,
 ) ([]rdfTriple, error) {
-	if tp.Is(rdfFirst) && index != 0 {
+	col, isCollection := ts.AsCollection()
+	if isCollection && tp.Is(rdfFirst) && index != 0 {
 		return triples, nil
 	}
 	sub, _, err := toIRIOrBlankNode(ts, wc)
@@ -693,8 +711,7 @@ func nodeTripleToRdfTriples(
 	}
 	out[0].Subj = sub
 	out[0].Pred = tp.IRI()
-	if tp.Is(rdfFirst) {
-		col, _ := ts.AsCollection()
+	if isCollection && tp.Is(rdfFirst) {
 		outL := len(out)
 		if wc.allowCollectionTerms {
 			oct, err := termFromTermCollection(col, 1, wc)
@@ -724,6 +741,8 @@ func nodeTripleToRdfTriples(
 	return out, nil
 }
 
+// toRdfObject chooses inline syntax or explicit references/Triples without
+// bypassing the identity and topology checks for collection and blank nodes.
 func toRdfObject(o Term, wc *writerContext, triples []rdfTriple) ([]rdfTriple, error) {
 	switch o.TermKind() {
 	case TermKindIBNode, TermKindTermCollection:
@@ -788,25 +807,16 @@ func termFromLiteral(l Literal) (rdfTypeLiteral, error) {
 	switch dataType {
 	case &literalTypeString.ibNode:
 		objLiteral, err = newLiteral(string(value.(String)))
+	case &literalTypeDecimal.ibNode:
+		objLiteral = rdfNewTypedLiteral(string(value.(Decimal)), dataTypeURI)
 	case &literalTypeLangString.ibNode:
 		objLiteral, err = rdfNewLangLiteral(value.(LangString).Val, value.(LangString).LangTag)
 	case &literalTypeDouble.ibNode:
-		double := float64(value.(Double))
-		doubleConverted := strconv.AppendFloat(make([]byte, 0, 26), double, 'g', -1, 64)
-		if bytes.IndexByte(doubleConverted, '.') < 0 && bytes.IndexByte(doubleConverted, 'e') < 0 {
-			doubleConverted = append(doubleConverted, '.', '0')
-		}
-		objLiteral = rdfNewTypedLiteral(string(doubleConverted), dataTypeURI)
+		objLiteral = rdfNewTypedLiteral(xsdFloatString(float64(value.(Double)), 64), dataTypeURI)
 	case &literalTypeFloat.ibNode:
-		f := float64(value.(Float))
-		floatConverted := strconv.AppendFloat(make([]byte, 0, 26), f, 'g', -1, 32)
-		if bytes.IndexByte(floatConverted, '.') < 0 && bytes.IndexByte(floatConverted, 'e') < 0 {
-			floatConverted = append(floatConverted, '.', '0')
-		}
-		objLiteral = rdfNewTypedLiteral(string(floatConverted), dataTypeURI)
+		objLiteral = rdfNewTypedLiteral(xsdFloatString(float64(value.(Float)), 32), dataTypeURI)
 	case &literalTypeInteger.ibNode:
-		integer := int64(value.(Integer))
-		objLiteral = rdfNewTypedLiteral(strconv.FormatInt(integer, 10), dataTypeURI)
+		objLiteral = rdfNewTypedLiteral(fmt.Sprint(value), dataTypeURI)
 	case &literalTypeBoolean.ibNode:
 		objLiteral = rdfNewTypedLiteral(strconv.FormatBool(bool(value.(Boolean))), dataTypeURI)
 	case &literalTypeByte.ibNode:
@@ -825,6 +835,9 @@ func termFromLiteral(l Literal) (rdfTypeLiteral, error) {
 		objLiteral = rdfNewTypedLiteral(strconv.FormatUint(uint64(value.(UnsignedInt)), 10), dataTypeURI)
 	case &literalTypeUnsignedLong.ibNode:
 		objLiteral = rdfNewTypedLiteral(strconv.FormatUint(uint64(value.(UnsignedLong)), 10), dataTypeURI)
+	case &literalTypeDate.ibNode, &literalTypePositiveInteger.ibNode, &literalTypeNonNegativeInteger.ibNode,
+		&literalTypeNegativeInteger.ibNode, &literalTypeNonPositiveInteger.ibNode:
+		objLiteral = rdfNewTypedLiteral(value.(TypedString).Val, dataTypeURI)
 	case &literalTypeDateTime.ibNode:
 		objLiteral = rdfNewTypedLiteral(value.(TypedString).Val, dataTypeURI)
 	case &literalTypeDateTimeStamp.ibNode:
@@ -833,6 +846,39 @@ func termFromLiteral(l Literal) (rdfTypeLiteral, error) {
 		err = fmt.Errorf("with literal %v of type %v: %w", l, dataTypeURI, ErrUnsupportedLiteral)
 	}
 	return objLiteral, err
+}
+
+// xsdFloatString emits XSD special values and formats finite doubles with an exponent.
+func xsdFloatString(value float64, bits int) string {
+	switch {
+	case math.IsNaN(value):
+		return "NaN"
+	case math.IsInf(value, 1):
+		return "INF"
+	case math.IsInf(value, -1):
+		return "-INF"
+	default:
+		if bits == 64 {
+			mantissa, exponent, _ := strings.Cut(strconv.FormatFloat(value, 'E', -1, bits), "E")
+			if !strings.Contains(mantissa, ".") {
+				mantissa += ".0"
+			}
+			digits := strings.TrimLeft(exponent[1:], "0")
+			switch {
+			case digits == "":
+				return mantissa + "E0"
+			case exponent[0] == '-':
+				return mantissa + "E-" + digits
+			default:
+				return mantissa + "E" + digits
+			}
+		}
+		text := strconv.FormatFloat(value, 'g', -1, bits)
+		if !strings.ContainsAny(text, ".eE") {
+			text += ".0"
+		}
+		return text
+	}
 }
 
 func collectionToRdfTriples(
@@ -888,6 +934,9 @@ func toIRIOrBlankNode(s IBNode, wc *writerContext) (rdfTypeSubject, rdfTypeObjec
 		return blank, blank, nil
 	}
 	iri := s.IRI()
+	if wc.writer.format == RdfFormatTriG {
+		return iri, iri, nil
+	}
 	if wc.writer.prefixify(s.OwningGraph(), iri) != iri.rdfSerialize(wc.writer.format) {
 		prefix, suffix := iri.Split()
 		suffix = pnLocalEsc.ReplaceAllStringFunc(suffix, func(s string) string { return s })
@@ -898,6 +947,8 @@ func toIRIOrBlankNode(s IBNode, wc *writerContext) (rdfTypeSubject, rdfTypeObjec
 	return iri, iri, nil
 }
 
+// canInlineAsCollection requires a real collection with one use and no extra
+// subject properties, so inline syntax does not discard sharing or metadata.
 func canInlineAsCollection(s IBNode) (bool, error) {
 	if _, ok := s.AsCollection(); ok {
 		var inlineCnt int
@@ -923,10 +974,18 @@ func canInlineAsCollection(s IBNode) (bool, error) {
 	return false, nil
 }
 
+// canInlineAsBlankNode checks whether property-list syntax preserves node usage.
+// Ordinary list cells remain explicit to preserve topology and avoid cyclic recursion.
 func canInlineAsBlankNode(s IBNode) (bool, error) {
 	if s.IsBlankNode() {
 		var useCnt int
-		err := s.ForAll(func(index int, ts, tp IBNode, to Term) error {
+		err := s.ForAll(func(_ int, ts, tp IBNode, _ Term) error {
+			// Ordinary RDF list cells retain their identity and topology. In
+			// particular, inlining cyclic cells could recurse or omit a cycle.
+			if s == ts && !s.IsTermCollection() && (tp.Is(rdfFirst) || tp.Is(rdfRest)) {
+				useCnt = 2
+				return errBreakFor
+			}
 			if s != ts {
 				useCnt++
 				if useCnt > 1 {
@@ -943,6 +1002,21 @@ func canInlineAsBlankNode(s IBNode) (bool, error) {
 	return false, nil
 }
 
+// Turtle and TriG allow "a" only in predicate position.
+func (e *tripleWriter) prefixifyPredicate(ng NamedGraph, predicate rdfTypePredicate) string {
+	if predicate == IRI("http://www.w3.org/1999/02/22-rdf-syntax-ns#type") {
+		return "a"
+	}
+	return e.prefixify(ng, predicate)
+}
+
+func serializePredicate(predicate rdfTypePredicate, twr *tripleWriter) string {
+	if twr != nil {
+		return twr.prefixifyPredicate(nil, predicate)
+	}
+	return predicate.rdfSerialize(RdfFormatTurtle)
+}
+
 func serializeTerm(mTerm rdfTerm, twr *tripleWriter) string {
 	if twr != nil {
 		return twr.prefixify(nil, mTerm)
@@ -952,7 +1026,7 @@ func serializeTerm(mTerm rdfTerm, twr *tripleWriter) string {
 
 // toWriterTriG writes all NamedGraphs in TriG format.
 // TriG is an extension of Turtle that supports named graphs using graph blocks.
-func toWriterTriG(s *stage, graphs []NamedGraph, writer *tripleWriter) (err error) {
+func toWriterTriG(graphs []NamedGraph, writer *tripleWriter) (err error) {
 	defer func() {
 		cErr := writer.close()
 		if err == nil {
@@ -960,45 +1034,8 @@ func toWriterTriG(s *stage, graphs []NamedGraph, writer *tripleWriter) (err erro
 		}
 	}()
 
-	// Set up common namespaces
-	writer.Namespaces[owlVocabulary.BaseIRI] = "owl"
-	writer.Namespaces[rdfVocabulary.BaseIRI] = "rdf"
-	writer.Namespaces[rdfsVocabulary.BaseIRI] = "rdfs"
-	writer.Namespaces[lciVocabulary.BaseIRI] = "lci"
-	writer.Namespaces[ssoVocabulary.BaseIRI] = "sso"
-	writer.Namespaces[xsdVocabulary.BaseIRI] = "xsd"
-
-	for ns, pfx := range namespaceToPrefixMap {
-		writer.Namespaces[ns] = pfx
-	}
-
-	// Collect all namespaces from all graphs
-	var namespaces []string
-	var namespacesMap = make(map[string]struct{})
-	namespaces = append(namespaces, owlVocabulary.BaseIRI)
-	namespacesMap[owlVocabulary.BaseIRI] = struct{}{}
-	namespaces = append(namespaces, rdfVocabulary.BaseIRI)
-	namespacesMap[rdfVocabulary.BaseIRI] = struct{}{}
-	namespaces = append(namespaces, xsdVocabulary.BaseIRI)
-	namespacesMap[xsdVocabulary.BaseIRI] = struct{}{}
-
-	for _, ng := range s.ReferencedGraphs() {
-		if _, ok := namespacesMap[string(ng.IRI())]; !ok {
-			if _, ok := writer.Namespaces[string(ng.IRI())]; ok {
-				namespaces = append(namespaces, string(ng.IRI()))
-				namespacesMap[string(ng.IRI())] = struct{}{}
-			}
-		}
-	}
-
-	// Write prefixes at the top of the file
-	sort.Strings(namespaces)
-	for _, base := range namespaces {
-		prefix := writer.Namespaces[base]
-		if writer.OpenStatement {
-			writer.w.write([]byte(" .\n"))
-		}
-		writer.w.write([]byte(fmt.Sprintf("@prefix %s: <%s#> .\n", prefix, base)))
+	if err := writeTriGPrefixes(graphs, writer); err != nil {
+		return err
 	}
 
 	// Share blank-node label scope across all graph blocks.
@@ -1020,6 +1057,60 @@ func toWriterTriG(s *stage, graphs []NamedGraph, writer *tripleWriter) (err erro
 	return nil
 }
 
+// writeTriGPrefixes declares namespaces used by the exported NamedGraphs.
+// Visiting all their IBNodes also covers properties and members serialized inline.
+func writeTriGPrefixes(graphs []NamedGraph, writer *tripleWriter) error {
+	preferred := map[string]string{
+		owlVocabulary.BaseIRI:  "owl",
+		rdfVocabulary.BaseIRI:  "rdf",
+		rdfsVocabulary.BaseIRI: "rdfs",
+		lciVocabulary.BaseIRI:  "lci",
+		ssoVocabulary.BaseIRI:  "sso",
+		xsdVocabulary.BaseIRI:  "xsd",
+	}
+	maps.Copy(preferred, namespaceToPrefixMap)
+
+	namespaces := map[string]struct{}{
+		owlVocabulary.BaseIRI: {},
+		rdfVocabulary.BaseIRI: {},
+		xsdVocabulary.BaseIRI: {},
+	}
+	for _, graph := range graphs {
+		namespaces[graph.IRI().String()] = struct{}{}
+		if err := graph.ForAllIBNodes(func(node IBNode) error {
+			return visitRdfNamespaceNodes(node, func(term IBNode) {
+				if base, fragment := term.IRI().Split(); fragment != "" {
+					namespaces[base] = struct{}{}
+				}
+			})
+		}); err != nil {
+			return err
+		}
+	}
+	bases := slices.Sorted(maps.Keys(namespaces))
+	used := make(map[string]bool, len(bases))
+	for _, base := range bases {
+		if prefix, ok := preferred[base]; ok && !used[prefix] {
+			writer.Namespaces[base] = prefix
+			used[prefix] = true
+		}
+	}
+
+	next := 1
+	for _, base := range bases {
+		prefix, ok := writer.Namespaces[base]
+		for !ok {
+			prefix = fmt.Sprintf("ns%d", next)
+			next++
+			ok = !used[prefix]
+		}
+		writer.Namespaces[base] = prefix
+		used[prefix] = true
+		writer.w.write([]byte(fmt.Sprintf("@prefix %s: <%s#> .\n", prefix, base)))
+	}
+	return nil
+}
+
 // writeNamedGraphTriG writes a single NamedGraph in TriG format with graph block.
 func writeNamedGraphTriG(graph NamedGraph, writer *tripleWriter, wc *writerContext) error {
 	// Close any previous statement before starting a new graph block
@@ -1028,19 +1119,7 @@ func writeNamedGraphTriG(graph NamedGraph, writer *tripleWriter, wc *writerConte
 		writer.OpenStatement = false
 	}
 
-	// Write the graph name (IRI) followed by opening brace
-	graphIRI := graph.IRI()
-	writer.w.write([]byte("\n"))
-
-	// Use the graph IRI as the named graph identifier
-	// For the default prefix, we use the graph IRI directly
-	graphPrefix := writer.prefixify(graph, graphIRI)
-	if graphPrefix == graphIRI.rdfSerialize(RdfFormatTriG) {
-		// If no prefix was created, use the full IRI in angle brackets
-		writer.w.write([]byte(fmt.Sprintf("<%s> {\n", graphIRI.String())))
-	} else {
-		writer.w.write([]byte(fmt.Sprintf("%s {\n", graphPrefix)))
-	}
+	writer.w.write([]byte(fmt.Sprintf("\n%s {\n", graph.IRI().rdfSerialize(RdfFormatTriG))))
 
 	// Write the graph content using a modified version of toWriter
 	if err := writeGraphContentTriG(graph, writer, wc); err != nil {
@@ -1074,44 +1153,7 @@ func writeGraphContentTriG(graph NamedGraph, writer *tripleWriter, wc *writerCon
 		return strings.Compare(graphImportURLs[i].String(), graphImportURLs[j].String()) < 0
 	})
 
-	// Handle prefixes for import IRIs
-	for _, u := range graphImportURLs {
-		importIRI := u
-		p, s := importIRI.Split()
-		if s != "" {
-			pIRI, err := NewIRI(p)
-			if err != nil {
-				return err
-			}
-			writer.prefixify(graph, pIRI)
-		}
-	}
-
 	var triples []rdfTriple
-
-	// Handle prefixes for all terms first
-	for _, s := range sortedNodes {
-		err := s.ForAll(func(index int, ts, tp IBNode, to Term) error {
-			if s == ts {
-				triples, err := nodeTripleToRdfTriples(index, ts, tp, to, wc, triples[:0])
-				if err != nil {
-					return err
-				}
-				for _, triple := range triples {
-					writer.prefixify(graph, triple.Subj)
-					writer.prefixify(tp.OwningGraph(), triple.Pred)
-					if to.TermKind() == TermKindIBNode || to.TermKind() == TermKindTermCollection {
-						writer.prefixify(to.(IBNode).OwningGraph(), triple.Obj)
-					}
-				}
-				return nil
-			}
-			return nil
-		})
-		if err != nil {
-			return err
-		}
-	}
 
 	writeToTripleWriter(writer, ([]byte)("\n"))
 

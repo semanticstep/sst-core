@@ -12,78 +12,65 @@ import (
 	"github.com/semanticstep/sst-core/sst"
 )
 
+const historyPageSize = 1000
+
 type bfsNode struct {
-	Row           int
-	Col           int
-	Symbol        string
-	Self          string
-	CommitMessage string
-	Author        string
-	Date          time.Time
-	Parents       []string
+	Row             int
+	Col             int
+	Symbol          string
+	Self            string
+	DatasetRevision string
+	CommitMessage   string
+	Author          string
+	Date            time.Time
+	Parents         []string
 }
 
-func queryHistoryBranches(ngIRI sst.IRI, repo sst.Repository, ctx context.Context) (graph [][]*bfsNode) {
-	ds, err := repo.Dataset(ctx, ngIRI)
-	if err != nil {
-		panic(err)
-	}
-
-	leafCommits, err := ds.LeafCommits(ctx)
-	if err != nil {
-		panic(err)
-	}
-
-	if len(leafCommits) == 0 {
-		if branches, berr := ds.Branches(ctx); berr == nil && len(branches) > 0 {
-			for _, h := range branches {
-				leafCommits = append(leafCommits, h)
-			}
+// queryHistoryBranches loads Dataset Commit history via CommitHistoryPage and prints an ASCII graph.
+// Branch tip labels come from a separate Branches() call.
+func queryHistoryBranches(ds sst.Dataset, ctx context.Context) (graph [][]*bfsNode, err error) {
+	var entries []sst.DatasetHistoryEntry
+	cursor := ""
+	for {
+		page, pageErr := ds.CommitHistoryPage(ctx, sst.DatasetHistoryOptions{
+			PageSize: historyPageSize,
+			Cursor:   cursor,
+		})
+		if pageErr != nil {
+			return nil, pageErr
 		}
-		if len(leafCommits) == 0 {
-			return graph
+		entries = append(entries, page.Entries...)
+		if page.NextCursor == "" {
+			break
 		}
+		cursor = page.NextCursor
 	}
 
-	currentLayer := map[sst.Hash]interface{}{}
-	nextLayer := map[sst.Hash]interface{}{}
-	allNodes := []*bfsNode{}
-	allNodesMap := map[string]*bfsNode{}
-	for _, v := range leafCommits {
-		nextLayer[v] = nil
+	if len(entries) == 0 {
+		return graph, nil
 	}
 
-	for len(nextLayer) > 0 {
-		currentLayer = nextLayer
-		nextLayer = map[sst.Hash]interface{}{}
-
-		for k := range currentLayer {
-			commitDetails, detErr := ds.CommitDetailsByHash(ctx, k)
-			if detErr != nil || commitDetails == nil {
-				continue
-			}
-
-			parentCommits := []string{}
-			for _, v := range commitDetails.ParentCommits[ngIRI] {
-				parentCommits = append(parentCommits, v.String())
-			}
-
-			if _, existed := allNodesMap[commitDetails.Commit.String()]; !existed {
-				node := &bfsNode{
-					Self:          commitDetails.Commit.String(),
-					CommitMessage: commitDetails.Message,
-					Author:        commitDetails.Author,
-					Date:          commitDetails.AuthorDate,
-					Parents:       parentCommits,
-				}
-				allNodes = append(allNodes, node)
-				allNodesMap[commitDetails.Commit.String()] = node
-			}
-
-			for _, v := range commitDetails.ParentCommits[ngIRI] {
-				nextLayer[v] = nil
-			}
+	allNodes := make([]*bfsNode, 0, len(entries))
+	allNodesMap := make(map[string]*bfsNode, len(entries))
+	for _, entry := range entries {
+		parentCommits := make([]string, 0, len(entry.ParentCommits))
+		for _, p := range entry.ParentCommits {
+			parentCommits = append(parentCommits, p.String())
 		}
+		dsr := ""
+		if !entry.DatasetRevision.IsNil() {
+			dsr = entry.DatasetRevision.String()
+		}
+		node := &bfsNode{
+			Self:            entry.Commit.String(),
+			DatasetRevision: dsr,
+			CommitMessage:   entry.Message,
+			Author:          entry.Author,
+			Date:            entry.AuthorDate,
+			Parents:         parentCommits,
+		}
+		allNodes = append(allNodes, node)
+		allNodesMap[node.Self] = node
 	}
 
 	sort.Slice(allNodes, func(i, j int) bool {
@@ -110,7 +97,25 @@ func queryHistoryBranches(ngIRI sst.IRI, repo sst.Repository, ctx context.Contex
 
 			curRow++
 		} else {
-			if len(v.Parents) == 1 {
+			if len(v.Parents) == 0 {
+				// Another root Commit (no parents): open a new column.
+				maxCol++
+				curCol = maxCol
+				v.Row = curRow
+				v.Col = curCol
+				v.Symbol = "*"
+
+				lineForNode := []*bfsNode{}
+				for i := 0; i < curCol; i++ {
+					lineForNode = append(lineForNode, &bfsNode{Symbol: " "})
+				}
+				lineForNode = append(lineForNode, v)
+
+				graph = append([][]*bfsNode{lineForNode}, graph...)
+				maxRowMap[curCol] = curRow
+				curRow++
+				parentNode = v
+			} else if len(v.Parents) == 1 {
 				if v.Parents[0] == parentNode.Self {
 					v.Row = curRow
 					v.Col = curCol
@@ -300,7 +305,7 @@ func queryHistoryBranches(ngIRI sst.IRI, repo sst.Repository, ctx context.Contex
 		}
 	}
 
-	if branches, err := ds.Branches(ctx); err == nil {
+	if branches, berr := ds.Branches(ctx); berr == nil {
 		for i := range graph {
 			info := ""
 			for _, subv := range graph[i] {
@@ -329,14 +334,28 @@ func queryHistoryBranches(ngIRI sst.IRI, repo sst.Repository, ctx context.Contex
 	}
 
 	for _, v := range graph {
-		for _, subv := range v {
+		starCol := -1
+		var starNode *bfsNode
+		for col, subv := range v {
 			fmt.Printf("%s ", subv.Symbol)
+			if subv.Symbol == "*" {
+				starCol = col
+				starNode = subv
+			}
 		}
 		fmt.Printf("\n")
+		if starNode != nil {
+			indent := strings.Repeat(" ", starCol*2)
+			dsr := starNode.DatasetRevision
+			if dsr == "" {
+				dsr = "-"
+			}
+			fmt.Printf("%s  DSR-Hash: %s / Commit-Hash: %s\n", indent, dsr, starNode.Self)
+		}
 	}
 	fmt.Printf("\n")
 
-	return graph
+	return graph, nil
 }
 
 func allTop(maxRowMap map[int]int, allParents []string, allNodesMap map[string]*bfsNode) bool {

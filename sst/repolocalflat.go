@@ -52,12 +52,7 @@ func (r *localFlatRepository) RebuildBleveIndex() error {
 }
 
 func (r *localFlatRepository) OpenStage(mode TriplexMode) Stage {
-	return &stage{
-		repo:                     r,
-		localGraphs:              map[uuid.UUID]*namedGraph{},
-		referencedGraphs:         map[string]*namedGraph{},
-		assignedNamedGraphNumber: 1,
-	}
+	return newStage(r, mode)
 }
 
 func (r *localFlatRepository) Datasets(ctx context.Context) ([]IRI, error) {
@@ -155,7 +150,7 @@ func (r *localFlatRepository) CommitDetails(ctx context.Context, hashes []Hash) 
 	return nil, ErrNotSupported
 }
 
-func (r *localFlatRepository) CheckoutCommit(ctx context.Context, commitID Hash, mode TriplexMode) (Stage, error) {
+func (r *localFlatRepository) CheckoutCommit(ctx context.Context, commitID Hash, mode TriplexMode, _ ...CheckoutOption) (Stage, error) {
 	return nil, wrapError(ErrNotSupported)
 }
 
@@ -184,10 +179,6 @@ func (d *localFlatDataset) SetBranchCommit(ctx context.Context, commit Hash, bra
 	return wrapError(ErrNotSupported)
 }
 
-func (d *localFlatDataset) SetBranchRevision(ctx context.Context, datasetRevision Hash, branch string) error {
-	return wrapError(ErrNotSupported)
-}
-
 func (d *localFlatDataset) RemoveBranch(ctx context.Context, branch string) error {
 	return wrapError(ErrNotSupported)
 }
@@ -204,11 +195,15 @@ func (d *localFlatDataset) Branches(ctx context.Context) (map[string]Hash, error
 	return nil, wrapError(ErrNotSupported)
 }
 
-func (d *localFlatDataset) LeafCommits(ctx context.Context) ([]Hash, error) {
+func (d *localFlatDataset) UnnamedCommitRefs(ctx context.Context) ([]Hash, error) {
 	return nil, nil
 }
 
-func (d *localFlatDataset) CheckoutBranch(ctx context.Context, b string, mode TriplexMode) (Stage, error) {
+func (d *localFlatDataset) LeafCommits(ctx context.Context) ([]Hash, error) {
+	return d.UnnamedCommitRefs(ctx)
+}
+
+func (d *localFlatDataset) CheckoutBranch(ctx context.Context, b string, mode TriplexMode, _ ...CheckoutOption) (Stage, error) {
 	fp := d.r.sstFilePathFromIRI(d.IRI())
 	dgFile, err := os.Open(fp)
 	if err != nil {
@@ -216,7 +211,7 @@ func (d *localFlatDataset) CheckoutBranch(ctx context.Context, b string, mode Tr
 	}
 	defer dgFile.Close()
 
-	ng, err := SstRead(bufio.NewReader(dgFile), DefaultTriplexMode)
+	ng, err := SstRead(bufio.NewReader(dgFile), mode)
 	if err != nil {
 		return nil, wrapError(fmt.Errorf("failed to read SST file %s: %w", fp, err))
 	}
@@ -225,9 +220,12 @@ func (d *localFlatDataset) CheckoutBranch(ctx context.Context, b string, mode Tr
 	// set the repo
 	st.(*stage).repo = d.r
 
-	alreadyLoaded := make(map[uuid.UUID]struct{})
+	alreadyLoaded := map[uuid.UUID]struct{}{ng.ID(): {}}
 
 	if err := getAllImportsForLocalFlatRepo(ng, st, alreadyLoaded); err != nil {
+		return nil, err
+	}
+	if err := rebuildAfterImports(st.(*stage), alreadyLoaded); err != nil {
 		return nil, err
 	}
 
@@ -237,25 +235,28 @@ func (d *localFlatDataset) CheckoutBranch(ctx context.Context, b string, mode Tr
 func getAllImportsForLocalFlatRepo(ng NamedGraph, s Stage, alreadyLoaded map[uuid.UUID]struct{}) error {
 	repo := s.(*stage).repo.(*localFlatRepository)
 	for _, di := range ng.DirectImports() {
+		if _, found := alreadyLoaded[di.ID()]; found {
+			continue
+		}
+
 		fp := repo.sstFilePathFromIRI(di.IRI())
 		dgFile, err := os.Open(fp)
 		if err != nil {
 			return wrapError(fmt.Errorf("failed to open import file %s: %w", fp, err))
 		}
-		defer dgFile.Close()
-
-		ng, err := SstRead(bufio.NewReader(dgFile), DefaultTriplexMode)
-		if err != nil {
-			return wrapError(fmt.Errorf("failed to read import file %s: %w", fp, err))
+		importedGraph, readErr := SstRead(bufio.NewReader(dgFile), s.(*stage).mode)
+		closeErr := dgFile.Close()
+		if readErr != nil {
+			return wrapError(fmt.Errorf("failed to read import file %s: %w", fp, readErr))
+		}
+		if closeErr != nil {
+			return wrapError(fmt.Errorf("failed to close import file %s: %w", fp, closeErr))
 		}
 
-		// merge temp info into main
-		if _, found := alreadyLoaded[di.ID()]; !found {
-			if _, err := s.MoveAndMerge(context.TODO(), ng.Stage()); err != nil {
-				return wrapError(fmt.Errorf("failed to merge import %s: %w", di.ID().String(), err))
-			}
-			alreadyLoaded[di.ID()] = struct{}{}
+		if _, err := s.(*stage).moveAndMerge(context.TODO(), importedGraph.Stage(), false); err != nil {
+			return wrapError(fmt.Errorf("failed to merge import %s: %w", di.ID().String(), err))
 		}
+		alreadyLoaded[di.ID()] = struct{}{}
 
 		// run this recursively
 		if err := getAllImportsForLocalFlatRepo(s.NamedGraph(di.IRI()), s, alreadyLoaded); err != nil {
@@ -269,12 +270,8 @@ func (d *localFlatDataset) Repository() Repository {
 	return d.r
 }
 
-func (d *localFlatDataset) CheckoutCommit(ctx context.Context, commitID Hash, mode TriplexMode) (Stage, error) {
+func (d *localFlatDataset) CheckoutCommit(ctx context.Context, commitID Hash, mode TriplexMode, _ ...CheckoutOption) (Stage, error) {
 	return nil, wrapError(fmt.Errorf("CheckoutCommit not supported in localFlatRepository"))
-}
-
-func (d *localFlatDataset) CheckoutRevision(ctx context.Context, datasetRevision Hash, mode TriplexMode) (Stage, error) {
-	return nil, wrapError(fmt.Errorf("CheckoutRevision not supported in localFlatRepository"))
 }
 
 func (d *localFlatDataset) CommitDetailsByHash(
@@ -294,8 +291,8 @@ func (d *localFlatDataset) CommitDetailsByBranch(
 func (d *localFlatDataset) CommitForRevision(
 	ctx context.Context,
 	datasetRevision Hash,
-) (Hash, error) {
-	return HashNil(), wrapError(fmt.Errorf("CommitForRevision not supported in localFlatRepository"))
+) ([]Hash, error) {
+	return nil, wrapError(fmt.Errorf("CommitForRevision not supported in localFlatRepository"))
 }
 
 func (r *localFlatRepository) commitNewVersion(ctx context.Context, stage *stage, message string, branch string) (Hash, []uuid.UUID, error) {
@@ -520,4 +517,8 @@ func decodeBaseURL(encoded string) (string, error) {
 		return "", err
 	}
 	return string(decoded), nil
+}
+
+func (r localFlatRepository) DocumentClassificationsSet(ctx context.Context, hash Hash, updates map[string]IRI) error {
+	return notSupported("DocumentClassificationsSet")
 }

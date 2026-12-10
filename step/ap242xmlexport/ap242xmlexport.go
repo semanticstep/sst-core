@@ -415,7 +415,9 @@ func AP242XmlExport(graph sst.NamedGraph, xmlfile io.Writer) error {
 
 	// Process the outer nodes
 	for _, outerNode := range outerNodes {
-		ex.processParentNodes(outerNode)
+		if err := ex.processParentNodes(outerNode); err != nil {
+			return err
+		}
 	}
 
 	// prepare the data for the xml output
@@ -467,7 +469,7 @@ func getOuterNodes(graph sst.NamedGraph) (map[string]sst.IBNode, error) {
 }
 
 // start processing Parent nodes here
-func (ex *extractedData) processParentNodes(node sst.IBNode) {
+func (ex *extractedData) processParentNodes(node sst.IBNode) error {
 	switch node.TypeOf().InVocabulary().(type) {
 	case sso.KindPart:
 		ex.addPartData(node)
@@ -478,8 +480,9 @@ func (ex *extractedData) processParentNodes(node sst.IBNode) {
 	case sso.KindShapeFeatureDefinition:
 		ex.addShapeFeatureDefinitionData(node)
 	case rep.KindRepresentationContext:
-		ex.addRepresentationContextData(node)
+		return ex.addRepresentationContextData(node)
 	}
+	return nil
 }
 
 func (ex *extractedData) addPartData(node sst.IBNode) {
@@ -1067,11 +1070,11 @@ func (ex *extractedData) extractOrganizationID(node sst.IBNode) string {
 	return value
 }
 
-func (ex *extractedData) addRepresentationContextData(node sst.IBNode) {
+func (ex *extractedData) addRepresentationContextData(node sst.IBNode) error {
 	representationContext := &RepresentationContext{}
 	collectedItems := make(map[string][]sst.IBNode)
 
-	node.ForAll(func(_ int, s, p sst.IBNode, o sst.Term) error {
+	err := node.ForAll(func(_ int, s, p sst.IBNode, o sst.Term) error {
 		representationContext.UID = *handleUUID(node)
 
 		switch p.InVocabulary().(type) {
@@ -1079,7 +1082,11 @@ func (ex *extractedData) addRepresentationContextData(node sst.IBNode) {
 			representationContext.XsiType = "n0:GeometricCoordinateSpace"
 		case rep.IsCoordinateSpaceDimension:
 			if value, ok := o.(sst.Integer); ok {
-				representationContext.DimensionCount = int64(value)
+				dimension, fits := value.Int64()
+				if !fits {
+					return fmt.Errorf("coordinate space dimension %s exceeds int64", value)
+				}
+				representationContext.DimensionCount = dimension
 			} else if value, ok := o.(sst.Double); ok {
 				representationContext.DimensionCount = int64(value)
 			}
@@ -1096,6 +1103,9 @@ func (ex *extractedData) addRepresentationContextData(node sst.IBNode) {
 		}
 		return nil
 	})
+	if err != nil {
+		return err
+	}
 
 	// handle items under RepresentationContext
 	for key, items := range collectedItems {
@@ -1106,6 +1116,7 @@ func (ex *extractedData) addRepresentationContextData(node sst.IBNode) {
 	}
 
 	ex.representationContextMap[string(node.Fragment())] = *representationContext
+	return nil
 }
 
 func (ex *extractedData) extractRepresentations(node sst.IBNode, representation *Representation, representationContext *RepresentationContext, collectedItems map[string][]sst.IBNode) {

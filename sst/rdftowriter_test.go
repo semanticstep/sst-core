@@ -1,4 +1,4 @@
-﻿// Copyright Semantic STEP Technology GmbH, Germany & DCT Co., Ltd. Tianjin, China
+// Copyright Semantic STEP Technology GmbH, Germany & DCT Co., Ltd. Tianjin, China
 
 package sst
 
@@ -169,7 +169,7 @@ func TestToWriter_nodes(t *testing.T) {
 @prefix : <urn:uuid:50643e1b-a652-4a7a-9b52-a91c0425ab1a#> .
 
 <urn:uuid:50643e1b-a652-4a7a-9b52-a91c0425ab1a> a owl:Ontology .
-:node1 stuff:p1 ( ( 1.0 1.5 2.0 ) ( 3.0 2.5 4.0 ) ) .`[1:],
+:node1 stuff:p1 ( ( 1.0E0 1.5E0 2.0E0 ) ( 3.0E0 2.5E0 4.0E0 ) ) .`[1:],
 		},
 		{
 			name: "wrapped_literal_collection",
@@ -179,7 +179,7 @@ func TestToWriter_nodes(t *testing.T) {
 					n1 := graph.CreateIRINode("node1")
 					ints := make([]Literal, 0, 512)
 					for i := 0; i < cap(ints); i++ {
-						ints = append(ints, Integer(i))
+						ints = append(ints, IntegerOf(int64(i)))
 					}
 					col := NewLiteralCollection(ints[0], ints[1:]...)
 					n1.AddStatement(p1, col)
@@ -234,7 +234,7 @@ func TestToWriter_nodes(t *testing.T) {
 						Name:       "p2",
 					}
 					for i := 0; i < 512; i++ {
-						b.AddStatement(p2, Integer(i))
+						b.AddStatement(p2, IntegerOf(int64(i)))
 					}
 					n1.AddStatement(p1, b)
 					return graph
@@ -447,4 +447,3 @@ func TestToWriter_fromSSTFile(t *testing.T) {
 	assert.Equal(t, 524, len(fileContent))
 	assert.Equal(t, "@prefix s:\t<http://semanticstep.net/schema#> .\n@prefix owl:\t<http://www.w3.org/2002/07/owl#> .\n@prefix g2:\t<urn:uuid:5184e8b3-0649-493d-8b61-a2a2b42c4f24#> .\n@prefix g3:\t<urn:uuid:d7bb18e3-b830-42dc-97cc-3f3a14317caf#> .\n@prefix :\t<urn:uuid:43e199ee-ac39-46c6-852f-50704fdccaef#> .\n\n<urn:uuid:43e199ee-ac39-46c6-852f-50704fdccaef> a owl:Ontology ;\n owl:imports <urn:uuid:5184e8b3-0649-493d-8b61-a2a2b42c4f24> ,\n\t  <urn:uuid:d7bb18e3-b830-42dc-97cc-3f3a14317caf> .\n:sA1 s:p1 s:t1 ;\n\t s:p2 g2:sB1 ,\n\t  g3:sC1 .\n:sA2 s:p1 s:t2 .", string(fileContent))
 }
-

@@ -11,8 +11,8 @@ import (
 	"time"
 
 	"github.com/semanticstep/sst-core/sst"
-	"github.com/semanticstep/sst-core/sstauth"
 	"github.com/semanticstep/sst-core/sst_test/testutil"
+	"github.com/semanticstep/sst-core/sstauth"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 	"golang.org/x/oauth2"
@@ -475,4 +475,82 @@ func TestRemoteRepository_Documents(t *testing.T) {
 			assert.True(t, found, "missing document hash %x", expected)
 		}
 	})
+}
+
+func TestDocumentClassifications(t *testing.T) {
+	for _, remote := range []bool{false, true} {
+		name := "local"
+		if remote {
+			name = "remote"
+		}
+		t.Run(name, func(t *testing.T) {
+			ctx := context.Background()
+			var repo sst.Repository
+			var err error
+			dir := filepath.Join(t.TempDir(), "repo")
+			if remote {
+				creds, credErr := testutil.TestTransportCreds()
+				require.NoError(t, credErr)
+				endpoint := testutil.ServerServe(t, dir)
+				ctx = sstauth.ContextWithAuthProvider(ctx, myTestProvider{})
+				repo, err = sst.OpenRemoteRepository(ctx, endpoint, creds)
+			} else {
+				repo, err = sst.CreateLocalRepository(dir, "test@example.com", "test", true)
+			}
+			require.NoError(t, err)
+			defer repo.Close()
+			content := []byte("classification test image")
+			hash, err := repo.DocumentSet(ctx, "image/png", bufio.NewReader(bytes.NewReader(content)))
+			require.NoError(t, err)
+			original, err := repo.Document(ctx, hash, nil)
+			require.NoError(t, err)
+			require.Empty(t, original.Classifications)
+			first := sst.IRI("urn:example:equipment#Pump")
+			second := sst.IRI("urn:example:condition#Crack")
+			require.NoError(t, repo.DocumentClassificationsSet(ctx, hash, map[string]sst.IRI{
+				"classification1": first,
+				"classification2": second,
+			}))
+			expected := map[string]sst.IRI{"classification1": first, "classification2": second}
+			var downloaded bytes.Buffer
+			info, err := repo.Document(ctx, hash, &downloaded)
+			require.NoError(t, err)
+			require.Equal(t, content, downloaded.Bytes())
+			require.Equal(t, expected, info.Classifications)
+			require.Equal(t, original.Author, info.Author)
+			require.Equal(t, original.Timestamp, info.Timestamp)
+			docs, err := repo.Documents(ctx)
+			require.NoError(t, err)
+			require.Len(t, docs, 1)
+			require.Equal(t, expected, docs[0].Classifications)
+			count := 0
+			require.NoError(t, repo.ForDocuments(ctx, func(doc sst.DocumentInfo) error {
+				count++
+				require.Equal(t, expected, doc.Classifications)
+				return nil
+			}))
+			require.Equal(t, 1, count)
+			_, err = repo.DocumentSet(ctx, "image/png", bufio.NewReader(bytes.NewReader(content)))
+			require.NoError(t, err)
+			for _, key := range []string{"classification0", "classification01", "classification-1", "author"} {
+				require.Error(t, repo.DocumentClassificationsSet(ctx, hash, map[string]sst.IRI{key: first, "classification2": first}))
+			}
+			require.Error(t, repo.DocumentClassificationsSet(ctx, hash, map[string]sst.IRI{"classification1": "relative"}))
+			require.Error(t, repo.DocumentClassificationsSet(ctx, hash, map[string]sst.IRI{"classification1": "invalid class"}))
+			require.Error(t, repo.DocumentClassificationsSet(ctx, sst.Hash{}, map[string]sst.IRI{"classification1": first}))
+			info, err = repo.Document(ctx, hash, nil)
+			require.NoError(t, err)
+			require.Equal(t, expected, info.Classifications)
+			require.NoError(t, repo.DocumentClassificationsSet(ctx, hash, map[string]sst.IRI{"classification1": second}))
+			require.NoError(t, repo.DocumentClassificationsSet(ctx, hash, map[string]sst.IRI{"classification2": ""}))
+			info, err = repo.Document(ctx, hash, nil)
+			require.NoError(t, err)
+			require.Equal(t, map[string]sst.IRI{"classification1": second}, info.Classifications)
+			require.NoError(t, repo.DocumentClassificationsSet(ctx, hash, nil))
+			require.NoError(t, repo.DocumentClassificationsSet(ctx, hash, map[string]sst.IRI{"classification1": ""}))
+			info, err = repo.Document(ctx, hash, nil)
+			require.NoError(t, err)
+			require.Empty(t, info.Classifications)
+		})
+	}
 }

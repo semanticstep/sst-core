@@ -7,10 +7,14 @@ import (
 	"bufio"
 	"encoding/json"
 	"fmt"
+	"io"
+	"log"
+	"os"
 	"strings"
 	"testing"
 
 	"github.com/semanticstep/sst-core/sst"
+	"github.com/semanticstep/sst-core/step/p21"
 	"github.com/semanticstep/sst-core/tools/validate"
 
 	// This need to be manually added.
@@ -67,7 +71,8 @@ func Test_RdfTypeValidation(t *testing.T) {
 	}{
 		{
 			name: "rdfType_correct",
-			args: toArgs(fromTurtleContent(t,
+			args: toArgs(fromTurtleContent(
+				t,
 				`
 @prefix lci:    <http://ontology.semanticstep.net/lci#> .
 @prefix rdf:    <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
@@ -77,7 +82,8 @@ func Test_RdfTypeValidation(t *testing.T) {
 
 <urn:uuid:c1efcf54-3e8e-4cc7-a7d1-82a9f61aaa10#>    a   owl:Ontology .
 :c1efcf54-3e8e-4cc7-a7d1-82a9f613ad20  a lci:Person .
-`)),
+`,
+			)),
 
 			expected: `{
   "kinds": [
@@ -93,7 +99,8 @@ func Test_RdfTypeValidation(t *testing.T) {
 		},
 		{
 			name: "rdfType_custom_mainclass_direct",
-			args: toArgs(fromTurtleContent(t,
+			args: toArgs(fromTurtleContent(
+				t,
 				`
 @prefix rdf:    <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix rdfs:   <http://www.w3.org/2000/01/rdf-schema#> .
@@ -104,7 +111,8 @@ func Test_RdfTypeValidation(t *testing.T) {
 <urn:uuid:c1efcf54-3e8e-4cc7-a7d1-82a9f61aaa10#>    a   owl:Ontology .
 :MyClass    a   owl:Class , ssmeta:MainClass .
 :instance1  a   :MyClass .
-`)),
+`,
+			)),
 
 			expected: `{
   "kinds": [
@@ -120,7 +128,8 @@ func Test_RdfTypeValidation(t *testing.T) {
 		},
 		{
 			name: "rdfType_custom_mainclass_subclass",
-			args: toArgs(fromTurtleContent(t,
+			args: toArgs(fromTurtleContent(
+				t,
 				`
 @prefix rdf:    <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix rdfs:   <http://www.w3.org/2000/01/rdf-schema#> .
@@ -132,7 +141,8 @@ func Test_RdfTypeValidation(t *testing.T) {
 :SubClass   a   owl:Class ;
     rdfs:subClassOf lci:Person .
 :instance2  a   :SubClass .
-`)),
+`,
+			)),
 
 			expected: `{
   "kinds": [
@@ -148,7 +158,8 @@ func Test_RdfTypeValidation(t *testing.T) {
 		},
 		{
 			name: "rdfType_missing",
-			args: toArgs(fromTurtleContent(t,
+			args: toArgs(fromTurtleContent(
+				t,
 				`
 @prefix lci:    <http://ontology.semanticstep.net/lci#> .
 @prefix rdf:    <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
@@ -158,7 +169,8 @@ func Test_RdfTypeValidation(t *testing.T) {
 
 <urn:uuid:c1efcf54-3e8e-4cc7-a7d1-82a9f61aaa10#>    a   owl:Ontology .
 :c1efcf54-3e8e-4cc7-a7d1-82a9f613ad20  rdfs:label  "Test Company" .
-`)),
+`,
+			)),
 
 			expected: `{
   "kinds": [
@@ -261,7 +273,8 @@ func Test_RdfTypeValidation(t *testing.T) {
 
 		{
 			name: "rdf_type_correct_subPropertyOf_property",
-			args: toArgs(fromTurtleContent(t, `
+			args: toArgs(fromTurtleContent(
+				t, `
 @prefix lci:	<http://ontology.semanticstep.net/lci#> .
 @prefix sso:	<http://ontology.semanticstep.net/sso#> .
 @prefix rdf:	<http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
@@ -282,7 +295,8 @@ func Test_RdfTypeValidation(t *testing.T) {
 :c1efcf54-3e8e-4cc7-a7d1-82a9f613ad22	a	owl:ObjectProperty ;
 	sso:idOwner	:c1efcf54-3e8e-4cc7-a7d1-82a9f613ad20 ;
 	rdfs:subPropertyOf	sso:id .
-	`)),
+	`,
+			)),
 			expected: `{
   "kinds": [
     "rdf_type"
@@ -310,7 +324,7 @@ func Test_RdfTypeValidation(t *testing.T) {
 			var want validate.ValidateReport
 			require.NoError(t, json.Unmarshal([]byte(tt.expected), &want))
 
-			require.Equal(t, want.Passed, rp.Passed, "passed flag mismatch")
+			require.Equal(t, want.Passed, rp.Passed, "passed flag mismatch: %s", rp.String())
 			assert.ElementsMatch(t, want.Kinds, rp.Kinds, "kinds mismatch (unordered)")
 
 			require.Equal(t, len(want.Findings), len(rp.Findings), "subject count mismatch")
@@ -349,7 +363,8 @@ func Test_DomainRangeValidation(t *testing.T) {
 		// domainRange_correct
 		{
 			name: "domainRange_correct",
-			args: toArgs(fromTurtleContent(t,
+			args: toArgs(fromTurtleContent(
+				t,
 				`
 @prefix rdf:   <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix rdfs:  <http://www.w3.org/2000/01/rdf-schema#> .
@@ -361,7 +376,8 @@ func Test_DomainRangeValidation(t *testing.T) {
 ex:pump1  a lci:Individual ;
           lci:partOf ex:plant1 .
 ex:plant1 a lci:Individual .
-`)),
+`,
+			)),
 
 			expected: `{
   "kinds": [
@@ -380,7 +396,8 @@ ex:plant1 a lci:Individual .
 		// domainRange_inverseOf_correct
 		{
 			name: "domainRange_inverseOf_correct",
-			args: toArgs(fromTurtleContent(t,
+			args: toArgs(fromTurtleContent(
+				t,
 				`
 @prefix rdf:   <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix rdfs:  <http://www.w3.org/2000/01/rdf-schema#> .
@@ -392,7 +409,8 @@ ex:plant1 a lci:Individual .
 ex:engine1 a lci:Individual .
 ex:car1    a lci:Individual ;
            lci:hasPart ex:engine1 .
-`)),
+`,
+			)),
 
 			expected: `{
   "kinds": [
@@ -411,7 +429,8 @@ ex:car1    a lci:Individual ;
 		// domainRange_not_correct_domain_mismatch
 		{
 			name: "domainRange_not_correct_domain_mismatch",
-			args: toArgs(fromTurtleContent(t,
+			args: toArgs(fromTurtleContent(
+				t,
 				`
 @prefix rdf:   <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix rdfs:  <http://www.w3.org/2000/01/rdf-schema#> .
@@ -424,7 +443,8 @@ ex:car1    a lci:Individual ;
 ex:plant1 a lci:Individual .
 ex:omniA a lci:Class ;
          lci:partOf ex:plant1 .
-`)),
+`,
+			)),
 
 			expected: `{
   "kinds": [
@@ -455,7 +475,8 @@ ex:omniA a lci:Class ;
 		// domainRange_not_correct_range_mismatch
 		{
 			name: "domainRange_not_correct_range_mismatch",
-			args: toArgs(fromTurtleContent(t,
+			args: toArgs(fromTurtleContent(
+				t,
 				`
 @prefix rdf:   <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix rdfs:  <http://www.w3.org/2000/01/rdf-schema#> .
@@ -468,7 +489,8 @@ ex:omniA a lci:Class ;
 ex:pump2  a lci:Individual ;
           lci:partOf ex:omniB .
 ex:omniB  a lci:Class .
-`)),
+`,
+			)),
 
 			expected: `{
   "kinds": [
@@ -499,7 +521,8 @@ ex:omniB  a lci:Class .
 		// domainRange_not_correct_range_type_mismatch
 		{
 			name: "domainRange_not_correct_range_type_mismatch",
-			args: toArgs(fromTurtleContent(t,
+			args: toArgs(fromTurtleContent(
+				t,
 				`
 @prefix rdf:   <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix rdfs:  <http://www.w3.org/2000/01/rdf-schema#> .
@@ -511,7 +534,8 @@ ex:omniB  a lci:Class .
 
 ex:car2 a lci:Individual ;
        lci:hasPart "wheel-literal" .
-`)),
+`,
+			)),
 
 			expected: `{
   "kinds": [
@@ -542,7 +566,8 @@ ex:car2 a lci:Individual ;
 		// domainRange_not_correct_domain_unknown
 		{
 			name: "domainRange_not_correct_domain_unknown",
-			args: toArgs(fromTurtleContent(t,
+			args: toArgs(fromTurtleContent(
+				t,
 				`
 @prefix rdf:   <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix rdfs:  <http://www.w3.org/2000/01/rdf-schema#> .
@@ -555,7 +580,8 @@ ex:car2 a lci:Individual ;
 ex:plant1 a lci:Individual .
 ex:unknownSubject
     lci:partOf ex:plant1 .
-`)),
+`,
+			)),
 
 			expected: `{
   "kinds": [
@@ -586,7 +612,8 @@ ex:unknownSubject
 		// domainRange_not_correct_predicate_isNotProperty
 		{
 			name: "domainRange_not_correct_predicate_isNotProperty",
-			args: toArgs(fromTurtleContent(t,
+			args: toArgs(fromTurtleContent(
+				t,
 				`
 @prefix rdf:   <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix rdfs:  <http://www.w3.org/2000/01/rdf-schema#> .
@@ -599,7 +626,8 @@ ex:unknownSubject
 <http://example.org>    a   owl:Ontology .
 
 ex:s1 lci:Thing ex:s2 .
-`)),
+`,
+			)),
 
 			expected: `{
   "kinds": [
@@ -630,7 +658,8 @@ ex:s1 lci:Thing ex:s2 .
 		// domainRange_not_correct_predicate_application_isNotProperty
 		{
 			name: "domainRange_not_correct_predicate_application_isNotProperty",
-			args: toArgs(fromTurtleContent(t,
+			args: toArgs(fromTurtleContent(
+				t,
 				`
 @prefix rdf:   <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix rdfs:  <http://www.w3.org/2000/01/rdf-schema#> .
@@ -645,7 +674,8 @@ ex:s1 lci:Thing ex:s2 .
 ex:newProperty1 a lci:Individual .
 
 ex:s1 ex:newProperty1 ex:s2 .
-`)),
+`,
+			)),
 
 			expected: `{
   "kinds": [
@@ -676,7 +706,8 @@ ex:s1 ex:newProperty1 ex:s2 .
 		// domainRange_correct_predicate_is_subProperty_of_another_property
 		{
 			name: "domainRange_correct_predicate_is_subProperty_of_another_property",
-			args: toArgs(fromTurtleContent(t,
+			args: toArgs(fromTurtleContent(
+				t,
 				`
 @prefix rdf:   <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix rdfs:  <http://www.w3.org/2000/01/rdf-schema#> .
@@ -694,11 +725,12 @@ ex:relatesTo a owl:ObjectProperty ;
 ex:hasComponent a rdf:Property ;
   rdfs:subPropertyOf ex:relatesTo .
 
-ex:a1 a lci:SpaceTimeIndividual ;
+ex:a1 a lci:Individual ;
      ex:hasComponent ex:a2 .
 
-ex:a2 a lci:SpaceTimeIndividual .
-`)),
+ex:a2 a lci:Individual .
+`,
+			)),
 
 			expected: `{
   "kinds": [
@@ -717,7 +749,8 @@ ex:a2 a lci:SpaceTimeIndividual .
 		// domainRange_not_correct_predicate_is_from_referenced_graph
 		{
 			name: "domainRange_not_correct_predicate_is_from_referenced_graph",
-			args: toArgs(fromTurtleContent(t,
+			args: toArgs(fromTurtleContent(
+				t,
 				`
 @prefix rdf:   <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix rdfs:  <http://www.w3.org/2000/01/rdf-schema#> .
@@ -730,7 +763,8 @@ ex:a2 a lci:SpaceTimeIndividual .
 <http://example.org>    a   owl:Ontology .
 
 ex:s1 exv:newProperty1 ex:s2 .
-`)),
+`,
+			)),
 
 			expected: `{
   "kinds": [
@@ -761,7 +795,8 @@ ex:s1 exv:newProperty1 ex:s2 .
 		// domainRange_correct_ObjectProperty_TermCollection
 		{
 			name: "domainRange_correct_ObjectProperty_TermCollection",
-			args: toArgs(fromTurtleContent(t,
+			args: toArgs(fromTurtleContent(
+				t,
 				`
 @prefix rdf:   <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix rdfs:  <http://www.w3.org/2000/01/rdf-schema#> .
@@ -779,7 +814,8 @@ ex:d1 a lci:SpaceTimeIndividual ;
 ex:d2 a lci:SpaceTimeIndividual .
 
 ex:d3 a lci:SpaceTimeIndividual .
-`)),
+`,
+			)),
 
 			expected: `{
   "kinds": [
@@ -828,7 +864,8 @@ ex:d3 a lci:SpaceTimeIndividual .
 		// domainRange_correct_DatatypeProperty_Literal
 		{
 			name: "domainRange_correct_DatatypeProperty_Literal",
-			args: toArgs(fromTurtleContent(t,
+			args: toArgs(fromTurtleContent(
+				t,
 				`
 @prefix rdf:   <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix rdfs:  <http://www.w3.org/2000/01/rdf-schema#> .
@@ -843,7 +880,8 @@ ex:d3 a lci:SpaceTimeIndividual .
 
 ex:e1 a lci:Thing ;
      sso:id "ID-001" .
-`)),
+`,
+			)),
 
 			expected: `{
   "kinds": [
@@ -861,7 +899,8 @@ ex:e1 a lci:Thing ;
 		// domainRange_not_correct_DatatypeProperty_Literal
 		{
 			name: "domainRange_not_correct_DatatypeProperty_Literal",
-			args: toArgs(fromTurtleContent(t,
+			args: toArgs(fromTurtleContent(
+				t,
 				`
 @prefix rdf:   <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix rdfs:  <http://www.w3.org/2000/01/rdf-schema#> .
@@ -876,7 +915,8 @@ ex:e1 a lci:Thing ;
 
 ex:e1 a lci:Thing ;
      sso:id 1 .
-`)),
+`,
+			)),
 
 			expected: `{
   "kinds": [
@@ -958,7 +998,8 @@ func Test_ExampleValidation(t *testing.T) {
 	}{
 		{
 			name: "example",
-			args: toArgs(fromTurtleContent(t, `
+			args: toArgs(fromTurtleContent(
+				t, `
 @prefix lci:	<http://ontology.semanticstep.net/lci#> .
 @prefix sso:	<http://ontology.semanticstep.net/sso#> .
 @prefix rdf:	<http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
@@ -979,7 +1020,8 @@ func Test_ExampleValidation(t *testing.T) {
 :c1efcf54-3e8e-4cc7-a7d1-82a9f613ad22	a	owl:ObjectProperty ;
 	sso:idOwner	:c1efcf54-3e8e-4cc7-a7d1-82a9f613ad20 ;
 	rdfs:subPropertyOf	sso:id .	
-`)),
+`,
+			)),
 			expected: `{
   "kinds": [
     "rdf_type",
@@ -1004,7 +1046,6 @@ func Test_ExampleValidation(t *testing.T) {
 
 			rp, err := validate.Validate(st, validate.KindRdfType, validate.KindDomainRange)
 			assert.NoError(t, err)
-
 
 			var want validate.ValidateReport
 			require.NoError(t, json.Unmarshal([]byte(tt.expected), &want))
@@ -1049,7 +1090,8 @@ func Test_TermCollectionValidation(t *testing.T) {
 		// term_collection_member_type_correct
 		{
 			name: "term_collection_member_type_correct",
-			args: toArgs(fromTurtleContent(t, `
+			args: toArgs(fromTurtleContent(
+				t, `
 @prefix rdf:   <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix rdfs:  <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix owl:   <http://www.w3.org/2002/07/owl#> .
@@ -1067,7 +1109,8 @@ func Test_TermCollectionValidation(t *testing.T) {
 
 :uuid4 a rep:Path ;
     rep:edgeList (:uuid1 :uuid2 :uuid3) .
-`)),
+`,
+			)),
 			expected: `{
   "kinds": [
     "domain_range"
@@ -1086,7 +1129,8 @@ func Test_TermCollectionValidation(t *testing.T) {
 		// term_collection_member_type_mismatch
 		{
 			name: "term_collection_member_type_mismatch",
-			args: toArgs(fromTurtleContent(t, `
+			args: toArgs(fromTurtleContent(
+				t, `
 @prefix rdf:   <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix rdfs:  <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix owl:   <http://www.w3.org/2002/07/owl#> .
@@ -1104,7 +1148,8 @@ func Test_TermCollectionValidation(t *testing.T) {
 
 :uuid4 a rep:Path ;
     rep:edgeList (:uuid1 :uuid2 :uuid3) .
-`)),
+`,
+			)),
 			expected: `{
   "kinds": [
     "domain_range"
@@ -1136,7 +1181,8 @@ func Test_TermCollectionValidation(t *testing.T) {
 		// predicate_range_not_term_collection
 		{
 			name: "predicate_range_not_term_collection",
-			args: toArgs(fromTurtleContent(t, `
+			args: toArgs(fromTurtleContent(
+				t, `
 @prefix rdf:   <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix rdfs:  <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix owl:   <http://www.w3.org/2002/07/owl#> .
@@ -1154,7 +1200,8 @@ func Test_TermCollectionValidation(t *testing.T) {
 
 :uuid4 a rep:OrientedPath ;
     rep:pathElement (:uuid1 :uuid2 :uuid3) .
-`)),
+`,
+			)),
 			expected: `{
   "kinds": [
     "domain_range"
@@ -1234,7 +1281,8 @@ func Test_LiteralCollectionValidation(t *testing.T) {
 		// literal_collection_member_type_correct
 		{
 			name: "literal_collection_member_type_correct",
-			args: toArgs(fromTurtleContent(t, `
+			args: toArgs(fromTurtleContent(
+				t, `
 @prefix rdf:   <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix rdfs:  <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix owl:   <http://www.w3.org/2002/07/owl#> .
@@ -1248,7 +1296,8 @@ func Test_LiteralCollectionValidation(t *testing.T) {
 
 :uuid4 a rep:ColourRGB ;
 	rep:rgb ( 1 2 3) .
-`)),
+`,
+			)),
 			expected: `{
   "kinds": [
     "domain_range"
@@ -1266,7 +1315,8 @@ func Test_LiteralCollectionValidation(t *testing.T) {
 		// term_collection_member_type_mismatch
 		{
 			name: "term_collection_member_type_mismatch",
-			args: toArgs(fromTurtleContent(t, `
+			args: toArgs(fromTurtleContent(
+				t, `
 @prefix rdf:   <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix rdfs:  <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix owl:   <http://www.w3.org/2002/07/owl#> .
@@ -1280,7 +1330,8 @@ func Test_LiteralCollectionValidation(t *testing.T) {
 
 :uuid4 a rep:ColourRGB ;
 	rep:rgb ( 1 2 true) .
-`)),
+`,
+			)),
 			expected: `{
   "kinds": [
     "domain_range"
@@ -1311,7 +1362,8 @@ func Test_LiteralCollectionValidation(t *testing.T) {
 		// literal_collection_member_type_all_mismatch
 		{
 			name: "literal_collection_member_type_correct",
-			args: toArgs(fromTurtleContent(t, `
+			args: toArgs(fromTurtleContent(
+				t, `
 @prefix rdf:   <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix rdfs:  <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix owl:   <http://www.w3.org/2002/07/owl#> .
@@ -1325,7 +1377,8 @@ func Test_LiteralCollectionValidation(t *testing.T) {
 
 :uuid4 a rep:ColourRGB ;
 	rep:rgb ( true true false) .
-`)),
+`,
+			)),
 			expected: `{
   "kinds": [
     "domain_range"
@@ -1404,7 +1457,8 @@ func Test_FunctionalPropValidation(t *testing.T) {
 		// functional_correct
 		{
 			name: "functional_correct",
-			args: toArgs(fromTurtleContent(t,
+			args: toArgs(fromTurtleContent(
+				t,
 				`
 @prefix lci:    <http://ontology.semanticstep.net/lci#> .
 @prefix rdf:    <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
@@ -1419,7 +1473,8 @@ func Test_FunctionalPropValidation(t *testing.T) {
 
 :objA a owl:Thing . 
 
-`)),
+`,
+			)),
 
 			expected: `{
   "kinds": [
@@ -1436,7 +1491,8 @@ func Test_FunctionalPropValidation(t *testing.T) {
 		// functional_correct_multiple
 		{
 			name: "functional_correct_multiple",
-			args: toArgs(fromTurtleContent(t,
+			args: toArgs(fromTurtleContent(
+				t,
 				`
 @prefix lci:    <http://ontology.semanticstep.net/lci#> .
 @prefix rdf:    <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
@@ -1456,7 +1512,8 @@ func Test_FunctionalPropValidation(t *testing.T) {
 
 :first2 a owl:Thing .
 
-`)),
+`,
+			)),
 
 			expected: `{
   "kinds": [
@@ -1474,7 +1531,8 @@ func Test_FunctionalPropValidation(t *testing.T) {
 		// functional_not_correct
 		{
 			name: "functional_not_correct",
-			args: toArgs(fromTurtleContent(t,
+			args: toArgs(fromTurtleContent(
+				t,
 				`
 @prefix lci:    <http://ontology.semanticstep.net/lci#> .
 @prefix rdf:    <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
@@ -1490,7 +1548,8 @@ func Test_FunctionalPropValidation(t *testing.T) {
 
 :objA a owl:Thing .
 :objB a owl:Thing .
-`)),
+`,
+			)),
 
 			expected: `{
   "kinds": [
@@ -1520,7 +1579,8 @@ func Test_FunctionalPropValidation(t *testing.T) {
 		// inverse_functional_correct
 		{
 			name: "inverse_functional_correct",
-			args: toArgs(fromTurtleContent(t,
+			args: toArgs(fromTurtleContent(
+				t,
 				`
 @prefix lci:    <http://ontology.semanticstep.net/lci#> .
 @prefix rdf:    <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
@@ -1533,7 +1593,8 @@ func Test_FunctionalPropValidation(t *testing.T) {
 :PowerOfPerson   lci:powerClassOf :Person .
 :PowerOfStudent  lci:powerClassOf :Student .
 
-`)),
+`,
+			)),
 
 			expected: `{
   "kinds": [
@@ -1551,7 +1612,8 @@ func Test_FunctionalPropValidation(t *testing.T) {
 		// inverse_functional_not_correct
 		{
 			name: "inverse_functional_not_correct",
-			args: toArgs(fromTurtleContent(t,
+			args: toArgs(fromTurtleContent(
+				t,
 				`
 @prefix lci:    <http://ontology.semanticstep.net/lci#> .
 @prefix rdf:    <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
@@ -1566,7 +1628,8 @@ func Test_FunctionalPropValidation(t *testing.T) {
 
 :PowerOfPerson2 a owl:Class ;
     lci:powerClassOf :Person .
-`)),
+`,
+			)),
 
 			expected: `{
   "kinds": [
@@ -1596,7 +1659,8 @@ func Test_FunctionalPropValidation(t *testing.T) {
 		// functional_not_correct_application_prop
 		{
 			name: "functional_not_correct_application_prop",
-			args: toArgs(fromTurtleContent(t,
+			args: toArgs(fromTurtleContent(
+				t,
 				`
 @prefix lci:    <http://ontology.semanticstep.net/lci#> .
 @prefix rdf:    <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
@@ -1621,7 +1685,8 @@ ex:alice a ex:Person ;
 
 ex:aliceMail1 a ex:EmailAccount .
 ex:aliceMail2 a ex:EmailAccount .
-`)),
+`,
+			)),
 
 			expected: `{
   "kinds": [
@@ -1651,7 +1716,8 @@ ex:aliceMail2 a ex:EmailAccount .
 		// inverse_functional_not_correct_application_prop
 		{
 			name: "inverse_functional_not_correct_application_prop",
-			args: toArgs(fromTurtleContent(t,
+			args: toArgs(fromTurtleContent(
+				t,
 				`
 @prefix lci:    <http://ontology.semanticstep.net/lci#> .
 @prefix rdf:    <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
@@ -1677,7 +1743,8 @@ ex:alice a ex:Person ;
 
 ex:bob   a ex:Person ;
     ex:hasNationalID ex:nidShared .
-`)),
+`,
+			)),
 
 			expected: `{
   "kinds": [
@@ -1707,7 +1774,8 @@ ex:bob   a ex:Person ;
 		// functional_correct_application_subProperty_prop
 		{
 			name: "functional_correct_application_subProperty_prop",
-			args: toArgs(fromTurtleContent(t,
+			args: toArgs(fromTurtleContent(
+				t,
 				`
 @prefix lci:    <http://ontology.semanticstep.net/lci#> .
 @prefix rdf:    <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
@@ -1738,7 +1806,8 @@ ex:bob a ex:Person ;
 
 ex:aliceMain a ex:Email .
 ex:bobWork   a ex:Email .
-`)),
+`,
+			)),
 
 			expected: `{
   "kinds": [
@@ -1756,7 +1825,8 @@ ex:bobWork   a ex:Email .
 		// functional_not_correct_application_subProperty_prop_same_object
 		{
 			name: "functional_not_correct_application_subProperty_prop_same_object",
-			args: toArgs(fromTurtleContent(t,
+			args: toArgs(fromTurtleContent(
+				t,
 				`
 @prefix lci:    <http://ontology.semanticstep.net/lci#> .
 @prefix rdf:    <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
@@ -1775,7 +1845,8 @@ ex:belgianVatId
 ex:org3 a lci:Organization ;
     sso:europeanVatId "BE123" ;
     ex:belgianVatId   "BE123" .
-`)),
+`,
+			)),
 
 			expected: `{
   "kinds": [
@@ -1804,7 +1875,8 @@ ex:org3 a lci:Organization ;
 		// functional_not_correct_application_subProperty_prop_diff_objects
 		{
 			name: "functional_not_correct_application_subProperty_prop_diff_objects",
-			args: toArgs(fromTurtleContent(t,
+			args: toArgs(fromTurtleContent(
+				t,
 				`
 @prefix lci:    <http://ontology.semanticstep.net/lci#> .
 @prefix rdf:    <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
@@ -1823,7 +1895,8 @@ ex:belgianVatId
 ex:org5 a lci:Organization ;
     sso:europeanVatId "BE333" ;
     ex:belgianVatId   "BE444" .
-`)),
+`,
+			)),
 
 			expected: `{
   "kinds": [
@@ -1852,7 +1925,8 @@ ex:org5 a lci:Organization ;
 		// functional_correct_application_super_prop_diff_objects
 		{
 			name: "functional_not_correct_application_subProperty_prop_diff_objects",
-			args: toArgs(fromTurtleContent(t,
+			args: toArgs(fromTurtleContent(
+				t,
 				`
 @prefix lci:    <http://ontology.semanticstep.net/lci#> .
 @prefix rdf:    <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
@@ -1866,7 +1940,8 @@ ex:org5 a lci:Organization ;
 ex:org7 a lci:Organization ;
     sso:id            "OLD-ID" ;
     sso:europeanVatId "NEW-ID" .
-`)),
+`,
+			)),
 
 			expected: `{
   "kinds": [
@@ -1884,7 +1959,8 @@ ex:org7 a lci:Organization ;
 		// inverse_functional_not_correct_application_subProperty_prop
 		{
 			name: "inverse_functional_not_correct_application_subProperty_prop",
-			args: toArgs(fromTurtleContent(t,
+			args: toArgs(fromTurtleContent(
+				t,
 				`
 @prefix lci:    <http://ontology.semanticstep.net/lci#> .
 @prefix rdf:    <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
@@ -1905,7 +1981,8 @@ ex:mo1 a owl:Class .
 
 ex:m1 lci:powerClassOf       ex:mo1 .
 ex:m2 ex:specialPowerClassOf ex:mo1 .
-`)),
+`,
+			)),
 
 			expected: `{
   "kinds": [
@@ -1935,7 +2012,8 @@ ex:m2 ex:specialPowerClassOf ex:mo1 .
 		// inverse_functional_correct_application_super_property_prop
 		{
 			name: "inverse_functional_not_correct_application_subProperty_prop",
-			args: toArgs(fromTurtleContent(t,
+			args: toArgs(fromTurtleContent(
+				t,
 				`
 @prefix lci:    <http://ontology.semanticstep.net/lci#> .
 @prefix rdf:    <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
@@ -1953,7 +2031,8 @@ ex:mo1 a sso:MatingOccurrence .
 
 ex:m1 sso:matingOccurrenceOf        ex:mo1 .
 ex:m2 sso:assembledGroupOccurrenceOf ex:mo1 .
-`)),
+`,
+			)),
 
 			expected: `{
   "kinds": [
@@ -2008,4 +2087,449 @@ ex:m2 sso:assembledGroupOccurrenceOf ex:mo1 .
 			}
 		})
 	}
+}
+
+// PropertyDefinition instances are valid predicates because
+// lci:PropertyDefinition is a subclass of rdf:Property.
+func validateDomainRangeTTL(t *testing.T, ttl string) *validate.ValidateReport {
+	t.Helper()
+	stage := readTTLStage(t, ttl)
+
+	report, err := validate.Validate(stage, validate.KindDomainRange)
+	require.NoError(t, err)
+	return report
+}
+
+func readTTLStage(t *testing.T, ttl string) sst.Stage {
+	t.Helper()
+	stage, err := sst.RdfRead(
+		bufio.NewReader(strings.NewReader(ttl)),
+		sst.RdfFormatTurtle,
+		sst.StrictHandler,
+		sst.DefaultTriplexMode,
+	)
+	require.NoError(t, err)
+	return stage
+}
+
+func predicateNotPropertyFindings(report *validate.ValidateReport) int {
+	count := 0
+	for _, findings := range report.Findings {
+		for _, finding := range findings {
+			if finding.Rule == validate.RulePredicateNotProperty {
+				count++
+			}
+		}
+	}
+	return count
+}
+
+// findingCount returns the number of findings for one Validation rule.
+func findingCount(report *validate.ValidateReport, rule validate.Rule) int {
+	count := 0
+	for _, findings := range report.Findings {
+		for _, finding := range findings {
+			if finding.Rule == rule {
+				count++
+			}
+		}
+	}
+	return count
+}
+
+// TestIssue630DomainRangeSemantics covers the complete acceptance criteria of issue #630.
+func TestIssue630DomainRangeSemantics(t *testing.T) {
+	const prefixes = `
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix rep: <http://ontology.semanticstep.net/rep#> .
+@prefix : <urn:uuid:63000000-0000-0000-0000-000000000001#> .
+<urn:uuid:63000000-0000-0000-0000-000000000001> a owl:Ontology .
+`
+
+	t.Run("compiled subproperty inherits object property despite literal union member", func(t *testing.T) {
+		report := validateDomainRangeTTL(
+			t, prefixes+`
+:curve a rep:TrimmedCurve ; rep:trim1 0.0 ; rep:trim2 28.575 .
+`,
+		)
+		require.Equal(t, 2, findingCount(report, validate.RuleRangeMismatch), report.String())
+	})
+
+	t.Run("late binding union accepts node and literal members", func(t *testing.T) {
+		report := validateDomainRangeTTL(
+			t, prefixes+`
+:Select a owl:Class ; owl:unionOf ( :Point xsd:double ) .
+:Point a owl:Class .
+:property a rdf:Property ; rdfs:range :Select .
+:node a :Point .
+:subject :property :node, 1.25e0 .
+`,
+		)
+		require.Zero(t, findingCount(report, validate.RuleRangeMismatch), report.String())
+	})
+
+	t.Run("datatype property rejects node with anonymous range", func(t *testing.T) {
+		report := validateDomainRangeTTL(
+			t, prefixes+`
+:property a owl:DatatypeProperty ;
+    rdfs:range [ a owl:Class ; owl:unionOf ( xsd:string xsd:double ) ] .
+:object a :Point .
+:subject :property :object .
+`,
+		)
+		require.Equal(t, 1, findingCount(report, validate.RuleRangeMismatch), report.String())
+	})
+
+	t.Run("subproperty inherits all ancestor constraints", func(t *testing.T) {
+		report := validateDomainRangeTTL(
+			t, prefixes+`
+:Domain a owl:Class .
+:Range a owl:Class .
+:domainParent a rdf:Property ; rdfs:domain :Domain .
+:rangeParent a rdf:Property ; rdfs:range :Range .
+:child a rdf:Property ; rdfs:subPropertyOf :domainParent, :rangeParent .
+:wrongSubject a :Other .
+:wrongObject a :Other .
+:wrongSubject :child :wrongObject .
+`,
+		)
+		require.Equal(t, 1, findingCount(report, validate.RuleDomainMismatch), report.String())
+		require.Equal(t, 1, findingCount(report, validate.RuleRangeMismatch), report.String())
+	})
+
+	t.Run("punned subproperty inherits compiled constraints from reference stage", func(t *testing.T) {
+		validationStage := readTTLStage(
+			t, `
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix lci: <http://ontology.semanticstep.net/lci#> .
+@prefix ref: <urn:uuid:63000000-0000-0000-0000-000000000010#> .
+@prefix : <urn:uuid:63000000-0000-0000-0000-000000000011#> .
+<urn:uuid:63000000-0000-0000-0000-000000000011> a owl:Ontology .
+:subject a lci:Thing ; ref:property 42 .
+`,
+		)
+		referenceStage := readTTLStage(
+			t, `
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix sso: <http://ontology.semanticstep.net/sso#> .
+@prefix : <urn:uuid:63000000-0000-0000-0000-000000000010#> .
+<urn:uuid:63000000-0000-0000-0000-000000000010> a owl:Ontology .
+:property a rdf:Property ; rdfs:subPropertyOf sso:id .
+`,
+		)
+
+		report, err := validate.ValidateAll(validationStage, referenceStage)
+		require.NoError(t, err)
+		require.Equal(t, 1, findingCount(report, validate.RuleRangeMismatch), report.String())
+	})
+
+	t.Run("all direct domain and range constraints are checked", func(t *testing.T) {
+		report := validateDomainRangeTTL(
+			t, prefixes+`
+:DomainA a owl:Class .
+:DomainB a owl:Class .
+:RangeA a owl:Class .
+:RangeB a owl:Class .
+:property a rdf:Property ;
+    rdfs:domain :DomainA, :DomainB ;
+    rdfs:range :RangeA, :RangeB .
+:subject a :DomainA .
+:object a :RangeA .
+:subject :property :object .
+`,
+		)
+		require.Equal(t, 1, findingCount(report, validate.RuleDomainMismatch), report.String())
+		require.Equal(t, 1, findingCount(report, validate.RuleRangeMismatch), report.String())
+	})
+
+	t.Run("anonymous union domain accepts every member", func(t *testing.T) {
+		report := validateDomainRangeTTL(
+			t, prefixes+`
+:VolumeA a owl:Class .
+:VolumeB a owl:Class .
+:property a rdf:Property ;
+    rdfs:domain [ a owl:Class ; owl:unionOf ( :VolumeA :VolumeB ) ] .
+:subjectA a :VolumeA ; :property :object .
+:subjectB a :VolumeB ; :property :object .
+`,
+		)
+		require.Zero(t, findingCount(report, validate.RuleDomainMismatch), report.String())
+	})
+}
+
+// TestIssue1352PropertyObjectKinds checks the implicit object-kind constraints
+// of owl:ObjectProperty and owl:DatatypeProperty when no rdfs:range is declared.
+func TestIssue1352PropertyObjectKinds(t *testing.T) {
+	const prefixes = `
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix : <urn:uuid:13520000-0000-0000-0000-000000000001#> .
+<urn:uuid:13520000-0000-0000-0000-000000000001> a owl:Ontology .
+`
+
+	tests := []struct {
+		name          string
+		body          string
+		rangeFindings int
+	}{
+		{
+			name: "object property accepts IBNode",
+			body: `:property a owl:ObjectProperty .
+:subject :property :object .`,
+		},
+		{
+			name: "object property accepts TermCollection",
+			body: `:property a owl:ObjectProperty .
+:subject :property ( :first :second ) .`,
+		},
+		{
+			name: "object property rejects Literal",
+			body: `:property a owl:ObjectProperty .
+:subject :property "literal" .`,
+			rangeFindings: 1,
+		},
+		{
+			name: "object property rejects LiteralCollection",
+			body: `:property a owl:ObjectProperty .
+:subject :property ( "first" "second" ) .`,
+			rangeFindings: 1,
+		},
+		{
+			name: "datatype property accepts Literal",
+			body: `:property a owl:DatatypeProperty .
+:subject :property "literal" .`,
+		},
+		{
+			name: "datatype property rejects IBNode",
+			body: `:property a owl:DatatypeProperty .
+:subject :property :object .`,
+			rangeFindings: 1,
+		},
+		{
+			name: "subproperty inherits object property declaration",
+			body: `:parent a owl:ObjectProperty .
+:property a rdf:Property ; rdfs:subPropertyOf :parent .
+:subject :property "literal" .`,
+			rangeFindings: 1,
+		},
+		{
+			name: "multi-level subproperty inherits object property declaration",
+			body: `:root a owl:ObjectProperty .
+:parent a rdf:Property ; rdfs:subPropertyOf :root .
+:property a rdf:Property ; rdfs:subPropertyOf :parent .
+:subject :property "literal" .`,
+			rangeFindings: 1,
+		},
+		{
+			name: "subproperty inherits datatype property declaration",
+			body: `:parent a owl:DatatypeProperty .
+:property a rdf:Property ; rdfs:subPropertyOf :parent .
+:subject :property :object .`,
+			rangeFindings: 1,
+		},
+		{
+			name: "cyclic subproperty hierarchy terminates",
+			body: `:first a rdf:Property ; rdfs:subPropertyOf :second .
+:second a rdf:Property ; rdfs:subPropertyOf :first .
+:subject :first "literal" .`,
+		},
+	}
+
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			report := validateDomainRangeTTL(t, prefixes+tt.body)
+			require.Equal(t, tt.rangeFindings, findingCount(report, validate.RuleRangeMismatch), report.String())
+		})
+	}
+}
+
+// TestIssue1565ObjectPropertyLiteralCollection checks that SST's optimized literal-list representation is
+// accepted for an owl:ObjectProperty whose range is an rdf:List subclass, while member types remain validated.
+func TestIssue1565ObjectPropertyLiteralCollection(t *testing.T) {
+	const prefixes = `
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rep: <http://ontology.semanticstep.net/rep#> .
+@prefix : <urn:uuid:15650000-0000-0000-0000-000000000001#> .
+<urn:uuid:15650000-0000-0000-0000-000000000001> a owl:Ontology .
+`
+
+	t.Run("orientationList accepts boolean LiteralCollection", func(t *testing.T) {
+		report := validateDomainRangeTTL(
+			t, prefixes+`
+:edgeLoop a rep:EdgeLoop ;
+    rep:orientationList ( false true false true ) .
+`,
+		)
+		require.Zero(t, findingCount(report, validate.RuleRangeMismatch), report.String())
+	})
+
+	t.Run("orientationList rejects wrong LiteralCollection member type", func(t *testing.T) {
+		report := validateDomainRangeTTL(
+			t, prefixes+`
+:edgeLoop a rep:EdgeLoop ;
+    rep:orientationList ( 1 0 1 0 ) .
+`,
+		)
+		require.Equal(t, 1, findingCount(report, validate.RuleRangeMismatch), report.String())
+	})
+}
+
+func TestPropertyDefinitionPredicate(t *testing.T) {
+	const prefixes = `
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix lci: <http://ontology.semanticstep.net/lci#> .
+@prefix : <urn:uuid:1561c75d-c30c-4658-a26b-865fa185db30#> .
+
+<urn:uuid:1561c75d-c30c-4658-a26b-865fa185db30> a owl:Ontology .
+`
+
+	t.Run("compiled subclass of rdf Property", func(t *testing.T) {
+		report := validateDomainRangeTTL(
+			t, prefixes+`
+:property a lci:PropertyDefinition .
+:subject :property :object .
+`,
+		)
+		require.Zero(t, predicateNotPropertyFindings(report), report.String())
+	})
+
+	t.Run("application class subclass of rdf Property", func(t *testing.T) {
+		report := validateDomainRangeTTL(
+			t, prefixes+`
+:PropertyClass a owl:Class ;
+    rdfs:subClassOf rdf:Property .
+:property a :PropertyClass .
+:subject :property :object .
+`,
+		)
+		require.Zero(t, predicateNotPropertyFindings(report), report.String())
+	})
+
+	t.Run("multi level application class hierarchy", func(t *testing.T) {
+		report := validateDomainRangeTTL(
+			t, prefixes+`
+:PropertyClass a owl:Class ;
+    rdfs:subClassOf :ParentPropertyClass .
+:ParentPropertyClass a owl:Class ;
+    rdfs:subClassOf lci:PropertyDefinition .
+:property a :PropertyClass .
+:subject :property :object .
+`,
+		)
+		require.Zero(t, predicateNotPropertyFindings(report), report.String())
+	})
+
+	t.Run("subproperty of PropertyDefinition instance", func(t *testing.T) {
+		report := validateDomainRangeTTL(
+			t, prefixes+`
+:parent a lci:PropertyDefinition .
+:child rdfs:subPropertyOf :parent .
+:subject :child :object .
+`,
+		)
+		require.Zero(t, predicateNotPropertyFindings(report), report.String())
+	})
+
+	t.Run("non property type remains invalid", func(t *testing.T) {
+		report := validateDomainRangeTTL(
+			t, prefixes+`
+:predicate a lci:Organization .
+:subject :predicate :object .
+`,
+		)
+		require.Equal(t, 1, predicateNotPropertyFindings(report), report.String())
+	})
+
+	t.Run("PropertyDefinition class is not itself a property", func(t *testing.T) {
+		report := validateDomainRangeTTL(
+			t, prefixes+`
+:subject lci:PropertyDefinition :object .
+`,
+		)
+		require.Equal(t, 1, predicateNotPropertyFindings(report), report.String())
+	})
+
+	t.Run("cyclic definitions terminate", func(t *testing.T) {
+		report := validateDomainRangeTTL(
+			t, prefixes+`
+:ClassA a owl:Class ;
+    rdfs:subClassOf :ClassB .
+:ClassB a owl:Class ;
+    rdfs:subClassOf :ClassA .
+:property a :ClassA .
+:property1 rdfs:subPropertyOf :property2 .
+:property2 rdfs:subPropertyOf :property1 .
+:subject :property :object ;
+    :property1 :object .
+`,
+		)
+		require.Equal(t, 2, predicateNotPropertyFindings(report), report.String())
+	})
+
+	t.Run("definition from reference stage", func(t *testing.T) {
+		validationStage := readTTLStage(
+			t, `
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix ref: <urn:uuid:8b8ad09d-e210-4921-be13-41d02bf966e6#> .
+@prefix : <urn:uuid:f0a40cd5-39f4-49dc-a2f2-a2be11d78ceb#> .
+
+<urn:uuid:f0a40cd5-39f4-49dc-a2f2-a2be11d78ceb> a owl:Ontology .
+:subject ref:property :object .
+`,
+		)
+		referenceStage := readTTLStage(
+			t, `
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix lci: <http://ontology.semanticstep.net/lci#> .
+@prefix : <urn:uuid:8b8ad09d-e210-4921-be13-41d02bf966e6#> .
+
+<urn:uuid:8b8ad09d-e210-4921-be13-41d02bf966e6> a owl:Ontology .
+:property a lci:PropertyDefinition .
+`,
+		)
+
+		withoutReference, err := validate.ValidateAll(validationStage)
+		require.NoError(t, err)
+		require.Equal(t, 1, predicateNotPropertyFindings(withoutReference), withoutReference.String())
+
+		withReference, err := validate.ValidateAll(validationStage, referenceStage)
+		require.NoError(t, err)
+		require.Zero(t, predicateNotPropertyFindings(withReference), withReference.String())
+	})
+}
+
+func TestP21PropertyDefinitionPredicateRegression(t *testing.T) {
+	file, err := os.Open("../../step/p21/testdata/nist_stc_06_asme1_ap242-e3.stp")
+	require.NoError(t, err)
+	t.Cleanup(func() {
+		require.NoError(t, file.Close())
+	})
+
+	graph, err := p21.Import(bufio.NewReader(file), log.New(io.Discard, "", 0))
+	require.NoError(t, err)
+	require.NotNil(t, graph)
+
+	report, err := validate.Validate(graph.Stage(), validate.KindDomainRange)
+	require.NoError(t, err)
+	trimObjectPropertyFindings := 0
+	for _, findings := range report.Findings {
+		for _, finding := range findings {
+			if finding.Rule == validate.RulePredicateNotProperty &&
+				strings.Contains(finding.Message, "lci:PropertyDefinition") {
+				t.Fatalf("PropertyDefinition predicate rejected after P21 import: %+v", finding)
+			}
+			if finding.Rule == validate.RuleRangeMismatch && (finding.P == "rep:trim1" || finding.P == "rep:trim2") {
+				trimObjectPropertyFindings++
+			}
+		}
+	}
+	require.Zero(t, trimObjectPropertyFindings, "numeric trims must use parameter predicates after P21 import")
 }

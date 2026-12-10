@@ -32,6 +32,8 @@ const (
 	// AccessMode_SuperAdmin grants access to SuperRepository-level operations
 	// such as creating or deleting repositories and managing quotas across all
 	// repositories.
+	// SuperRepository servers can internally enable inherited Admin access to
+	// all Repository Entries.
 	AccessMode_SuperAdmin
 )
 
@@ -108,10 +110,10 @@ func AccessModeFromRoles(roles []string) AccessMode {
 			return AccessMode_SuperAdmin
 		}
 		if strings.Contains(rl, "admin") {
-			return AccessMode_Admin
+			mode = max(mode, AccessMode_Admin)
 		}
 		if strings.Contains(rl, "write") || strings.Contains(rl, "rw") {
-			mode = AccessMode_ReadWrite
+			mode = max(mode, AccessMode_ReadWrite)
 		}
 		if strings.Contains(rl, "read-only") || strings.Contains(rl, "readonly") || strings.Contains(rl, "read_only") {
 			if mode < AccessMode_ReadOnly {

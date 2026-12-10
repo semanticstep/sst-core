@@ -44,7 +44,7 @@ This section defines all involved NamedGraphs and IBNodes.
 This includes all IBNodes that are referenced as predicate or object in triples of this NamedGraph.
 Each NamedGraph is given a consecutive number with this NamedGraph having the number 0. Also each IBNode
 is given a consecutive number starting with 0 throughout all NamedGraphs. The byte order is as follows:
- 1. a constant prefix consisting of the 8 bytes "SST-1.0" followed by the value 0 (byte).
+ 1. a constant prefix consisting of the eight bytes "SST-1.0\x00".
     This is to be able to distinguish this file from others
  2. the IRI (i.e. URN-UUID for application NamedGraphs or the standard URL/URN) string of this NamedGraph.
  3. the number of explicitly **imported**  NamedGraphs
@@ -80,28 +80,36 @@ is given a consecutive number starting with 0 throughout all NamedGraphs. The by
 This section contains the triples as defined in this (the main) NamedGraph. Triples defined for other NamedGraphs
 are not stored in this file. The byte order is as follows:
 
-	For each IBNode (non-blank and blank) given in the same order as in the dictionary section:
+	For each IBNode (IRI and blank) given in the same order as in the dictionary section:
 	 1. the number of triples that references another IRI resource as object (non literals)
 	 2. for each triples sorted according to first predicated and second object
 	  - the index of the IBNode that is used as predicated
 	  - the index of the IBNode that is used as object
-	  - TermCollections: TBD ?
+	  - TermCollections: this is treated as any other blank Nodes
 	 3. the number of triples that contain a literal as object
-	 4. for each triples sorted according to first predicated and the RDF string representation (??) of the literal
+	 4. for each triples sorted according to first predicated and second the turtle representation of the literal value(excluding the quotation marks)
 	   - the index of the IBNode that is used as predicated
-	   - a single byte to decode the kind of literal
+	   - a single byte to decode the kind of literal; a Literal Collection is encoded as 127(0x7F)
 	   - an encoding of the literal, depending of the type of literal, see below
-	   - Literal Collections: TBD ?
+	   - in case of Literal Collections:
+         the number of members
+         for each member, a single byte to decode the kind of literal and an encoding of the literal
+
 
 # SST Binary File: Literal encoding
 
 See also https://www.w3.org/TR/rdf11-concepts/
 
+Kinds 8, 11-18, and 31-32 below are reserved for future datatype support.
+Kinds 3, 7, and 27-30 activate existing Decimal, Date, and restricted Integer slots.
+Kind 33 extends xsd:integer beyond int64 within SST-1.0.
+Readers must implement these kinds to exchange the corresponding values.
+
   - 0 for xsd:string, followed by a string
   - 1 for rdf:langString, followed by a value string and a language string
   - 2 for xsd:boolean, followed by the byte 1 for true or 0 for false
-  - 3 for xsd:decimal, followed by a string with an Arbitrary-precision decimal numbers
-  - 4 for xsd:integer, followed by a string with an Arbitrary-size integer numbers
+  - 3 for xsd:decimal, followed by a string preserving the exact legal decimal lexical form
+  - 4 for xsd:integer in the int64 range, followed by a signed int64 varint
   - 5 for xsd:double for 64-bit floating point number
   - 6 for xsd:float, followed by 4 bytes for a 32-bit floating point numbers incl. ±Inf, ±0, NaN
   - 7 for xsd:date, followed by a string with a date (yyyy-mm-dd) with or without timezone
@@ -130,6 +138,7 @@ See also https://www.w3.org/TR/rdf11-concepts/
   - 30 for xsd:nonPositiveInteger, followed by a string with an Integer numbers ≤0
   - 31 for xsd:hexBinary, followed by a length and the length bytes for a Hex-encoded binary data
   - 32 for xsd:base64Binary, followed by a length and the length bytes Base64-encoded binary data
+  - 33 for xsd:integer outside int64, followed by a string with canonical decimal integer text
   - 127 for rdf:List consisting of literals only followed by the number of list members
     and for each member the literal encoded using literal encoding rules
 

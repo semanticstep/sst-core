@@ -284,16 +284,76 @@ func printStatusLine(indent int, alias, detail string) {
 	fmt.Printf("%s- %s: %s\n", strings.Repeat(" ", indent), alias, detail)
 }
 
+// statusPrinted tracks which resources have already been shown by handleStatus.
+type statusPrinted struct {
+	superRepositories map[string]bool
+	repositories      map[string]bool
+	datasets          map[string]bool
+	stages            map[string]bool
+	namedGraphs       map[string]bool
+	ibNodes           map[string]bool
+}
+
+// printStatusRepositoryContents prints Datasets and Stages linked to repo, nested under the given child indent.
+func printStatusRepositoryContents(repo sst.Repository, childIndent int, printed *statusPrinted) {
+	for _, dsAlias := range interactiveConfig.DatasetAliases {
+		ds, exists := interactiveConfig.Datasets[dsAlias]
+		if exists && ds != nil && ds.Repository() == repo {
+			printStatusLine(childIndent, dsAlias, ds.IRI().String())
+			printed.datasets[dsAlias] = true
+		}
+	}
+
+	for _, stAlias := range interactiveConfig.StageAliases {
+		st, exists := interactiveConfig.Stages[stAlias]
+		if !exists || st == nil {
+			continue
+		}
+		if st.Repository() != repo {
+			continue
+		}
+		printStatusLine(childIndent, stAlias, stageRevisionSuffix(stAlias))
+		printed.stages[stAlias] = true
+
+		for _, ngAlias := range interactiveConfig.NamedGraphAliases {
+			ng, exists := interactiveConfig.NamedGraphs[ngAlias]
+			if !exists || ng == nil {
+				continue
+			}
+			if st.NamedGraph(ng.IRI()) == nil {
+				continue
+			}
+			printed.namedGraphs[ngAlias] = true
+			printStatusLine(childIndent+2, ngAlias, ngRevisionSuffix(ng))
+
+			for _, nodeAlias := range interactiveConfig.IBNodeAliases {
+				n, exists := interactiveConfig.IBNodes[nodeAlias]
+				if !exists || n == nil {
+					continue
+				}
+				if nodeBelongsToNamedGraph(n, ng) {
+					printed.ibNodes[nodeAlias] = true
+					printStatusLine(childIndent+4, nodeAlias, getNodeDisplayString(n))
+				}
+			}
+		}
+	}
+}
+
+func repositoryIsOpened(repo sst.Repository) bool {
+	if repo == nil {
+		return false
+	}
+	for _, opened := range interactiveConfig.Repositories {
+		if opened == repo {
+			return true
+		}
+	}
+	return false
+}
+
 func handleStatus() {
-	// Track which resources have been printed to avoid duplicates
-	printed := struct {
-		superRepositories map[string]bool
-		repositories      map[string]bool
-		datasets          map[string]bool
-		stages            map[string]bool
-		namedGraphs       map[string]bool
-		ibNodes           map[string]bool
-	}{
+	printed := statusPrinted{
 		superRepositories: make(map[string]bool),
 		repositories:      make(map[string]bool),
 		datasets:          make(map[string]bool),
@@ -331,6 +391,7 @@ func handleStatus() {
 					repoLoc = v
 				}
 				printStatusLine(2, repoAlias, repoLoc)
+				printStatusRepositoryContents(repo, 4, &printed)
 			}
 		}
 	}
@@ -352,53 +413,7 @@ func handleStatus() {
 			loc = v
 		}
 		printStatusLine(0, repoAlias, loc)
-
-		// Display datasets belonging to this repository
-		for _, dsAlias := range interactiveConfig.DatasetAliases {
-			ds, exists := interactiveConfig.Datasets[dsAlias]
-			if exists && ds != nil && ds.Repository() == repo {
-				printStatusLine(2, dsAlias, ds.IRI().String())
-				printed.datasets[dsAlias] = true
-			}
-		}
-
-		// Display stages belonging to this repository
-		for _, stAlias := range interactiveConfig.StageAliases {
-			st, exists := interactiveConfig.Stages[stAlias]
-			if !exists || st == nil {
-				continue
-			}
-			// Only show stages that are linked to this specific repository
-			if st.Repository() == repo {
-				printStatusLine(2, stAlias, stageRevisionSuffix(stAlias))
-				printed.stages[stAlias] = true
-
-				// Display namedgraphs in this stage
-				for _, ngAlias := range interactiveConfig.NamedGraphAliases {
-					ng, exists := interactiveConfig.NamedGraphs[ngAlias]
-					if !exists || ng == nil {
-						continue
-					}
-					if st.NamedGraph(ng.IRI()) == nil {
-						continue
-					}
-					printed.namedGraphs[ngAlias] = true
-					printStatusLine(4, ngAlias, ngRevisionSuffix(ng))
-
-					// Display ibnodes in this namedgraph
-					for _, nodeAlias := range interactiveConfig.IBNodeAliases {
-						n, exists := interactiveConfig.IBNodes[nodeAlias]
-						if !exists || n == nil {
-							continue
-						}
-						if nodeBelongsToNamedGraph(n, ng) {
-							printed.ibNodes[nodeAlias] = true
-							printStatusLine(6, nodeAlias, getNodeDisplayString(n))
-						}
-					}
-				}
-			}
-		}
+		printStatusRepositoryContents(repo, 2, &printed)
 	}
 
 	// Phase 2: Display orphaned stages (without repository or not linked to any opened repository)
@@ -413,17 +428,8 @@ func handleStatus() {
 			continue
 		}
 
-		// Check if stage is linked to any opened repository
 		stageRepo := st.Repository()
-		hasOpenedRepo := false
-		if stageRepo != nil {
-			for _, repo := range interactiveConfig.Repositories {
-				if repo == stageRepo {
-					hasOpenedRepo = true
-					break
-				}
-			}
-		}
+		hasOpenedRepo := repositoryIsOpened(stageRepo)
 
 		// Display stage if it's not linked to any opened repository
 		if stageRepo == nil || !hasOpenedRepo {
@@ -468,15 +474,23 @@ func handleStatus() {
 		}
 	}
 
-	// Phase 3: Display orphaned datasets (without repository)
+	// Phase 3: Display orphaned datasets (without repository or repository not opened)
 	for _, dsAlias := range interactiveConfig.DatasetAliases {
 		if printed.datasets[dsAlias] {
 			continue
 		}
 		ds, exists := interactiveConfig.Datasets[dsAlias]
-		if exists && ds != nil {
-			printStatusLine(0, dsAlias, ds.IRI().String()+" (no repository)")
+		if !exists || ds == nil {
+			continue
 		}
+		suffix := ds.IRI().String()
+		dsRepo := ds.Repository()
+		if dsRepo == nil {
+			suffix += " (no repository)"
+		} else if !repositoryIsOpened(dsRepo) {
+			suffix += " (repository not opened)"
+		}
+		printStatusLine(0, dsAlias, suffix)
 	}
 
 	// Phase 4: Display orphaned namedgraphs (without stage)
@@ -960,16 +974,16 @@ func handleNamedGraphExportAP242XML(graphAlias string, args []string) {
 
 func handleImportP21(args []string) {
 	if len(args) < 1 {
-		fmt.Println("Error: Missing arguments. Usage: importp21 <file-path> [-o <raw-ttl-path>] [-a <stage-alias>]")
+		fmt.Println("Error: Missing arguments. Usage: importp21 <file-path> [-a <stage-alias>]")
 		return
 	}
 	filePath := args[0]
 
-	rawOutputPath, err := utils.ExtractOutputFlag(args)
-	if err != nil {
-		fmt.Println(err)
-		fmt.Println("Error: Missing arguments. Usage: importp21 <file-path> [-o <raw-ttl-path>] [-a <stage-alias>]")
-		return
+	for _, arg := range args[1:] {
+		if arg == "-o" {
+			fmt.Println("Error: importp21 no longer supports raw Turtle output (-o).")
+			return
+		}
 	}
 
 	aliasResult, err := utils.GetAlias(args, "stage")
@@ -1004,23 +1018,7 @@ func handleImportP21(args []string) {
 		}
 	}()
 
-	var graph sst.NamedGraph
-	if rawOutputPath != "" {
-		graph, err = p21.ParseRaw(bufio.NewReader(file), log.Default())
-		if err != nil {
-			utils.PrintCLIProblem("import P21 file", err)
-			return
-		}
-		if err := writeP21Turtle(rawOutputPath, graph); err != nil {
-			utils.PrintCLIProblem("write raw P21 graph", err)
-			return
-		}
-		if _, err := file.Seek(0, 0); err != nil {
-			utils.PrintCLIProblem("rewind P21 file", err)
-			return
-		}
-	}
-	graph, err = p21.Parse(bufio.NewReader(file), log.Default())
+	graph, err := p21.Import(bufio.NewReader(file), log.Default())
 	if err != nil {
 		utils.PrintCLIProblem("convert P21 file", err)
 		return
@@ -1045,7 +1043,7 @@ func handleImportP21(args []string) {
 	interactiveConfig.StageSources[stageAlias] = filePath
 
 	// Create alias for the graph (remove stage alias flag from args first)
-	remainingArgs := utils.ArgsWithoutOutputFlag(utils.RemoveAliasFlag(args))
+	remainingArgs := utils.RemoveAliasFlag(args)
 	graphAliasResult, err := utils.GetAlias(remainingArgs, "namedgraph")
 	var graphAlias string
 	if err != nil {
@@ -1069,27 +1067,12 @@ func handleImportP21(args []string) {
 	}
 
 	fmt.Printf("Stage '%s' (file '%s') opened successfully.\n", stageAlias, filePath)
-	if rawOutputPath != "" {
-		fmt.Printf("Raw P21 graph written to %s\n", rawOutputPath)
-	}
 
 	if graphAlias != "" {
 		if _, exists := interactiveConfig.NamedGraphs[graphAlias]; exists {
 			utils.PrintNamedGraphDetails(graphAlias, graph)
 		}
 	}
-}
-
-func writeP21Turtle(path string, graph sst.NamedGraph) error {
-	file, err := os.Create(path)
-	if err != nil {
-		return err
-	}
-	defer func() {
-		_ = file.Close()
-	}()
-
-	return graph.RdfWrite(file, sst.RdfFormatTurtle)
 }
 
 func handleImportSVG(args []string) {
@@ -1206,103 +1189,5 @@ func handleImportSVG(args []string) {
 		if _, exists := interactiveConfig.NamedGraphs[graphAlias]; exists {
 			utils.PrintNamedGraphDetails(graphAlias, graph)
 		}
-	}
-}
-
-func handleClone(sourceAlias string, args []string) {
-	if len(args) < 1 {
-		fmt.Println("Usage: <source-repo-alias>.clone <target-directory> [target-alias]")
-		fmt.Println("Example: r1.clone ./my-repo")
-		fmt.Println("Example: r1.clone ./my-repo r2")
-		return
-	}
-
-	// Get source repository
-	sourceRepo, ok := interactiveConfig.Repositories[sourceAlias]
-	if !ok {
-		fmt.Printf("Error: Source repository alias '%s' not found.\n", sourceAlias)
-		return
-	}
-
-	targetDir := args[0]
-
-	// Get target alias if provided, otherwise generate automatically
-	var targetAlias string
-	var aliasResult utils.AliasResult
-	if len(args) >= 2 {
-		targetAlias = args[1]
-	} else {
-		// Generate alias automatically
-		var err error
-		aliasResult, err = utils.GetAlias([]string{}, "repository")
-		if err != nil {
-			fmt.Println(err)
-			return
-		}
-		targetAlias = aliasResult.Alias
-	}
-
-	// Check if target alias already exists
-	if _, exists := interactiveConfig.Repositories[targetAlias]; exists {
-		fmt.Printf("Error: Repository alias '%s' already exists.\n", targetAlias)
-		return
-	}
-
-	// Convert to absolute path
-	absTargetDir, err := filepath.Abs(targetDir)
-	if err != nil {
-		utils.PrintCLIProblem("resolve path", err)
-		return
-	}
-
-	// Check if target directory already exists
-	if _, err := os.Stat(absTargetDir); err == nil {
-		fmt.Printf("Error: Target directory '%s' already exists.\n", absTargetDir)
-		return
-	}
-
-	// Get auth context for source repository
-	sourceCtx := utils.GetAuthContext(sourceRepo, interactiveConfig.AuthContexts)
-
-	// Create target local repository
-	fmt.Printf("Creating local repository at %s...\n", absTargetDir)
-	targetRepo, err := sst.CreateLocalRepository(absTargetDir, "default@semanticstep.net", "default", true)
-	if err != nil {
-		utils.PrintCLIProblem("create local repository", err)
-		return
-	}
-
-	// Sync from source to target
-	fmt.Printf("Syncing data from repository '%s' to '%s'...\n", sourceAlias, absTargetDir)
-	err = targetRepo.SyncFrom(sourceCtx, sourceRepo)
-
-	if err != nil {
-		utils.PrintCLIProblem("sync repository", err)
-		return
-	}
-
-	fmt.Printf("Successfully cloned repository to '%s'.\n", absTargetDir)
-
-	targetRepo.Close()
-
-	// Open the cloned repository in interactive mode
-	fmt.Printf("Opening cloned repository as '%s'...\n", targetAlias)
-	openedRepo, err := sst.OpenLocalRepository(absTargetDir, "default@semanticstep.net", "default")
-	if err != nil {
-		utils.PrintCLIProblem("open cloned repository", err)
-		return
-	}
-
-	// Register the repository in interactive config
-	interactiveConfig.Repositories[targetAlias] = openedRepo
-	interactiveConfig.RepositoryLocations[targetAlias] = absTargetDir
-	interactiveConfig.RepositoryTypes[targetAlias] = "local"
-	interactiveConfig.RepositoryAliases = append(interactiveConfig.RepositoryAliases, targetAlias)
-
-	fmt.Printf("Repository '%s' opened successfully.\n", targetAlias)
-
-	// Confirm alias generation if it was auto-generated
-	if len(args) < 2 {
-		aliasResult.Confirm()
 	}
 }

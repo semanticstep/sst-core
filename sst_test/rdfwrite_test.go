@@ -344,7 +344,7 @@ func Test_RdfWriteAllNormalIBNodes(t *testing.T) {
 
 		col := ng.CreateCollection(jane, adam, Oliver)
 
-		lc1 := sst.NewLiteralCollection(sst.Integer(255), sst.Integer(255), sst.Integer(255))
+		lc1 := sst.NewLiteralCollection(sst.IntegerOf(255), sst.IntegerOf(255), sst.IntegerOf(255))
 		white := ng.CreateIRINode("white", rep.ColourRGB)
 		white.AddStatement(rep.Rgb, lc1)
 

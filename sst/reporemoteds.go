@@ -37,13 +37,13 @@ const (
 )
 
 type datasetServiceServer struct {
-	r           Repository
-	sr          SuperRepository
-	clientID    string
-	perRepoAuth bool
-	methodRoles map[string]sstauth.AccessMode
+	r  Repository
+	sr SuperRepository
+	repoAccess
 	bboltproto.UnimplementedDatasetServiceServer
 	TimeNow func() time.Time
+	// maxCommitBytes is RepositoryServerConfig.MaxCommitBytes, bounding a value SyncFromChunked joins.
+	maxCommitBytes int64
 }
 
 func (s *datasetServiceServer) GetBleveInfo(
@@ -89,12 +89,15 @@ func (s *datasetServiceServer) GetRepositoryInfo(
 
 	clientID := s.clientID
 	if s.perRepoAuth {
-		clientID = sstauth.PerRepoClientID(s.clientID, request.RepoName)
+		clientID = sstauth.PerRepoClientID(s.clientID, sstauth.RepoNameFromRequest(request))
 	}
 
 	mode := sstauth.AccessMode_ReadOnly
 	if p, ok := sstauth.PrincipalFromContext(ctx); ok {
-		mode = sstauth.AccessModeForClientID(p.Claims, clientID)
+		mode, err = sstauth.RepositoryAccessMode(p.Claims, p.Audience, s.clientID, clientID, s.superAdminInheritsRepoAdmin)
+		if err != nil {
+			return nil, err
+		}
 	} else {
 		// Fallback for test-mode tokens: extract roles directly from the
 		// unsigned JWT payload. The RBAC interceptor is not active with
@@ -110,6 +113,8 @@ func (s *datasetServiceServer) GetRepositoryInfo(
 	isAdmin := sstauth.HasAccess(mode, sstauth.AccessMode_Admin)
 	resp := &bboltproto.GetRepositoryInfoResponse{
 		AccessRight:                 mode.String(),
+		CreatedAt:                   stats.CreatedAt,
+		UpdatedAt:                   stats.UpdatedAt,
 		BboltSize:                   stats.MasterDBSize,
 		BleveSize:                   stats.DerivedDBSize,
 		NumberOfDatasets:            stats.NumberOfDatasets,
@@ -129,6 +134,62 @@ func (s *datasetServiceServer) GetRepositoryInfo(
 
 	GlobalLogger.Info("gRPC datasetServiceServer GetRepositoryInfo response")
 	return resp, nil
+}
+
+func (s *datasetServiceServer) CheckIntegrity(
+	request *bboltproto.CheckIntegrityRequest,
+	stream bboltproto.DatasetService_CheckIntegrityServer,
+) error {
+	if request == nil {
+		return status.Error(codes.InvalidArgument, "request is nil")
+	}
+	if request.MaxIssues < 0 {
+		return status.Error(codes.InvalidArgument, "max_issues must not be negative")
+	}
+	if request.Level != int32(RepositoryIntegrityCore) && request.Level != int32(RepositoryIntegrityFull) {
+		return status.Error(codes.Unimplemented, "unsupported integrity level")
+	}
+	if err := s.checkStreamAccess(stream.Context(), sstauth.RepoNameFromRequest(request), "/sst.repository.DatasetService/CheckIntegrity"); err != nil {
+		return err
+	}
+
+	repo, err := datasetServiceServerToRepository(s, stream.Context(), request.RepoName)
+	if err != nil {
+		return err
+	}
+	report, err := repo.CheckIntegrity(stream.Context(), RepositoryIntegrityOptions{
+		Level:     RepositoryIntegrityLevel(request.Level),
+		MaxIssues: int(request.MaxIssues),
+	})
+	if err != nil {
+		if errors.Is(err, ErrNotSupported) {
+			return status.Error(codes.Unimplemented, err.Error())
+		}
+		if errors.Is(err, context.Canceled) {
+			return status.Error(codes.Canceled, err.Error())
+		}
+		return status.Error(codes.Internal, err.Error())
+	}
+
+	for _, issue := range report.Issues {
+		if err := stream.Send(&bboltproto.CheckIntegrityEvent{
+			Event: &bboltproto.CheckIntegrityEvent_Issue{Issue: &bboltproto.RepositoryIntegrityIssue{
+				Code: issue.Code, Bucket: issue.Bucket, Key: issue.Key, Message: issue.Message,
+			}},
+		}); err != nil {
+			return err
+		}
+	}
+	return stream.Send(&bboltproto.CheckIntegrityEvent{
+		Event: &bboltproto.CheckIntegrityEvent_Summary{Summary: &bboltproto.RepositoryIntegritySummary{
+			Valid:               report.Valid,
+			NamedGraphRevisions: int64(report.NamedGraphRevisions),
+			DatasetRevisions:    int64(report.DatasetRevisions),
+			Commits:             int64(report.Commits),
+			Datasets:            int64(report.Datasets),
+			Documents:           int64(report.Documents),
+		}},
+	})
 }
 
 func tokenFromIncomingContext(ctx context.Context) (string, error) {
@@ -229,7 +290,7 @@ func (s *datasetServiceServer) DocumentSet(stream bboltproto.DatasetService_Docu
 
 	for {
 		req, err := stream.Recv()
-		if err == io.EOF {
+		if errors.Is(err, io.EOF) {
 			break
 		}
 		if err != nil {
@@ -320,11 +381,12 @@ func (s *datasetServiceServer) Document(
 	if err := stream.Send(&bboltproto.DocumentResponse{
 		Event: &bboltproto.DocumentResponse_Info{
 			Info: &bboltproto.DocumentInfo{
-				Hash:      hash[:],
-				MimeType:  info.MIMEType,
-				Author:    info.Author,
-				Timestamp: timestamppb.New(info.Timestamp),
-				SizeBytes: fi.Size(),
+				Hash:            hash[:],
+				MimeType:        info.MIMEType,
+				Author:          info.Author,
+				Timestamp:       timestamppb.New(info.Timestamp),
+				SizeBytes:       fi.Size(),
+				Classifications: documentClassificationsToProto(info.Classifications),
 			},
 		},
 	}); err != nil {
@@ -369,15 +431,34 @@ func (s *datasetServiceServer) Documents(
 	result := make([]*bboltproto.DocumentInfo, 0, len(docs))
 	for _, doc := range docs {
 		result = append(result, &bboltproto.DocumentInfo{
-			Hash:      doc.Hash[:],
-			MimeType:  doc.MIMEType,
-			Author:    doc.Author,
-			Timestamp: timestamppb.New(doc.Timestamp),
-			SizeBytes: doc.Size,
+			Hash:            doc.Hash[:],
+			MimeType:        doc.MIMEType,
+			Author:          doc.Author,
+			Timestamp:       timestamppb.New(doc.Timestamp),
+			SizeBytes:       doc.Size,
+			Classifications: documentClassificationsToProto(doc.Classifications),
 		})
 	}
 
 	return &bboltproto.DocumentsListResponse{Documents: result}, nil
+}
+
+func (s *datasetServiceServer) DocumentClassificationsSet(ctx context.Context, req *bboltproto.DocumentClassificationsSetRequest) (*bboltproto.DocumentClassificationsSetResponse, error) {
+	if len(req.Hash) != len(Hash{}) {
+		return nil, status.Error(codes.InvalidArgument, "invalid document hash length")
+	}
+	repo, err := datasetServiceServerToRepository(s, ctx, req.RepoName)
+	if err != nil {
+		return nil, err
+	}
+	updates := documentClassificationsFromProto(req.Updates)
+	if err := validateDocumentClassifications(updates); err != nil {
+		return nil, status.Errorf(codes.InvalidArgument, "%v", err)
+	}
+	if err := repo.DocumentClassificationsSet(ctx, BytesToHash(req.Hash), updates); err != nil {
+		return nil, err
+	}
+	return &bboltproto.DocumentClassificationsSetResponse{}, nil
 }
 
 func (s *datasetServiceServer) DocumentDelete(
@@ -411,44 +492,50 @@ func (s *datasetServiceServer) DownloadNamedGraphRevision(
 	var hash Hash
 	copy(hash[:], req.GetHash())
 
+	if err := s.checkStreamAccess(stream.Context(), sstauth.RepoNameFromRequest(req), "/sst.repository.DatasetService/DownloadNamedGraphRevision"); err != nil {
+		return err
+	}
 	repo, err := datasetServiceServerToRepository(s, stream.Context(), req.RepoName)
 	if err != nil {
 		return err
 	}
-
-	var content []byte
-	err = repo.(*localFullRepository).DB().View(func(tx *bbolt.Tx) error {
-		bucket := tx.Bucket([]byte("ngr"))
-		if bucket == nil {
-			return fmt.Errorf("bucket 'ngr' not found")
-		}
-		data := bucket.Get(hash[:])
-		if data == nil {
-			return fmt.Errorf("namedGraphRevision %x not found", hash)
-		}
-		content = make([]byte, len(data))
-		copy(content, data)
-		return nil
-	})
-	if err != nil {
-		return status.Errorf(codes.NotFound, "read failed: %v", err)
+	full, ok := repo.(*localFullRepository)
+	if !ok {
+		return status.Errorf(codes.Internal, "Repository %q of type %T cannot serve DownloadNamedGraphRevision", req.RepoName, repo)
 	}
 
-	const chunkSize = 32 * 1024
-	for i := 0; i < len(content); i += chunkSize {
-		end := i + chunkSize
-		if end > len(content) {
-			end = len(content)
-		}
-		err := stream.Send(&bboltproto.DownloadNamedGraphRevisionResponse{
-			Chunk: content[i:end],
+	// A read transaction per chunk: a large revision is never held whole nor a transaction kept open while sending.
+	const chunkSize = 1 << 20
+	for offset := 0; ; {
+		var chunk []byte
+		err := full.DB().View(func(tx *bbolt.Tx) error {
+			bucket := tx.Bucket(keyNamedGraphRevisions)
+			if bucket == nil {
+				return ErrNamedGraphRevisionNotFound
+			}
+			data := bucket.Get(hash[:])
+			if data == nil {
+				return ErrNamedGraphRevisionNotFound
+			}
+			if offset < len(data) {
+				chunk = bytes.Clone(data[offset:min(offset+chunkSize, len(data))])
+			}
+			return nil
 		})
+		if errors.Is(err, ErrNamedGraphRevisionNotFound) {
+			return status.Errorf(codes.NotFound, "NamedGraphRevision %s not found", hash.String())
+		}
 		if err != nil {
+			return status.Errorf(codes.Internal, "read failed: %v", err)
+		}
+		if len(chunk) == 0 {
+			return nil
+		}
+		if err := stream.Send(&bboltproto.DownloadNamedGraphRevisionResponse{Chunk: chunk}); err != nil {
 			return status.Errorf(codes.Internal, "stream send error: %v", err)
 		}
+		offset += len(chunk)
 	}
-
-	return nil
 }
 
 func (s *datasetServiceServer) FindCommonParentRevision(
@@ -493,7 +580,7 @@ func (s *datasetServiceServer) GetCommitForDatasetRevision(
 		return nil, status.Errorf(codes.NotFound, "dataset not found: %v", err)
 	}
 
-	commitHash, err := ds.CommitForRevision(ctx, BytesToHash(request.DatasetRevision))
+	commitHashes, err := ds.CommitForRevision(ctx, BytesToHash(request.DatasetRevision))
 	if err != nil {
 		if errors.Is(err, ErrDatasetRevisionNotFound) {
 			return nil, status.Errorf(codes.NotFound, "%v", err)
@@ -501,7 +588,13 @@ func (s *datasetServiceServer) GetCommitForDatasetRevision(
 		return nil, status.Errorf(codes.Internal, "failed to get commit for dataset revision: %v", err)
 	}
 
-	resp := bboltproto.GetCommitForDatasetRevisionResponse{CommitHash: commitHash[:]}
+	encoded := make([][]byte, 0, len(commitHashes))
+	for _, commitHash := range commitHashes {
+		hashCopy := make([]byte, len(commitHash))
+		copy(hashCopy, commitHash[:])
+		encoded = append(encoded, hashCopy)
+	}
+	resp := bboltproto.GetCommitForDatasetRevisionResponse{CommitHashes: encoded}
 
 	return &resp, nil
 }
@@ -806,6 +899,11 @@ func (s *datasetServiceServer) FetchDatasets(stream bboltproto.DatasetService_Fe
 
 // SyncFrom handles the server-side sync operation.
 func (s *datasetServiceServer) SyncFrom(stream bboltproto.DatasetService_SyncFromServer) error {
+	return s.syncFrom(stream, false)
+}
+
+// syncFrom serves SyncFrom, and SyncFromChunked when chunked, which joins values split across messages.
+func (s *datasetServiceServer) syncFrom(stream bboltproto.DatasetService_SyncFromServer, chunked bool) error {
 	GlobalLogger.Debug("gRPC datasetServiceServer received SyncFrom request")
 
 	var repoName string
@@ -822,13 +920,22 @@ func (s *datasetServiceServer) SyncFrom(stream bboltproto.DatasetService_SyncFro
 	// Track dataset IDs whose master branch was updated and need a Bleve re-index.
 	dsIDsToReindex := make(map[uuid.UUID]struct{})
 
+	var primarySet map[uuid.UUID]struct{}
+	branchName := ""
+	var receiver *syncReceiver[*bboltproto.SyncFromBucketData]
+	defer func() { receiver.discard() }()
+
 	// Process streamed bucket data
 	for {
 		req, err := stream.Recv()
-		if err == io.EOF {
+		if errors.Is(err, io.EOF) {
 			break
 		}
 		if err != nil {
+			// Recv also runs authorization and maintenance checks; preserve their RPC status.
+			if _, ok := status.FromError(err); ok {
+				return err
+			}
 			return status.Errorf(codes.Internal, "failed to receive sync data: %v", err)
 		}
 
@@ -838,20 +945,12 @@ func (s *datasetServiceServer) SyncFrom(stream bboltproto.DatasetService_SyncFro
 			// Extract repo_name from metadata for SuperRepository support
 			if data.Metadata != nil {
 				repoName = data.Metadata.RepoName
+				branchName = data.Metadata.BranchName
+				primarySet = primaryDatasetSetFromBytes(data.Metadata.DatasetIds)
 			}
 			// Per-repo authorization check for streaming RPCs.
-			if s.perRepoAuth {
-				repoURL := sstauth.PerRepoClientID(s.clientID, repoName)
-				if err := sstauth.CheckRepoAccess(
-					stream.Context(),
-					repoURL,
-					"/sst.repository.DatasetService/SyncFrom",
-					s.methodRoles,
-					s.clientID,
-					false,
-				); err != nil {
-					return err
-				}
+			if err := s.checkStreamAccess(stream.Context(), repoName, "/sst.repository.DatasetService/SyncFrom"); err != nil {
+				return err
 			}
 			// Get the correct repository from SuperRepository
 			if localRepo == nil {
@@ -865,6 +964,14 @@ func (s *datasetServiceServer) SyncFrom(stream bboltproto.DatasetService_SyncFro
 					return status.Errorf(codes.Unimplemented, "SyncFrom is only supported for LocalFullRepository, got %T", repo)
 				}
 				db = localRepo.db
+				receiver = newSyncReceiver(db, func(tx *bbolt.Tx, bd *bboltproto.SyncFromBucketData) error {
+					var reindexID uuid.UUID
+					err := applySyncedEntry(tx, bd, stats, documentHashesToSync, primarySet, branchName, &reindexID)
+					if reindexID != uuid.Nil {
+						dsIDsToReindex[reindexID] = struct{}{}
+					}
+					return err
+				}, func(id uuid.UUID) { dsIDsToReindex[id] = struct{}{} })
 				var snapshotErr error
 				existingDSRs, snapshotErr = snapshotExistingDSRs(db)
 				if snapshotErr != nil {
@@ -877,13 +984,23 @@ func (s *datasetServiceServer) SyncFrom(stream bboltproto.DatasetService_SyncFro
 				return status.Errorf(codes.FailedPrecondition, "metadata must be sent before bucket data")
 			}
 			bd := data.BucketData
-			reindexID, err := s.processBucketData(localRepo, bd, stats, documentHashesToSync)
-			if err != nil {
-				return status.Errorf(codes.Internal, "failed to process bucket data: %v", err)
+			if bd.GetContinued() {
+				if !chunked {
+					return status.Errorf(codes.InvalidArgument, "SyncFrom received a split value; split values need SyncFromChunked")
+				}
+				if err := joinSyncFromValue(stream, bd, commitBytesLimit(s.maxCommitBytes)); err != nil {
+					return err
+				}
 			}
-			if reindexID != uuid.Nil {
-				dsIDsToReindex[reindexID] = struct{}{}
+			if err := receiver.receive(bd); err != nil {
+				return syncFromProcessError(err)
 			}
+		}
+	}
+
+	if receiver != nil {
+		if err := receiver.finish(); err != nil {
+			return syncFromProcessError(err)
 		}
 	}
 
@@ -909,14 +1026,29 @@ func (s *datasetServiceServer) SyncFrom(stream bboltproto.DatasetService_SyncFro
 
 	if localRepo != nil && existingDSRs != nil {
 		fromRepoURL := ""
-		branchName := ""
+		logBranchName := ""
+		var datasetIDs []uuid.UUID
 		if syncMetadata != nil {
 			fromRepoURL = syncMetadata.FromRepoUrl
-			branchName = syncMetadata.BranchName
+			logBranchName = syncMetadata.BranchName
+			if len(syncMetadata.DatasetIds) > 0 {
+				datasetIDs = make([]uuid.UUID, 0, len(syncMetadata.DatasetIds))
+				for _, idBytes := range syncMetadata.DatasetIds {
+					if len(idBytes) == len(uuid.UUID{}) {
+						datasetIDs = append(datasetIDs, uuid.UUID(idBytes))
+					}
+				}
+			}
 		}
-		if err := writeSyncFromLogAfterSync(stream.Context(), localRepo, fromRepoURL, existingDSRs, branchName); err != nil {
+		if err := writeSyncFromLogAfterSync(stream.Context(), localRepo, fromRepoURL, existingDSRs, logBranchName); err != nil {
 			return status.Errorf(codes.Internal, "failed to write sync_from log entry: %v", err)
 		}
+		var summary SyncFromSummary
+		if err := fillSyncFromSummary(localRepo.db, existingDSRs, logBranchName, datasetIDs, &summary); err != nil {
+			return status.Errorf(codes.Internal, "failed to collect sync_from summary: %v", err)
+		}
+		stats.SpecifiedDatasets = syncFromDatasetSummariesToProto(summary.Specified)
+		stats.ImportedDatasets = syncFromDatasetSummariesToProto(summary.Imported)
 	}
 
 	// Send response with statistics
@@ -928,44 +1060,47 @@ func (s *datasetServiceServer) SyncFrom(stream bboltproto.DatasetService_SyncFro
 func (s *datasetServiceServer) SyncTo(req *bboltproto.SyncToRequest, stream bboltproto.DatasetService_SyncToServer) error {
 	GlobalLogger.Debug("gRPC datasetServiceServer received SyncTo request")
 
-	// Get bbolt database from repository
-	// Server-side repository should always be LocalFullRepository
-	localRepo, ok := s.r.(*localFullRepository)
-	if !ok {
-		return status.Errorf(codes.Unimplemented, "SyncTo is only supported for LocalFullRepository, got %T", s.r)
-	}
-	db := localRepo.db
-
-	// Extract dataset IDs and branch name from metadata and expand with import dependencies
-	var datasetIDSet map[uuid.UUID]struct{}
+	// Extract repo name, dataset IDs, and branch name from metadata.
+	// Filtered sync uses DFS from primary IDs (no pre-collect of import ID set).
+	var repoName string
+	var primaryIDs []uuid.UUID
 	var branchName string
 	if req.Metadata != nil {
-		// Extract branch name
+		repoName = req.Metadata.RepoName
 		if req.Metadata.BranchName != "" {
 			branchName = req.Metadata.BranchName
 		}
-
-		// Extract and expand dataset IDs
 		if len(req.Metadata.DatasetIds) > 0 {
-			initialDatasetIDs := make([]uuid.UUID, len(req.Metadata.DatasetIds))
+			primaryIDs = make([]uuid.UUID, len(req.Metadata.DatasetIds))
 			for i, dsIDBytes := range req.Metadata.DatasetIds {
 				var dsID uuid.UUID
 				copy(dsID[:], dsIDBytes)
-				initialDatasetIDs[i] = dsID
-			}
-
-			var err error
-			datasetIDSet, err = collectAllImportedDatasets(stream.Context(), localRepo, initialDatasetIDs, branchName)
-			if err != nil {
-				return status.Errorf(codes.Internal, "failed to collect imported datasets: %v", err)
+				primaryIDs[i] = dsID
 			}
 		}
 	}
+
+	if err := s.checkStreamAccess(stream.Context(), repoName, "/sst.repository.DatasetService/SyncTo"); err != nil {
+		return err
+	}
+	if req.GetMetadata().GetAcceptsContinued() {
+		stream = syncToPieceSender{stream}
+	}
+
+	repo, err := datasetServiceServerToRepository(s, stream.Context(), repoName)
+	if err != nil {
+		return status.Errorf(codes.Internal, "failed to get repository: %v", err)
+	}
+	localRepo, ok := repo.(*localFullRepository)
+	if !ok {
+		return status.Errorf(codes.Unimplemented, "SyncTo is only supported for LocalFullRepository, got %T", repo)
+	}
+	db := localRepo.db
 
 	stats := &bboltproto.SyncToComplete{}
 
 	// Stream all bucket data to client
-	if err := s.streamBucketsToClient(db, stream, stats, datasetIDSet, branchName); err != nil {
+	if err := streamBucketsToClient(db, stream, stats, primaryIDs, branchName); err != nil {
 		return status.Errorf(codes.Internal, "failed to stream bucket data: %v", err)
 	}
 
@@ -981,54 +1116,66 @@ func (s *datasetServiceServer) SyncTo(req *bboltproto.SyncToRequest, stream bbol
 	return nil
 }
 
-func (s *datasetServiceServer) streamBucketsToClient(
+// syncToSender is what SyncTo's senders need of their stream, so a local sync can feed its receiver directly.
+type syncToSender interface {
+	Send(*bboltproto.SyncToResponse) error
+}
+
+type syncToReceiverSender struct {
+	receiver *syncReceiver[*bboltproto.SyncToBucketData]
+}
+
+func (s syncToReceiverSender) Send(resp *bboltproto.SyncToResponse) error {
+	if bd := resp.GetBucketData(); bd != nil {
+		return s.receiver.receive(bd)
+	}
+	return nil
+}
+
+func streamBucketsToClient(
 	db *bbolt.DB,
-	stream bboltproto.DatasetService_SyncToServer,
+	stream syncToSender,
 	stats *bboltproto.SyncToComplete,
-	datasetIDSet map[uuid.UUID]struct{},
+	primaryIDs []uuid.UUID,
 	branchName string,
 ) error {
 	return db.View(func(tx *bbolt.Tx) error {
-		// Get buckets needed for filtering
+		if len(primaryIDs) > 0 {
+			_, err := syncFilteredDFS(tx, primaryIDs, branchName, &syncToStreamWriter{stream: stream, stats: stats})
+			return err
+		}
+
+		// Full-repo type-batched stream.
+		var datasetIDSet map[uuid.UUID]struct{}
 		var dsrBucket, datasetsBucket, commitsBucket *bbolt.Bucket
-		if datasetIDSet != nil || !isAllBranches(branchName) {
+		if !isAllBranches(branchName) {
 			dsrBucket = tx.Bucket(keyDatasetRevisions)
 			datasetsBucket = tx.Bucket(keyDatasets)
 			commitsBucket = tx.Bucket(keyCommits)
 		}
 
-		// 1. Stream NamedGraphRevisions
-		if err := s.streamNamedGraphRevisionsToClient(tx, stream, stats, datasetIDSet, dsrBucket, datasetsBucket, commitsBucket, branchName); err != nil {
+		if err := streamNamedGraphRevisionsToClient(tx, stream, stats, datasetIDSet, dsrBucket, datasetsBucket, commitsBucket, branchName); err != nil {
 			return fmt.Errorf("failed to stream NamedGraphRevisions: %w", err)
 		}
-
-		// 2. Stream DatasetRevisions
-		if err := s.streamDatasetRevisionsToClient(tx, stream, stats, datasetIDSet, datasetsBucket, commitsBucket, branchName); err != nil {
+		if err := streamDatasetRevisionsToClient(tx, stream, stats, datasetIDSet, datasetsBucket, commitsBucket, branchName); err != nil {
 			return fmt.Errorf("failed to stream DatasetRevisions: %w", err)
 		}
-
-		// 3. Stream Datasets
-		if err := s.streamDatasetsToClient(tx, stream, stats, datasetIDSet, branchName); err != nil {
+		if err := streamDatasetsToClient(tx, stream, stats, datasetIDSet, branchName); err != nil {
 			return fmt.Errorf("failed to stream Datasets: %w", err)
 		}
-
-		// 4. Stream Commits
-		if err := s.streamCommitsToClient(tx, stream, stats, datasetIDSet, branchName); err != nil {
+		if err := streamCommitsToClient(tx, stream, stats, datasetIDSet, branchName); err != nil {
 			return fmt.Errorf("failed to stream Commits: %w", err)
 		}
-
-		// 5. Stream document_info
-		if err := s.streamDocumentInfoToClient(tx, stream, stats, datasetIDSet); err != nil {
+		if err := streamDocumentInfoToClient(tx, stream, stats, datasetIDSet); err != nil {
 			return fmt.Errorf("failed to stream document_info: %w", err)
 		}
-
 		return nil
 	})
 }
 
-func (s *datasetServiceServer) streamNamedGraphRevisionsToClient(
+func streamNamedGraphRevisionsToClient(
 	tx *bbolt.Tx,
-	stream bboltproto.DatasetService_SyncToServer,
+	stream syncToSender,
 	stats *bboltproto.SyncToComplete,
 	datasetIDSet map[uuid.UUID]struct{},
 	dsrBucket *bbolt.Bucket,
@@ -1071,9 +1218,9 @@ func (s *datasetServiceServer) streamNamedGraphRevisionsToClient(
 	return err
 }
 
-func (s *datasetServiceServer) streamDatasetRevisionsToClient(
+func streamDatasetRevisionsToClient(
 	tx *bbolt.Tx,
-	stream bboltproto.DatasetService_SyncToServer,
+	stream syncToSender,
 	stats *bboltproto.SyncToComplete,
 	datasetIDSet map[uuid.UUID]struct{},
 	datasetsBucket *bbolt.Bucket,
@@ -1125,9 +1272,9 @@ func (s *datasetServiceServer) streamDatasetRevisionsToClient(
 	return err
 }
 
-func (s *datasetServiceServer) streamDatasetsToClient(
+func streamDatasetsToClient(
 	tx *bbolt.Tx,
-	stream bboltproto.DatasetService_SyncToServer,
+	stream syncToSender,
 	stats *bboltproto.SyncToComplete,
 	datasetIDSet map[uuid.UUID]struct{},
 	branchName string,
@@ -1200,9 +1347,9 @@ func (s *datasetServiceServer) streamDatasetsToClient(
 	return err
 }
 
-func (s *datasetServiceServer) streamCommitsToClient(
+func streamCommitsToClient(
 	tx *bbolt.Tx,
-	stream bboltproto.DatasetService_SyncToServer,
+	stream syncToSender,
 	stats *bboltproto.SyncToComplete,
 	datasetIDSet map[uuid.UUID]struct{},
 	branchName string,
@@ -1266,9 +1413,9 @@ func (s *datasetServiceServer) streamCommitsToClient(
 	return err
 }
 
-func (s *datasetServiceServer) streamDocumentInfoToClient(
+func streamDocumentInfoToClient(
 	tx *bbolt.Tx,
-	stream bboltproto.DatasetService_SyncToServer,
+	stream syncToSender,
 	stats *bboltproto.SyncToComplete,
 	datasetIDSet map[uuid.UUID]struct{},
 ) error {
@@ -1342,147 +1489,11 @@ func (s *datasetServiceServer) verifyDocumentFiles(localRepo *localFullRepositor
 	return nil
 }
 
-func (s *datasetServiceServer) processBucketData(
-	localRepo *localFullRepository,
-	bd *bboltproto.SyncFromBucketData,
-	stats *bboltproto.SyncFromResponse,
-	documentHashesToSync map[string]bool,
-) (uuid.UUID, error) {
-	bucketName := bd.BucketName
-	key := bd.Key
-	value := bd.Value
-
-	var dsIDToReindex uuid.UUID
-	err := localRepo.db.Update(func(tx *bbolt.Tx) error {
-		var bucket *bbolt.Bucket
-		var err error
-
-		switch bucketName {
-		case "ngr":
-			bucket, err = tx.CreateBucketIfNotExists(keyNamedGraphRevisions)
-			if err != nil {
-				return err
-			}
-			if bucket.Get(key) == nil {
-				if err := bucket.Put(key, value); err != nil {
-					return err
-				}
-				stats.NamedGraphRevisionsSynced++
-			}
-		case "dsr":
-			bucket, err = tx.CreateBucketIfNotExists(keyDatasetRevisions)
-			if err != nil {
-				return err
-			}
-			subBucket := bucket.Bucket(key)
-			if subBucket == nil {
-				subBucket, err = bucket.CreateBucket(key)
-				if err != nil {
-					return err
-				}
-				if bd.IsBucket && len(bd.SubKey) > 0 {
-					if err := subBucket.Put(bd.SubKey, bd.SubValue); err != nil {
-						return err
-					}
-				}
-				stats.DatasetRevisionsSynced++
-			} else if bd.IsBucket && len(bd.SubKey) > 0 {
-				// Add sub-entry to existing bucket
-				if subBucket.Get(bd.SubKey) == nil {
-					if err := subBucket.Put(bd.SubKey, bd.SubValue); err != nil {
-						return err
-					}
-				}
-			}
-		case "ds":
-			bucket, err = tx.CreateBucketIfNotExists(keyDatasets)
-			if err != nil {
-				return err
-			}
-			dsBucket := bucket.Bucket(key)
-			if dsBucket == nil {
-				dsBucket, err = bucket.CreateBucket(key)
-				if err != nil {
-					return err
-				}
-				if bd.IsBucket && len(bd.SubKey) > 0 {
-					if err := dsBucket.Put(bd.SubKey, bd.SubValue); err != nil {
-						return err
-					}
-
-					// Schedule Bleve index update if the synced sub-key is the master branch.
-					if isMasterBranchRefKey(bd.SubKey) {
-						dsIDToReindex = uuid.UUID(key)
-					}
-				}
-				stats.DatasetsSynced++
-			} else if bd.IsBucket && len(bd.SubKey) > 0 {
-				masterUpdated, err := mergeIncomingDatasetRef(dsBucket, bd.SubKey, bd.SubValue)
-				if err != nil {
-					return err
-				}
-				if masterUpdated {
-					dsIDToReindex = uuid.UUID(key)
-				}
-			}
-		case "c":
-			bucket, err = tx.CreateBucketIfNotExists(keyCommits)
-			if err != nil {
-				return err
-			}
-			commitBucket := bucket.Bucket(key)
-			if commitBucket == nil {
-				commitBucket, err = bucket.CreateBucket(key)
-				if err != nil {
-					return err
-				}
-				if bd.IsBucket && len(bd.SubKey) > 0 {
-					if err := commitBucket.Put(bd.SubKey, bd.SubValue); err != nil {
-						return err
-					}
-				}
-				stats.CommitsSynced++
-			} else if bd.IsBucket && len(bd.SubKey) > 0 {
-				// Check if identical
-				existingValue := commitBucket.Get(bd.SubKey)
-				if existingValue == nil {
-					if err := commitBucket.Put(bd.SubKey, bd.SubValue); err != nil {
-						return err
-					}
-				} else if !bytes.Equal(existingValue, bd.SubValue) {
-					// TO BE SPECIFIED: For Commits with different content, perform detailed comparison
-					// of Named Branches.
-					// Current implementation: keep existing (simplified)
-				}
-			}
-		case "document_info":
-			bucket, err = tx.CreateBucketIfNotExists([]byte(documentInfoBucket))
-			if err != nil {
-				return err
-			}
-			docBucket := bucket.Bucket(key)
-			if docBucket == nil {
-				docBucket, err = bucket.CreateBucket(key)
-				if err != nil {
-					return err
-				}
-				stats.DocumentInfoSynced++
-			}
-			documentHashesToSync[string(key)] = true
-			if bd.IsBucket && len(bd.SubKey) > 0 {
-				if docBucket.Get(bd.SubKey) == nil {
-					if err := docBucket.Put(bd.SubKey, bd.SubValue); err != nil {
-						return err
-					}
-				}
-			}
-		default:
-			return fmt.Errorf("unknown bucket name: %s", bucketName)
-		}
-
-		return nil
-	})
-	return dsIDToReindex, err
+func syncFromProcessError(err error) error {
+	if errors.Is(err, errSyncedContentKey) || errors.Is(err, errSyncedRecordInvalid) {
+		return status.Error(codes.InvalidArgument, err.Error())
+	}
+	return status.Errorf(codes.Internal, "failed to process bucket data: %v", err)
 }
 
 type suggestion interface {

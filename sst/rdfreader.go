@@ -1,5 +1,21 @@
 // Copyright Semantic STEP Technology GmbH, Germany & DCT Co., Ltd. Tianjin, China
 
+// RDF import implementation:
+// Parsed Triples are buffered per NamedGraph, so syntax-generated and explicit
+// RDF lists share one analysis and construction flow. Before insertion, it
+// validates node ownership and analyzes rdf:rest order, sharing, metadata and
+// cycles. Anonymous parser IDs are kept separate from explicit blank labels.
+//
+// Safe lists become LiteralCollections or TermCollections directly; shared
+// heads reuse the same collection. Lists with observable cell identities,
+// shared or annotated tails, malformed links or cycles retain their ordinary
+// IBNodes and first/rest Triples. Duplicate Triples do not remove repeated members.
+//
+// Existing insertion APIs maintain final indexes in all Modes; owl:imports is
+// added through AddImport. This avoids indexing temporary list cells, rebuilding
+// collections, deleting cells and repairing indexes. Buffer memory scales with
+// input size, and errors follow the supplied StrictHandler/RecoverHandler policy.
+
 package sst
 
 import (
@@ -11,7 +27,6 @@ import (
 	"strings"
 
 	"github.com/google/uuid"
-	"go.uber.org/zap"
 )
 
 // A parseOption allows to customize the behavior of a reader.
@@ -68,7 +83,7 @@ func newTripleReader(r io.Reader, f RdfFormat) tripleReader {
 	case RdfFormatTriG:
 		return newTriGReader(r)
 	default:
-		panic(fmt.Errorf("read for serialization format %v not implemented", f))
+		panic(fmt.Errorf("%w: RDF read format %v", ErrUnsupportedRdfFormat, f))
 	}
 }
 
@@ -83,6 +98,7 @@ var (
 	ErrMultipleGraphsNotSupported  = errors.New("multiple graphs not supported")
 	ErrStageNotFound               = errors.New("stage not found")
 	ErrBlankNodeInMultipleGraphs   = errors.New("blank node label appears in multiple graph blocks")
+	ErrUnsupportedRdfFormat        = errors.New("unsupported RDF format")
 )
 
 // rdfReader is the interface that defines access to decoded Triple instances.
@@ -115,21 +131,25 @@ var (
 	owlImports    = Element{Vocabulary: owlVocabulary, Name: "imports"}
 )
 
-// RdfRead reads rdf from given bufio.Reader with given rdf format and creates
-// a new NamedGraph from file content. The NamedGraph is created as a default named graph
-// in a new Stage. This function returns the created Stage.
-func RdfRead(reader *bufio.Reader, f RdfFormat, readError readErrorHandler, Mode TriplexMode) (st Stage, err error) {
+// RdfRead reads Turtle or TriG into a new Stage using the requested TriplexMode.
+func RdfRead(reader *bufio.Reader, f RdfFormat, readError readErrorHandler, mode TriplexMode) (st Stage, err error) {
+	if !isSupportedTriplexMode(mode) {
+		return nil, wrapError(fmt.Errorf("%w: %d", ErrUnsupportedTriplexMode, mode))
+	}
+	if f != RdfFormatTurtle && f != RdfFormatTriG {
+		return nil, fmt.Errorf("%w: RDF read format %v", ErrUnsupportedRdfFormat, f)
+	}
 	r := lineNumberReader{reader: reader}
 	tripleReader := newTripleReader(&r, f)
 
 	// Use TriG-specific processing for TriG format
 	if f == RdfFormatTriG {
 		trigRdr := tripleReader.(*trigReader)
-		st, err = fromTriGReaderToStage(trigRdr, func(err error) error {
+		st, err = fromTriGReaderToStage(trigRdr, mode, func(err error) error {
 			return readError(newFileLineError("", r.line(), err))
 		})
 	} else {
-		st, err = fromReaderToStage(tripleReader, func(err error) error {
+		st, err = fromReaderToStage(tripleReader, mode, func(err error) error {
 			return readError(newFileLineError("", r.line(), err))
 		})
 	}
@@ -142,222 +162,25 @@ func RdfRead(reader *bufio.Reader, f RdfFormat, readError readErrorHandler, Mode
 	return
 }
 
-// fromReaderToStage reads RDF data from the provided rdfReader and converts it into a Stage.
-// It handles errors using the provided readErrorHandler and processes the RDF triples to
-// create nodes and statements in the Stage.
-//
-// Parameters:
-//   - rdr: An rdfReader that provides the RDF triples to be read.
-//   - readError: A readErrorHandler that handles errors encountered during reading.
-//
-// Returns:
-//   - Stage: The constructed Stage containing the RDF data.
-//   - error: An error if any occurred during the reading or processing of the RDF data.
-func fromReaderToStage(
-	rdr rdfReader, readError readErrorHandler,
-) (Stage, error) {
-	newStage := OpenStage(DefaultTriplexMode)
-
-	blankNodes := map[string]IBNode{}
-	context := readToStageContext{
-		blankNodes: blankNodes,
-	}
-
-	skipAOntology := false
-	// type Triple struct {
-	// 	Subj RdfTypeSubject
-	// 	Pred RdfTypePredicate
-	// 	Obj  RdfTypeObject
-	// }
+// fromReaderToStage buffers Turtle Triples in one collector, then builds final
+// Stage data through the unified collection analyzer in the requested Mode.
+func fromReaderToStage(rdr rdfReader, mode TriplexMode, readError readErrorHandler) (Stage, error) {
+	newStage := OpenStage(mode)
+	builder := &rdfGraphBuilder{}
 	for triple, err := rdr.read(); !errors.Is(err, io.EOF); triple, err = rdr.read() {
-		// fmt.Printf("triple %s %s %s\n", triple.Subj, triple.Pred, triple.Obj)
 		if err != nil {
-			err = readError(err)
-			if err != nil {
+			if err = readError(err); err != nil {
 				return newStage, err
 			}
 			continue
 		}
-		sub := triple.Subj
-		s, err := convertTripleSubjectInStage(sub, newStage, context)
-		if err != nil {
-			err = readError(fmt.Errorf("%w from triple %v", err, triple))
-			if err != nil {
-				return newStage, err
-			}
-			continue
-		}
-
-		// skip a owl:Ontology in ttl file
-		if !skipAOntology {
-			if triple.Pred.String() == "http://www.w3.org/1999/02/22-rdf-syntax-ns#type" &&
-				triple.Obj.String() == "http://www.w3.org/2002/07/owl#Ontology" {
-				skipAOntology = true
-				continue
-			}
-		}
-
-		pred := triple.Pred
-		p := iriToNodeInStage(pred.(IRI), newStage)
-		obj := triple.Obj
-		o, err := convertTripleObjectInStage(obj, newStage, context)
-		if err != nil {
-			err = readError(fmt.Errorf("%w from triple %v", err, triple))
-			if err != nil {
-				return newStage, err
-			}
-			continue
-		}
-		err = s.AddStatementAlt(p, o)
-		if err != nil {
-			err = readError(fmt.Errorf("%w from triple %v", err, triple))
-			if err != nil {
-				return newStage, err
-			}
-			continue
-		}
-		GlobalLogger.Debug("addStatement", zap.String("subject", s.iriOrID()),
-			zap.String("predicate", p.iriOrID()), zap.String("object", termToString(o)))
+		builder.triples = append(builder.triples, triple)
 	}
-
-	extractCollections(newStage)
-
-	if graphs := newStage.NamedGraphs(); len(graphs) > 0 {
-		if err := processImports(newStage, graphs[0]); err != nil {
-			return newStage, err
-		}
+	context := readToStageContext{blankNodes: map[string]IBNode{}}
+	if err := buildRdfGraphs([]*rdfGraphBuilder{builder}, newStage, context, readError); err != nil {
+		return newStage, err
 	}
-
 	return newStage, nil
-}
-
-func processImports(stage Stage, graph NamedGraph) error {
-	selfSubj := graph.GetIRINodeByFragment("")
-	if selfSubj == nil {
-		err := stage.addMissingIBNodeTriplexes()
-		return err
-	}
-	var selfImportIDs []uuid.UUID
-	var selfImportNodes []IBNode
-	type po struct {
-		predicate IBNode
-		object    Term
-	}
-	var selfRemainingTriples []po
-	tripleCount := 0
-	err := selfSubj.ForAll(func(_ int, subject, predicate IBNode, object Term) error {
-		if subject != selfSubj {
-			return nil
-		}
-		tripleCount++
-		if IsKindIBNode(object) {
-			if predicate.Is(owlImports) {
-				o := object.(IBNode)
-				iid, err := uuid.Parse(o.IRI().String())
-				if err == nil {
-					selfImportIDs = append(selfImportIDs, iid)
-				} else {
-					selfImportNodes = append(selfImportNodes, o)
-				}
-				return nil
-			} else if predicate.Is(rdfType) && object.(IBNode).Is(owlOntology) {
-				return nil
-			}
-		}
-		selfRemainingTriples = append(selfRemainingTriples, po{predicate, object})
-		return nil
-	})
-	if err != nil {
-		return err
-	}
-	if tripleCount == len(selfRemainingTriples) {
-		return stage.addMissingIBNodeTriplexes()
-	}
-	var toDelete []IBNode
-	for _, iid := range selfImportIDs {
-		// get referenced graph
-		eig := stage.referencedGraphByURI(iid.URN())
-		// add import to the graph
-		graph.AddImport(eig)
-		eSelfNode := eig.GetIRINodeByFragment("")
-		if selfSubj != nil {
-			shouldDelete, err := shouldDeleteImportSelfNode(eSelfNode, selfSubj)
-			if err != nil {
-				return err
-			}
-			if shouldDelete {
-				toDelete = append(toDelete, eSelfNode)
-			}
-		}
-	}
-	for _, in := range selfImportNodes {
-		ib := in.IRI()
-		iURI := ib.String()
-		if !strings.HasSuffix(iURI, "#") {
-			iURI += "#"
-		}
-		eig := stage.referencedGraphByURI(iURI)
-		graph.AddImport(eig)
-		shouldDelete, err := shouldDeleteImportSelfNode(in, selfSubj)
-		if err != nil {
-			return err
-		}
-		if shouldDelete {
-			toDelete = append(toDelete, in)
-		}
-		// if shouldDelete {
-		// 	toDelete = append(toDelete, in)
-		// } else {
-		// 	if in.OwningGraph() != eig {
-		// 		err := eig.MoveIBNode(in, ".")
-		// 		if err != nil {
-		// 			return err
-		// 		}
-		// 	}
-		// }
-	}
-	if err := stage.addMissingIBNodeTriplexes(); err != nil {
-		return err
-	}
-	for _, d := range toDelete {
-		d.forDeleteTriplexes(func(_ int, subject, predicate *ibNode, object Term) bool {
-			if predicate.Is(owlImports) {
-				return true
-			} else {
-				return false
-			}
-		})
-	}
-	selfSubj.(*ibNode).DeleteTriples()
-	selfSubj.addAll(func() (predicate *ibNode, object Term, ok bool) {
-		if len(selfRemainingTriples) > 0 {
-			triple := selfRemainingTriples[0]
-			selfRemainingTriples = selfRemainingTriples[1:]
-			return triple.predicate.(*ibNode), triple.object, true
-		}
-		return
-	}, false)
-
-	return nil
-}
-
-func shouldDeleteImportSelfNode(iSelfNode IBNode, selfSubj IBNode) (bool, error) {
-	var keep bool
-	err := iSelfNode.ForAll(func(_ int, subject, predicate IBNode, object Term) error {
-		switch object.TermKind() {
-		case TermKindIBNode:
-			if (subject == selfSubj && object == iSelfNode && predicate.Is(owlImports)) ||
-				(subject == iSelfNode && predicate.Is(rdfType) && object.(IBNode).Is(owlOntology)) {
-				return nil
-			}
-			keep = true
-		}
-		return nil
-	})
-	if err != nil {
-		return false, err
-	}
-	return !keep, nil
 }
 
 // dump NamedGraph
@@ -365,7 +188,7 @@ func (g *namedGraph) Dump() {
 	fmt.Fprintln(os.Stderr, "NamedGraph ID:", g.id)
 	fmt.Fprintln(os.Stderr, "graph BaseURI:", g.baseIRI)
 	fmt.Fprintln(os.Stderr, "graph flags: ", "isReferenced:", g.flags.isReferenced)
-	fmt.Fprintln(os.Stderr, "             trackPredicates:", g.flags.trackPredicates, "   modified:", g.flags.modified)
+	fmt.Fprintln(os.Stderr, "             modified:", g.flags.modified)
 	fmt.Fprintln(os.Stderr, "directImports", "(", len(g.directImports), ") :")
 	for key := range g.directImports {
 		fmt.Fprintln(os.Stderr, key)
@@ -431,9 +254,9 @@ func (t triplex) dump() {
 		o := o.(IBNode)
 		switch o.ibNodeType().(type) {
 		case *ibNodeUuid:
-			fmt.Fprintf(os.Stderr, " %s %s\n", p.IRI(), o.(*ibNode).asUuidIBNode().id)
+			fmt.Fprintf(os.Stderr, " %s %s\n", p.iriOrID(), o.(*ibNode).asUuidIBNode().id)
 		case *ibNodeString:
-			fmt.Fprintf(os.Stderr, " %s %s\n", p.IRI(), o.IRI())
+			fmt.Fprintf(os.Stderr, " %s %s\n", p.iriOrID(), o.IRI())
 		default:
 			panic("not known type")
 		}
@@ -442,7 +265,7 @@ func (t triplex) dump() {
 		dumpLiteral(p, o.(Literal))
 	case TermKindLiteralCollection:
 		o := o.(*literalCollection)
-		fmt.Fprintf(os.Stderr, " %s %v^^%s\n", p.IRI(), o.Values(), o.Member(0).DataType().IRI())
+		fmt.Fprintf(os.Stderr, " %s %v^^%s\n", p.iriOrID(), o.Values(), o.Member(0).DataType().IRI())
 	}
 }
 
@@ -468,71 +291,32 @@ func dumpLiteral(p *ibNode, l Literal) {
 }
 
 // fromTriGReaderToStage reads TriG data from the provided trigReader and converts it into a Stage.
-// It handles multiple named graphs and properly assigns triples to their respective graphs.
-func fromTriGReaderToStage(
-	rdr *trigReader, readError readErrorHandler,
-) (Stage, error) {
-	newStage := OpenStage(DefaultTriplexMode)
-
-	blankNodes := map[string]IBNode{}
-	context := readToStageContext{
-		blankNodes: blankNodes,
-	}
-
+// Repeated blocks of one NamedGraph share a collector; every collector uses
+// the same analysis/build pipeline as Turtle after the document is parsed.
+func fromTriGReaderToStage(rdr *trigReader, mode TriplexMode, readError readErrorHandler) (Stage, error) {
+	newStage := OpenStage(mode)
+	buildersByGraph := map[IRI]*rdfGraphBuilder{}
+	var builders []*rdfGraphBuilder
 	for triple, err := rdr.read(); !errors.Is(err, io.EOF); triple, err = rdr.read() {
 		if err != nil {
-			err = readError(err)
-			if err != nil {
+			if err = readError(err); err != nil {
 				return newStage, err
 			}
 			continue
 		}
-
-		// Get the graph context for this triple (captured when triple was parsed)
-		currentGraphIRI := string(rdr.graphForNextTriple)
-
-		sub := triple.Subj
-		s, err := convertTripleSubjectInTriG(sub, currentGraphIRI, newStage, context)
-		if err != nil {
-			err = readError(fmt.Errorf("%w from triple %v", err, triple))
-			if err != nil {
-				return newStage, err
-			}
-			continue
+		iri := rdr.graphForNextTriple
+		builder := buildersByGraph[iri]
+		if builder == nil {
+			builder = &rdfGraphBuilder{isTriG: true, graphIRI: iri}
+			buildersByGraph[iri] = builder
+			builders = append(builders, builder)
 		}
-
-		pred := triple.Pred
-		p := iriToNodeInTriG(pred.(IRI), currentGraphIRI, newStage)
-		obj := triple.Obj
-		o, err := convertTripleObjectInTriG(obj, currentGraphIRI, newStage, context)
-		if err != nil {
-			err = readError(fmt.Errorf("%w from triple %v", err, triple))
-			if err != nil {
-				return newStage, err
-			}
-			continue
-		}
-		err = s.AddStatementAlt(p, o)
-		if err != nil {
-			err = readError(fmt.Errorf("%w from triple %v", err, triple))
-			if err != nil {
-				return newStage, err
-			}
-			continue
-		}
-		GlobalLogger.Debug("addStatement", zap.String("graph", currentGraphIRI), zap.String("subject", s.iriOrID()),
-			zap.String("predicate", p.iriOrID()), zap.String("object", termToString(o)))
+		builder.triples = append(builder.triples, triple)
 	}
-
-	extractCollections(newStage)
-
-	// Process imports for each graph
-	for _, ng := range newStage.NamedGraphs() {
-		if err := processImports(newStage, ng); err != nil {
-			return newStage, err
-		}
+	context := readToStageContext{blankNodes: map[string]IBNode{}}
+	if err := buildRdfGraphs(builders, newStage, context, readError); err != nil {
+		return newStage, err
 	}
-
 	return newStage, nil
 }
 
@@ -652,7 +436,7 @@ func blankToIBNodeInTriG(blank rdfTypeBlank, graphIRI string, stage Stage, conte
 		}
 	}
 
-	blankLabel := blank.String()
+	blankLabel := blank.key()
 	if d, found := context.blankNodes[blankLabel]; found {
 		if d.OwningGraph() != bGraph {
 			return nil, fmt.Errorf("blank node label %q appears in graph %q and graph %q: %w",

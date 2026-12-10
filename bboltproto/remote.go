@@ -18,6 +18,7 @@ import (
 //go:generate -command protoc protoc --plugin=protoc-gen-go-grpc=$GOPATH/bin/protoc-gen-go-grpc --plugin=protoc-gen-go=$GOPATH/bin/protoc-gen-go --plugin=protoc-gen-fieldmask=$GOPATH/bin/protoc-gen-fieldmask
 
 //go:generate protoc -I. -I$GOPATH/pkg/mod/github.com/yeqown/protoc-gen-fieldmask@v0.3.3/proto --go_out=. --go_opt=paths=source_relative --go-grpc_out=. --go-grpc_opt=paths=source_relative --fieldmask_out=. --fieldmask_opt=paths=source_relative,lang=go repository.proto
+//go:generate protoc -I. --go_out=. --go_opt=paths=source_relative --go-grpc_out=. --go-grpc_opt=paths=source_relative RepositoryMaintenance.proto
 
 // need point the protoc-gen-fieldmask file out
 // protoc -I . -I "C:\Users\50258\go\pkg\mod\github.com\yeqown\protoc-gen-fieldmask@v0.3.3\proto" --go_out=. --go_opt=paths=source_relative --go-grpc_out=. --go-grpc_opt=paths=source_relative repository.proto
